@@ -15,7 +15,7 @@ class LLMError(Exception):
 
 
 async def stream_openrouter(messages, max_tokens=300):
-    key = config.secret("openrouter_key")
+    key = config.openrouter_key()
     if not key:
         raise LLMError("sin clave de OpenRouter")
     async with _http.stream("POST", "https://openrouter.ai/api/v1/chat/completions",

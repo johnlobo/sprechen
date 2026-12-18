@@ -1,19 +1,20 @@
 # Despliegue en vps1 (~/docker/sprechen), detrás de Caddy + Authelia.
-# Claves en ./secrets (dir 700, fuera de git): openrouter_key (y lobobase_key, solo para lobo.py).
+# Antes: crear ./.env (chmod 600, no versionado) a partir de .env.server.example.
 services:
   sprechen:
     image: ghcr.io/johnlobo/sprechen:latest
     container_name: sprechen
     restart: unless-stopped
-    # Con el usuario del servidor (ubuntu) para leer ./secrets (dir 700). El volumen de modelos le pertenece.
+    # Con el usuario del servidor (ubuntu): el volumen de modelos le pertenece.
     user: "1000:1000"
+    # .env (chmod 600, no versionado): OPENROUTER_API_KEY
+    env_file: .env
     environment:
       PB_URL: https://sprechen.apps.vps1.digitalpartners.es
       OLLAMA_URL: http://sprechen-ollama:11434
       OLLAMA_MODEL: qwen2.5:3b
       OPENROUTER_MODEL: anthropic/claude-haiku-5.5
     volumes:
-      - ./secrets:/secrets:ro
       - models:/models          # Vosk y Piper (se descargan solos la primera vez)
     networks: [proxy, interno]
     mem_limit: 1g

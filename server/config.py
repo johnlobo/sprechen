@@ -1,10 +1,9 @@
-"""Configuración por variables de entorno. Las claves se leen de ficheros en SECRETS_DIR."""
+"""Configuración por variables de entorno (en el servidor, desde ~/docker/sprechen/.env)."""
 import os
 from pathlib import Path
 
 PB_URL = os.getenv("PB_URL", "https://sprechen.apps.vps1.digitalpartners.es").rstrip("/")
 MODELS = Path(os.getenv("MODELS_DIR", "/models"))
-SECRETS = Path(os.getenv("SECRETS_DIR", "/secrets"))
 WEB_DIR = Path(os.getenv("WEB_DIR", Path(__file__).resolve().parent.parent / "web" / "dist"))
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://sprechen-ollama:11434")
@@ -24,8 +23,5 @@ MAX_CHARS = 2000
 MAX_TTS_CHARS = 600
 
 
-def secret(name: str) -> str | None:
-    p = SECRETS / name
-    if p.is_file():
-        return p.read_text().strip() or None
-    return None
+def openrouter_key() -> str | None:
+    return os.getenv("OPENROUTER_API_KEY", "").strip() or None

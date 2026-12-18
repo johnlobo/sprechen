@@ -9,7 +9,7 @@ RUN npm run build
 # 2) Servicio de voz/IA (FastAPI) que también sirve la web
 FROM python:3.12-slim
 WORKDIR /app
-ENV PYTHONUNBUFFERED=1 MODELS_DIR=/models SECRETS_DIR=/secrets WEB_DIR=/app/web/dist
+ENV PYTHONUNBUFFERED=1 MODELS_DIR=/models WEB_DIR=/app/web/dist
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY server/ ./server/

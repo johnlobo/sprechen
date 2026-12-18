@@ -28,8 +28,8 @@ infraestructura del servidor.
 ## Desarrollo
 
 ```sh
-# Servicio (necesita PB_URL y, para el tutor, secrets/openrouter_key)
-SECRETS_DIR=./secrets MODELS_DIR=./models OLLAMA_URL=http://localhost:11434 \
+# Servicio (necesita PB_URL y, para el tutor, OPENROUTER_API_KEY)
+MODELS_DIR=./models OLLAMA_URL=http://localhost:11434 \
   uvicorn server.main:app --port 8080
 # Web con recarga en caliente (redirige /api y /ws a :8080)
 cd web && npm install && npm run dev
@@ -52,5 +52,5 @@ Cada usuario solo ve lo suyo: todas las reglas comprueban `owner = @request.auth
 ## Despliegue
 
 Publicar una release en GitHub construye la imagen y ejecuta `~/bin/deploy-app sprechen` en el servidor.
-El contenedor corre con el usuario `ubuntu` (1000) para leer `./secrets`; la primera vez, el volumen de modelos
-debe pertenecerle: `docker run --rm -v sprechen_models:/m alpine chown -R 1000:1000 /m`.
+Antes, crear `~/docker/sprechen/.env` (chmod 600) a partir de `.env.server.example`.
+El contenedor corre con el usuario `ubuntu` (1000); la primera vez, el volumen de modelos debe pertenecerle: `docker run --rm -v sprechen_models:/m alpine chown -R 1000:1000 /m`.

@@ -40,8 +40,8 @@ Pruebas: `python -m pytest -q` y `cd web && npm test`.
 ## Esquema de datos
 
 ```sh
-export LOBOBASE_URL=https://panel.vps1.digitalpartners.es
-export LOBOBASE_KEY="$(cat ~/docker/sprechen/secrets/lobobase_key)"
+cp .env.example .env   # y rellena LOBOBASE_KEY (el .env no se sube a git)
+set -a; . ./.env; set +a
 python3 lobo.py aplicar pb/colecciones.json
 python3 lobo.py retornos https://sprechen.vps1.digitalpartners.es/   # SUSTITUYE la lista: revisar antes con lobo.py app
 python3 lobo.py grupo sprechen-users

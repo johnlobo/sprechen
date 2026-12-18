@@ -1,0 +1,189 @@
+<script>
+  import { onDestroy } from 'svelte';
+  import { pb } from '../lib/pb.js';
+  import * as api from '../lib/api.js';
+  import { startMic } from '../lib/mic.js';
+  import { Player } from '../lib/player.js';
+  import { splitSentences } from '../lib/sentences.js';
+  import Corrections from './Corrections.svelte';
+
+  let { scenario, settings, user } = $props();
+
+  // start | thinking | speaking | idle | listening | transcribing | correcting | done
+  let status = $state('start');
+  let streaming = $state(false);
+  let messages = $state([]);       // {role, content}
+  let partial = $state('');
+  let error = $state('');
+  let note = $state('');
+  let result = $state(null);
+  let conv = null;
+  let mic = null;
+  let destroyed = false;
+  const player = new Player();
+
+  const history = () => messages.filter((m) => m.content).map(({ role, content }) => ({ role, content }));
+
+  async function save(role, text, engine = '') {
+    try {
+      await pb.collection('messages').create({ owner: user.id, conversation: conv.id, role, text, engine });
+    } catch (e) {
+      error = 'No se pudo guardar el mensaje: ' + e.message;
+    }
+  }
+
+  async function begin() {
+    await player.unlock();   // el audio solo puede empezar tras un clic
+    status = 'thinking';
+    try {
+      conv = await pb.collection('conversations').create({
+        owner: user.id, scenario: scenario.key, correction_mode: settings.correction_mode, level: 'A1-A2',
+      });
+    } catch (e) {
+      error = 'No se pudo crear la conversación: ' + e.message;
+      status = 'start';
+      return;
+    }
+    await tutorTurn();
+  }
+
+  async function tutorTurn() {
+    status = 'thinking';
+    streaming = true;
+    error = '';
+    const hist = history().slice(-40);
+    messages.push({ role: 'assistant', content: '' });
+    const msg = messages[messages.length - 1];
+    let pend = '', full = '', engine = '';
+    const speak = (s) => player.enqueue(api.tts(s, settings.speech_speed))
+      .then(() => { if (status === 'thinking') status = 'speaking'; })
+      .catch((e) => { error = 'No se pudo leer en voz alta: ' + e.message; });
+    try {
+      for await (const ev of api.chat({ scenario: scenario.key, correction_mode: settings.correction_mode, messages: hist })) {
+        if (ev.type === 'engine') {
+          engine = ev.engine;
+          note = ev.engine === 'ollama' ? 'Responde el tutor local de respaldo (el principal no contestó).' : '';
+        } else if (ev.type === 'delta') {
+          full += ev.text; pend += ev.text; msg.content = full;
+          const [done, rest] = splitSentences(pend);
+          pend = rest;
+          done.forEach(speak);
+        } else if (ev.type === 'error') {
+          throw new Error(ev.message);
+        }
+      }
+      splitSentences(pend, true)[0].forEach(speak);
+      if (!full.trim()) throw new Error('El tutor no respondió');
+      streaming = false;
+      await save('assistant', full, engine);
+      await player.idle();
+    } catch (e) {
+      error = e.message;
+      if (!full) messages.pop();
+    }
+    streaming = false;
+    if (!destroyed && status !== 'listening' && status !== 'correcting' && status !== 'done') status = 'idle';
+  }
+
+  async function micButton() {
+    if (status === 'start') return begin();
+    if (status === 'listening') return finishListening();
+    if (streaming || !['idle', 'speaking'].includes(status)) return;
+    player.stop();   // interrumpe al tutor
+    error = ''; partial = '';
+    try {
+      mic = await startMic({ onPartial: (t) => (partial = t) });
+      status = 'listening';
+    } catch (e) {
+      error = 'No hay acceso al micrófono: ' + e.message;
+      status = 'idle';
+    }
+  }
+
+  async function finishListening() {
+    status = 'transcribing';
+    let text = '';
+    try { text = ((await mic.stop()).text || '').trim(); } catch (e) { error = e.message; }
+    mic = null; partial = '';
+    if (!text) {
+      if (!error) error = 'No te he entendido. Prueba otra vez.';
+      status = 'idle';
+      return;
+    }
+    messages.push({ role: 'user', content: text });
+    await save('user', text);
+    await tutorTurn();
+  }
+
+  async function finish() {
+    mic?.cancel(); mic = null; player.stop();
+    status = 'correcting';
+    const hist = history();
+    result = { items: [], summary: '' };
+    if (hist.some((m) => m.role === 'user')) {
+      try { result = await api.correct(hist.slice(-60)); } catch (e) { error = e.message; }
+    }
+    try {
+      await pb.collection('conversations').update(conv.id, {
+        ended: new Date().toISOString(), corrections: result.items, summary: result.summary,
+      });
+    } catch (e) {
+      error = 'No se pudo guardar el resumen: ' + e.message;
+    }
+    status = 'done';
+  }
+
+  onDestroy(() => { destroyed = true; mic?.cancel(); player.stop(); });
+
+  const LABELS = {
+    start: 'Empezar conversación', thinking: 'El tutor está pensando…', speaking: '🎤 Interrumpir y hablar',
+    idle: '🎤 Hablar', listening: '⏹ He terminado', transcribing: 'Un momento…', correcting: 'Preparando correcciones…',
+  };
+</script>
+
+<div class="top">
+  <a href="#/">← Inicio</a>
+  {#if conv && status !== 'done' && status !== 'correcting'}
+    <button onclick={finish} disabled={streaming}>Terminar</button>
+  {/if}
+</div>
+<h1>{scenario.title}</h1>
+<p class="mut small">{scenario.description}</p>
+
+<div class="chat">
+  {#each messages as m, i (i)}
+    {#if m.content}<div class="bubble {m.role}">{m.content}</div>{/if}
+  {/each}
+  {#if status === 'listening' || status === 'transcribing'}
+    <div class="bubble user live">{partial || '…'}</div>
+  {/if}
+</div>
+
+{#if note}<p class="mut small">{note}</p>{/if}
+{#if error}<p class="err small">{error}</p>{/if}
+
+{#if status === 'done'}
+  <h2>Correcciones</h2>
+  <Corrections items={result?.items ?? []} summary={result?.summary ?? ''} />
+  <p class="row"><a href="#/">Volver al inicio</a></p>
+{:else}
+  <div class="dock">
+    <button class="mic {status}" class:primary={status === 'start' || status === 'idle'} onclick={micButton}
+      disabled={status === 'thinking' || status === 'transcribing' || status === 'correcting' || (streaming && status === 'speaking')}>
+      {LABELS[status]}
+    </button>
+    {#if status === 'start'}
+      <p class="mut small">Modo de corrección: {settings.correction_mode === 'inline' ? 'sobre la marcha' : 'al final'} ·
+        <a href="#/settings">cambiar</a></p>
+    {/if}
+  </div>
+{/if}
+
+<style>
+  .chat { min-height: 30vh; padding-bottom: 120px; }
+  .live { opacity: .75; font-style: italic; }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--bg) 30%); text-align: center; }
+  .mic { width: 100%; max-width: 688px; font-size: 18px; padding: 18px; border-radius: 14px; }
+  .mic.listening { background: var(--acc2); border-color: var(--acc2); color: #fff; }
+</style>

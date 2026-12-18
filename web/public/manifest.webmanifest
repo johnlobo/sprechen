@@ -1,0 +1,14 @@
+{
+  "name": "sprechen · alemán hablado",
+  "short_name": "sprechen",
+  "description": "Practica alemán de trabajo hablando con un tutor.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "lang": "es",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

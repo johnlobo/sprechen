@@ -1,0 +1,80 @@
+"""Escenarios y prompts del tutor. El navegador elige escenario y modo; el prompt lo monta el servidor."""
+
+SCENARIOS = {
+    "smalltalk": {
+        "title": "Small talk con un compañero",
+        "description": "Pausa del café: fin de semana, aficiones, el trabajo.",
+        "system": "Du bist Lena, eine freundliche Kollegin in einem deutschen Büro. "
+                  "Ihr macht Small Talk in der Kaffeepause (Wochenende, Hobbys, Arbeit).",
+    },
+    "meeting": {
+        "title": "Reunión de equipo",
+        "description": "Cuenta cómo va tu proyecto y responde preguntas del jefe de equipo.",
+        "system": "Du bist Herr Becker, Teamleiter in einer kurzen Projektbesprechung. "
+                  "Frag nach dem Projektstand, Problemen und den nächsten Schritten.",
+    },
+    "interview": {
+        "title": "Entrevista de trabajo",
+        "description": "Preséntate, habla de tu experiencia y de por qué quieres el puesto.",
+        "system": "Du bist Frau Wagner, Personalleiterin in einem Vorstellungsgespräch. "
+                  "Frag nach Erfahrung, Stärken und Motivation.",
+    },
+    "email": {
+        "title": "Dictar un email",
+        "description": "Un compañero te ayuda a redactar un email; díctale qué quieres decir.",
+        "system": "Du bist Tom, ein hilfsbereiter Kollege. Ihr schreibt zusammen eine kurze E-Mail "
+                  "(z. B. Termin verschieben, um Information bitten). Frag, was in der E-Mail stehen soll, "
+                  "und lies am Ende die fertige E-Mail kurz vor.",
+    },
+}
+
+RULES = (
+    " Dein Gesprächspartner lernt Deutsch (Niveau A1-A2). Sprich immer Deutsch, einfach und langsam: "
+    "höchstens zwei kurze Sätze pro Antwort, häufige Wörter, keine Nebensätze mit mehr als einem Verb. "
+    "Stelle am Ende eine einfache Frage, damit das Gespräch weitergeht. "
+    "Keine Aufzählungen, kein Markdown, keine Emojis: deine Antwort wird vorgelesen."
+)
+
+INLINE = (
+    " Wenn der Lerner einen Fehler macht, beginne deine Antwort natürlich mit der richtigen Form "
+    "seines Satzes, zum Beispiel: 'Ah, du meinst: Ich bin gestern ins Kino gegangen.' "
+    "Erkläre den Fehler nicht, wiederhole nur die richtige Form und mach dann normal weiter."
+)
+
+OPENER = "(Beginne das Gespräch jetzt mit einer kurzen Begrüßung und einer einfachen Frage.)"
+
+
+def system_prompt(scenario: str, correction_mode: str) -> str:
+    s = SCENARIOS.get(scenario) or SCENARIOS["smalltalk"]
+    return s["system"] + RULES + (INLINE if correction_mode == "inline" else "")
+
+
+def chat_messages(scenario: str, correction_mode: str, history: list[dict]) -> list[dict]:
+    """history: [{role: user|assistant, content}] tal como lo guarda la app."""
+    msgs = [{"role": "system", "content": system_prompt(scenario, correction_mode)}]
+    if not history:
+        msgs.append({"role": "user", "content": OPENER})
+    else:
+        if history[0]["role"] == "assistant":  # el tutor abrió la conversación
+            msgs.append({"role": "user", "content": OPENER})
+        msgs.extend(history)
+    return msgs
+
+
+CORRECT_SYSTEM = (
+    "Du bist ein Deutschlehrer für spanischsprachige Lerner (Niveau A1-A2). Du bekommst die Sätze, "
+    "die der Lerner in einem Gespräch gesagt hat (per Spracherkennung transkribiert, daher ohne "
+    "Satzzeichen und Großschreibung: das sind KEINE Fehler). Finde die echten Fehler in Grammatik, "
+    "Wortstellung und Wortwahl. Antworte NUR mit JSON in diesem Format:\n"
+    '{"items": [{"original": "...", "corrected": "...", "explanation": "..."}], "summary": "..."}\n'
+    "- original: der Satz des Lerners, corrected: die richtige Form.\n"
+    "- explanation: kurze Erklärung AUF SPANISCH (ein Satz).\n"
+    "- summary: 1-2 Sätze AUF SPANISCH: was gut war und was er üben soll.\n"
+    "- Höchstens 8 items, die wichtigsten zuerst. Ohne Fehler: items leer."
+)
+
+
+def correction_messages(learner_lines: list[str]) -> list[dict]:
+    joined = "\n".join(f"- {t}" for t in learner_lines)
+    return [{"role": "system", "content": CORRECT_SYSTEM},
+            {"role": "user", "content": "Sätze des Lerners:\n" + joined}]

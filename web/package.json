@@ -1,0 +1,18 @@
+{
+  "name": "sprechen-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test src/lib/*.test.js"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.61.1",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "pocketbase": "^0.29.0"
+  }
+}

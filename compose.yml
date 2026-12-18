@@ -1,0 +1,43 @@
+# Despliegue en vps1 (~/docker/sprechen), detrás de Caddy + Authelia.
+# Claves en ./secrets (dir 700, fuera de git): openrouter_key (y lobobase_key, solo para lobo.py).
+services:
+  sprechen:
+    image: ghcr.io/johnlobo/sprechen:latest
+    container_name: sprechen
+    restart: unless-stopped
+    # Con el usuario del servidor (ubuntu) para leer ./secrets (dir 700). El volumen de modelos le pertenece.
+    user: "1000:1000"
+    environment:
+      PB_URL: https://sprechen.apps.vps1.digitalpartners.es
+      OLLAMA_URL: http://sprechen-ollama:11434
+      OLLAMA_MODEL: qwen2.5:3b
+      OPENROUTER_MODEL: anthropic/claude-haiku-5.5
+    volumes:
+      - ./secrets:/secrets:ro
+      - models:/models          # Vosk y Piper (se descargan solos la primera vez)
+    networks: [proxy, interno]
+    mem_limit: 1g
+    pids_limit: 200
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: sprechen-ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: "-1"     # respaldo siempre cargado (~2,1 GB): sin esperas de 8 s en frío
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - ollama:/root/.ollama
+    networks: [interno]
+    mem_limit: 4g
+
+networks:
+  proxy:
+    external: true
+  interno:
+    name: sprechen-interno
+
+volumes:
+  models:
+  ollama:

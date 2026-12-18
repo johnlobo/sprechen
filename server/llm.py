@@ -1,0 +1,118 @@
+"""Tutor: OpenRouter por defecto y Ollama local de respaldo."""
+import asyncio
+import json
+import re
+
+import httpx
+
+from . import config
+
+_http = httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=10.0))
+
+
+class LLMError(Exception):
+    pass
+
+
+async def stream_openrouter(messages, max_tokens=300):
+    key = config.secret("openrouter_key")
+    if not key:
+        raise LLMError("sin clave de OpenRouter")
+    async with _http.stream("POST", "https://openrouter.ai/api/v1/chat/completions",
+                            headers={"Authorization": f"Bearer {key}"},
+                            json={"model": config.OPENROUTER_MODEL, "messages": messages, "stream": True,
+                                  "max_tokens": max_tokens, "temperature": 0.7,
+                                  # Haiku 5.5 razona por defecto y se come max_tokens: respuesta vacía
+                                  "reasoning": {"enabled": False}}) as r:
+        if r.status_code != 200:
+            raise LLMError(f"OpenRouter {r.status_code}: {(await r.aread()).decode()[:200]}")
+        async for line in r.aiter_lines():
+            if not line.startswith("data:"):
+                continue
+            payload = line[5:].strip()
+            if payload == "[DONE]":
+                break
+            j = json.loads(payload)
+            if j.get("error"):  # errores del proveedor con HTTP 200
+                raise LLMError(f"OpenRouter: {json.dumps(j['error'])[:200]}")
+            for c in j.get("choices", []):
+                piece = c.get("delta", {}).get("content")
+                if piece:
+                    yield piece
+
+
+async def stream_ollama(messages, max_tokens=200):
+    async with _http.stream("POST", f"{config.OLLAMA_URL}/api/chat", timeout=300, json={
+        "model": config.OLLAMA_MODEL, "messages": messages, "stream": True, "keep_alive": -1,
+        "options": {"num_predict": max_tokens, "num_ctx": config.OLLAMA_CTX, "temperature": 0.7},
+    }) as r:
+        if r.status_code != 200:
+            raise LLMError(f"Ollama {r.status_code}: {(await r.aread()).decode()[:200]}")
+        async for line in r.aiter_lines():
+            if line:
+                piece = json.loads(line).get("message", {}).get("content", "")
+                if piece:
+                    yield piece
+
+
+async def stream_chat(messages, primary=None, fallback=None, timeout=None):
+    """Genera eventos: primero {"engine": nombre[, "fallback_reason"]}, luego trozos de texto (str).
+
+    Si el motor principal falla o no da el primer token a tiempo, pasa al de respaldo. Una vez
+    empezada la respuesta no se cambia de motor (se oiría a medias)."""
+    primary = primary or stream_openrouter
+    fallback = fallback or stream_ollama
+    timeout = config.FIRST_TOKEN_TIMEOUT if timeout is None else timeout
+    reason = None
+    agen = primary(messages)
+    try:
+        first = await asyncio.wait_for(agen.__anext__(), timeout)
+    except StopAsyncIteration:
+        reason = "respuesta vacía"
+    except asyncio.TimeoutError:
+        reason = f"sin respuesta en {timeout:g} s"
+    except Exception as e:  # red, HTTP, clave
+        reason = str(e)[:200]
+    else:
+        yield {"engine": "openrouter"}
+        yield first
+        async for piece in agen:
+            yield piece
+        return
+    finally:
+        if reason is not None:
+            await agen.aclose()
+    yield {"engine": "ollama", "fallback_reason": reason}
+    got = False
+    async for piece in fallback(messages):
+        got = True
+        yield piece
+    if not got:
+        raise LLMError("el tutor no respondió")
+
+
+async def complete(messages, max_tokens=600) -> tuple[str, str]:
+    """Respuesta completa (sin streaming) con el mismo respaldo. Devuelve (texto, motor)."""
+    text, engine = "", None
+    async for ev in stream_chat(messages, primary=lambda m: stream_openrouter(m, max_tokens),
+                                fallback=lambda m: stream_ollama(m, max_tokens), timeout=15):
+        if isinstance(ev, dict):
+            engine = ev["engine"]
+        else:
+            text += ev
+    return text, engine
+
+
+def parse_json(text: str) -> dict:
+    """Extrae el primer objeto JSON del texto (los modelos a veces lo envuelven en ```)."""
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise LLMError("la corrección no vino en JSON")
+    return json.loads(m.group(0))
+
+
+async def warm_ollama():
+    r = await _http.post(f"{config.OLLAMA_URL}/api/generate", timeout=300,
+                         json={"model": config.OLLAMA_MODEL, "prompt": "Hallo", "stream": False,
+                               "keep_alive": -1, "options": {"num_predict": 1, "num_ctx": config.OLLAMA_CTX}})
+    r.raise_for_status()

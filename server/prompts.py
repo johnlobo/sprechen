@@ -70,7 +70,8 @@ CORRECT_SYSTEM = (
     "- original: der Satz des Lerners, corrected: die richtige Form.\n"
     "- explanation: kurze Erklärung AUF SPANISCH (ein Satz).\n"
     "- summary: 1-2 Sätze AUF SPANISCH: was gut war und was er üben soll.\n"
-    "- Höchstens 8 items, die wichtigsten zuerst. Ohne Fehler: items leer."
+    "- Höchstens 8 items, die wichtigsten zuerst. Ohne Fehler: items leer.\n"
+    "- Gültiges JSON: innerhalb der Texte KEINE doppelten Anführungszeichen, für Wörter «so» schreiben."
 )
 
 

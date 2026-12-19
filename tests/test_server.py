@@ -139,7 +139,7 @@ def test_chat_rejects_bad_history(client):
 
 
 def test_correct(client, monkeypatch):
-    async def fake_complete(messages):
+    async def fake_complete(messages, max_tokens=600):
         assert "ich habe gegangen" in messages[1]["content"]
         return '{"items": [{"original": "ich habe gegangen", "corrected": "ich bin gegangen", ' \
                '"explanation": "gehen usa sein"}], "summary": "Bien"}', "openrouter"
@@ -149,3 +149,12 @@ def test_correct(client, monkeypatch):
         {"role": "user", "content": "ich habe gegangen"}]})
     assert r.status_code == 200
     assert r.json()["items"][0]["corrected"] == "ich bin gegangen"
+
+
+def test_parse_json_repara_comillas_internas():
+    from server import llm
+    raw = '{"items": [{"original": "ich habe gegangen", "corrected": "ich bin gegangen", ' \
+          '"explanation": "el verbo "gehen" usa "sein" en Perfekt"}], "summary": "Bien"}'
+    d = llm.parse_json(raw)
+    assert d["items"][0]["explanation"] == 'el verbo "gehen" usa "sein" en Perfekt'
+    assert d["summary"] == "Bien"

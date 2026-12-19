@@ -108,7 +108,26 @@ def parse_json(text: str) -> dict:
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
         raise LLMError("la corrección no vino en JSON")
-    return json.loads(m.group(0))
+    raw = m.group(0)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return json.loads(_escape_inner_quotes(raw))
+
+
+def _escape_inner_quotes(raw: str) -> str:
+    """Escapa comillas dentro de los textos (p. ej. el verbo "gehen"): una comilla es de la
+    estructura JSON solo si va tras { [ , : o antes de : , } ] (ignorando espacios)."""
+    out = []
+    for i, ch in enumerate(raw):
+        if ch == '"' and (i == 0 or raw[i - 1] != "\\"):
+            before = raw[:i].rstrip()[-1:]
+            after = raw[i + 1:].lstrip()[:1]
+            if before not in ("{", "[", ",", ":") and after not in (":", ",", "}", "]"):
+                out.append('\\"')
+                continue
+        out.append(ch)
+    return "".join(out)
 
 
 async def warm_ollama():

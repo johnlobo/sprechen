@@ -166,11 +166,15 @@ async def correct(request: Request, _uid: str = Depends(current_user)):
     lines = [m["content"] for m in clean_history(body.get("messages") or []) if m["role"] == "user"]
     if not lines:
         return {"items": [], "summary": "", "engine": None}
-    try:
-        text, engine = await llm.complete(prompts.correction_messages(lines))
-        data = llm.parse_json(text)
-    except Exception as e:
-        print(f"correct: {type(e).__name__}: {e}", flush=True)
+    data = None
+    for attempt in (1, 2):   # el modelo a veces devuelve JSON mal formado: se reintenta una vez
+        try:
+            text, engine = await llm.complete(prompts.correction_messages(lines), max_tokens=1200)
+            data = llm.parse_json(text)
+            break
+        except Exception as e:
+            print(f"correct (intento {attempt}): {type(e).__name__}: {e}", flush=True)
+    if data is None:
         raise HTTPException(502, "No se pudieron generar las correcciones")
     items = [{k: str(i.get(k, ""))[:500] for k in ("original", "corrected", "explanation")}
              for i in data.get("items", []) if isinstance(i, dict)][:8]

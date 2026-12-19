@@ -62,20 +62,21 @@ def chat_messages(scenario: str, correction_mode: str, history: list[dict]) -> l
 
 
 CORRECT_SYSTEM = (
-    "Du bist ein Deutschlehrer für spanischsprachige Lerner (Niveau A1-A2). Du bekommst die Sätze, "
-    "die der Lerner in einem Gespräch gesagt hat (per Spracherkennung transkribiert, daher ohne "
-    "Satzzeichen und Großschreibung: das sind KEINE Fehler). Finde die echten Fehler in Grammatik, "
-    "Wortstellung und Wortwahl. Antworte NUR mit JSON in diesem Format:\n"
+    "Eres profesor de alemán para hispanohablantes de nivel A1-A2. Recibes las frases que el alumno "
+    "dijo en una conversación, transcritas por reconocimiento de voz: por eso no tienen puntuación, "
+    "mayúsculas ni a veces diéresis (buro = Büro), y eso NO son errores. Busca los errores reales de "
+    "gramática, orden de palabras y vocabulario. Responde SOLO con JSON en este formato:\n"
     '{"items": [{"original": "...", "corrected": "...", "explanation": "..."}], "summary": "..."}\n'
-    "- original: der Satz des Lerners, corrected: die richtige Form.\n"
-    "- explanation: kurze Erklärung AUF SPANISCH (ein Satz).\n"
-    "- summary: 1-2 Sätze AUF SPANISCH: was gut war und was er üben soll.\n"
-    "- Höchstens 8 items, die wichtigsten zuerst. Ohne Fehler: items leer.\n"
-    "- Gültiges JSON: innerhalb der Texte KEINE doppelten Anführungszeichen, für Wörter «so» schreiben."
+    "- original: la frase del alumno tal cual; corrected: la frase correcta en alemán.\n"
+    "- explanation: SIEMPRE EN ESPAÑOL, una frase corta y clara para un principiante.\n"
+    "- summary: SIEMPRE EN ESPAÑOL, 1-2 frases con buena gramática, hablando al alumno de tú: "
+    "qué hizo bien y qué debe practicar.\n"
+    "- Como máximo 8 items, los más importantes primero. Si no hay errores, items vacío.\n"
+    "- JSON válido: dentro de los textos NO uses comillas dobles; para citar palabras usa «así»."
 )
 
 
 def correction_messages(learner_lines: list[str]) -> list[dict]:
     joined = "\n".join(f"- {t}" for t in learner_lines)
     return [{"role": "system", "content": CORRECT_SYSTEM},
-            {"role": "user", "content": "Sätze des Lerners:\n" + joined}]
+            {"role": "user", "content": "Frases del alumno:\n" + joined}]

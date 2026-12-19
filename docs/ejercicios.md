@@ -1,0 +1,159 @@
+# Ejercicios, herramientas y formato de las lecciones
+
+Borrador del 2026-12-19. Complementa [niveles.md](niveles.md): allí está qué se aprende; aquí, con qué
+piezas se construye. Principio: **una lección o un test son solo datos**. Se cargan en un conjunto
+pequeño de tipos de ejercicio y herramientas comunes, de modo que añadir contenido no exige código nuevo.
+
+## 1. Tipos de ejercicio
+
+| Paso | Tipo (`tipo:`) | Qué practica | Corrección |
+|---|---|---|---|
+| Vocabulario | `tarjeta` (de→es, es→de, audio→escribir) | Memoria, con artículo y plural | Autoevaluación o comparación |
+| | `articulo` (der/die/das contra reloj) | Género | Automática |
+| | `emparejar` | Vocabulario nuevo | Automática |
+| Gramática | `huecos` (escribir u opciones) | Conjugación, casos, terminaciones | Respuestas válidas |
+| | `elegir` | Cualquier punto | Automática |
+| | `ordenar` (fichas) | Posición del verbo, subordinadas | Automática, varios órdenes válidos |
+| | `transformar` | Aplicar una regla | Respuestas válidas y, si no coincide, IA |
+| | `tabla` (conjugación o declinación) | Paradigmas | Automática |
+| | `corregir` (encontrar y corregir el error) | Detectar fallos típicos | Respuestas válidas y IA |
+| Lectura y audio | `texto` (palabras tocables + preguntas) | Comprensión lectora | Automática |
+| | `escuchar` (pregunta o dictado, audio de Piper) | Comprensión oral, ortografía | Automática, tolerante con diéresis |
+| Hablar y escribir | `repetir` (escuchar y decir) | Pronunciación, fluidez | Vosk + comparación |
+| | `responder` (respuesta oral corta) | Producción guiada | IA |
+| | `conversacion` (tutor con objetivos) | Hablar usando lo aprendido | El tutor marca objetivos y corrige |
+| | `escribir` (email, mensaje) | Expresión escrita | IA con rúbrica |
+
+Los tests (inicial, de subnivel y de nivel) son listas de estos mismos ejercicios con puntuación.
+
+## 2. Herramientas comunes
+
+| Herramienta | Para qué |
+|---|---|
+| **Formato de contenido** | Un fichero YAML por lección en `content/`, validado contra un esquema (sección 4) |
+| **Un componente por tipo** | El mismo componente sirve en todos los niveles |
+| **Corrector común** | Normaliza (mayúsculas, `ae` = `ä`, `ss` = `ß`, espacios, puntuación final), compara con las respuestas válidas y solo entonces pregunta a la IA |
+| **Diccionario compartido** (`content/lexico/`) | Cada palabra una vez: lema, categoría, artículo, plural, traducción, nivel. Lo usan tarjetas, palabras tocables y ejercicios |
+| **Etiquetas** | Nivel, tema de gramática y palabras en cada ejercicio: repaso de puntos flojos, test adaptativo, estadísticas |
+| **Repaso espaciado (FSRS)** | Para palabras y para temas de gramática fallados |
+| **Banco de errores** | Las correcciones del tutor se convierten en ejercicios `corregir` o `huecos` con los errores reales del usuario |
+| **Generador con IA + validador** | Genera los ejercicios de una unidad a partir de su ficha; se revisan y se guardan como ficheros (no se generan en directo) |
+| **Caché de audio** | El audio de Piper se genera una vez por frase y se reutiliza |
+
+## 3. Primera fase
+
+Seis tipos cubren el 80 % de las lecciones: `tarjeta`, `huecos`, `elegir`, `ordenar`, `texto` y
+`conversacion`. Con ellos, el formato, el diccionario y el corrector se monta la unidad 1 de A1.1
+completa (4 lecciones) para validar el diseño antes de generar contenido en serie.
+
+## 4. Formato
+
+### Decisiones
+
+- **YAML para escribir, JSON para servir.** El YAML se lee y se revisa mejor (textos largos,
+  comentarios). Al construir la imagen, un script valida todo y lo convierte a JSON para el
+  frontend. Un error en el contenido hace fallar el CI, como un test.
+- **El contenido vive en el repo** (`content/`), no en PocketBase: se versiona con git, se revisa en
+  los commits y es igual para todos. PocketBase solo guarda el progreso de cada usuario.
+- **Ids estables** en lecciones, ejercicios y palabras: el progreso y el repaso se guardan por id,
+  así que corregir un texto no borra el progreso de nadie.
+
+### Estructura de carpetas
+
+```
+content/
+  lexico/a1.yaml            # diccionario, por nivel
+  a1.1/u1/l1.yaml           # lección 1 de la unidad 1 de A1.1
+  a1.1/u1/l2.yaml
+  …
+  a1.1/unidades.yaml        # títulos y objetivos de las unidades del subnivel
+```
+
+### Diccionario
+
+```yaml
+- id: frau                  # único en todo el diccionario
+  de: Frau
+  cat: sust                 # sust | verbo | adj | adv | prep | frase | …
+  art: die
+  pl: Frauen
+  es: mujer; señora
+  nivel: A1
+- id: kommen
+  de: kommen
+  cat: verbo
+  es: venir
+  formas: {er: kommt, perfekt: ist gekommen}
+  nivel: A1
+- id: wie-geht-es-ihnen
+  de: Wie geht es Ihnen?
+  cat: frase
+  es: ¿Cómo está usted?
+  nivel: A1
+```
+
+### Lección
+
+```yaml
+id: a1.1-u1-l1
+titulo: Hallo! Ich bin Ana.
+objetivos:
+  - Saludar y despedirte
+  - Decir tu nombre y preguntar el de otro
+vocabulario: [hallo, guten-tag, tschuess, ich, du, sie-usted, heissen, sein, name, wie]
+gramatica:
+  tema: sein-presente          # etiqueta del tema
+  explicacion: |
+    *sein* (ser/estar) es irregular: **ich bin**, **du bist**, **Sie sind** …
+pasos:
+  vocabulario:                 # tarjetas generadas del campo `vocabulario`
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+  gramatica:
+    - id: e1
+      tipo: huecos
+      texto: "Ich [bin] Ana. Und wer [bist] du?"
+    - id: e2
+      tipo: elegir
+      pregunta: "Wie ___ Sie?"
+      opciones: [heißen, heißt, heiße]
+      correcta: 0
+      explicacion: Con *Sie* el verbo termina en *-en*.
+    - id: e3
+      tipo: ordenar
+      fichas: [heißt, Wie, du]
+      soluciones: ["Wie heißt du?"]
+  lectura:
+    - id: e4
+      tipo: texto
+      titulo: Im Deutschkurs
+      texto: |
+        A: Hallo! Ich bin Lena. Wie heißt du?
+        B: Hallo, Lena! Ich heiße Marco.
+      preguntas:
+        - {tipo: vf, enunciado: "Die Frau heißt Lena.", correcta: true}
+        - {tipo: elegir, enunciado: "Wie heißt der Mann?", opciones: [Lena, Marco], correcta: 1}
+  conversacion:
+    - id: e5
+      tipo: conversacion
+      escenario: Conoces a alguien en el primer día del curso de alemán.
+      rol_tutor: Lena, compañera del curso, simpática, habla despacio.
+      objetivos:                       # el tutor los vigila y los marca al final
+        - {id: saludar, texto: Saluda, palabras: [hallo, guten-tag]}
+        - {id: nombre, texto: Di tu nombre, estructura: "ich bin / ich heiße"}
+        - {id: preguntar, texto: Pregunta su nombre, estructura: "Wie heißt du?"}
+```
+
+Reglas del formato:
+
+- `[respuesta]` marca un hueco; `[bin|bin's]` da varias respuestas válidas; `[bin; sein]` añade una
+  pista (el infinitivo) que se muestra junto al hueco.
+- Las etiquetas de cada ejercicio se calculan solas (nivel y tema de la lección, palabras del
+  diccionario que aparecen en el texto). Un ejercicio puede añadir `etiquetas:` propias.
+- Las palabras de los textos que estén en el diccionario se vuelven tocables automáticamente.
+
+### Progreso (en PocketBase, a definir)
+
+- `lesson_progress`: usuario, lección, paso completado, puntuación, fecha.
+- `exercise_attempts`: usuario, ejercicio, acierto, respuesta, fecha (alimenta repaso y estadísticas).
+- `srs_cards`: usuario, palabra o tema, estado FSRS, próxima revisión.

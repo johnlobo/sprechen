@@ -17,7 +17,7 @@
   let error = $state('');
   let note = $state('');
   let result = $state(null);
-  let conv = null;
+  let conv = $state(null);
   let mic = null;
   let destroyed = false;
   const player = new Player();

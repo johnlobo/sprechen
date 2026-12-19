@@ -2,7 +2,7 @@
   let { settings, onsave } = $props();
   // Valores iniciales copiados de los ajustes guardados (se editan aquí y se guardan con el botón)
   // svelte-ignore state_referenced_locally
-  let speed = $state(String(settings.speech_speed ?? 1.2));
+  let speed = $state(String(settings.speech_speed ?? 1.4));
   // svelte-ignore state_referenced_locally
   let mode = $state(settings.correction_mode ?? 'end');
   let msg = $state('');

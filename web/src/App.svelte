@@ -7,7 +7,7 @@
   import Conversation from './views/Conversation.svelte';
   import Settings from './views/Settings.svelte';
 
-  const DEFAULTS = { speech_speed: 1.2, correction_mode: 'end' };
+  const DEFAULTS = { speech_speed: 1.4, correction_mode: 'end' };
 
   let ready = $state(false);
   let user = $state(null);

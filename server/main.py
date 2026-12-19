@@ -128,7 +128,7 @@ async def tts(request: Request, _uid: str = Depends(current_user)):
     text = (body.get("text") or "").strip()[:config.MAX_TTS_CHARS]
     if not text:
         raise HTTPException(400, "Texto vacío")
-    speed = min(2.0, max(0.7, float(body.get("speed") or 1.2)))
+    speed = min(2.0, max(0.7, float(body.get("speed") or 1.4)))
     wav = await asyncio.to_thread(voice.tts_wav, text, speed)
     return Response(wav, media_type="audio/wav")
 

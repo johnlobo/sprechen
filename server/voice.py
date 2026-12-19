@@ -76,7 +76,7 @@ def get_piper():
     return _piper
 
 
-def tts_wav(text: str, speed: float = 1.2) -> bytes:
+def tts_wav(text: str, speed: float = 1.4) -> bytes:
     """speed > 1 = más lento (length_scale de Piper)."""
     from piper import SynthesisConfig
     buf = io.BytesIO()

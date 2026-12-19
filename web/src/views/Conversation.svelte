@@ -2,11 +2,13 @@
   import { onMount } from 'svelte';
   import { pb } from '../lib/pb.js';
   import Corrections from './Corrections.svelte';
+  import { finalize } from '../lib/finalize.js';
 
   let { id, scenarios } = $props();
   let conv = $state(null);
   let messages = $state([]);
   let error = $state('');
+  let preparing = $state(false);
 
   onMount(async () => {
     try {
@@ -14,6 +16,18 @@
       messages = await pb.collection('messages').getFullList({ filter: pb.filter('conversation = {:id}', { id }), sort: 'created' });
     } catch (e) {
       error = 'No se pudo cargar la conversación: ' + e.message;
+      return;
+    }
+    // Conversación a medias (p. ej. se cerró la pestaña): se preparan ahora sus correcciones.
+    if (!conv.ended && messages.some((m) => m.role === 'user')) {
+      preparing = true;
+      try {
+        const r = await finalize(id, messages.map((m) => ({ role: m.role, content: m.text })));
+        conv = { ...conv, ended: new Date().toISOString(), corrections: r.items, summary: r.summary };
+      } catch (e) {
+        error = 'No se pudieron preparar las correcciones: ' + e.message;
+      }
+      preparing = false;
     }
   });
 
@@ -40,9 +54,11 @@
     <div class="bubble {m.role}">{m.text}</div>
   {/each}
   <h2>Correcciones</h2>
-  {#if conv.ended}
+  {#if preparing}
+    <p class="mut">Preparando correcciones…</p>
+  {:else if conv.ended}
     <Corrections items={conv.corrections ?? []} summary={conv.summary} />
   {:else}
-    <p class="mut">La conversación no se terminó, así que no tiene correcciones.</p>
+    <p class="mut">No hablaste en esta conversación, así que no hay nada que corregir.</p>
   {/if}
 {/if}

@@ -5,6 +5,7 @@
   import { startMic } from '../lib/mic.js';
   import { Player } from '../lib/player.js';
   import { splitSentences } from '../lib/sentences.js';
+  import { finalize } from '../lib/finalize.js';
   import Corrections from './Corrections.svelte';
 
   let { scenario, settings, user } = $props();
@@ -118,22 +119,23 @@
   async function finish() {
     mic?.cancel(); mic = null; player.stop();
     status = 'correcting';
-    const hist = history();
-    result = { items: [], summary: '' };
-    if (hist.some((m) => m.role === 'user')) {
-      try { result = await api.correct(hist.slice(-60)); } catch (e) { error = e.message; }
-    }
     try {
-      await pb.collection('conversations').update(conv.id, {
-        ended: new Date().toISOString(), corrections: result.items, summary: result.summary,
-      });
+      result = await finalize(conv.id, history());
     } catch (e) {
-      error = 'No se pudo guardar el resumen: ' + e.message;
+      error = 'No se pudieron preparar las correcciones: ' + e.message + '. Puedes verlas luego en el historial.';
+      result = { items: [], summary: '' };
     }
     status = 'done';
   }
 
-  onDestroy(() => { destroyed = true; mic?.cancel(); player.stop(); });
+  // Si se sale sin pulsar «Terminar», las correcciones se preparan igualmente en segundo plano.
+  onDestroy(() => {
+    destroyed = true; mic?.cancel(); player.stop();
+    if (conv && status !== 'done' && status !== 'correcting' && spoke) finalize(conv.id, history()).catch(() => {});
+  });
+
+  const spoke = $derived(messages.some((m) => m.role === 'user' && m.content));
+  const canFinish = $derived(conv && spoke && !streaming && ['idle', 'speaking'].includes(status));
 
   const LABELS = {
     start: 'Empezar conversación', thinking: 'El tutor está pensando…', speaking: '🎤 Interrumpir y hablar',
@@ -143,9 +145,6 @@
 
 <div class="top">
   <a href="#/">← Inicio</a>
-  {#if conv && status !== 'done' && status !== 'correcting'}
-    <button onclick={finish} disabled={streaming}>Terminar</button>
-  {/if}
 </div>
 <h1>{scenario.title}</h1>
 <p class="mut small">{scenario.description}</p>
@@ -172,6 +171,9 @@
       disabled={status === 'thinking' || status === 'transcribing' || status === 'correcting' || (streaming && status === 'speaking')}>
       {LABELS[status]}
     </button>
+    {#if conv && spoke && status !== 'correcting'}
+      <button class="finish" onclick={finish} disabled={!canFinish}>✓ Terminar y ver correcciones</button>
+    {/if}
     {#if status === 'start'}
       <p class="mut small">Modo de corrección: {settings.correction_mode === 'inline' ? 'sobre la marcha' : 'al final'} ·
         <a href="#/settings">cambiar</a></p>
@@ -180,10 +182,11 @@
 {/if}
 
 <style>
-  .chat { min-height: 30vh; padding-bottom: 120px; }
+  .chat { min-height: 30vh; padding-bottom: 190px; }
   .live { opacity: .75; font-style: italic; }
   .dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     background: linear-gradient(transparent, var(--bg) 30%); text-align: center; }
   .mic { width: 100%; max-width: 688px; font-size: 18px; padding: 18px; border-radius: 14px; }
+  .finish { width: 100%; max-width: 688px; margin-top: 8px; padding: 12px; border-radius: 14px; }
   .mic.listening { background: var(--acc2); border-color: var(--acc2); color: #fff; }
 </style>

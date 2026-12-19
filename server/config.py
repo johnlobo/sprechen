@@ -4,6 +4,7 @@ from pathlib import Path
 
 PB_URL = os.getenv("PB_URL", "https://sprechen.apps.vps1.digitalpartners.es").rstrip("/")
 MODELS = Path(os.getenv("MODELS_DIR", "/models"))
+CONTENT_DIR = Path(os.getenv("CONTENT_DIR", Path(__file__).resolve().parent.parent / "content"))
 WEB_DIR = Path(os.getenv("WEB_DIR", Path(__file__).resolve().parent.parent / "web" / "dist"))
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://sprechen-ollama:11434")

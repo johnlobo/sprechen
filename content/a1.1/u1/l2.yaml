@@ -1,0 +1,85 @@
+id: a1.1-u1-l2
+titulo: Woher kommst du?
+objetivos:
+  - Decir de dónde eres y dónde vives
+  - Preguntar a otra persona de dónde es y dónde vive
+vocabulario: [woher, wo, kommen, aus, wohnen, in, er, sie-ella, land, stadt,
+              deutschland, spanien, oesterreich, schweiz, mexiko, italien, frankreich]
+
+gramatica:
+  tema: w-fragen-posicion-verbo
+  explicacion: |
+    Las preguntas con palabra interrogativa (**W-Fragen**) empiezan por ella, y el verbo va en
+    **segunda posición**:
+
+    - **Woher** kommst du? → Ich komme **aus** Spanien.
+    - **Wo** wohnst du? → Ich wohne **in** Berlin.
+    - **Wer** ist das? → Das ist Lena.
+
+    El verbo cambia según la persona. En presente, la mayoría siguen este modelo:
+
+    - ich komm**e** · du komm**st** · er / sie komm**t** · Sie komm**en**
+
+    **aus** indica de dónde vienes; **in**, dónde estás o vives. Casi todos los países van sin
+    artículo (*aus Spanien*), pero algunos lo llevan: *aus **der** Schweiz*.
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      texto: "Ich [komme; kommen] aus Spanien. Und woher [kommst; kommen] du?"
+    - id: e2
+      tipo: huecos
+      texto: "Marco [kommt; kommen] aus Italien. Er [wohnt; wohnen] jetzt in Berlin."
+    - id: e3
+      tipo: huecos
+      texto: "Lena kommt [aus] Österreich. Sie wohnt [in] Wien."
+    - id: e4
+      tipo: elegir
+      pregunta: "___ wohnen Sie? — In Madrid."
+      opciones: [Wo, Woher, Wer]
+      correcta: 0
+      explicacion: "**Wo** pregunta dónde (lugar); **woher**, de dónde (procedencia)."
+    - id: e5
+      tipo: elegir
+      pregunta: "Pablo kommt aus ___ Schweiz."
+      opciones: ["—", der, die]
+      correcta: 1
+      explicacion: "*die Schweiz* lleva artículo; después de **aus** se dice **aus der Schweiz** (lo verás en detalle más adelante)."
+    - id: e6
+      tipo: ordenar
+      fichas: [kommst, Woher, du]
+      soluciones: ["Woher kommst du?"]
+    - id: e7
+      tipo: ordenar
+      fichas: [wohnt, in, Sie, Hamburg]
+      soluciones: ["Sie wohnt in Hamburg."]
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wer ist im Kurs?
+      texto: |
+        Das ist Marco. Er kommt aus Italien, aus Rom. Jetzt wohnt er in München.
+        Das ist Lena. Sie kommt aus Österreich und wohnt in Wien.
+        Und das bin ich: Ana. Ich komme aus Mexiko. Ich wohne jetzt auch in München.
+      preguntas:
+        - {tipo: vf, enunciado: "Marco wohnt in Rom.", correcta: false}
+        - {tipo: elegir, enunciado: "Woher kommt Lena?", opciones: [aus Italien, aus Österreich, aus Mexiko], correcta: 1}
+        - {tipo: vf, enunciado: "Ana und Marco wohnen in München.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En la pausa del curso, un compañero quiere saber más de ti.
+      rol_tutor: >-
+        Du bist Marco aus Italien, Teilnehmer im Deutschkurs. Du wohnst in München. Sprich sehr
+        langsam und sehr einfach. Frag, woher der Lerner kommt und wo er wohnt, und erzähl von dir.
+      objetivos:
+        - {id: origen, texto: "Di de dónde eres (Ich komme aus …)"}
+        - {id: vivir, texto: "Di dónde vives (Ich wohne in …)"}
+        - {id: preguntar, texto: "Pregunta de dónde es o dónde vive (Woher kommst du? / Wo wohnst du?)"}

@@ -1,0 +1,89 @@
+id: a1.1-u1-l1
+titulo: Hallo! Ich bin Ana.
+objetivos:
+  - Saludar y despedirte
+  - Decir tu nombre y preguntar el de otra persona
+vocabulario: [hallo, guten-morgen, guten-tag, guten-abend, tschuess, auf-wiedersehen, freut-mich,
+              ich, du, sie-usted, sein, heissen, name, wie, wer, und, ja, nein]
+
+gramatica:
+  tema: sein-heissen-singular
+  explicacion: |
+    Para presentarte usas **sein** (ser) o **heißen** (llamarse):
+
+    - **Ich bin** Ana. / **Ich heiße** Ana.
+    - **Du bist** Marco. / **Du heißt** Marco.
+    - **Sie sind** Frau Weber. / **Sie heißen** Weber.
+
+    **du** es informal (amigos, compañeros de curso). **Sie** es formal (usted) y siempre va con
+    mayúscula; el verbo con **Sie** termina en **-en**, igual que el infinitivo.
+
+    Para preguntar el nombre: **Wie heißt du?** (informal) o **Wie heißen Sie?** (formal).
+    El verbo va siempre en **segunda posición**, justo después de la palabra interrogativa.
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      texto: "Hallo! Ich [bin; sein] Ana. Und wer [bist; sein] du?"
+    - id: e2
+      tipo: huecos
+      texto: "Guten Tag! Ich [heiße; heißen] Thomas Weber. Wie [heißen] Sie?"
+    - id: e3
+      tipo: elegir
+      pregunta: "Wie ___ du?"
+      opciones: [heißt, heißen, heiße]
+      correcta: 0
+      explicacion: Con **du** el verbo termina en **-st**; *heißen* ya acaba en **ß**, así que solo se añade **-t**.
+    - id: e4
+      tipo: elegir
+      pregunta: "Frau Weber, wie ___ Sie?"
+      opciones: [heißt, heißen, bist]
+      correcta: 1
+      explicacion: Con **Sie** (usted) el verbo termina en **-en**.
+    - id: e5
+      tipo: elegir
+      pregunta: Por la noche, al llegar a una fiesta, dices…
+      opciones: ["Guten Morgen!", "Guten Abend!", "Tschüss!"]
+      correcta: 1
+      explicacion: "**Guten Abend** se usa al llegar por la tarde-noche; **Tschüss** es para despedirse."
+    - id: e6
+      tipo: ordenar
+      fichas: [heißt, Wie, du]
+      soluciones: ["Wie heißt du?"]
+    - id: e7
+      tipo: ordenar
+      fichas: [bin, Ich, Marco]
+      soluciones: ["Ich bin Marco."]
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Am ersten Tag im Deutschkurs
+      texto: |
+        Lena: Hallo! Ich bin Lena. Wie heißt du?
+        Marco: Hallo, Lena! Ich heiße Marco.
+        Lena: Freut mich, Marco!
+        Frau Weber: Guten Morgen! Ich bin Frau Weber, die Lehrerin.
+        Marco: Guten Morgen, Frau Weber!
+      preguntas:
+        - {tipo: vf, enunciado: "Die Lehrerin heißt Lena.", correcta: false}
+        - {tipo: elegir, enunciado: "Wie heißt der Mann?", opciones: [Lena, Marco, Weber], correcta: 1}
+        - {tipo: vf, enunciado: "Marco sagt «Guten Morgen» zu Frau Weber.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Es tu primer día en el curso de alemán. Una compañera se presenta.
+      rol_tutor: >-
+        Du bist Lena, eine freundliche Teilnehmerin im Deutschkurs. Du sprichst sehr langsam und
+        sehr einfach. Begrüße den Lerner, sag deinen Namen und frag nach seinem Namen.
+      objetivos:
+        - {id: saludar, texto: Saluda}
+        - {id: nombre, texto: "Di tu nombre (Ich bin … / Ich heiße …)"}
+        - {id: preguntar, texto: "Pregunta su nombre (Wie heißt du?)"}
+        - {id: despedirse, texto: Despídete}

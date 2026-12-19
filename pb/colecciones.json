@@ -9,17 +9,74 @@
     "updateRule": "owner = @request.auth.id && (@request.body.owner:isset = false || @request.body.owner = @request.auth.id)",
     "deleteRule": "owner = @request.auth.id",
     "fields": [
-      { "id": "f_sp_conv_owner", "name": "owner", "type": "relation", "collectionId": "_pb_users_auth_", "cascadeDelete": true, "maxSelect": 1, "minSelect": 0, "required": true },
-      { "id": "f_sp_conv_scenario", "name": "scenario", "type": "text", "max": 40, "required": true },
-      { "id": "f_sp_conv_mode", "name": "correction_mode", "type": "select", "values": ["end", "inline"], "maxSelect": 1 },
-      { "id": "f_sp_conv_level", "name": "level", "type": "text", "max": 10 },
-      { "id": "f_sp_conv_ended", "name": "ended", "type": "date" },
-      { "id": "f_sp_conv_corr", "name": "corrections", "type": "json", "maxSize": 100000 },
-      { "id": "f_sp_conv_summary", "name": "summary", "type": "text", "max": 2000 },
-      { "id": "f_sp_conv_created", "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
-      { "id": "f_sp_conv_updated", "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+      {
+        "id": "f_sp_conv_owner",
+        "name": "owner",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_conv_scenario",
+        "name": "scenario",
+        "type": "text",
+        "max": 40,
+        "required": true
+      },
+      {
+        "id": "f_sp_conv_mode",
+        "name": "correction_mode",
+        "type": "select",
+        "values": [
+          "end",
+          "inline"
+        ],
+        "maxSelect": 1
+      },
+      {
+        "id": "f_sp_conv_level",
+        "name": "level",
+        "type": "text",
+        "max": 10
+      },
+      {
+        "id": "f_sp_conv_ended",
+        "name": "ended",
+        "type": "date"
+      },
+      {
+        "id": "f_sp_conv_corr",
+        "name": "corrections",
+        "type": "json",
+        "maxSize": 100000
+      },
+      {
+        "id": "f_sp_conv_summary",
+        "name": "summary",
+        "type": "text",
+        "max": 2000
+      },
+      {
+        "id": "f_sp_conv_created",
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "id": "f_sp_conv_updated",
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
     ],
-    "indexes": ["CREATE INDEX idx_sp_conv_owner ON conversations (owner, created)"]
+    "indexes": [
+      "CREATE INDEX idx_sp_conv_owner ON conversations (owner, created)"
+    ]
   },
   {
     "id": "pbc_sp_messages",
@@ -31,14 +88,61 @@
     "updateRule": null,
     "deleteRule": "owner = @request.auth.id",
     "fields": [
-      { "id": "f_sp_msg_owner", "name": "owner", "type": "relation", "collectionId": "_pb_users_auth_", "cascadeDelete": true, "maxSelect": 1, "minSelect": 0, "required": true },
-      { "id": "f_sp_msg_conv", "name": "conversation", "type": "relation", "collectionId": "pbc_sp_conversations", "cascadeDelete": true, "maxSelect": 1, "minSelect": 0, "required": true },
-      { "id": "f_sp_msg_role", "name": "role", "type": "select", "values": ["user", "assistant"], "maxSelect": 1, "required": true },
-      { "id": "f_sp_msg_text", "name": "text", "type": "text", "max": 4000, "required": true },
-      { "id": "f_sp_msg_engine", "name": "engine", "type": "text", "max": 20 },
-      { "id": "f_sp_msg_created", "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false }
+      {
+        "id": "f_sp_msg_owner",
+        "name": "owner",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_msg_conv",
+        "name": "conversation",
+        "type": "relation",
+        "collectionId": "pbc_sp_conversations",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_msg_role",
+        "name": "role",
+        "type": "select",
+        "values": [
+          "user",
+          "assistant"
+        ],
+        "maxSelect": 1,
+        "required": true
+      },
+      {
+        "id": "f_sp_msg_text",
+        "name": "text",
+        "type": "text",
+        "max": 4000,
+        "required": true
+      },
+      {
+        "id": "f_sp_msg_engine",
+        "name": "engine",
+        "type": "text",
+        "max": 20
+      },
+      {
+        "id": "f_sp_msg_created",
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      }
     ],
-    "indexes": ["CREATE INDEX idx_sp_msg_conv ON messages (conversation, created)"]
+    "indexes": [
+      "CREATE INDEX idx_sp_msg_conv ON messages (conversation, created)"
+    ]
   },
   {
     "id": "pbc_sp_settings",
@@ -50,10 +154,106 @@
     "updateRule": "owner = @request.auth.id && (@request.body.owner:isset = false || @request.body.owner = @request.auth.id)",
     "deleteRule": "owner = @request.auth.id",
     "fields": [
-      { "id": "f_sp_set_owner", "name": "owner", "type": "relation", "collectionId": "_pb_users_auth_", "cascadeDelete": true, "maxSelect": 1, "minSelect": 0, "required": true },
-      { "id": "f_sp_set_speed", "name": "speech_speed", "type": "number", "min": 0.7, "max": 2 },
-      { "id": "f_sp_set_mode", "name": "correction_mode", "type": "select", "values": ["end", "inline"], "maxSelect": 1 }
+      {
+        "id": "f_sp_set_owner",
+        "name": "owner",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_set_speed",
+        "name": "speech_speed",
+        "type": "number",
+        "min": 0.7,
+        "max": 2
+      },
+      {
+        "id": "f_sp_set_mode",
+        "name": "correction_mode",
+        "type": "select",
+        "values": [
+          "end",
+          "inline"
+        ],
+        "maxSelect": 1
+      }
     ],
-    "indexes": ["CREATE UNIQUE INDEX idx_sp_settings_owner ON settings (owner)"]
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_sp_settings_owner ON settings (owner)"
+    ]
+  },
+  {
+    "id": "pbc_sp_lessonprog",
+    "name": "lesson_progress",
+    "type": "base",
+    "listRule": "owner = @request.auth.id",
+    "viewRule": "owner = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": "owner = @request.auth.id && (@request.body.owner:isset = false || @request.body.owner = @request.auth.id)",
+    "deleteRule": "owner = @request.auth.id",
+    "fields": [
+      {
+        "id": "f_sp_lp_owner",
+        "name": "owner",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_lp_lesson",
+        "name": "lesson",
+        "type": "text",
+        "required": true,
+        "max": 100
+      },
+      {
+        "id": "f_sp_lp_completed",
+        "name": "completed",
+        "type": "bool"
+      },
+      {
+        "id": "f_sp_lp_score",
+        "name": "score",
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "f_sp_lp_results",
+        "name": "results",
+        "type": "json",
+        "maxSize": 20000
+      },
+      {
+        "id": "f_sp_lp_objs",
+        "name": "objetivos",
+        "type": "json",
+        "maxSize": 5000
+      },
+      {
+        "id": "f_sp_lp_created",
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "id": "f_sp_lp_updated",
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_sp_lp_owner_lesson ON lesson_progress (owner, lesson)"
+    ]
   }
 ]

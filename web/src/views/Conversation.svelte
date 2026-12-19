@@ -22,7 +22,8 @@
     if (!conv.ended && messages.some((m) => m.role === 'user')) {
       preparing = true;
       try {
-        const r = await finalize(id, messages.map((m) => ({ role: m.role, content: m.text })));
+        const [leccion, ejercicio] = conv.scenario.includes('/') ? conv.scenario.split('/') : [];
+        const r = await finalize(id, messages.map((m) => ({ role: m.role, content: m.text })), leccion ? { leccion, ejercicio } : null);
         conv = { ...conv, ended: new Date().toISOString(), corrections: r.items, summary: r.summary };
       } catch (e) {
         error = 'No se pudieron preparar las correcciones: ' + e.message;
@@ -48,7 +49,7 @@
 </div>
 {#if error}<p class="err">{error}</p>{/if}
 {#if conv}
-  <h1>{scenarios.find((s) => s.key === conv.scenario)?.title ?? conv.scenario}</h1>
+  <h1>{scenarios.find((s) => s.key === conv.scenario)?.title ?? (conv.scenario.includes('/') ? 'Lección ' + conv.scenario.split('/')[0] : conv.scenario)}</h1>
   <p class="mut small">{new Date(conv.created).toLocaleString('es-ES')}</p>
   {#each messages as m}
     <div class="bubble {m.role}">{m.text}</div>

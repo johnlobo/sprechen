@@ -6,6 +6,8 @@
   import Talk from './views/Talk.svelte';
   import Conversation from './views/Conversation.svelte';
   import Settings from './views/Settings.svelte';
+  import Course from './views/Course.svelte';
+  import Lesson from './views/Lesson.svelte';
 
   const DEFAULTS = { speech_speed: 1.4, correction_mode: 'end' };
 
@@ -16,7 +18,7 @@
   let scenarios = $state([]);
   let settings = $state({ ...DEFAULTS });
 
-  // Rutas en el # (la app es una sola página): #/talk/<escenario>, #/conv/<id>, #/settings
+  // Rutas en el # (la app es una sola página): #/talk/<escenario>, #/conv/<id>, #/settings, #/curso, #/leccion/<id>
   let route = $derived.by(() => {
     const [, name = '', arg = ''] = hash.split('/');
     return { name, arg };
@@ -78,6 +80,12 @@
     {/key}
   {:else if route.name === 'conv'}
     <Conversation id={route.arg} {scenarios} />
+  {:else if route.name === 'curso'}
+    <Course />
+  {:else if route.name === 'leccion'}
+    {#key route.arg}
+      <Lesson id={route.arg} {settings} {user} />
+    {/key}
   {:else if route.name === 'settings'}
     <Settings {settings} onsave={saveSettings} />
   {:else}

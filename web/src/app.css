@@ -23,3 +23,25 @@ select { font: inherit; color: var(--fg); background: var(--card); border: 1px s
 .bubble.assistant { background: var(--card); border: 1px solid var(--line); }
 .corr { border-left: 3px solid var(--acc); padding: 6px 10px; margin: 8px 0; }
 .corr s { color: var(--mut); } .corr b { color: var(--ok); font-weight: 600; }
+
+/* Ejercicios */
+.ex { display: grid; gap: 12px; }
+.ex .q { font-size: 18px; }
+.ex .fb { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); }
+.ex .fb.ok { border-color: var(--ok); } .ex .fb.ko { border-color: var(--acc2); }
+.good { color: var(--ok); } .bad { color: var(--acc2); }
+.opts { display: grid; gap: 8px; }
+.opts button { text-align: left; }
+.opts button.good { border-color: var(--ok); color: var(--ok); }
+.opts button.bad { border-color: var(--acc2); color: var(--acc2); }
+.gapin { font: inherit; width: 7.5em; padding: 2px 6px; margin: 0 2px; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-bottom: 2px solid var(--acc); border-radius: 6px; }
+.gapin.good { border-color: var(--ok); } .gapin.bad { border-color: var(--acc2); }
+.hint { color: var(--mut); font-size: 13px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; }
+.tiles.answer { border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+.tile { padding: 8px 12px; }
+.expl p { margin: 6px 0; } .expl ul { margin: 6px 0; padding-left: 20px; }
+.word { border-bottom: 1px dotted var(--info); cursor: pointer; }
+.pop { position: sticky; bottom: 8px; }
+.next { width: 100%; padding: 14px; }

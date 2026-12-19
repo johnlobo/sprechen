@@ -16,13 +16,20 @@ export async function scenarios() {
   return (await check(await fetch('api/scenarios'))).json();
 }
 
+const get = async (path) => (await check(await fetch(path, { headers: headers() }))).json();
+let lexCache = null;
+export const curso = () => get('api/curso');
+export const leccion = (id) => get('api/lecciones/' + encodeURIComponent(id));
+export const lexico = () => (lexCache ??= get('api/lexico').catch((e) => { lexCache = null; throw e; }));
+
 export async function tts(text, speed) {
   const r = await fetch('api/tts', { method: 'POST', headers: headers(), body: JSON.stringify({ text, speed }) });
   return (await check(r)).arrayBuffer();
 }
 
-export async function correct(messages) {
-  const r = await fetch('api/correct', { method: 'POST', headers: headers(), body: JSON.stringify({ messages }) });
+// extra: {leccion, ejercicio} si la conversación es de una lección (devuelve también los objetivos)
+export async function correct(messages, extra = {}) {
+  const r = await fetch('api/correct', { method: 'POST', headers: headers(), body: JSON.stringify({ messages, ...extra }) });
   return (await check(r)).json();
 }
 

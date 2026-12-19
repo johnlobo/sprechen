@@ -13,6 +13,7 @@ ENV PYTHONUNBUFFERED=1 MODELS_DIR=/models WEB_DIR=/app/web/dist
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY server/ ./server/
+COPY content/ ./content/
 COPY --from=web /web/dist ./web/dist
 
 # Usuario sin privilegios. El volumen /models debe pertenecerle: chown -R 10001:10001 (ver README)

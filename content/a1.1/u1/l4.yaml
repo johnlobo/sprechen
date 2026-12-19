@@ -1,0 +1,83 @@
+id: a1.1-u1-l4
+titulo: "Repaso: Das bin ich!"
+repaso: true
+objetivos:
+  - Presentarte de forma completa (nombre, origen, ciudad, idiomas)
+  - Hacer preguntas a otra persona y presentarla
+vocabulario: [hallo, tschuess, freut-mich, wie-gehts, gut-danke, sein, heissen, kommen, wohnen, sprechen,
+              woher, wo, wer, aus, in, sprache, ein-bisschen]
+
+gramatica:
+  tema: repaso-u1
+  explicacion: |
+    Repaso de la unidad. Para presentarte necesitas cuatro frases:
+
+    - **Ich heiße** … / **Ich bin** …
+    - **Ich komme aus** …
+    - **Ich wohne in** …
+    - **Ich spreche** …
+
+    Y para preguntar, la palabra interrogativa y el verbo en segunda posición:
+    **Wie heißt du? Woher kommst du? Wo wohnst du? Was sprichst du?**
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      texto: "Hallo! Ich [heiße; heißen] Sofía. Ich [komme; kommen] aus Spanien und [wohne; wohnen] in Sevilla."
+    - id: e2
+      tipo: huecos
+      texto: "Das ist Herr Klein. Er [kommt; kommen] aus der Schweiz. Er [spricht; sprechen] Deutsch und Französisch."
+    - id: e3
+      tipo: elegir
+      pregunta: "Woher ___ ihr? — Wir sind aus Mexiko."
+      opciones: [seid, sind, bist]
+      correcta: 0
+      explicacion: "Con **ihr** (vosotros): ihr **seid**."
+    - id: e4
+      tipo: elegir
+      pregunta: "Para despedirte de tu jefe al final del día dices…"
+      opciones: ["Tschüss!", "Auf Wiedersehen!", "Hallo!"]
+      correcta: 1
+      explicacion: "**Auf Wiedersehen** es la despedida formal; **Tschüss**, la informal."
+    - id: e5
+      tipo: ordenar
+      fichas: [wohnen, Wo, Sie]
+      soluciones: ["Wo wohnen Sie?"]
+    - id: e6
+      tipo: ordenar
+      fichas: [aus, Er, Frankreich, kommt]
+      soluciones: ["Er kommt aus Frankreich."]
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Ein Profil im Kurs-Chat
+      texto: |
+        Hallo! Ich heiße Pablo und komme aus Spanien, aus Valencia. Jetzt wohne ich in Hamburg.
+        Ich spreche Spanisch, Englisch und ein bisschen Deutsch. Meine Frau heißt Clara.
+        Sie kommt aus Italien und spricht sehr gut Deutsch. Wir lernen zusammen. Tschüss!
+      preguntas:
+        - {tipo: elegir, enunciado: "Wo wohnt Pablo?", opciones: [in Valencia, in Hamburg, in Italien], correcta: 1}
+        - {tipo: vf, enunciado: "Clara spricht ein bisschen Deutsch.", correcta: false}
+        - {tipo: vf, enunciado: "Pablo kommt aus Spanien.", correcta: true}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: >-
+        Conversación libre: una persona nueva llega al curso y quiere conocerte. Preséntate y
+        hazle preguntas.
+      rol_tutor: >-
+        Du bist Paul, neu im Deutschkurs. Du kommst aus Österreich, aus Graz, wohnst jetzt in
+        München und sprichst Deutsch und Englisch. Sprich sehr langsam und sehr einfach. Begrüße
+        den Lerner und stell dich kurz vor; antworte auf seine Fragen und frag auch ihn.
+      objetivos:
+        - {id: saludar, texto: Saluda}
+        - {id: presentarse, texto: "Preséntate: nombre, origen y ciudad"}
+        - {id: idiomas, texto: Di qué idiomas hablas}
+        - {id: preguntar, texto: Hazle al menos dos preguntas}
+        - {id: despedirse, texto: Despídete}

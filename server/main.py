@@ -7,7 +7,10 @@ Rutas:
   WS   /ws/stt           Vosk en streaming. 1er mensaje: {"token": ...}; luego PCM 16 kHz; "end" al parar
   POST /api/tts          {text, speed} -> audio/wav (Piper)
   POST /api/chat         {scenario, correction_mode, messages} -> NDJSON en streaming
-  POST /api/correct      {messages} -> {items, summary, engine}
+  POST /api/correct      {messages, leccion?, ejercicio?} -> {items, summary, engine, objetivos?}
+  GET  /api/curso        subniveles, unidades y lecciones (sin el contenido de cada lección)
+  GET  /api/lexico       diccionario completo
+  GET  /api/lecciones/{id}
 Todas las rutas /api y /ws exigen el token de PocketBase.
 """
 import asyncio
@@ -19,7 +22,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSock
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import config, llm, prompts, voice
+from . import config, content, llm, prompts, voice
 from .auth import current_user, verify
 
 
@@ -54,6 +57,9 @@ async def lifespan(_app):
     task.cancel()
 
 
+# El contenido se valida al arrancar: si una lección está mal, el servicio no arranca.
+CURSO = content.load()
+
 app = FastAPI(title="sprechen", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 
 
@@ -70,6 +76,34 @@ async def web_config():
 @app.get("/healthz")
 async def healthz():
     return {"ok": True}
+
+
+@app.get("/api/curso")
+async def curso(_uid: str = Depends(current_user)):
+    return CURSO["subniveles"]
+
+
+@app.get("/api/lexico")
+async def lexico(_uid: str = Depends(current_user)):
+    return list(CURSO["lexico"].values())
+
+
+@app.get("/api/lecciones/{lesson_id}")
+async def leccion(lesson_id: str, _uid: str = Depends(current_user)):
+    l = CURSO["lecciones"].get(lesson_id)
+    if not l:
+        raise HTTPException(404, "Lección no encontrada")
+    return l
+
+
+def lesson_conversation(body: dict) -> dict | None:
+    """Si la conversación es de una lección, su ejercicio (el prompt sale del contenido, no del navegador)."""
+    if not body.get("leccion"):
+        return None
+    ex = content.conversation(CURSO, str(body["leccion"]), str(body.get("ejercicio", "")))
+    if not ex:
+        raise HTTPException(404, "Ejercicio no encontrado")
+    return ex
 
 
 @app.get("/api/scenarios")
@@ -138,7 +172,7 @@ async def chat(request: Request, _uid: str = Depends(current_user)):
     body = await request.json()
     history = clean_history(body.get("messages") or [])
     mode = body.get("correction_mode") if body.get("correction_mode") in ("end", "inline") else "end"
-    messages = prompts.chat_messages(body.get("scenario", "smalltalk"), mode, history)
+    messages = prompts.chat_messages(body.get("scenario", "smalltalk"), mode, history, lesson_conversation(body))
 
     async def gen():
         t0 = time.perf_counter()
@@ -164,12 +198,15 @@ async def chat(request: Request, _uid: str = Depends(current_user)):
 async def correct(request: Request, _uid: str = Depends(current_user)):
     body = await request.json()
     lines = [m["content"] for m in clean_history(body.get("messages") or []) if m["role"] == "user"]
+    lesson = lesson_conversation(body)
+    objectives = lesson["objetivos"] if lesson else None
     if not lines:
-        return {"items": [], "summary": "", "engine": None}
+        return {"items": [], "summary": "", "engine": None,
+                "objetivos": [{"id": o["id"], "cumplido": False} for o in objectives or []]}
     data = None
     for attempt in (1, 2):   # el modelo a veces devuelve JSON mal formado: se reintenta una vez
         try:
-            text, engine = await llm.complete(prompts.correction_messages(lines), max_tokens=1200)
+            text, engine = await llm.complete(prompts.correction_messages(lines, objectives), max_tokens=1200)
             data = llm.parse_json(text)
             break
         except Exception as e:
@@ -178,7 +215,11 @@ async def correct(request: Request, _uid: str = Depends(current_user)):
         raise HTTPException(502, "No se pudieron generar las correcciones")
     items = [{k: str(i.get(k, ""))[:500] for k in ("original", "corrected", "explanation")}
              for i in data.get("items", []) if isinstance(i, dict)][:8]
-    return {"items": items, "summary": str(data.get("summary", ""))[:1000], "engine": engine}
+    out = {"items": items, "summary": str(data.get("summary", ""))[:1000], "engine": engine}
+    if objectives:
+        done = {str(o.get("id")): bool(o.get("cumplido")) for o in data.get("objetivos") or [] if isinstance(o, dict)}
+        out["objetivos"] = [{"id": o["id"], "cumplido": done.get(o["id"], False)} for o in objectives]
+    return out
 
 
 # La web compilada (SPA con rutas en el #, así que no hace falta reescribir rutas)

@@ -1,0 +1,119 @@
+# Diccionario A1. Cada palabra una sola vez, con id estable (no cambiarlo: el progreso se guarda por id).
+# cat: sust | verbo | adj | adv | pron | prep | konj | art | frase | interj | num
+# formas: otras formas que aparecen en los textos (para que sean tocables), p. ej. la conjugación.
+
+# --- Saludos y fórmulas
+- {id: hallo, de: "Hallo!", cat: interj, es: "¡Hola!", nivel: A1}
+- {id: guten-morgen, de: "Guten Morgen!", cat: frase, es: "¡Buenos días! (por la mañana)", nivel: A1}
+- {id: guten-tag, de: "Guten Tag!", cat: frase, es: "¡Buenos días! / ¡Buenas tardes!", nivel: A1}
+- {id: guten-abend, de: "Guten Abend!", cat: frase, es: "¡Buenas noches! (al llegar)", nivel: A1}
+- {id: tschuess, de: "Tschüss!", cat: interj, es: "¡Adiós! / ¡Chao! (informal)", nivel: A1}
+- {id: auf-wiedersehen, de: "Auf Wiedersehen!", cat: frase, es: "¡Adiós! (formal)", nivel: A1}
+- {id: bis-morgen, de: "Bis morgen!", cat: frase, es: "¡Hasta mañana!", nivel: A1}
+- {id: freut-mich, de: "Freut mich!", cat: frase, es: "¡Encantado/a!", nivel: A1}
+- {id: wie-gehts, de: "Wie geht's?", cat: frase, es: "¿Qué tal? (informal)", nivel: A1}
+- {id: wie-geht-es-ihnen, de: "Wie geht es Ihnen?", cat: frase, es: "¿Cómo está usted?", nivel: A1}
+- {id: gut-danke, de: "Gut, danke.", cat: frase, es: "Bien, gracias.", nivel: A1}
+- {id: danke, de: "danke", cat: interj, es: "gracias", nivel: A1}
+- {id: bitte, de: "bitte", cat: interj, es: "por favor; de nada", nivel: A1}
+- {id: ja, de: "ja", cat: adv, es: "sí", nivel: A1}
+- {id: nein, de: "nein", cat: adv, es: "no", nivel: A1}
+- {id: und, de: "und", cat: konj, es: "y", nivel: A1}
+- {id: auch, de: "auch", cat: adv, es: "también", nivel: A1}
+
+# --- Pronombres personales
+- {id: ich, de: "ich", cat: pron, es: "yo", nivel: A1}
+- {id: du, de: "du", cat: pron, es: "tú", nivel: A1}
+- {id: er, de: "er", cat: pron, es: "él", nivel: A1}
+- {id: sie-ella, de: "sie", cat: pron, es: "ella", nivel: A1}
+- {id: es, de: "es", cat: pron, es: "ello (neutro)", nivel: A1}
+- {id: wir, de: "wir", cat: pron, es: "nosotros/as", nivel: A1}
+- {id: ihr, de: "ihr", cat: pron, es: "vosotros/as", nivel: A1}
+- {id: sie-ellos, de: "sie", cat: pron, es: "ellos/as", nivel: A1}
+- {id: sie-usted, de: "Sie", cat: pron, es: "usted / ustedes (siempre con mayúscula)", nivel: A1}
+
+# --- Verbos
+- id: sein
+  de: sein
+  cat: verbo
+  es: ser; estar
+  nivel: A1
+  formas: [bin, bist, ist, sind, seid]
+- id: heissen
+  de: heißen
+  cat: verbo
+  es: llamarse
+  nivel: A1
+  formas: [heiße, heißt, heißen]
+- id: kommen
+  de: kommen
+  cat: verbo
+  es: venir
+  nivel: A1
+  formas: [komme, kommst, kommt]
+- id: wohnen
+  de: wohnen
+  cat: verbo
+  es: vivir (residir)
+  nivel: A1
+  formas: [wohne, wohnst, wohnt]
+- id: sprechen
+  de: sprechen
+  cat: verbo
+  es: hablar
+  nivel: A1
+  formas: [spreche, sprichst, spricht, sprecht]
+- id: lernen
+  de: lernen
+  cat: verbo
+  es: aprender; estudiar
+  nivel: A1
+  formas: [lerne, lernst, lernt]
+
+# --- Preguntas
+- {id: wer, de: "wer?", cat: pron, es: "¿quién?", nivel: A1}
+- {id: wie, de: "wie?", cat: adv, es: "¿cómo?", nivel: A1}
+- {id: wo, de: "wo?", cat: adv, es: "¿dónde?", nivel: A1}
+- {id: woher, de: "woher?", cat: adv, es: "¿de dónde?", nivel: A1}
+- {id: was, de: "was?", cat: pron, es: "¿qué?", nivel: A1}
+
+# --- Personas y datos
+- {id: name, de: "Name", cat: sust, art: der, pl: "Namen", es: "nombre", nivel: A1}
+- {id: vorname, de: "Vorname", cat: sust, art: der, pl: "Vornamen", es: "nombre de pila", nivel: A1}
+- {id: herr, de: "Herr", cat: sust, art: der, pl: "Herren", es: "señor", nivel: A1}
+- {id: frau, de: "Frau", cat: sust, art: die, pl: "Frauen", es: "señora; mujer", nivel: A1}
+- {id: deutschkurs, de: "Deutschkurs", cat: sust, art: der, pl: "Deutschkurse", es: "curso de alemán", nivel: A1}
+- {id: stadt, de: "Stadt", cat: sust, art: die, pl: "Städte", es: "ciudad", nivel: A1}
+- {id: land, de: "Land", cat: sust, art: das, pl: "Länder", es: "país", nivel: A1}
+- {id: sprache, de: "Sprache", cat: sust, art: die, pl: "Sprachen", es: "idioma; lengua", nivel: A1}
+
+# --- Preposiciones y adverbios
+- {id: aus, de: "aus", cat: prep, es: "de (procedencia)", nivel: A1}
+- {id: in, de: "in", cat: prep, es: "en", nivel: A1}
+- {id: ein-bisschen, de: "ein bisschen", cat: frase, es: "un poco", nivel: A1}
+- {id: gut, de: "gut", cat: adj, es: "bien; bueno", nivel: A1}
+- {id: sehr, de: "sehr", cat: adv, es: "muy", nivel: A1}
+- {id: jetzt, de: "jetzt", cat: adv, es: "ahora", nivel: A1}
+
+# --- Países (sin artículo, salvo excepciones)
+- {id: deutschland, de: "Deutschland", cat: sust, es: "Alemania", nivel: A1}
+- {id: spanien, de: "Spanien", cat: sust, es: "España", nivel: A1}
+- {id: oesterreich, de: "Österreich", cat: sust, es: "Austria", nivel: A1}
+- {id: schweiz, de: "Schweiz", cat: sust, art: die, es: "Suiza (con artículo; «aus der Schweiz»)", nivel: A1}
+- {id: mexiko, de: "Mexiko", cat: sust, es: "México", nivel: A1}
+- {id: italien, de: "Italien", cat: sust, es: "Italia", nivel: A1}
+- {id: frankreich, de: "Frankreich", cat: sust, es: "Francia", nivel: A1}
+
+# --- Idiomas (sin artículo: «Ich spreche Deutsch»)
+- {id: deutsch, de: "Deutsch", cat: sust, es: "alemán (idioma)", nivel: A1}
+- {id: spanisch, de: "Spanisch", cat: sust, es: "español (idioma)", nivel: A1}
+- {id: englisch, de: "Englisch", cat: sust, es: "inglés (idioma)", nivel: A1}
+- {id: franzoesisch, de: "Französisch", cat: sust, es: "francés (idioma)", nivel: A1}
+- {id: italienisch, de: "Italienisch", cat: sust, es: "italiano (idioma)", nivel: A1}
+
+# --- Personas
+- {id: mann, de: "Mann", cat: sust, art: der, pl: "Männer", es: "hombre; marido", nivel: A1}
+- {id: lehrer, de: "Lehrer", cat: sust, art: der, pl: "Lehrer", es: "profesor", nivel: A1}
+- {id: lehrerin, de: "Lehrerin", cat: sust, art: die, pl: "Lehrerinnen", es: "profesora", nivel: A1}
+- {id: freund, de: "Freund", cat: sust, art: der, pl: "Freunde", es: "amigo", nivel: A1}
+- {id: freundin, de: "Freundin", cat: sust, art: die, pl: "Freundinnen", es: "amiga", nivel: A1}

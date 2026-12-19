@@ -8,7 +8,9 @@
   import { finalize } from '../lib/finalize.js';
   import Corrections from './Corrections.svelte';
 
-  let { scenario, settings, user } = $props();
+  // lesson (opcional): {leccion, ejercicio, objetivos, ondone(result)} cuando la conversación es el paso 4 de una lección
+  let { scenario, settings, user, lesson = null } = $props();
+  const lessonRef = $derived(lesson ? { leccion: lesson.leccion, ejercicio: lesson.ejercicio } : null);
 
   // start | thinking | speaking | idle | listening | transcribing | correcting | done
   let status = $state('start');
@@ -60,7 +62,7 @@
       .then(() => { if (status === 'thinking') status = 'speaking'; })
       .catch((e) => { error = 'No se pudo leer en voz alta: ' + e.message; });
     try {
-      for await (const ev of api.chat({ scenario: scenario.key, correction_mode: settings.correction_mode, messages: hist })) {
+      for await (const ev of api.chat({ scenario: scenario.key, correction_mode: settings.correction_mode, messages: hist, ...(lessonRef ?? {}) })) {
         if (ev.type === 'engine') {
           engine = ev.engine;
           note = ev.engine === 'ollama' ? 'Responde el tutor local de respaldo (el principal no contestó).' : '';
@@ -120,7 +122,7 @@
     mic?.cancel(); mic = null; player.stop();
     status = 'correcting';
     try {
-      result = await finalize(conv.id, history());
+      result = await finalize(conv.id, history(), lessonRef);
     } catch (e) {
       error = 'No se pudieron preparar las correcciones: ' + e.message + '. Puedes verlas luego en el historial.';
       result = { items: [], summary: '' };
@@ -131,7 +133,7 @@
   // Si se sale sin pulsar «Terminar», las correcciones se preparan igualmente en segundo plano.
   onDestroy(() => {
     destroyed = true; mic?.cancel(); player.stop();
-    if (conv && status !== 'done' && status !== 'correcting' && spoke) finalize(conv.id, history()).catch(() => {});
+    if (conv && status !== 'done' && status !== 'correcting' && spoke) finalize(conv.id, history(), lessonRef).catch(() => {});
   });
 
   const spoke = $derived(messages.some((m) => m.role === 'user' && m.content));
@@ -143,11 +145,19 @@
   };
 </script>
 
-<div class="top">
-  <a href="#/">← Inicio</a>
-</div>
-<h1>{scenario.title}</h1>
+{#if !lesson}
+  <div class="top">
+    <a href="#/">← Inicio</a>
+  </div>
+  <h1>{scenario.title}</h1>
+{/if}
 <p class="mut small">{scenario.description}</p>
+{#if lesson && status === 'start'}
+  <div class="card small">
+    <b>En esta conversación intenta:</b>
+    {#each lesson.objetivos as o}<div>• {o.texto}</div>{/each}
+  </div>
+{/if}
 
 <div class="chat">
   {#each messages as m, i (i)}
@@ -162,9 +172,20 @@
 {#if error}<p class="err small">{error}</p>{/if}
 
 {#if status === 'done'}
+  {#if lesson}
+    <h2>Objetivos</h2>
+    {#each lesson.objetivos as o}
+      {@const hit = result?.objetivos?.find((x) => x.id === o.id)?.cumplido}
+      <div>{hit ? '✅' : '⬜'} {o.texto}</div>
+    {/each}
+  {/if}
   <h2>Correcciones</h2>
   <Corrections items={result?.items ?? []} summary={result?.summary ?? ''} />
-  <p class="row"><a href="#/">Volver al inicio</a></p>
+  {#if lesson}
+    <button class="primary next" style="margin-top: 14px" onclick={() => lesson.ondone(result)}>Terminar la lección</button>
+  {:else}
+    <p class="row"><a href="#/">Volver al inicio</a></p>
+  {/if}
 {:else}
   <div class="dock">
     <button class="mic {status}" class:primary={status === 'start' || status === 'idle'} onclick={micButton}

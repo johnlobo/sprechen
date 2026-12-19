@@ -44,14 +44,34 @@ INLINE = (
 OPENER = "(Beginne das Gespräch jetzt mit einer kurzen Begrüßung und einer einfachen Frage.)"
 
 
-def system_prompt(scenario: str, correction_mode: str) -> str:
+A1_RULES = (
+    " Dein Gesprächspartner ist Anfänger (Niveau {sub}). Sprich immer Deutsch, sehr einfach und "
+    "langsam: höchstens zwei sehr kurze Sätze pro Antwort (drei bis acht Wörter), nur Hauptsätze, nur "
+    "Präsens, nur einfache Wörter. Benutze vor allem diese Wörter aus der Lektion: {vocab}. "
+    "Stelle am Ende eine einfache Frage. Wenn der Lerner nichts versteht, sag es noch einfacher. "
+    "Merke dir, was der Lerner schon gesagt hat, und frag nie zweimal dasselbe. "
+    "Keine Aufzählungen, kein Markdown, keine Emojis: deine Antwort wird vorgelesen."
+)
+
+OBJECTIVES = (
+    " Der Lerner soll in diesem Gespräch Folgendes üben: {objs}. Führe das Gespräch so, dass er "
+    "jede dieser Aufgaben machen kann (stell die passenden Fragen), aber sag ihm die Aufgaben nicht."
+)
+
+
+def system_prompt(scenario: str, correction_mode: str, lesson: dict | None = None) -> str:
+    inline = INLINE if correction_mode == "inline" else ""
+    if lesson:
+        objs = "; ".join(o["texto"] for o in lesson["objetivos"])
+        return (lesson["rol_tutor"].strip() + A1_RULES.format(sub=lesson["subnivel"], vocab=", ".join(lesson["vocabulario"]))
+                + OBJECTIVES.format(objs=objs) + inline)
     s = SCENARIOS.get(scenario) or SCENARIOS["smalltalk"]
-    return s["system"] + RULES + (INLINE if correction_mode == "inline" else "")
+    return s["system"] + RULES + inline
 
 
-def chat_messages(scenario: str, correction_mode: str, history: list[dict]) -> list[dict]:
+def chat_messages(scenario: str, correction_mode: str, history: list[dict], lesson: dict | None = None) -> list[dict]:
     """history: [{role: user|assistant, content}] tal como lo guarda la app."""
-    msgs = [{"role": "system", "content": system_prompt(scenario, correction_mode)}]
+    msgs = [{"role": "system", "content": system_prompt(scenario, correction_mode, lesson)}]
     if not history:
         msgs.append({"role": "user", "content": OPENER})
     else:
@@ -76,7 +96,17 @@ CORRECT_SYSTEM = (
 )
 
 
-def correction_messages(learner_lines: list[str]) -> list[dict]:
+OBJECTIVES_CHECK = (
+    "\n- Además, el alumno tenía estos objetivos en la conversación. Añade al JSON la clave "
+    '"objetivos": [{{"id": "...", "cumplido": true/false}}], con cumplido true si alguna frase del '
+    "alumno cumple el objetivo, aunque tenga errores. Objetivos:\n{objs}"
+)
+
+
+def correction_messages(learner_lines: list[str], objectives: list[dict] | None = None) -> list[dict]:
     joined = "\n".join(f"- {t}" for t in learner_lines)
-    return [{"role": "system", "content": CORRECT_SYSTEM},
+    system = CORRECT_SYSTEM
+    if objectives:
+        system += OBJECTIVES_CHECK.format(objs="\n".join(f"  {o['id']}: {o['texto']}" for o in objectives))
+    return [{"role": "system", "content": system},
             {"role": "user", "content": "Frases del alumno:\n" + joined}]

@@ -158,3 +158,93 @@ def test_parse_json_repara_comillas_internas():
     d = llm.parse_json(raw)
     assert d["items"][0]["explanation"] == 'el verbo "gehen" usa "sein" en Perfekt'
     assert d["summary"] == "Bien"
+
+
+# ---------------------------------------------------------------- contenido del curso
+
+from server import content
+
+
+def test_content_valido():
+    curso = content.load()
+    assert "a1.1-u1-l1" in curso["lecciones"]
+    sub = curso["subniveles"][0]
+    assert sub["subnivel"] == "A1.1" and len(sub["unidades"]) == 6
+    assert len(sub["unidades"][0]["lecciones"]) == 4
+
+
+def test_parse_gap():
+    assert content.parse_gap("bin|bin's; sein") == {"answers": ["bin", "bin's"], "hint": "sein"}
+    assert content.parse_gap("aus") == {"answers": ["aus"], "hint": None}
+
+
+def _lesson_dir(tmp_path, lesson_yaml):
+    import shutil
+    root = tmp_path / "content"
+    shutil.copytree(content.config.CONTENT_DIR / "lexico", root / "lexico")
+    (root / "a1.1" / "u1").mkdir(parents=True)
+    (root / "a1.1" / "unidades.yaml").write_text("unidades: [{id: u1, titulo: T}]\n")
+    (root / "a1.1" / "u1" / "l1.yaml").write_text(lesson_yaml)
+    return root
+
+
+BASE = """id: a1.1-u1-l1
+titulo: T
+objetivos: [o]
+vocabulario: [hallo]
+gramatica: {tema: t, explicacion: x}
+pasos:
+  gramatica:
+    - %s
+  conversacion:
+    - {id: c, tipo: conversacion, escenario: e, rol_tutor: r, objetivos: [{id: a, texto: b}]}
+"""
+
+
+@pytest.mark.parametrize("ex, msg", [
+    ('{id: e1, tipo: ordenar, fichas: [bin, Ich], soluciones: ["Ich heiße."]}', "fichas"),
+    ('{id: e1, tipo: elegir, pregunta: p, opciones: [a, b], correcta: 2}', "rango"),
+    ('{id: e1, tipo: huecos, texto: "sin huecos"}', "hueco"),
+    ('{id: e1, tipo: dibujar}', "tipo desconocido"),
+])
+def test_content_detecta_errores(tmp_path, ex, msg):
+    with pytest.raises(content.ContentError, match=msg):
+        content.load(_lesson_dir(tmp_path, BASE % ex))
+
+
+def test_content_palabra_desconocida(tmp_path):
+    bad = BASE.replace("vocabulario: [hallo]", "vocabulario: [noexiste]") % '{id: e1, tipo: huecos, texto: "[a]"}'
+    with pytest.raises(content.ContentError, match="diccionario"):
+        content.load(_lesson_dir(tmp_path, bad))
+
+
+def test_rutas_curso(client):
+    assert client.get("/api/curso").json()[0]["subnivel"] == "A1.1"
+    assert client.get("/api/lecciones/a1.1-u1-l1").json()["titulo"]
+    assert client.get("/api/lecciones/nada").status_code == 404
+    assert any(w["id"] == "sein" for w in client.get("/api/lexico").json())
+
+
+def test_chat_de_leccion_usa_el_contenido(client, monkeypatch):
+    seen = {}
+
+    async def fake_stream(messages):
+        seen["system"] = messages[0]["content"]
+        yield {"engine": "openrouter"}
+        yield "Hallo!"
+    monkeypatch.setattr(llm, "stream_chat", fake_stream)
+    r = client.post("/api/chat", json={"leccion": "a1.1-u1-l1", "ejercicio": "e9", "messages": []})
+    assert r.status_code == 200
+    assert "Lena" in seen["system"] and "A1.1" in seen["system"] and "Wie heißt du?" in seen["system"]
+    assert client.post("/api/chat", json={"leccion": "a1.1-u1-l1", "ejercicio": "x", "messages": []}).status_code == 404
+
+
+def test_correct_con_objetivos(client, monkeypatch):
+    async def fake_complete(messages, max_tokens=600):
+        assert "saludar: Saluda" in messages[0]["content"]
+        return '{"items": [], "summary": "Bien", "objetivos": [{"id": "saludar", "cumplido": true}]}', "openrouter"
+    monkeypatch.setattr(llm, "complete", fake_complete)
+    r = client.post("/api/correct", json={"leccion": "a1.1-u1-l1", "ejercicio": "e9",
+                                          "messages": [{"role": "user", "content": "hallo ich bin ana"}]})
+    objs = {o["id"]: o["cumplido"] for o in r.json()["objetivos"]}
+    assert objs == {"saludar": True, "nombre": False, "preguntar": False, "despedirse": False}

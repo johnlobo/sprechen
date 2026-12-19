@@ -1,0 +1,14 @@
+# A1.1: unidades del subnivel (ver docs/niveles.md). Las lecciones de cada unidad están en uN/lM.yaml.
+nivel: A1
+subnivel: A1.1
+titulo: Primeros pasos
+puede_hacer: >-
+  Saludar y despedirte, presentarte y presentar a otros, decir de dónde eres, qué idiomas hablas y
+  en qué trabajas, deletrear tu nombre, dar números de teléfono y precios, pedir en una cafetería.
+unidades:
+  - {id: u1, titulo: "Hallo! Ich bin …", tema: "Saludar, presentarte, países e idiomas"}
+  - {id: u2, titulo: Zahlen und Kontakte, tema: "Números, teléfono, email y dirección"}
+  - {id: u3, titulo: Familie und Freunde, tema: "La familia, el estado civil y la edad"}
+  - {id: u4, titulo: Im Café, tema: "Comida, bebida y precios"}
+  - {id: u5, titulo: Mein Alltag, tema: "Días, horas y actividades diarias"}
+  - {id: u6, titulo: "💼 Mein Beruf", tema: "Profesiones y lugar de trabajo"}

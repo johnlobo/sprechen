@@ -238,6 +238,12 @@
         "maxSize": 5000
       },
       {
+        "id": "f_sp_lp_state",
+        "name": "state",
+        "type": "json",
+        "maxSize": 50000
+      },
+      {
         "id": "f_sp_lp_created",
         "name": "created",
         "type": "autodate",

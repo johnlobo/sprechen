@@ -1,0 +1,64 @@
+// Plan de una lección: la lista ordenada de pasos que ve el alumno (docs/ejercicios.md).
+// Es puro (sin Svelte ni red) para poder probarlo y para guardarlo/reanudarlo por claves.
+
+const STEPS = ['vocabulario', 'gramatica', 'lectura', 'conversacion'];
+
+// Mezcla los ejercicios para que no salgan dos del mismo tipo seguidos si se puede (reparto por turnos).
+export function interleave(exs, rand = Math.random) {
+  const groups = new Map();
+  for (const ex of exs) (groups.get(ex.tipo) ?? groups.set(ex.tipo, []).get(ex.tipo)).push(ex);
+  const queues = [...groups.values()].sort(() => rand() - 0.5);
+  const out = [];
+  let last = null;
+  while (out.length < exs.length) {
+    // el grupo con más pendientes que no sea del tipo anterior
+    const cand = queues.filter((q) => q.length).sort((a, b) => b.length - a.length);
+    const q = cand.find((c) => c[0].tipo !== last) ?? cand[0];
+    const ex = q.shift();
+    out.push(ex);
+    last = ex.tipo;
+  }
+  return out;
+}
+
+// Todos los pasos posibles de la lección, por clave.
+export function allItems(lesson) {
+  const map = new Map();
+  for (const step of STEPS) {
+    const exs = lesson.pasos[step] ?? [];
+    if (step === 'gramatica') map.set('explicacion', { step, kind: 'explicacion', key: 'explicacion' });
+    exs.forEach((ex, i) => {
+      const key = ex.id ?? `${step}-${i}`;
+      map.set(key, { step, kind: ex.tipo, ex, key });
+      map.set(key + '#r', { step: 'repaso', kind: ex.tipo, ex, key: key + '#r', retry: key });
+    });
+  }
+  return map;
+}
+
+// Orden inicial (claves): vocabulario, explicación, gramática mezclada, lectura, conversación.
+export function initialOrder(lesson, rand = Math.random) {
+  const keys = [];
+  const key = (step, ex, i) => ex.id ?? `${step}-${i}`;
+  for (const step of STEPS) {
+    const exs = (lesson.pasos[step] ?? []).map((ex, i) => ({ ...ex, _k: key(step, ex, i) }));
+    if (step === 'gramatica') keys.push('explicacion');
+    for (const ex of step === 'gramatica' ? interleave(exs, rand) : exs) keys.push(ex._k);
+  }
+  return keys;
+}
+
+// Antes de la conversación, repite una vez los ejercicios fallados (las tarjetas no: tienen su propio repaso).
+export function addRetries(order, pos, results, items) {
+  const next = items.get(order[pos]);
+  if (next?.kind !== 'conversacion') return order;
+  const failed = order.slice(0, pos).filter((k) => results[k] === false && !k.endsWith('#r')
+    && items.get(k)?.kind !== 'tarjeta' && !order.includes(k + '#r'));
+  if (!failed.length) return order;
+  return [...order.slice(0, pos), ...failed.map((k) => k + '#r'), ...order.slice(pos)];
+}
+
+// Puntos: 10 por acierto y 5 más por cada acierto en racha de 3 o más.
+export function points(streak) {
+  return 10 + (streak >= 3 ? 5 : 0);
+}

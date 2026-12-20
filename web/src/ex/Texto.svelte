@@ -2,7 +2,17 @@
   // Lectura con palabras tocables y preguntas de comprensión.
   import { tokenize, label } from '../lib/lexicon.js';
   import * as api from '../lib/api.js';
+  import { onDestroy } from 'svelte';
+  import Say from './Say.svelte';
+  import { autoNext } from './auto.js';
   let { ex, index, speed, player, ondone } = $props();
+  let cancel = () => {};
+  onDestroy(() => cancel());
+  const answerText = (q) => (q.tipo === 'vf' ? `${q.enunciado}\n${q.correcta ? 'Richtig.' : 'Falsch.'}` : `${q.enunciado}\n${q.opciones[q.correcta]}`);
+  function answer(qi, v) {
+    answers[qi] = v;
+    if (answers.every((a, i) => a === ex.preguntas[i].correcta)) cancel = autoNext(() => ondone(true), 1500);
+  }
 
   // Cada ejercicio se monta de nuevo ({#key}), así que basta con el valor inicial de ex.
   // svelte-ignore state_referenced_locally
@@ -24,7 +34,7 @@
   <p class="mut small">Lee el texto. Toca una palabra subrayada para ver qué significa.</p>
   <div class="card">
     <div class="row" style="justify-content: space-between"><b>{ex.titulo}</b>
-      <button onclick={() => say(ex.texto)}>🔊 Escuchar</button></div>
+      <Say text={ex.texto} {player} {speed} label="🔊 Escuchar el texto" /></div>
     {#each lines as toks}
       <p style="margin: 8px 0">
         {#each toks as tk}{#if tk.w}<span class="word" role="button" tabindex="0" onclick={() => (word = tk.w)}
@@ -42,10 +52,13 @@
 
   {#each ex.preguntas as q, qi}
     <div>
-      <p style="margin: 6px 0">{qi + 1}. {q.enunciado}</p>
+      <div class="row" style="justify-content: space-between; flex-wrap: nowrap">
+        <p style="margin: 6px 0">{qi + 1}. {q.enunciado}</p>
+        <Say text={answers[qi] === null ? q.enunciado : answerText(q)} {player} {speed} />
+      </div>
       <div class="opts" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr))">
         {#each q.tipo === 'vf' ? [true, false] : q.opciones.map((_, i) => i) as v}
-          <button disabled={answers[qi] !== null} onclick={() => (answers[qi] = v)}
+          <button disabled={answers[qi] !== null} onclick={() => answer(qi, v)}
             class:good={answers[qi] !== null && v === q.correcta} class:bad={answers[qi] === v && v !== q.correcta}>
             {q.tipo === 'vf' ? (v ? 'Verdadero' : 'Falso') : q.opciones[v]}
           </button>
@@ -57,6 +70,8 @@
     <div class="fb" class:ok={okCount === ex.preguntas.length} class:ko={okCount < ex.preguntas.length}>
       {okCount} de {ex.preguntas.length} respuestas correctas.
     </div>
-    <button class="primary next" onclick={() => ondone(okCount === ex.preguntas.length)}>Continuar</button>
+    {#if okCount < ex.preguntas.length}
+      <button class="primary next" onclick={() => ondone(false)}>Continuar</button>
+    {/if}
   {/if}
 </div>

@@ -1,24 +1,44 @@
 <script>
+  import { onDestroy } from 'svelte';
   import { md } from '../lib/md.js';
-  let { ex, ondone } = $props();
+  import Say from './Say.svelte';
+  import { autoNext } from './auto.js';
+  let { ex, ondone, player, speed } = $props();
   let picked = $state(null);
+  let cancel = () => {};
+  onDestroy(() => cancel());
   const ok = $derived(picked === ex.correcta);
+  // Solo se leen frases en alemán: la pregunta si tiene hueco (___); si no, solo la respuesta.
+  const blank = /_{2,}/;
+  const hasBlank = $derived(blank.test(ex.pregunta));
+  const question = $derived(ex.pregunta.replace(blank, '…'));
+  const answer = $derived(hasBlank ? ex.pregunta.replace(blank, ex.opciones[ex.correcta]) : ex.opciones[ex.correcta]);
+
+  function pick(i) {
+    picked = i;
+    if (i === ex.correcta && !ex.explicacion) cancel = autoNext(() => ondone(true));
+    else if (i === ex.correcta) cancel = autoNext(() => ondone(true), 2200);
+  }
 </script>
 
 <div class="ex">
-  <p class="mut small">Elige la opción correcta.</p>
+  <div class="row" style="justify-content: space-between">
+    <span class="mut small">Elige la opción correcta.</span>
+    {#if picked !== null}<Say text={answer} {player} {speed} label="🔊 Respuesta" />
+    {:else if hasBlank}<Say text={question} {player} {speed} label="🔊 Pregunta" />{/if}
+  </div>
   <p class="q">{ex.pregunta}</p>
   <div class="opts">
     {#each ex.opciones as o, i}
-      <button disabled={picked !== null} onclick={() => (picked = i)}
+      <button disabled={picked !== null} onclick={() => pick(i)}
         class:good={picked !== null && i === ex.correcta} class:bad={picked === i && !ok}>{o}</button>
     {/each}
   </div>
   {#if picked !== null}
-    <div class="fb expl" class:ok class:ko={!ok}>
+    <div class="fb expl pop-in" class:ok class:ko={!ok}>
       {#if ok}<b class="good">¡Correcto!</b>{:else}<b class="bad">No es esa.</b>{/if}
       {#if ex.explicacion}{@html md(ex.explicacion)}{/if}
     </div>
-    <button class="primary next" onclick={() => ondone(ok)}>Continuar</button>
+    {#if !ok}<button class="primary next" onclick={() => ondone(false)}>Continuar</button>{/if}
   {/if}
 </div>

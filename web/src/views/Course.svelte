@@ -18,7 +18,9 @@
   });
 
   // La siguiente lección sin completar, para el botón «Continuar»
-  const next = $derived(subs.flatMap((s) => s.unidades.flatMap((u) => u.lecciones)).find((l) => !progress.get(l.id)?.completed));
+  // primero una lección a medias; si no hay, la primera sin completar
+  const flat = $derived(subs.flatMap((s) => s.unidades.flatMap((u) => u.lecciones)));
+  const next = $derived(flat.find((l) => progress.get(l.id)?.state) ?? flat.find((l) => !progress.get(l.id)?.completed));
 </script>
 
 <div class="top"><a href="#/">← Inicio</a></div>
@@ -40,8 +42,8 @@
         {#each u.lecciones as l, li}
           {@const p = progress.get(l.id)}
           <a class="lesson" href={'#/leccion/' + l.id}>
-            <span>{p?.completed ? '✅' : '⬜'} {li + 1}. {l.titulo}{#if l.repaso} <span class="mut small">(repaso)</span>{/if}</span>
-            {#if p?.completed}<span class="mut small">{p.score} %</span>{/if}
+            <span>{p?.completed ? '✅' : p?.state ? '⏸' : '⬜'} {li + 1}. {l.titulo}{#if l.repaso} <span class="mut small">(repaso)</span>{/if}</span>
+            {#if p?.state}<span class="mut small">a medias</span>{:else if p?.completed}<span class="mut small">{p.score} %</span>{/if}
           </a>
         {/each}
       {/if}

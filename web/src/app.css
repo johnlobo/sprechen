@@ -45,3 +45,5 @@ select { font: inherit; color: var(--fg); background: var(--card); border: 1px s
 .word { border-bottom: 1px dotted var(--info); cursor: pointer; }
 .pop { position: sticky; bottom: 8px; }
 .next { width: 100%; padding: 14px; }
+.pop-in { animation: popin .25s ease-out; }
+@keyframes popin { from { transform: scale(.96); opacity: .4; } to { transform: none; opacity: 1; } }

@@ -4,7 +4,11 @@
   import { matches } from '../lib/check.js';
   import { label } from '../lib/lexicon.js';
   import * as api from '../lib/api.js';
+  import { onDestroy } from 'svelte';
+  import { autoNext } from './auto.js';
   let { words, modo, speed, player, ondone } = $props();
+  let cancel = () => {};
+  onDestroy(() => cancel());
 
   let i = $state(0);
   let shown = $state(false);
@@ -22,22 +26,26 @@
     const valid = w.art ? [`${w.art} ${w.de}`] : [w.de];
     res = matches(input, valid);
     if (!res.ok && w.art && matches(input, [w.de]).ok) res = { ok: false, note: 'Falta el artículo.' };
+    if (res.ok && res.exact) { say(spoken(w)); cancel = autoNext(() => next(true)); }
   }
+  const spoken = (w) => (w.art ? `${w.art} ${w.de}` : w.de);
 
   function next(ok) {
     if (!ok) fails++;
     if (i + 1 >= words.length) return ondone(fails === 0, { fallos: fails, total: words.length });
     i++; shown = false; input = ''; res = null;
+    if (modo === 'de-es') say(spoken(words[i]));
   }
 </script>
 
 <div class="ex">
+  {#if modo === 'de-es' && i === 0 && !shown}<p class="mut small">Pulsa 🔊 para oír cada palabra.</p>{/if}
   <p class="mut small">Vocabulario {i + 1} / {words.length} · {modo === 'de-es' ? '¿Qué significa?' : 'Escríbelo en alemán'}</p>
   {#key i}
     <div class="card" style="text-align: center; padding: 28px 14px">
       {#if modo === 'de-es'}
         <div class="q"><b>{label(w)}</b></div>
-        <button style="margin-top: 10px" onclick={() => say(w.art ? `${w.art} ${w.de}` : w.de)}>🔊 Escuchar</button>
+        <button style="margin-top: 10px" onclick={() => say(spoken(w))}>🔊 Escuchar</button>
         {#if shown}<p class="q">{w.es}</p>{/if}
       {:else}
         <div class="q">{w.es}</div>
@@ -64,6 +72,8 @@
       {#if res.ok}<b class="good">¡Bien!</b>{#if !res.exact} Se escribe <b>{res.expected}</b>.{/if}
       {:else}<b class="bad">{res.note ?? 'No.'}</b> Es <b>{label(w)}</b>.{/if}
     </div>
-    <button class="primary next" onclick={() => { say(w.art ? `${w.art} ${w.de}` : w.de); next(res.ok); }}>Continuar</button>
+    {#if !(res.ok && res.exact)}
+      <button class="primary next" onclick={() => { say(spoken(w)); next(res.ok); }}>Continuar</button>
+    {/if}
   {/if}
 </div>

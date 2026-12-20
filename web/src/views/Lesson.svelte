@@ -4,7 +4,8 @@
   import { formIndex } from '../lib/lexicon.js';
   import { md } from '../lib/md.js';
   import { Player } from '../lib/player.js';
-  import { saveProgress } from '../lib/progress.js';
+  import { getProgress, saveProgress } from '../lib/progress.js';
+  import { allItems, initialOrder, addRetries, points as pointsFor } from '../lib/plan.js';
   import Tarjetas from '../ex/Tarjetas.svelte';
   import Huecos from '../ex/Huecos.svelte';
   import Elegir from '../ex/Elegir.svelte';
@@ -13,96 +14,141 @@
   import Talk from './Talk.svelte';
 
   let { id, settings, user } = $props();
-  const STEP_NAMES = { vocabulario: 'Vocabulario', gramatica: 'Gramática', lectura: 'Lectura', conversacion: 'Conversación' };
+  const STEP_NAMES = { vocabulario: 'Vocabulario', gramatica: 'Gramática', repaso: 'Repasa lo que fallaste',
+    lectura: 'Lectura', conversacion: 'Conversación' };
   const player = new Player();
 
   let lesson = $state(null);
   let words = $state([]);
   let index = $state(null);
-  let items = $state([]);     // [{step, kind, ex}]
+  let items = new Map();      // clave -> paso (no cambia)
+  let order = $state([]);     // claves en el orden en que se hacen (con los repasos añadidos)
   let pos = $state(0);
-  let results = $state({});   // {clave: true/false}
+  let results = $state({});   // {clave: true/false} — primer intento; los repasos van en clave#r
+  let streak = $state(0);
+  let points = $state(0);
+  let gained = $state(0);     // para la animación «+10»
+  let progressRec = null;     // fila de lesson_progress
+  let resume = $state(null);  // estado guardado a medias, si lo hay
+  let started = $state(false);
   let finished = $state(null);
   let error = $state('');
 
   onMount(async () => {
     try {
-      const [l, lex] = await Promise.all([api.leccion(id), api.lexico()]);
+      const [l, lex, prog] = await Promise.all([api.leccion(id), api.lexico(), getProgress(user, id).catch(() => null)]);
       const byId = new Map(lex.map((w) => [w.id, w]));
       words = (l.vocabulario ?? []).map((w) => byId.get(w)).filter(Boolean);
       index = formIndex(lex);
-      const list = [];
-      for (const step of ['vocabulario', 'gramatica', 'lectura', 'conversacion']) {
-        const exs = l.pasos[step] ?? [];
-        if (step === 'gramatica') list.push({ step, kind: 'explicacion' });
-        exs.forEach((ex, i) => list.push({ step, kind: ex.tipo, ex, key: ex.id ?? `${step}-${i}` }));
-      }
-      items = list;
+      items = allItems(l);
+      progressRec = prog;
+      const st = prog?.state;
+      // Solo se reanuda si todas las claves siguen existiendo (la lección pudo cambiar).
+      if (st?.order?.length && st.pos > 0 && st.pos < st.order.length && st.order.every((k) => items.has(k))) resume = st;
       lesson = l;
+      if (!resume) start(null);
     } catch (e) {
       error = 'No se pudo cargar la lección: ' + e.message;
     }
   });
   onDestroy(() => player.stop());
 
-  const item = $derived(items[pos]);
-  const graded = $derived(Object.values(results));
-  const score = $derived(graded.length ? Math.round((100 * graded.filter(Boolean).length) / graded.length) : 100);
-
-  function done(ok) {
-    if (item.key) results[item.key] = ok;
-    pos++;
-    window.scrollTo(0, 0);
+  function start(st) {
+    order = st?.order ?? initialOrder(lesson);
+    pos = st?.pos ?? 0;
+    results = st?.results ?? {};
+    streak = st?.streak ?? 0;
+    points = st?.points ?? 0;
+    resume = null;
+    started = true;
   }
 
-  async function finishLesson(talkResult) {
-    finished = { score, objetivos: talkResult?.objetivos ?? [] };
+  const item = $derived(items.get(order[pos]));
+  const firstTry = $derived(Object.entries(results).filter(([k]) => !k.endsWith('#r')).map(([, v]) => v));
+  const score = $derived(firstTry.length ? Math.round((100 * firstTry.filter(Boolean).length) / firstTry.length) : 100);
+
+  async function save(data) {
     try {
-      await saveProgress(user, lesson.id, { completed: true, score, results, objetivos: finished.objetivos });
+      progressRec = await saveProgress(user, lesson.id, data, progressRec?.id);
     } catch (e) {
       error = 'No se pudo guardar tu progreso: ' + e.message;
     }
+  }
+
+  function done(ok) {
+    if (item.key && item.kind !== 'explicacion') {
+      results[item.key] = ok;
+      if (ok) { streak++; gained = pointsFor(streak); points += gained; } else streak = 0;
+    }
+    pos++;
+    order = addRetries(order, pos, results, items);
+    window.scrollTo(0, 0);
+    // se guarda tras cada ejercicio, para poder dejar la lección y seguir otro día
+    save({ completed: !!progressRec?.completed, score: progressRec?.score ?? 0,
+      state: { order, pos, results, streak, points } });
+  }
+
+  async function finishLesson(talkResult) {
+    finished = { score, points, objetivos: talkResult?.objetivos ?? [] };
+    await save({ completed: true, score, results, objetivos: finished.objetivos, state: null });
   }
 </script>
 
 <div class="top">
   <a href="#/curso">← Curso</a>
-  {#if lesson && !finished}<span class="mut small">{STEP_NAMES[item?.step] ?? ''}</span>{/if}
+  {#if started && !finished}
+    <span class="row small">
+      {#if streak >= 2}<span class="streak">🔥 {streak}</span>{/if}
+      <span>⭐ {points}</span>
+      {#key points}{#if gained && points}<span class="gain">+{gained}</span>{/if}{/key}
+    </span>
+  {/if}
 </div>
 {#if error}<p class="err">{error}</p>{/if}
 
 {#if lesson}
   <h1>{lesson.titulo}</h1>
-  {#if !finished}
-    <div class="bar"><div style="width: {(100 * pos) / items.length}%"></div></div>
+  {#if resume}
+    <div class="card" style="margin-top: 14px">
+      <p>Dejaste esta lección a medias: ejercicio {resume.pos + 1} de {resume.order.length}.</p>
+      <div class="row" style="flex-wrap: nowrap">
+        <button class="next" onclick={() => start(null)}>Empezar de nuevo</button>
+        <button class="primary next" onclick={() => start(resume)}>Continuar</button>
+      </div>
+    </div>
+  {:else if started && !finished}
+    <p class="mut small step">{STEP_NAMES[item?.step] ?? ''}</p>
+    <div class="bar"><div style="width: {(100 * pos) / order.length}%"></div></div>
     {#key pos}
-      {#if item.kind === 'explicacion'}
-        <div class="ex">
-          <div class="card expl">{@html md(lesson.gramatica.explicacion)}</div>
-          <button class="primary next" onclick={() => pos++}>Practicar</button>
-        </div>
-      {:else if item.kind === 'tarjeta'}
-        {#if words.length}
-          <Tarjetas {words} modo={item.ex.modo} speed={settings.speech_speed} {player} ondone={done} />
-        {:else}<button class="primary next" onclick={() => pos++}>Continuar</button>{/if}
-      {:else if item.kind === 'huecos'}
-        <Huecos ex={item.ex} ondone={done} />
-      {:else if item.kind === 'elegir'}
-        <Elegir ex={item.ex} ondone={done} />
-      {:else if item.kind === 'ordenar'}
-        <Ordenar ex={item.ex} ondone={done} />
-      {:else if item.kind === 'texto'}
-        <Texto ex={item.ex} {index} speed={settings.speech_speed} {player} ondone={done} />
-      {:else if item.kind === 'conversacion'}
-        <Talk {settings} {user}
-          scenario={{ key: `${lesson.id}/${item.ex.id}`, title: lesson.titulo, description: item.ex.escenario }}
-          lesson={{ leccion: lesson.id, ejercicio: item.ex.id, objetivos: item.ex.objetivos, ondone: finishLesson }} />
-      {/if}
+      <div class="slide">
+        {#if item.kind === 'explicacion'}
+          <div class="ex">
+            <div class="card expl">{@html md(lesson.gramatica.explicacion)}</div>
+            <button class="primary next" onclick={() => done(true)}>Practicar</button>
+          </div>
+        {:else if item.kind === 'tarjeta'}
+          {#if words.length}
+            <Tarjetas {words} modo={item.ex.modo} speed={settings.speech_speed} {player} ondone={done} />
+          {:else}<button class="primary next" onclick={() => done(true)}>Continuar</button>{/if}
+        {:else if item.kind === 'huecos'}
+          <Huecos ex={item.ex} ondone={done} {player} speed={settings.speech_speed} />
+        {:else if item.kind === 'elegir'}
+          <Elegir ex={item.ex} ondone={done} {player} speed={settings.speech_speed} />
+        {:else if item.kind === 'ordenar'}
+          <Ordenar ex={item.ex} ondone={done} {player} speed={settings.speech_speed} />
+        {:else if item.kind === 'texto'}
+          <Texto ex={item.ex} {index} speed={settings.speech_speed} {player} ondone={done} />
+        {:else if item.kind === 'conversacion'}
+          <Talk {settings} {user}
+            scenario={{ key: `${lesson.id}/${item.ex.id}`, title: lesson.titulo, description: item.ex.escenario }}
+            lesson={{ leccion: lesson.id, ejercicio: item.ex.id, objetivos: item.ex.objetivos, ondone: finishLesson }} />
+        {/if}
+      </div>
     {/key}
-  {:else}
-    <div class="card" style="margin-top: 14px; text-align: center">
+  {:else if finished}
+    <div class="card pop-in" style="margin-top: 14px; text-align: center">
       <p class="q">🎉 ¡Lección terminada!</p>
-      <p>Ejercicios: <b>{finished.score} %</b> de aciertos</p>
+      <p>⭐ <b>{finished.points}</b> puntos · <b>{finished.score} %</b> de aciertos a la primera</p>
       <p>Objetivos de la conversación: <b>{finished.objetivos.filter((o) => o.cumplido).length} de {finished.objetivos.length}</b></p>
     </div>
     <button class="primary next" style="margin-top: 14px" onclick={() => (location.hash = '#/curso')}>Volver al curso</button>
@@ -112,6 +158,12 @@
 {/if}
 
 <style>
-  .bar { height: 6px; background: var(--line); border-radius: 3px; margin: 10px 0 16px; overflow: hidden; }
-  .bar div { height: 100%; background: var(--acc); transition: width .3s; }
+  .step { margin: 4px 0 0; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; margin: 6px 0 16px; overflow: hidden; }
+  .bar div { height: 100%; background: var(--acc); transition: width .4s ease; }
+  .slide { animation: slide .25s ease-out; }
+  @keyframes slide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  .streak { color: var(--acc); font-weight: 600; }
+  .gain { color: var(--ok); font-weight: 600; animation: rise .9s ease-out forwards; }
+  @keyframes rise { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px); } }
 </style>

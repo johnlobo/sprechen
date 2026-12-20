@@ -62,3 +62,9 @@ export function addRetries(order, pos, results, items) {
 export function points(streak) {
   return 10 + (streak >= 3 ? 5 : 0);
 }
+
+// Palabras de la lección con las que el alumno no sabía (en la tabla) primero, conservando el orden.
+export function prioritize(words, unknownIds = []) {
+  const u = new Set(unknownIds);
+  return [...words.filter((w) => u.has(w.id)), ...words.filter((w) => !u.has(w.id))];
+}

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interleave, allItems, initialOrder, addRetries, points } from './plan.js';
+import { interleave, allItems, initialOrder, addRetries, points, prioritize } from './plan.js';
 
 const lesson = {
   pasos: {
@@ -41,4 +41,10 @@ test('addRetries repite los fallos una vez justo antes de la conversación', () 
 test('points premia las rachas', () => {
   assert.equal(points(1), 10);
   assert.equal(points(3), 15);
+});
+
+test('prioritize pone primero las palabras que no sabía', () => {
+  const ws = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
+  assert.deepEqual(prioritize(ws, ['c', 'a']).map((w) => w.id), ['a', 'c', 'b', 'd']);
+  assert.deepEqual(prioritize(ws).map((w) => w.id), ['a', 'b', 'c', 'd']);
 });

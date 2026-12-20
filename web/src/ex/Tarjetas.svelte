@@ -15,7 +15,10 @@
   let input = $state('');
   let res = $state(null);
   let fails = $state(0);
-  const w = $derived(words[i]);
+  // cola de tarjetas: en es-de, una palabra fallada se repite una vez al final
+  let queue = $state([...words]);
+  const requeued = new Set();
+  const w = $derived(queue[i]);
 
   async function say(text) {
     await player.unlock();
@@ -31,16 +34,20 @@
   const spoken = (w) => (w.art ? `${w.art} ${w.de}` : w.de);
 
   function next(ok) {
-    if (!ok) fails++;
-    if (i + 1 >= words.length) return ondone(fails === 0, { fallos: fails, total: words.length });
+    if (!ok) {
+      if (!requeued.has(w.id)) fails++;   // solo cuenta el primer intento
+      if (modo === 'es-de' && !requeued.has(w.id)) { requeued.add(w.id); queue.push(w); }
+    }
+    if (i + 1 >= queue.length) return ondone(fails === 0, { fallos: fails, total: words.length });
     i++; shown = false; input = ''; res = null;
-    if (modo === 'de-es') say(spoken(words[i]));
+    if (modo === 'de-es') say(spoken(queue[i]));
   }
 </script>
 
 <div class="ex">
   {#if modo === 'de-es' && i === 0 && !shown}<p class="mut small">Pulsa 🔊 para oír cada palabra.</p>{/if}
-  <p class="mut small">Vocabulario {i + 1} / {words.length} · {modo === 'de-es' ? '¿Qué significa?' : 'Escríbelo en alemán'}</p>
+  <p class="mut small">Vocabulario {i + 1} / {queue.length} · {modo === 'de-es' ? '¿Qué significa?' : 'Escríbelo en alemán'}
+    {#if requeued.has(w.id) && i >= words.length}· <b>otra vez</b>{/if}</p>
   {#key i}
     <div class="card" style="text-align: center; padding: 28px 14px">
       {#if modo === 'de-es'}

@@ -5,8 +5,9 @@
   import { md } from '../lib/md.js';
   import { Player } from '../lib/player.js';
   import { getProgress, saveProgress } from '../lib/progress.js';
-  import { allItems, initialOrder, addRetries, points as pointsFor } from '../lib/plan.js';
+  import { allItems, initialOrder, addRetries, points as pointsFor, prioritize } from '../lib/plan.js';
   import Tarjetas from '../ex/Tarjetas.svelte';
+  import TablaVocab from '../ex/TablaVocab.svelte';
   import Huecos from '../ex/Huecos.svelte';
   import Elegir from '../ex/Elegir.svelte';
   import Ordenar from '../ex/Ordenar.svelte';
@@ -27,6 +28,7 @@
   let results = $state({});   // {clave: true/false} — primer intento; los repasos van en clave#r
   let streak = $state(0);
   let points = $state(0);
+  let unknown = $state([]);   // ids de palabras que no sabía en la tabla de vocabulario
   let gained = $state(0);     // para la animación «+10»
   let progressRec = null;     // fila de lesson_progress
   let resume = $state(null);  // estado guardado a medias, si lo hay
@@ -59,6 +61,7 @@
     results = st?.results ?? {};
     streak = st?.streak ?? 0;
     points = st?.points ?? 0;
+    unknown = st?.unknown ?? [];
     resume = null;
     started = true;
   }
@@ -75,7 +78,8 @@
     }
   }
 
-  function done(ok) {
+  function done(ok, extra) {
+    if (extra?.unknown) unknown = extra.unknown;
     if (item.key && item.kind !== 'explicacion') {
       results[item.key] = ok;
       if (ok) { streak++; gained = pointsFor(streak); points += gained; } else streak = 0;
@@ -85,7 +89,7 @@
     window.scrollTo(0, 0);
     // se guarda tras cada ejercicio, para poder dejar la lección y seguir otro día
     save({ completed: !!progressRec?.completed, score: progressRec?.score ?? 0,
-      state: { order, pos, results, streak, points } });
+      state: { order, pos, results, streak, points, unknown } });
   }
 
   async function finishLesson(talkResult) {
@@ -127,9 +131,12 @@
             <button class="primary next" onclick={() => done(true)}>Practicar</button>
           </div>
         {:else if item.kind === 'tarjeta'}
-          {#if words.length}
-            <Tarjetas {words} modo={item.ex.modo} speed={settings.speech_speed} {player} ondone={done} />
-          {:else}<button class="primary next" onclick={() => done(true)}>Continuar</button>{/if}
+          {#if !words.length}<button class="primary next" onclick={() => done(true)}>Continuar</button>
+          {:else if item.ex.modo === 'de-es'}
+            <TablaVocab {words} speed={settings.speech_speed} {player} ondone={done} />
+          {:else}
+            <Tarjetas words={prioritize(words, unknown)} modo={item.ex.modo} speed={settings.speech_speed} {player} ondone={done} />
+          {/if}
         {:else if item.kind === 'huecos'}
           <Huecos ex={item.ex} ondone={done} {player} speed={settings.speech_speed} />
         {:else if item.kind === 'elegir'}

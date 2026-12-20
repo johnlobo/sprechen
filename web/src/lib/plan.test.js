@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { interleave, allItems, initialOrder, addRetries, points, rounds, skipWriting } from './plan.js';
 
 const lesson = {
+  gramatica: { teoria: [{ id: 't1' }, { id: 't2' }] },
   pasos: {
     vocabulario: [{ tipo: 'tarjeta', modo: 'de-es' }],
     gramatica: [
@@ -24,17 +25,17 @@ test('initialOrder mantiene los pasos en orden y la explicación antes de la gra
   const order = initialOrder(lesson);
   assert.equal(order[0], 'vocabulario-0');
   assert.equal(order[1], 'parejas');   // tras la tabla, el juego de parejas
-  assert.equal(order[2], 'explicacion');
+  assert.deepEqual(order.slice(2, 4), ['teoria:t1', 'teoria:t2']);   // la teoría, antes de los ejercicios
   assert.deepEqual(order.slice(-2), ['t1', 'c1']);
-  assert.deepEqual(order.slice(3, 9).sort(), ['e1', 'e2', 'h1', 'h2', 'h3', 'o1']);
+  assert.deepEqual(order.slice(4, 10).sort(), ['e1', 'e2', 'h1', 'h2', 'h3', 'o1']);
 });
 
 test('addRetries repite los fallos una vez justo antes de la conversación', () => {
   const items = allItems(lesson);
-  const order = ['vocabulario-0', 'explicacion', 'h1', 'e1', 't1', 'c1'];
-  const results = { 'vocabulario-0': false, h1: false, e1: true, t1: false };
+  const order = ['vocabulario-0', 'teoria:t1', 'h1', 'e1', 't1', 'c1'];
+  const results = { 'vocabulario-0': false, 'teoria:t1': false, h1: false, e1: true, t1: false };
   const out = addRetries(order, 5, results, items);
-  assert.deepEqual(out, ['vocabulario-0', 'explicacion', 'h1', 'e1', 't1', 'h1#r', 't1#r', 'c1']);
+  assert.deepEqual(out, ['vocabulario-0', 'teoria:t1', 'h1', 'e1', 't1', 'h1#r', 't1#r', 'c1']);
   assert.deepEqual(addRetries(out, 7, results, items), out);   // no se repite dos veces
   assert.deepEqual(addRetries(order, 3, results, items), order); // solo antes de la conversación
 });

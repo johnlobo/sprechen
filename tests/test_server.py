@@ -192,7 +192,7 @@ BASE = """id: a1.1-u1-l1
 titulo: T
 objetivos: [o]
 vocabulario: [hallo]
-gramatica: {tema: t, explicacion: x}
+gramatica: {tema: t, teoria: [{id: t1, titulo: T, texto: x}]}
 pasos:
   gramatica:
     - %s
@@ -210,6 +210,15 @@ pasos:
 def test_content_detecta_errores(tmp_path, ex, msg):
     with pytest.raises(content.ContentError, match=msg):
         content.load(_lesson_dir(tmp_path, BASE % ex))
+
+
+def test_content_teoria_referencia_y_tabla(tmp_path):
+    bad = BASE % '{id: e1, tipo: huecos, texto: "[a]", teoria: t9}'
+    with pytest.raises(content.ContentError, match="t9"):
+        content.load(_lesson_dir(tmp_path, bad))
+    bad = BASE.replace("texto: x}", "tabla: [[a, b], [c]]}") % '{id: e1, tipo: huecos, texto: "[a]"}'
+    with pytest.raises(content.ContentError, match="columnas"):
+        content.load(_lesson_dir(tmp_path / "b", bad))
 
 
 def test_content_palabra_desconocida(tmp_path):

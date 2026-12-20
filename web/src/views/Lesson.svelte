@@ -2,13 +2,14 @@
   import { onMount, onDestroy } from 'svelte';
   import * as api from '../lib/api.js';
   import { formIndex } from '../lib/lexicon.js';
-  import { md } from '../lib/md.js';
   import { Player } from '../lib/player.js';
   import { getProgress, saveProgress } from '../lib/progress.js';
   import { allItems, initialOrder, addRetries, points as pointsFor, skipWriting } from '../lib/plan.js';
   import Parejas from '../ex/Parejas.svelte';
   import Tarjetas from '../ex/Tarjetas.svelte';
   import TablaVocab from '../ex/TablaVocab.svelte';
+  import Teoria from '../ex/Teoria.svelte';
+  import TheoryModal from './TheoryModal.svelte';
   import Huecos from '../ex/Huecos.svelte';
   import Elegir from '../ex/Elegir.svelte';
   import Ordenar from '../ex/Ordenar.svelte';
@@ -30,7 +31,8 @@
   let streak = $state(0);
   let points = $state(0);
   let unknown = $state([]);   // ids de palabras que no sabía en la tabla de vocabulario
-  let gained = $state(0);     // para la animación «+10»
+  let gained = $state(0);
+  let theoryOpen = $state(null);   // null = cerrada; {focus} = abierta en esa pantalla     // para la animación «+10»
   let progressRec = null;     // fila de lesson_progress
   let resume = $state(null);  // estado guardado a medias, si lo hay
   let started = $state(false);
@@ -81,7 +83,8 @@
 
   function done(ok, extra) {
     if (extra?.unknown) unknown = extra.unknown;
-    if (item.key && item.kind !== 'explicacion') {
+    // la teoría sin pregunta no cuenta para la nota
+    if (item.key && !(item.kind === 'teoria' && !item.t.check)) {
       results[item.key] = ok;
       if (ok) { streak++; gained = pointsFor(streak); points += gained; } else streak = 0;
     }
@@ -94,6 +97,9 @@
       state: { order, pos, results, streak, points, unknown } });
   }
 
+  // Si el ejercicio dice a qué pantalla de teoría corresponde, al fallar se ofrece repasarla.
+  const theoryFor = (it) => (it.ex?.teoria ? () => (theoryOpen = { focus: it.ex.teoria }) : null);
+
   async function finishLesson(talkResult) {
     finished = { score, points, objetivos: talkResult?.objetivos ?? [] };
     await save({ completed: true, score, results, objetivos: finished.objetivos, state: null });
@@ -104,6 +110,7 @@
   <a href="#/curso">← Curso</a>
   {#if started && !finished}
     <span class="row small">
+      {#if lesson?.gramatica?.teoria?.length}<button class="tb" onclick={() => (theoryOpen = { focus: null })}>📖 Teoría</button>{/if}
       {#if streak >= 2}<span class="streak">🔥 {streak}</span>{/if}
       <span>⭐ {points}</span>
       {#key points}{#if gained && points}<span class="gain">+{gained}</span>{/if}{/key}
@@ -127,11 +134,8 @@
     <div class="bar"><div style="width: {(100 * pos) / order.length}%"></div></div>
     {#key pos}
       <div class="slide">
-        {#if item.kind === 'explicacion'}
-          <div class="ex">
-            <div class="card expl">{@html md(lesson.gramatica.explicacion)}</div>
-            <button class="primary next" onclick={() => done(true)}>Practicar</button>
-          </div>
+        {#if item.kind === 'teoria'}
+          <Teoria t={item.t} {player} speed={settings.speech_speed} ondone={done} />
         {:else if item.kind === 'tarjeta'}
           {#if !words.length}<button class="primary next" onclick={() => done(true)}>Continuar</button>
           {:else if item.ex.modo === 'de-es'}
@@ -142,11 +146,11 @@
         {:else if item.kind === 'parejas'}
           <Parejas {words} speed={settings.speech_speed} {player} ondone={done} />
         {:else if item.kind === 'huecos'}
-          <Huecos ex={item.ex} ondone={done} {player} speed={settings.speech_speed} />
+          <Huecos ex={item.ex} ondone={done} {player} speed={settings.speech_speed} ontheory={theoryFor(item)} />
         {:else if item.kind === 'elegir'}
-          <Elegir ex={item.ex} ondone={done} {player} speed={settings.speech_speed} />
+          <Elegir ex={item.ex} ondone={done} {player} speed={settings.speech_speed} ontheory={theoryFor(item)} />
         {:else if item.kind === 'ordenar'}
-          <Ordenar ex={item.ex} ondone={done} {player} speed={settings.speech_speed} />
+          <Ordenar ex={item.ex} ondone={done} {player} speed={settings.speech_speed} ontheory={theoryFor(item)} />
         {:else if item.kind === 'texto'}
           <Texto ex={item.ex} {index} speed={settings.speech_speed} {player} ondone={done} />
         {:else if item.kind === 'conversacion'}
@@ -168,12 +172,18 @@
   <p class="mut">Cargando…</p>
 {/if}
 
+{#if theoryOpen}
+  <TheoryModal screens={lesson.gramatica.teoria} focus={theoryOpen.focus} {player} speed={settings.speech_speed}
+    onclose={() => (theoryOpen = null)} />
+{/if}
+
 <style>
   .step { margin: 4px 0 0; }
   .bar { height: 6px; background: var(--line); border-radius: 3px; margin: 6px 0 16px; overflow: hidden; }
   .bar div { height: 100%; background: var(--acc); transition: width .4s ease; }
   .slide { animation: slide .25s ease-out; }
   @keyframes slide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  .tb { padding: 4px 10px; }
   .streak { color: var(--acc); font-weight: 600; }
   .gain { color: var(--ok); font-weight: 600; animation: rise .9s ease-out forwards; }
   @keyframes rise { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px); } }

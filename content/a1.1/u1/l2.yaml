@@ -8,20 +8,65 @@ vocabulario: [woher, wo, kommen, aus, wohnen, in, er, sie-ella, land, stadt,
 
 gramatica:
   tema: w-fragen-posicion-verbo
-  explicacion: |
-    Las preguntas con palabra interrogativa (**W-Fragen**) empiezan por ella, y el verbo va en
-    **segunda posición**:
+  teoria:
+    - id: t1
+      titulo: "El presente de los verbos regulares"
+      texto: |
+        La mayoría de los verbos siguen el mismo modelo. Quitas **-en** del infinitivo
+        (*komm-en*, *wohn-en*) y añades la terminación de cada persona:
+      cabecera: ["", "kommen (venir)", "wohnen (vivir)"]
+      tabla:
+        - ["ich", "komm**e**", "wohn**e**"]
+        - ["du", "komm**st**", "wohn**st**"]
+        - ["er / sie / es", "komm**t**", "wohn**t**"]
+        - ["wir", "komm**en**", "wohn**en**"]
+        - ["ihr", "komm**t**", "wohn**t**"]
+        - ["sie / Sie", "komm**en**", "wohn**en**"]
+      ejemplos:
+        - {de: "Ich komme aus Spanien.", es: "Vengo de España."}
+        - {de: "Marco wohnt in Berlin.", es: "Marco vive en Berlín."}
+        - {de: "Wo wohnen Sie?", es: "¿Dónde vive usted?"}
+        - {de: "Woher kommt ihr?", es: "¿De dónde venís vosotros?"}
+      ojo: "**er** y **ihr** llevan la misma terminación (**-t**); **wir**, **sie** (ellos) y **Sie** (usted), la del infinitivo (**-en**)."
+      check:
+        pregunta: "Marco ___ in Berlin."
+        opciones: [wohne, wohnst, wohnt]
+        correcta: 2
+        explicacion: "Marco es **er** → *er wohn**t***."
+    - id: t2
+      titulo: "Preguntas con W: wer, wie, woher, wo"
+      texto: |
+        Las palabras interrogativas empiezan casi todas por **W**. Como ya viste, van en primera
+        posición y el **verbo en segunda**.
+      cabecera: ["palabra", "significa", "ejemplo"]
+      tabla:
+        - ["**wer**", "quién", "Wer ist das?"]
+        - ["**wie**", "cómo", "Wie heißt du?"]
+        - ["**woher**", "de dónde", "Woher kommst du?"]
+        - ["**wo**", "dónde", "Wo wohnst du?"]
+      ojo: "**wo** pregunta dónde estás o vives; **woher**, de dónde vienes. No las confundas."
+      check:
+        pregunta: "___ kommst du? — Aus Italien."
+        opciones: [Wo, Woher, Wer]
+        correcta: 1
+        explicacion: "La respuesta dice de dónde viene (*aus*), así que la pregunta es **woher**."
+    - id: t3
+      titulo: "aus y in con países y ciudades"
+      texto: |
+        - **aus** + país o ciudad: de dónde vienes. *Ich komme **aus** Spanien.*
+        - **in** + país o ciudad: dónde vives o estás. *Ich wohne **in** Madrid.*
 
-    - **Woher** kommst du? → Ich komme **aus** Spanien.
-    - **Wo** wohnst du? → Ich wohne **in** Berlin.
-    - **Wer** ist das? → Das ist Lena.
-
-    El verbo cambia según la persona. En presente, la mayoría siguen este modelo:
-
-    - ich komm**e** · du komm**st** · er / sie komm**t** · Sie komm**en**
-
-    **aus** indica de dónde vienes; **in**, dónde estás o vives. Casi todos los países van sin
-    artículo (*aus Spanien*), pero algunos lo llevan: *aus **der** Schweiz*.
+        Casi todos los países van **sin artículo**. Unos pocos lo llevan, y entonces el artículo
+        cambia: *die Schweiz → aus **der** Schweiz, in **der** Schweiz*.
+      ejemplos:
+        - {de: "Lena kommt aus Österreich.", es: "Lena es de Austria."}
+        - {de: "Sie wohnt in Wien.", es: "Vive en Viena."}
+        - {de: "Pablo kommt aus der Schweiz.", es: "Pablo es de Suiza."}
+      check:
+        pregunta: "Ich wohne ___ Hamburg."
+        opciones: [aus, in]
+        correcta: 1
+        explicacion: "Dónde vives → **in**."
 
 pasos:
   vocabulario:
@@ -31,31 +76,38 @@ pasos:
   gramatica:
     - id: e1
       tipo: huecos
+      teoria: t1
       texto: "Ich [komme; kommen] aus Spanien. Und woher [kommst; kommen] du?"
     - id: e2
       tipo: huecos
+      teoria: t1
       texto: "Marco [kommt; kommen] aus Italien. Er [wohnt; wohnen] jetzt in Berlin."
     - id: e3
       tipo: huecos
+      teoria: t3
       texto: "Lena kommt [aus] Österreich. Sie wohnt [in] Wien."
     - id: e4
       tipo: elegir
+      teoria: t2
       pregunta: "___ wohnen Sie? — In Madrid."
       opciones: [Wo, Woher, Wer]
       correcta: 0
       explicacion: "**Wo** pregunta dónde (lugar); **woher**, de dónde (procedencia)."
     - id: e5
       tipo: elegir
+      teoria: t3
       pregunta: "Pablo kommt aus ___ Schweiz."
       opciones: ["—", der, die]
       correcta: 1
       explicacion: "*die Schweiz* lleva artículo; después de **aus** se dice **aus der Schweiz** (lo verás en detalle más adelante)."
     - id: e6
       tipo: ordenar
+      teoria: t2
       fichas: [kommst, Woher, du]
       soluciones: ["Woher kommst du?"]
     - id: e7
       tipo: ordenar
+      teoria: t1
       fichas: [wohnt, in, Sie, Hamburg]
       soluciones: ["Sie wohnt in Hamburg."]
 

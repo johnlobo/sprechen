@@ -4,7 +4,7 @@
   import { parseGaps, matches } from '../lib/check.js';
   import Say from './Say.svelte';
   import { autoNext } from './auto.js';
-  let { ex, ondone, player, speed } = $props();
+  let { ex, ondone, player, speed, ontheory = null } = $props();
   // Cada ejercicio se monta de nuevo ({#key}), así que basta con el valor inicial de ex.
   // svelte-ignore state_referenced_locally
   const parts = parseGaps(ex.texto);
@@ -53,6 +53,7 @@
         {#if !r.ok}<div>Hueco {i + 1}: <b>{gaps[i].answers[0]}</b></div>
         {:else if !r.exact}<div class="small">Hueco {i + 1}: se escribe <b>{r.expected}</b></div>{/if}
       {/each}
+      {#if !allOk}{#if ontheory}<button class="tlink" onclick={ontheory}>📖 Repasar la teoría</button>{/if}{/if}
     </div>
     {#if !(allOk && res.every((r) => r.exact))}
       <button class="primary next" onclick={() => ondone(allOk)}>Continuar</button>

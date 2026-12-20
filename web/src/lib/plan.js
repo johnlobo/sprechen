@@ -26,7 +26,7 @@ export function allItems(lesson) {
   const map = new Map();
   for (const step of STEPS) {
     const exs = lesson.pasos[step] ?? [];
-    if (step === 'gramatica') map.set('explicacion', { step, kind: 'explicacion', key: 'explicacion' });
+    if (step === 'gramatica') for (const t of theory(lesson)) map.set(`teoria:${t.id}`, { step, kind: 'teoria', key: `teoria:${t.id}`, t });
     exs.forEach((ex, i) => {
       const key = ex.id ?? `${step}-${i}`;
       map.set(key, { step, kind: ex.tipo, ex, key });
@@ -43,7 +43,7 @@ export function initialOrder(lesson, rand = Math.random) {
   const key = (step, ex, i) => ex.id ?? `${step}-${i}`;
   for (const step of STEPS) {
     const exs = (lesson.pasos[step] ?? []).map((ex, i) => ({ ...ex, _k: key(step, ex, i) }));
-    if (step === 'gramatica') keys.push('explicacion');
+    if (step === 'gramatica') for (const t of theory(lesson)) keys.push(`teoria:${t.id}`);
     for (const ex of step === 'gramatica' ? interleave(exs, rand) : exs) {
       keys.push(ex._k);
       if (isTable(ex)) keys.push('parejas');   // tras la tabla de vocabulario, el juego de parejas
@@ -57,7 +57,7 @@ export function addRetries(order, pos, results, items) {
   const next = items.get(order[pos]);
   if (next?.kind !== 'conversacion') return order;
   const failed = order.slice(0, pos).filter((k) => results[k] === false && !k.endsWith('#r')
-    && !['tarjeta', 'parejas'].includes(items.get(k)?.kind) && !order.includes(k + '#r'));
+    && !['tarjeta', 'parejas', 'teoria'].includes(items.get(k)?.kind) && !order.includes(k + '#r'));
   if (!failed.length) return order;
   return [...order.slice(0, pos), ...failed.map((k) => k + '#r'), ...order.slice(pos)];
 }
@@ -66,6 +66,8 @@ export function addRetries(order, pos, results, items) {
 export function points(streak) {
   return 10 + (streak >= 3 ? 5 : 0);
 }
+
+const theory = (lesson) => lesson.gramatica?.teoria ?? [];
 
 // La tarjeta de-es se muestra como tabla de vocabulario.
 const isTable = (ex) => ex.tipo === 'tarjeta' && ex.modo === 'de-es';

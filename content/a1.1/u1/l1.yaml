@@ -8,18 +8,64 @@ vocabulario: [hallo, guten-morgen, guten-tag, guten-abend, tschuess, auf-wieders
 
 gramatica:
   tema: sein-heissen-singular
-  explicacion: |
-    Para presentarte usas **sein** (ser) o **heißen** (llamarse):
+  teoria:
+    - id: t1
+      titulo: "Presentarte: sein y heißen"
+      texto: |
+        Para decir quién eres tienes dos verbos: **sein** (ser) y **heißen** (llamarse).
+        Los dos cambian según la persona. De momento necesitas tres personas:
+      cabecera: ["", "sein (ser)", "heißen (llamarse)"]
+      tabla:
+        - ["**ich** (yo)", "ich **bin**", "ich **heiße**"]
+        - ["**du** (tú)", "du **bist**", "du **heißt**"]
+        - ["**Sie** (usted)", "Sie **sind**", "Sie **heißen**"]
+      ejemplos:
+        - {de: "Ich bin Ana.", es: "Soy Ana."}
+        - {de: "Ich heiße Ana.", es: "Me llamo Ana."}
+        - {de: "Du bist Marco.", es: "Tú eres Marco."}
+        - {de: "Sie heißen Weber.", es: "Usted se llama Weber."}
+      ojo: "*sein* es irregular: no se parece al infinitivo (**bin, bist, sind**). Apréndelo de memoria."
+      check:
+        pregunta: "Ich ___ Lena."
+        opciones: [bin, bist, sind]
+        correcta: 0
+        explicacion: "Con **ich** el verbo *sein* es **bin**."
+    - id: t2
+      titulo: "du o Sie"
+      texto: |
+        En alemán hay dos formas de tratar a alguien:
 
-    - **Ich bin** Ana. / **Ich heiße** Ana.
-    - **Du bist** Marco. / **Du heißt** Marco.
-    - **Sie sind** Frau Weber. / **Sie heißen** Weber.
+        - **du** (tú): amigos, familia, compañeros de curso, niños.
+        - **Sie** (usted): personas que no conoces, el trabajo, clientes, tu jefe.
 
-    **du** es informal (amigos, compañeros de curso). **Sie** es formal (usted) y siempre va con
-    mayúscula; el verbo con **Sie** termina en **-en**, igual que el infinitivo.
-
-    Para preguntar el nombre: **Wie heißt du?** (informal) o **Wie heißen Sie?** (formal).
-    El verbo va siempre en **segunda posición**, justo después de la palabra interrogativa.
+        **Sie** siempre se escribe con mayúscula. Con **Sie** el verbo es igual que el infinitivo,
+        terminado en **-en**: *heißen → Sie heißen*. Con **du** termina en **-st**
+        (*du bist*), salvo si la raíz ya acaba en **ß** o **s**: entonces solo **-t** (*du heißt*).
+      ejemplos:
+        - {de: "Wie heißt du?", es: "¿Cómo te llamas?"}
+        - {de: "Wie heißen Sie?", es: "¿Cómo se llama usted?"}
+      ojo: "En el trabajo, usa **Sie** hasta que te ofrezcan el **du** (*Wir können uns duzen*)."
+      check:
+        pregunta: "Hablas con un cliente: «Wie ___ Sie?»"
+        opciones: [heißt, heißen, heiße]
+        correcta: 1
+        explicacion: "Con **Sie** el verbo termina en **-en**: *Sie heißen*."
+    - id: t3
+      titulo: "Preguntar: el verbo en segunda posición"
+      texto: |
+        En las preguntas con palabra interrogativa (*wie* = cómo, *wer* = quién), la palabra
+        interrogativa va primero y el **verbo va siempre en segunda posición**. Después, la persona.
+      cabecera: ["1.ª posición", "2.ª: verbo", "resto"]
+      tabla:
+        - ["Wie", "**heißt**", "du?"]
+        - ["Wie", "**heißen**", "Sie?"]
+        - ["Wer", "**bist**", "du?"]
+      ojo: "Nunca *Wie du heißt?*: el verbo va justo después de la palabra interrogativa."
+      check:
+        pregunta: "¿Cuál es la pregunta correcta?"
+        opciones: ["Wie du heißt?", "Wie heißt du?", "Du wie heißt?"]
+        correcta: 1
+        explicacion: "Palabra interrogativa + **verbo** + persona."
 
 pasos:
   vocabulario:
@@ -29,18 +75,22 @@ pasos:
   gramatica:
     - id: e1
       tipo: huecos
+      teoria: t1
       texto: "Hallo! Ich [bin; sein] Ana. Und wer [bist; sein] du?"
     - id: e2
       tipo: huecos
+      teoria: t1
       texto: "Guten Tag! Ich [heiße; heißen] Thomas Weber. Wie [heißen] Sie?"
     - id: e3
       tipo: elegir
+      teoria: t2
       pregunta: "Wie ___ du?"
       opciones: [heißt, heißen, heiße]
       correcta: 0
       explicacion: Con **du** el verbo termina en **-st**; *heißen* ya acaba en **ß**, así que solo se añade **-t**.
     - id: e4
       tipo: elegir
+      teoria: t2
       pregunta: "Frau Weber, wie ___ Sie?"
       opciones: [heißt, heißen, bist]
       correcta: 1
@@ -53,10 +103,12 @@ pasos:
       explicacion: "**Guten Abend** se usa al llegar por la tarde-noche; **Tschüss** es para despedirse."
     - id: e6
       tipo: ordenar
+      teoria: t3
       fichas: [heißt, Wie, du]
       soluciones: ["Wie heißt du?"]
     - id: e7
       tipo: ordenar
+      teoria: t1
       fichas: [bin, Ich, Marco]
       soluciones: ["Ich bin Marco."]
 

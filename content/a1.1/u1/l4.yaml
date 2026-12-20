@@ -9,16 +9,41 @@ vocabulario: [hallo, tschuess, freut-mich, wie-gehts, gut-danke, sein, heissen, 
 
 gramatica:
   tema: repaso-u1
-  explicacion: |
-    Repaso de la unidad. Para presentarte necesitas cuatro frases:
-
-    - **Ich heiße** … / **Ich bin** …
-    - **Ich komme aus** …
-    - **Ich wohne in** …
-    - **Ich spreche** …
-
-    Y para preguntar, la palabra interrogativa y el verbo en segunda posición:
-    **Wie heißt du? Woher kommst du? Wo wohnst du? Was sprichst du?**
+  teoria:
+    - id: t1
+      titulo: "Presentarte en cuatro frases"
+      texto: |
+        Con esta unidad ya puedes presentarte. Necesitas cuatro frases, y para preguntar lo mismo
+        a otra persona, la palabra interrogativa y el **verbo en segunda posición**:
+      cabecera: ["dices", "preguntas (du)", "preguntas (Sie)"]
+      tabla:
+        - ["Ich heiße …", "Wie heißt du?", "Wie heißen Sie?"]
+        - ["Ich komme aus …", "Woher kommst du?", "Woher kommen Sie?"]
+        - ["Ich wohne in …", "Wo wohnst du?", "Wo wohnen Sie?"]
+        - ["Ich spreche …", "Was sprichst du?", "Was sprechen Sie?"]
+      check:
+        pregunta: "Preguntas a tu jefe de dónde es:"
+        opciones: ["Woher kommst du?", "Woher kommen Sie?", "Wo wohnen Sie?"]
+        correcta: 1
+        explicacion: "Al jefe se le habla de **Sie**, y *de dónde* es **woher**."
+    - id: t2
+      titulo: "Resumen: los tres verbos de la unidad"
+      texto: |
+        Fíjate en lo que se repite: **wir** y **sie/Sie** usan la forma del infinitivo (salvo
+        *sein*), y **ihr** acaba en **-t**.
+      cabecera: ["", "sein", "kommen", "sprechen"]
+      tabla:
+        - ["ich", "bin", "komme", "spreche"]
+        - ["du", "bist", "kommst", "sprichst"]
+        - ["er / sie / es", "ist", "kommt", "spricht"]
+        - ["wir", "sind", "kommen", "sprechen"]
+        - ["ihr", "seid", "kommt", "sprecht"]
+        - ["sie / Sie", "sind", "kommen", "sprechen"]
+      check:
+        pregunta: "Woher ___ ihr?"
+        opciones: [kommen, kommt, kommst]
+        correcta: 1
+        explicacion: "Con **ihr** la terminación es **-t**: *ihr kommt*."
 
 pasos:
   vocabulario:
@@ -27,12 +52,15 @@ pasos:
   gramatica:
     - id: e1
       tipo: huecos
+      teoria: t1
       texto: "Hallo! Ich [heiße; heißen] Sofía. Ich [komme; kommen] aus Spanien und [wohne; wohnen] in Sevilla."
     - id: e2
       tipo: huecos
+      teoria: t2
       texto: "Das ist Herr Klein. Er [kommt; kommen] aus der Schweiz. Er [spricht; sprechen] Deutsch und Französisch."
     - id: e3
       tipo: elegir
+      teoria: t2
       pregunta: "Woher ___ ihr? — Wir sind aus Mexiko."
       opciones: [seid, sind, bist]
       correcta: 0
@@ -45,10 +73,12 @@ pasos:
       explicacion: "**Auf Wiedersehen** es la despedida formal; **Tschüss**, la informal."
     - id: e5
       tipo: ordenar
+      teoria: t1
       fichas: [wohnen, Wo, Sie]
       soluciones: ["Wo wohnen Sie?"]
     - id: e6
       tipo: ordenar
+      teoria: t2
       fichas: [aus, Er, Frankreich, kommt]
       soluciones: ["Er kommt aus Frankreich."]
 

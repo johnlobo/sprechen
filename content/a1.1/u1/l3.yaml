@@ -8,16 +8,48 @@ vocabulario: [sprechen, lernen, sprache, deutsch, spanisch, englisch, franzoesis
 
 gramatica:
   tema: sein-presente-completo
-  explicacion: |
-    Ya conoces el singular de **sein**. Este es el verbo completo:
-
-    - ich **bin** · du **bist** · er / sie / es **ist**
-    - wir **sind** · ihr **seid** · sie / Sie **sind**
-
-    Fíjate en que **sie** puede ser *ella* (sie **ist**) o *ellos* (sie **sind**): el verbo te dice cuál es.
-
-    **sprechen** cambia la vocal con *du* y *er/sie*: ich spr**e**che, du spr**i**chst,
-    er spr**i**cht, wir sprechen. Los idiomas van sin artículo: *Ich spreche Deutsch.*
+  teoria:
+    - id: t1
+      titulo: "El verbo sein completo"
+      texto: |
+        Ya conoces *ich bin, du bist, Sie sind*. Este es el verbo **sein** (ser, estar) entero:
+      cabecera: ["persona", "sein", "ejemplo"]
+      tabla:
+        - ["ich (yo)", "**bin**", "Ich bin müde."]
+        - ["du (tú)", "**bist**", "Du bist Marco."]
+        - ["er / sie / es (él / ella)", "**ist**", "Lena ist aus Wien."]
+        - ["wir (nosotros)", "**sind**", "Wir sind im Kurs."]
+        - ["ihr (vosotros)", "**seid**", "Ihr seid aus Spanien."]
+        - ["sie / Sie (ellos / usted)", "**sind**", "Sie sind Frau Weber."]
+      ojo: "**sie** puede ser *ella* (sie **ist**) o *ellos* (sie **sind**): el verbo te dice cuál es. **Ana und ich** = **wir** → *sind*."
+      check:
+        pregunta: "Lena und Marco ___ im Kurs."
+        opciones: [ist, sind, seid]
+        correcta: 1
+        explicacion: "Lena y Marco = **sie** (ellos) → **sind**."
+    - id: t2
+      titulo: "sprechen: la e cambia a i"
+      texto: |
+        Algunos verbos cambian la vocal **solo con du y er/sie/es**. *sprechen* (hablar) cambia
+        **e → i**. Las terminaciones son las normales.
+      cabecera: ["", "sprechen"]
+      tabla:
+        - ["ich", "spr**e**che"]
+        - ["du", "spr**i**chst"]
+        - ["er / sie / es", "spr**i**cht"]
+        - ["wir", "spr**e**chen"]
+        - ["ihr", "spr**e**cht"]
+        - ["sie / Sie", "spr**e**chen"]
+      ejemplos:
+        - {de: "Ich spreche Spanisch.", es: "Hablo español."}
+        - {de: "Sprichst du Englisch?", es: "¿Hablas inglés?"}
+        - {de: "Marco spricht Italienisch.", es: "Marco habla italiano."}
+      ojo: "Los idiomas van **sin artículo** y con mayúscula: *Ich spreche **Deutsch***."
+      check:
+        pregunta: "___ du Englisch?"
+        opciones: [Sprechst, Sprichst, Spricht]
+        correcta: 1
+        explicacion: "Con **du**: e → i y terminación **-st** → *sprichst*."
 
 pasos:
   vocabulario:
@@ -27,31 +59,38 @@ pasos:
   gramatica:
     - id: e1
       tipo: huecos
+      teoria: t1
       texto: "Wir [sind; sein] im Deutschkurs. Ihr [seid; sein] aus Spanien, oder?"
     - id: e2
       tipo: huecos
+      teoria: t1
       texto: "Lena und Marco [sind; sein] im Kurs. Lena [ist; sein] aus Wien."
     - id: e3
       tipo: huecos
+      teoria: t2
       texto: "Ich [spreche; sprechen] Spanisch. Marco [spricht; sprechen] Italienisch."
     - id: e4
       tipo: elegir
+      teoria: t1
       pregunta: "Ana und ich ___ aus Mexiko."
       opciones: [bin, sind, seid]
       correcta: 1
       explicacion: "*Ana und ich* = **wir**, y con *wir* se dice **sind**."
     - id: e5
       tipo: elegir
+      teoria: t2
       pregunta: "___ du Englisch?"
       opciones: [Sprichst, Sprechst, Spricht]
       correcta: 0
       explicacion: "*sprechen* cambia **e → i** con *du* y *er/sie*: du **sprichst**."
     - id: e6
       tipo: ordenar
+      teoria: t2
       fichas: [spreche, ein bisschen, Ich, Deutsch]
       soluciones: ["Ich spreche ein bisschen Deutsch."]
     - id: e7
       tipo: ordenar
+      teoria: t1
       fichas: [lernen, Deutsch, Wir]
       soluciones: ["Wir lernen Deutsch."]
 

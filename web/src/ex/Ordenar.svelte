@@ -3,7 +3,7 @@
   import { checkOrder } from '../lib/check.js';
   import Say from './Say.svelte';
   import { autoNext } from './auto.js';
-  let { ex, ondone, player, speed } = $props();
+  let { ex, ondone, player, speed, ontheory = null } = $props();
   const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
   // fichas con id para poder repetir palabras. Cada ejercicio se monta de nuevo ({#key}).
   // svelte-ignore state_referenced_locally
@@ -39,7 +39,8 @@
   </div>
   {#if res}
     <div class="fb pop-in" class:ok={res.ok} class:ko={!res.ok}>
-      {#if res.ok}<b class="good">¡Bien!</b> {ex.soluciones[0]}{:else}<b class="bad">No.</b> Se dice: <b>{ex.soluciones[0]}</b>{/if}
+      {#if res.ok}<b class="good">¡Bien!</b> {ex.soluciones[0]}{:else}<b class="bad">No.</b> Se dice: <b>{ex.soluciones[0]}</b>
+        {#if ontheory}<button class="tlink" onclick={ontheory}>📖 Repasar la teoría</button>{/if}{/if}
     </div>
     {#if !res.ok}<button class="primary next" onclick={() => ondone(false)}>Continuar</button>{/if}
   {/if}

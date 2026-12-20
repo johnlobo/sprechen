@@ -103,8 +103,18 @@ objetivos:
 vocabulario: [hallo, guten-tag, tschuess, ich, du, sie-usted, heissen, sein, name, wie]
 gramatica:
   tema: sein-presente          # etiqueta del tema
-  explicacion: |
-    *sein* (ser/estar) es irregular: **ich bin**, **du bist**, **Sie sind** …
+  teoria:                      # pantallas cortas antes de los ejercicios (y en el botón 📖 Teoría)
+    - id: t1
+      titulo: "Presentarte: sein y heißen"
+      texto: |                 # Markdown mínimo; las líneas seguidas son un párrafo
+        Para decir quién eres tienes dos verbos …
+      cabecera: ["", "sein", "heißen"]
+      tabla:                   # todas las filas con las mismas columnas que la cabecera
+        - ["ich", "**bin**", "**heiße**"]
+      ejemplos:                # cada uno con 🔊
+        - {de: "Ich bin Ana.", es: "Soy Ana."}
+      ojo: "Error típico …"
+      check: {pregunta: "Ich ___ Lena.", opciones: [bin, bist], correcta: 0}   # opcional
 pasos:
   vocabulario:                 # tarjetas generadas del campo `vocabulario`
     - {tipo: tarjeta, modo: de-es}
@@ -112,6 +122,7 @@ pasos:
   gramatica:
     - id: e1
       tipo: huecos
+      teoria: t1               # pantalla que se ofrece repasar si fallas
       texto: "Ich [bin] Ana. Und wer [bist] du?"
     - id: e2
       tipo: elegir

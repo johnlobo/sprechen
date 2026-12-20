@@ -3,7 +3,7 @@
   import { md } from '../lib/md.js';
   import Say from './Say.svelte';
   import { autoNext } from './auto.js';
-  let { ex, ondone, player, speed } = $props();
+  let { ex, ondone, player, speed, ontheory = null } = $props();
   let picked = $state(null);
   let cancel = () => {};
   onDestroy(() => cancel());
@@ -38,6 +38,7 @@
     <div class="fb expl pop-in" class:ok class:ko={!ok}>
       {#if ok}<b class="good">¡Correcto!</b>{:else}<b class="bad">No es esa.</b>{/if}
       {#if ex.explicacion}{@html md(ex.explicacion)}{/if}
+      {#if !ok}{#if ontheory}<button class="tlink" onclick={ontheory}>📖 Repasar la teoría</button>{/if}{/if}
     </div>
     {#if !ok}<button class="primary next" onclick={() => ondone(false)}>Continuar</button>{/if}
   {/if}

@@ -100,6 +100,35 @@ def load_lexicon(root: Path) -> dict:
     return lex
 
 
+def _check_theory(where: str, screens) -> set:
+    """Pantallas de teoría: id, titulo y algo de contenido; tabla rectangular; check como un elegir."""
+    if not isinstance(screens, list):
+        _fail(where, "teoria debe ser una lista de pantallas")
+    ids = set()
+    for t in screens:
+        w = f"{where} teoria {t.get('id')}"
+        if not t.get("id") or not t.get("titulo"):
+            _fail(w, "cada pantalla necesita id y titulo")
+        if t["id"] in ids:
+            _fail(w, "id de pantalla repetido")
+        ids.add(t["id"])
+        if not (t.get("texto") or t.get("tabla") or t.get("ejemplos")):
+            _fail(w, "la pantalla necesita texto, tabla o ejemplos")
+        rows = ([t["cabecera"]] if t.get("cabecera") else []) + (t.get("tabla") or [])
+        if rows and (not all(isinstance(r, list) for r in rows) or len({len(r) for r in rows}) != 1):
+            _fail(w, "todas las filas de la tabla (y la cabecera) deben tener las mismas columnas")
+        for e in t.get("ejemplos") or []:
+            if not (isinstance(e, dict) and e.get("de") and e.get("es")):
+                _fail(w, "cada ejemplo necesita de y es")
+        c = t.get("check")
+        if c is not None:
+            ops = c.get("opciones") or []
+            if not c.get("pregunta") or len(ops) < 2 or not isinstance(c.get("correcta"), int) \
+                    or not 0 <= c["correcta"] < len(ops):
+                _fail(w, "check necesita pregunta, 2+ opciones y correcta dentro del rango")
+    return ids
+
+
 def load_lesson(path: Path, lex: dict) -> dict:
     data = yaml.safe_load(path.read_text())
     sub, unit, name = path.parent.parent.name, path.parent.name, path.stem
@@ -112,8 +141,10 @@ def load_lesson(path: Path, lex: dict) -> dict:
     for w in data.get("vocabulario") or []:
         if w not in lex:
             _fail(where, f"la palabra {w!r} no está en el diccionario")
-    if not (data.get("gramatica") or {}).get("tema") or not data["gramatica"].get("explicacion"):
-        _fail(where, "gramatica necesita tema y explicacion")
+    gram = data.get("gramatica") or {}
+    if not gram.get("tema") or not gram.get("teoria"):
+        _fail(where, "gramatica necesita tema y teoria")
+    screens = _check_theory(where, gram["teoria"])
     pasos = data.get("pasos") or {}
     if set(pasos) - set(STEPS):
         _fail(where, f"pasos desconocidos: {set(pasos) - set(STEPS)}")
@@ -121,6 +152,8 @@ def load_lesson(path: Path, lex: dict) -> dict:
     for step in STEPS:
         for ex in pasos.get(step) or []:
             _check_exercise(f"{where} {step} {ex.get('id', ex.get('tipo'))}", ex, lex)
+            if "teoria" in ex and ex["teoria"] not in screens:
+                _fail(where, f"{ex.get('id')}: la pantalla de teoría {ex['teoria']!r} no existe")
             if ex.get("id"):
                 if ex["id"] in ids:
                     _fail(where, f"id de ejercicio repetido {ex['id']!r}")

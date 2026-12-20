@@ -47,3 +47,4 @@ select { font: inherit; color: var(--fg); background: var(--card); border: 1px s
 .next { width: 100%; padding: 14px; }
 .pop-in { animation: popin .25s ease-out; }
 @keyframes popin { from { transform: scale(.96); opacity: .4; } to { transform: none; opacity: 1; } }
+.tlink { display: block; margin-top: 8px; padding: 6px 10px; font-size: 14px; }

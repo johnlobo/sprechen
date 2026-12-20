@@ -5,7 +5,8 @@
   import { md } from '../lib/md.js';
   import { Player } from '../lib/player.js';
   import { getProgress, saveProgress } from '../lib/progress.js';
-  import { allItems, initialOrder, addRetries, points as pointsFor, prioritize } from '../lib/plan.js';
+  import { allItems, initialOrder, addRetries, points as pointsFor, skipWriting } from '../lib/plan.js';
+  import Parejas from '../ex/Parejas.svelte';
   import Tarjetas from '../ex/Tarjetas.svelte';
   import TablaVocab from '../ex/TablaVocab.svelte';
   import Huecos from '../ex/Huecos.svelte';
@@ -85,6 +86,7 @@
       if (ok) { streak++; gained = pointsFor(streak); points += gained; } else streak = 0;
     }
     pos++;
+    while (skipWriting(items.get(order[pos]), unknown)) pos++;
     order = addRetries(order, pos, results, items);
     window.scrollTo(0, 0);
     // se guarda tras cada ejercicio, para poder dejar la lección y seguir otro día
@@ -135,8 +137,10 @@
           {:else if item.ex.modo === 'de-es'}
             <TablaVocab {words} speed={settings.speech_speed} {player} ondone={done} />
           {:else}
-            <Tarjetas words={prioritize(words, unknown)} modo={item.ex.modo} speed={settings.speech_speed} {player} ondone={done} />
+            <Tarjetas words={words.filter((w) => unknown.includes(w.id))} modo={item.ex.modo} speed={settings.speech_speed} {player} ondone={done} />
           {/if}
+        {:else if item.kind === 'parejas'}
+          <Parejas {words} speed={settings.speech_speed} {player} ondone={done} />
         {:else if item.kind === 'huecos'}
           <Huecos ex={item.ex} ondone={done} {player} speed={settings.speech_speed} />
         {:else if item.kind === 'elegir'}

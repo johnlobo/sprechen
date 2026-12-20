@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interleave, allItems, initialOrder, addRetries, points, prioritize } from './plan.js';
+import { interleave, allItems, initialOrder, addRetries, points, rounds, skipWriting } from './plan.js';
 
 const lesson = {
   pasos: {
@@ -23,9 +23,10 @@ test('interleave no repite tipo seguido cuando es posible', () => {
 test('initialOrder mantiene los pasos en orden y la explicación antes de la gramática', () => {
   const order = initialOrder(lesson);
   assert.equal(order[0], 'vocabulario-0');
-  assert.equal(order[1], 'explicacion');
+  assert.equal(order[1], 'parejas');   // tras la tabla, el juego de parejas
+  assert.equal(order[2], 'explicacion');
   assert.deepEqual(order.slice(-2), ['t1', 'c1']);
-  assert.deepEqual(order.slice(2, 8).sort(), ['e1', 'e2', 'h1', 'h2', 'h3', 'o1']);
+  assert.deepEqual(order.slice(3, 9).sort(), ['e1', 'e2', 'h1', 'h2', 'h3', 'o1']);
 });
 
 test('addRetries repite los fallos una vez justo antes de la conversación', () => {
@@ -43,8 +44,16 @@ test('points premia las rachas', () => {
   assert.equal(points(3), 15);
 });
 
-test('prioritize pone primero las palabras que no sabía', () => {
-  const ws = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
-  assert.deepEqual(prioritize(ws, ['c', 'a']).map((w) => w.id), ['a', 'c', 'b', 'd']);
-  assert.deepEqual(prioritize(ws).map((w) => w.id), ['a', 'b', 'c', 'd']);
+test('rounds reparte en grupos de como mucho n y casi iguales', () => {
+  const r = rounds([...Array(18).keys()], 5);
+  assert.deepEqual(r.map((g) => g.length), [5, 5, 4, 4]);
+  assert.deepEqual(rounds([1, 2, 3], 5), [[1, 2, 3]]);
+  assert.deepEqual(rounds([], 5), []);
+});
+
+test('skipWriting salta la ronda de escribir si sabía todas', () => {
+  const it = { kind: 'tarjeta', ex: { modo: 'es-de' } };
+  assert.equal(skipWriting(it, []), true);
+  assert.equal(skipWriting(it, ['a']), false);
+  assert.equal(skipWriting({ kind: 'huecos', ex: {} }, []), false);
 });

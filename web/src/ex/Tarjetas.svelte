@@ -6,6 +6,7 @@
   import * as api from '../lib/api.js';
   import { onDestroy } from 'svelte';
   import { autoNext } from './auto.js';
+  import Umlaut from './Umlaut.svelte';
   let { words, modo, speed, player, ondone } = $props();
   let cancel = () => {};
   onDestroy(() => cancel());
@@ -73,6 +74,7 @@
       </div>
     {/if}
   {:else if !res}
+    <Umlaut />
     <button class="primary next" onclick={check} disabled={!input.trim()}>Comprobar</button>
   {:else}
     <div class="fb" class:ok={res.ok} class:ko={!res.ok}>

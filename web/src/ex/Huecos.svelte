@@ -1,4 +1,5 @@
 <script>
+  import Umlaut from './Umlaut.svelte';
   import { onDestroy } from 'svelte';
   import { parseGaps, matches } from '../lib/check.js';
   import Say from './Say.svelte';
@@ -43,6 +44,7 @@
     {/each}
   </p>
   {#if !res}
+    <Umlaut />
     <button class="primary next" onclick={check} disabled={values.some((v) => !v.trim())}>Comprobar</button>
   {:else}
     <div class="fb pop-in" class:ok={allOk} class:ko={!allOk}>

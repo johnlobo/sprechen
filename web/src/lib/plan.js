@@ -31,6 +31,7 @@ export function allItems(lesson) {
       const key = ex.id ?? `${step}-${i}`;
       map.set(key, { step, kind: ex.tipo, ex, key });
       map.set(key + '#r', { step: 'repaso', kind: ex.tipo, ex, key: key + '#r', retry: key });
+      if (isTable(ex)) map.set('parejas', { step, kind: 'parejas', key: 'parejas' });
     });
   }
   return map;
@@ -43,7 +44,10 @@ export function initialOrder(lesson, rand = Math.random) {
   for (const step of STEPS) {
     const exs = (lesson.pasos[step] ?? []).map((ex, i) => ({ ...ex, _k: key(step, ex, i) }));
     if (step === 'gramatica') keys.push('explicacion');
-    for (const ex of step === 'gramatica' ? interleave(exs, rand) : exs) keys.push(ex._k);
+    for (const ex of step === 'gramatica' ? interleave(exs, rand) : exs) {
+      keys.push(ex._k);
+      if (isTable(ex)) keys.push('parejas');   // tras la tabla de vocabulario, el juego de parejas
+    }
   }
   return keys;
 }
@@ -53,7 +57,7 @@ export function addRetries(order, pos, results, items) {
   const next = items.get(order[pos]);
   if (next?.kind !== 'conversacion') return order;
   const failed = order.slice(0, pos).filter((k) => results[k] === false && !k.endsWith('#r')
-    && items.get(k)?.kind !== 'tarjeta' && !order.includes(k + '#r'));
+    && !['tarjeta', 'parejas'].includes(items.get(k)?.kind) && !order.includes(k + '#r'));
   if (!failed.length) return order;
   return [...order.slice(0, pos), ...failed.map((k) => k + '#r'), ...order.slice(pos)];
 }
@@ -63,8 +67,23 @@ export function points(streak) {
   return 10 + (streak >= 3 ? 5 : 0);
 }
 
-// Palabras de la lección con las que el alumno no sabía (en la tabla) primero, conservando el orden.
-export function prioritize(words, unknownIds = []) {
-  const u = new Set(unknownIds);
-  return [...words.filter((w) => u.has(w.id)), ...words.filter((w) => !u.has(w.id))];
+// La tarjeta de-es se muestra como tabla de vocabulario.
+const isTable = (ex) => ex.tipo === 'tarjeta' && ex.modo === 'de-es';
+
+// Reparte en rondas de como mucho n, lo más iguales posible (18 en 5 -> 5, 5, 4, 4).
+export function rounds(list, n) {
+  const k = Math.ceil(list.length / n);
+  const out = [];
+  let i = 0;
+  for (let g = 0; g < k; g++) {
+    const size = Math.floor(list.length / k) + (g < list.length % k ? 1 : 0);
+    out.push(list.slice(i, i + size));
+    i += size;
+  }
+  return out;
 }
+
+export const shuffle = (a, rand = Math.random) => a.map((v) => [rand(), v]).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
+
+// La ronda de escribir solo lleva las palabras que no sabía en la tabla; si no hay ninguna, se salta.
+export const skipWriting = (item, unknown) => item?.kind === 'tarjeta' && item.ex.modo === 'es-de' && !unknown.length;

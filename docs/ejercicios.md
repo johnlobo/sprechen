@@ -8,7 +8,7 @@ pequeño de tipos de ejercicio y herramientas comunes, de modo que añadir conte
 
 | Paso | Tipo (`tipo:`) | Qué practica | Corrección |
 |---|---|---|---|
-| Vocabulario | `tarjeta` (de-es: tabla con 🔊, «Comprobar» (lee la palabra y muestra la traducción) y «La sabía / No la sabía»; es-de: escribir; audio→escribir) | Memoria, con artículo y plural | Autoevaluación o comparación; las palabras no sabidas salen primero al escribir y las falladas se repiten al final |
+| Vocabulario | `tarjeta` (de-es: tabla con 🔊, «Comprobar» (lee la palabra y muestra la traducción) y «La sabía / No la sabía»; juego de parejas con cronómetro; es-de: escribir solo las no sabidas (botones ä ö ü ß); audio→escribir) | Memoria, con artículo y plural | Autoevaluación o comparación; si sabía todas se salta la ronda de escribir; las falladas al escribir se repiten al final |
 | | `articulo` (der/die/das contra reloj) | Género | Automática |
 | | `emparejar` | Vocabulario nuevo | Automática |
 | Gramática | `huecos` (escribir u opciones) | Conjugación, casos, terminaciones | Respuestas válidas |

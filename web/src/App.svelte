@@ -10,6 +10,9 @@
   import Lesson from './views/Lesson.svelte';
   import Test from './views/Test.svelte';
   import Nivelacion from './views/Nivelacion.svelte';
+  import Hablar from './views/Hablar.svelte';
+  import Historial from './views/Historial.svelte';
+  import Icon from './ui/Icon.svelte';
 
   const DEFAULTS = { speech_speed: 1.4, correction_mode: 'end' };
 
@@ -20,11 +23,25 @@
   let scenarios = $state([]);
   let settings = $state({ ...DEFAULTS });
 
-  // Rutas en el # (la app es una sola página): #/talk/<escenario>, #/conv/<id>, #/settings, #/curso, #/leccion/<id>, #/test/<id>, #/nivelacion
+  // Rutas en el # (la app es una sola página): #/talk/<escenario>, #/conv/<id>, #/settings, #/curso, #/leccion/<id>,
+  // #/test/<id>, #/nivelacion, #/hablar, #/historial
   let route = $derived.by(() => {
     const [, name = '', arg = ''] = hash.split('/');
     return { name, arg };
   });
+  // Pantallas de trabajo (lección, test, conversación): sin pestañas en el móvil y columna más estrecha.
+  const FOCUS = ['leccion', 'test', 'talk', 'nivelacion'];
+  const SECTION = { '': 'inicio', curso: 'curso', leccion: 'curso', test: 'curso', nivelacion: 'curso',
+    hablar: 'hablar', talk: 'hablar', historial: 'historial', conv: 'historial', settings: 'settings' };
+  const NAV = [
+    { id: 'inicio', href: '#/', icon: 'home', label: 'Inicio' },
+    { id: 'curso', href: '#/curso', icon: 'book', label: 'Curso' },
+    { id: 'hablar', href: '#/hablar', icon: 'mic', label: 'Hablar' },
+    { id: 'historial', href: '#/historial', icon: 'clock', label: 'Historial' },
+    { id: 'settings', href: '#/settings', icon: 'settings', label: 'Ajustes' },
+  ];
+  let section = $derived(SECTION[route.name] ?? 'inicio');
+  $effect(() => { route.name; window.scrollTo(0, 0); });
 
   async function loadSettings() {
     try {
@@ -66,17 +83,33 @@
   }
 </script>
 
-<main>
-  {#if !ready}
-    <p class="mut">Cargando…</p>
-  {:else if !user}
-    <div class="card" style="margin-top: 15vh; text-align: center">
+{#if !ready}
+  <p class="mut loading">Cargando…</p>
+{:else if !user}
+  <div class="login">
+    <div class="card">
+      <span class="flag big"><i></i><i></i><i></i></span>
       <h1>sprechen</h1>
-      <p class="mut">Practica alemán de trabajo hablando con un tutor.</p>
-      <button class="primary" onclick={doLogin}>Entrar</button>
+      <p class="mut">Aprende alemán para el trabajo: lecciones por niveles y conversaciones por voz con un tutor.</p>
+      <button class="primary next" onclick={doLogin}>Entrar</button>
       {#if error}<p class="err">{error}</p>{/if}
     </div>
-  {:else if route.name === 'talk'}
+  </div>
+{:else}
+<div class="shell" class:focus={FOCUS.includes(route.name)}>
+  <nav class="nav">
+    <a class="brand" href="#/"><span class="flag"><i></i><i></i><i></i></span> sprechen</a>
+    {#each NAV as n}
+      <a href={n.href} class:on={section === n.id} aria-current={section === n.id ? 'page' : undefined}>
+        <Icon name={n.icon} /> <span>{n.label}</span>
+      </a>
+    {/each}
+    <div class="spacer"></div>
+    <span class="who">{user.name || user.email}</span>
+    <button class="out" onclick={doLogout}><Icon name="logout" size={20} /> Salir</button>
+  </nav>
+<main>
+  {#if route.name === 'talk'}
     {#key route.arg}
       <Talk scenario={scenarios.find((s) => s.key === route.arg) ?? scenarios[0]} {settings} {user} />
     {/key}
@@ -95,8 +128,22 @@
   {:else if route.name === 'nivelacion'}
     <Nivelacion {settings} {user} />
   {:else if route.name === 'settings'}
-    <Settings {settings} onsave={saveSettings} />
+    <Settings {settings} {user} onsave={saveSettings} onlogout={doLogout} />
+  {:else if route.name === 'hablar'}
+    <Hablar {scenarios} />
+  {:else if route.name === 'historial'}
+    <Historial {scenarios} />
   {:else}
-    <Home {scenarios} {user} onlogout={doLogout} />
+    <Home {scenarios} {user} />
   {/if}
 </main>
+</div>
+{/if}
+
+<style>
+  .loading { padding: 40px; text-align: center; }
+  .login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+  .login .card { max-width: 420px; text-align: center; padding: 36px 28px; display: grid; gap: 10px; justify-items: center; }
+  .login h1 { font-size: 34px; }
+  .flag.big { width: 54px; height: 36px; border-radius: 8px; }
+</style>

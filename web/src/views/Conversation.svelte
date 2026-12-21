@@ -44,7 +44,7 @@
 </script>
 
 <div class="top">
-  <a href="#/">← Inicio</a>
+  <a href="#/historial">← Historial</a>
   {#if conv}<button onclick={remove}>Borrar</button>{/if}
 </div>
 {#if error}<p class="err">{error}</p>{/if}

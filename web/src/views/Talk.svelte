@@ -151,7 +151,7 @@
 
 {#if !lesson}
   <div class="top">
-    <a href="#/">← Inicio</a>
+    <a href="#/hablar">← Hablar</a>
   </div>
   <h1>{scenario.title}</h1>
 {/if}
@@ -188,7 +188,7 @@
   {#if lesson}
     <button class="primary next" style="margin-top: 14px" onclick={() => lesson.ondone(result)}>{lesson.doneLabel ?? 'Terminar la lección'}</button>
   {:else}
-    <p class="row"><a href="#/">Volver al inicio</a></p>
+    <div class="row" style="margin-top: 14px"><a href="#/historial">Ver en el historial</a> · <a href="#/hablar">Otra conversación</a></div>
   {/if}
 {:else}
   <div class="dock">
@@ -207,11 +207,11 @@
 {/if}
 
 <style>
-  .chat { min-height: 30vh; padding-bottom: 190px; }
+  .chat { min-height: 30vh; padding-bottom: 12px; }
   .live { opacity: .75; font-style: italic; }
-  .dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    background: linear-gradient(transparent, var(--bg) 30%); text-align: center; }
-  .mic { width: 100%; max-width: 688px; font-size: 18px; padding: 18px; border-radius: 14px; }
-  .finish { width: 100%; max-width: 688px; margin-top: 8px; padding: 12px; border-radius: 14px; }
+  .dock { position: sticky; bottom: 0; margin: 0 -4px; padding: 24px 4px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--bg) 30%); text-align: center; z-index: 5; }
+  .mic { width: 100%; font-size: 18px; padding: 18px; border-radius: 16px; box-shadow: var(--shadow); }
+  .finish { width: 100%; margin-top: 8px; padding: 12px; border-radius: 14px; }
   .mic.listening { background: var(--acc2); border-color: var(--acc2); color: #fff; }
 </style>

@@ -97,7 +97,7 @@
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .col { display: grid; gap: 8px; align-content: start; }
   .col button { min-height: 52px; padding: 8px; transition: all .2s; }
-  .sel { border-color: var(--acc); background: #2a2f3d; }
+  .sel { border-color: var(--acc); background: var(--card2); }
   .ok { border-color: var(--ok); color: var(--ok); opacity: .35; }
   .ko { border-color: var(--acc2); color: var(--acc2); animation: shake .3s; }
   @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }

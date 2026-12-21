@@ -87,7 +87,7 @@
 </div>
 
 <style>
-  .sel { border-color: var(--acc); background: #2a2f3d; }
+  .sel { border-color: var(--acc); background: var(--card2); }
   textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--fg); background: var(--bg);
     border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-top: 10px; }
 </style>

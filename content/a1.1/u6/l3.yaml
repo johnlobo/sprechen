@@ -1,0 +1,135 @@
+id: a1.1-u6-l3
+titulo: "Mein Arbeitstag"
+objetivos:
+  - Contar qué haces en un día de trabajo
+  - Decir con qué frecuencia (immer, oft, manchmal, nie)
+vocabulario: [arbeitstag, telefonieren, schreiben, computer, projekt, besprechung, e-mail, immer, oft, manchmal, nie, viel, es-gibt]
+
+gramatica:
+  tema: arbeitsalltag-haeufigkeit
+  teoria:
+    - id: t1
+      titulo: "Verbos del trabajo"
+      texto: |
+        Los verbos en **-ieren** (*telefonieren*, *präsentieren*, *organisieren*) son todos
+        regulares. Con ellos y con los que ya conoces puedes contar tu jornada.
+      cabecera: ["persona", "telefonieren"]
+      tabla:
+        - ["ich", "telefonier**e**"]
+        - ["du", "telefonier**st**"]
+        - ["er / sie / es", "telefonier**t**"]
+        - ["wir / sie / Sie", "telefonier**en**"]
+        - ["ihr", "telefonier**t**"]
+      ejemplos:
+        - {de: "Ich schreibe viele E-Mails.", es: "Escribo muchos emails."}
+        - {de: "Ich arbeite am Computer.", es: "Trabajo con el ordenador."}
+        - {de: "Ich telefoniere mit Kunden.", es: "Hablo por teléfono con clientes."}
+      check:
+        pregunta: "Meine Chefin ___ viel."
+        opciones: [telefoniere, telefonierst, telefoniert]
+        correcta: 2
+        explicacion: "Con **sie** (ella): *-t*."
+    - id: t2
+      titulo: "immer, oft, manchmal, nie"
+      texto: |
+        Estas palabras dicen **con qué frecuencia**. Van normalmente **detrás del verbo**. Si
+        empiezas la frase con una de ellas, el verbo sigue en **2.ª posición**.
+      cabecera: ["palabra", "ejemplo"]
+      tabla:
+        - ["**immer** (siempre)", "Ich trinke **immer** Kaffee."]
+        - ["**oft** (a menudo)", "Wir haben **oft** Besprechungen."]
+        - ["**manchmal** (a veces)", "**Manchmal** arbeite ich zu Hause."]
+        - ["**nie** (nunca)", "Ich arbeite **nie** am Sonntag."]
+      ojo: "**nie** ya es negativo: *Ich arbeite **nie** am Sonntag* (sin *nicht*)."
+      check:
+        pregunta: "«A veces trabajo en casa» →"
+        opciones: ["Manchmal ich arbeite zu Hause.", "Manchmal arbeite ich zu Hause.", "Ich manchmal arbeite zu Hause."]
+        correcta: 1
+        explicacion: "*Manchmal* (1) + **arbeite** (2) + *ich*."
+    - id: t3
+      titulo: "es gibt: hay"
+      texto: |
+        **es gibt** significa *hay*. Lo que hay va en **acusativo**: con palabras masculinas,
+        **einen** / **keinen**.
+      ejemplos:
+        - {de: "Heute gibt es eine Besprechung.", es: "Hoy hay una reunión."}
+        - {de: "Es gibt einen Kunden am Telefon.", es: "Hay un cliente al teléfono."}
+        - {de: "Am Freitag gibt es keine Besprechung.", es: "El viernes no hay reunión."}
+      ojo: "Con *heute* delante, el verbo sigue segundo: ***Heute gibt es** …* (no *Heute es gibt*)."
+      check:
+        pregunta: "Heute ___ eine Besprechung."
+        opciones: [gibt es, es gibt, ist es]
+        correcta: 0
+        explicacion: "*Heute* (1) + **gibt** (2) + *es*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich [telefoniere; telefonieren] mit Kunden und [schreibe; schreiben] viele E-Mails."
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "«Nunca trabajo el sábado» →"
+      opciones: ["Ich arbeite nie am Samstag.", "Ich arbeite nicht nie am Samstag.", "Ich nie arbeite am Samstag."]
+      correcta: 0
+      explicacion: "**nie** detrás del verbo y sin *nicht*."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "[Manchmal] arbeite ich zu Hause, aber [oft] bin ich im Büro. (a veces / a menudo)"
+    - id: e4
+      tipo: elegir
+      teoria: t3
+      pregunta: "Am Montag ___ immer eine Besprechung."
+      opciones: [es gibt, gibt es, gibt]
+      correcta: 1
+      explicacion: "*Am Montag* (1) + **gibt** (2) + *es*."
+    - id: e5
+      tipo: ordenar
+      teoria: t2
+      fichas: [habe, oft, Ich, Besprechungen]
+      soluciones: ["Ich habe oft Besprechungen."]
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Heute gibt es ___ Problem. (das Problem)"
+      opciones: [ein, einen, eine]
+      correcta: 0
+      explicacion: "*das Problem* → **ein** (el neutro no cambia)."
+    - id: e7
+      tipo: huecos
+      teoria: t1
+      texto: "Was machst du im Büro? — Ich [arbeite; arbeiten] am Computer. Mein Kollege [telefoniert; telefonieren] viel."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein Arbeitstag von Pablo
+      texto: |
+        Pablo ist Ingenieur bei Bosch. Er beginnt immer um acht Uhr. Zuerst liest und schreibt er
+        E-Mails. Um zehn gibt es oft eine Besprechung mit dem Team. Mittags isst er mit den Kollegen.
+        Am Nachmittag arbeitet er am Computer an einem Projekt. Manchmal telefoniert er mit Kunden
+        in Spanien. Er arbeitet nie am Wochenende.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wann beginnt Pablo?", opciones: [um sieben Uhr, um acht Uhr, um zehn Uhr], correcta: 1}
+        - {tipo: vf, enunciado: "Pablo arbeitet manchmal am Samstag.", correcta: false}
+        - {tipo: vf, enunciado: "Pablo telefoniert manchmal mit Kunden in Spanien.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un compañero de otro departamento quiere saber cómo es tu día de trabajo.
+      rol_tutor: >-
+        Du bist Jonas aus einer anderen Abteilung. In der Mittagspause fragst du den Lerner nach
+        seinem Arbeitstag: Wann beginnst du? Was machst du am Morgen? Hast du oft Besprechungen?
+        Telefonierst du viel? Erzähl auch von dir. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: tareas, texto: "Di dos cosas que haces en el trabajo"}
+        - {id: hora, texto: "Di a qué hora empiezas o terminas (um …)"}
+        - {id: frecuencia, texto: "Usa immer, oft, manchmal o nie"}

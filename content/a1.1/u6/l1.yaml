@@ -1,0 +1,133 @@
+id: a1.1-u6-l1
+titulo: "Was sind Sie von Beruf?"
+objetivos:
+  - Decir tu profesión
+  - Formar el femenino de las profesiones
+vocabulario: [beruf, arzt, aerztin, ingenieur, ingenieurin, verkaeufer, verkaeuferin, koch, koechin,
+              informatiker, informatikerin, student, studentin, lehrer, lehrerin]
+
+gramatica:
+  tema: berufe-maskulin-feminin
+  teoria:
+    - id: t1
+      titulo: "Decir tu profesión: sin artículo"
+      texto: |
+        Para preguntar: **Was sind Sie von Beruf?** (usted) o **Was bist du von Beruf?** (tú).
+        Se responde con **sein** + la profesión, **sin artículo**, igual que en español.
+      ejemplos:
+        - {de: "Was sind Sie von Beruf?", es: "¿A qué se dedica usted?"}
+        - {de: "Ich bin Ingenieur.", es: "Soy ingeniero."}
+        - {de: "Meine Schwester ist Ärztin.", es: "Mi hermana es médica."}
+      ojo: "Nunca *Ich bin ein Ingenieur*: con la profesión **no hay artículo**."
+      check:
+        pregunta: "«Soy profesora» →"
+        opciones: ["Ich bin eine Lehrerin.", "Ich bin Lehrerin.", "Ich habe Lehrerin."]
+        correcta: 1
+        explicacion: "*sein* + profesión **sin artículo**."
+    - id: t2
+      titulo: "El femenino: -in"
+      texto: |
+        Casi todas las profesiones forman el femenino con **-in**, y el artículo pasa a **die**.
+        A veces la vocal toma diéresis: *Arzt → **Ä**rztin*, *Koch → K**ö**chin*.
+      cabecera: ["masculino (der)", "femenino (die)"]
+      tabla:
+        - ["der Lehrer", "die Lehrer**in**"]
+        - ["der Ingenieur", "die Ingenieur**in**"]
+        - ["der Verkäufer", "die Verkäufer**in**"]
+        - ["der Informatiker", "die Informatiker**in**"]
+        - ["der Arzt", "die **Ä**rzt**in**"]
+        - ["der Koch", "die K**ö**ch**in**"]
+      check:
+        pregunta: "Femenino de «Arzt»:"
+        opciones: [Arztin, Ärztin, Arzte]
+        correcta: 1
+        explicacion: "*Arzt* → **Ärztin** (con diéresis y *-in*)."
+    - id: t3
+      titulo: "El plural: -innen"
+      texto: |
+        El plural femenino es siempre **-innen**. El masculino tiene plurales variados: apréndelos con
+        cada palabra.
+      cabecera: ["singular", "plural"]
+      tabla:
+        - ["die Lehrerin", "die Lehrer**innen**"]
+        - ["die Ärztin", "die Ärzt**innen**"]
+        - ["der Arzt", "die **Ä**rzt**e**"]
+        - ["der Student", "die Student**en**"]
+        - ["der Lehrer", "die Lehrer (igual)"]
+      check:
+        pregunta: "Plural de «die Studentin»:"
+        opciones: [die Studentins, die Studentinnen, die Studenten]
+        correcta: 1
+        explicacion: "Femenino plural: **-innen**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Was [sind; sein] Sie von Beruf? — Ich [bin; sein] Informatiker."
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "Marco ist Koch und Lena ist auch [Köchin]. Mein Bruder ist Arzt und meine Schwester ist [Ärztin]."
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "«Mi padre es vendedor» →"
+      opciones: ["Mein Vater ist Verkäufer.", "Mein Vater ist ein Verkäufer.", "Mein Vater hat Verkäufer."]
+      correcta: 0
+      explicacion: "Profesión **sin artículo**."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Femenino de «Ingenieur»:"
+      opciones: [Ingenieurin, Ingenieuse, Ingenieurinne]
+      correcta: 0
+      explicacion: "**-in**: *Ingenieurin*."
+    - id: e5
+      tipo: ordenar
+      teoria: t1
+      fichas: [bist, Was, du, von, Beruf]
+      soluciones: ["Was bist du von Beruf?"]
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Im Krankenhaus arbeiten zwanzig ___ (médicas)."
+      opciones: [Ärztin, Ärztinnen, Ärzte]
+      correcta: 1
+      explicacion: "Femenino plural: **Ärztinnen**."
+    - id: e7
+      tipo: huecos
+      teoria: t2
+      texto: "Sara ist [Studentin] und Paul ist [Student]."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Berufe im Deutschkurs
+      texto: |
+        Im Deutschkurs sind viele Berufe. Ana ist Ärztin und arbeitet in einem Krankenhaus.
+        Marco ist Koch. Sofía ist Studentin, sie studiert Informatik. Pablo ist Ingenieur.
+        Und die Lehrerin, Frau Weber? Sie ist natürlich Lehrerin!
+      preguntas:
+        - {tipo: vf, enunciado: "Ana ist Lehrerin.", correcta: false}
+        - {tipo: elegir, enunciado: "Was ist Pablo von Beruf?", opciones: [Koch, Ingenieur, Student], correcta: 1}
+        - {tipo: vf, enunciado: "Sofía ist Studentin.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En una feria de empleo, una persona de una empresa te pregunta por tu profesión.
+      rol_tutor: >-
+        Du arbeitest bei einer Firma und sprichst auf einer Jobmesse mit dem Lerner. Stell dich kurz
+        vor (Name, Beruf: Personalreferentin) und frag: Was sind Sie von Beruf? Frag auch nach dem
+        Beruf von einer Person aus seiner Familie. Sieze den Lerner. Sprich sehr langsam und sehr
+        einfach.
+      objetivos:
+        - {id: profesion, texto: "Di tu profesión (Ich bin …)"}
+        - {id: familia, texto: "Di la profesión de alguien de tu familia (Mein … / Meine … ist …)"}
+        - {id: preguntar, texto: "Pregunta a la otra persona su profesión (Was sind Sie von Beruf?)"}

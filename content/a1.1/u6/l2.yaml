@@ -1,0 +1,135 @@
+id: a1.1-u6-l2
+titulo: "Ich arbeite als Ingenieurin bei Siemens."
+objetivos:
+  - Decir de qué y dónde trabajas (als, bei, in)
+  - Hablar de tu empresa y tus compañeros
+vocabulario: [als, bei, firma, buero, kollege, kollegin, chef, chefin, arbeiten, in, kunde, kundin]
+
+gramatica:
+  tema: arbeiten-als-bei-in
+  teoria:
+    - id: t1
+      titulo: "als, bei, in: de qué, dónde y en qué ciudad"
+      texto: |
+        Con **arbeiten** se usan tres palabras distintas para lo que en español suele ser *de* o *en*:
+      cabecera: ["palabra", "para", "ejemplo"]
+      tabla:
+        - ["**als**", "la profesión (de)", "Ich arbeite **als** Ingenieurin."]
+        - ["**bei**", "la empresa (en)", "Ich arbeite **bei** Siemens."]
+        - ["**in**", "la ciudad o el país (en)", "Ich arbeite **in** München."]
+      ejemplos:
+        - {de: "Ich arbeite als Informatiker bei Bosch in Stuttgart.", es: "Trabajo de informático en Bosch, en Stuttgart."}
+        - {de: "Wo arbeitest du? — Bei Siemens.", es: "¿Dónde trabajas? — En Siemens."}
+      ojo: "Con el nombre de una empresa, **bei** sin artículo: *bei Siemens, bei Bosch, bei Zara*."
+      check:
+        pregunta: "Ich arbeite ___ Verkäuferin."
+        opciones: [bei, als, in]
+        correcta: 1
+        explicacion: "La profesión → **als**."
+    - id: t2
+      titulo: "Kollege y Chef: masculino y femenino"
+      texto: |
+        **der Kollege** es una excepción: el femenino es **die Kollegin** y el plural **die Kollegen**.
+        **der Chef / die Chefin** (jefe, jefa) siguen la regla de *-in*.
+      cabecera: ["masculino", "femenino", "plural"]
+      tabla:
+        - ["der Kollege", "die Kollegin", "die Kollegen / Kolleginnen"]
+        - ["der Chef", "die Chefin", "die Chefs / Chefinnen"]
+        - ["der Kunde", "die Kundin", "die Kunden / Kundinnen"]
+      ejemplos:
+        - {de: "Das ist meine Kollegin Sara.", es: "Esta es mi compañera Sara."}
+        - {de: "Mein Chef heißt Herr Berger.", es: "Mi jefe se llama señor Berger."}
+      check:
+        pregunta: "Das ist ___ Chefin, Frau Lang."
+        opciones: [mein, meine]
+        correcta: 1
+        explicacion: "*die Chefin* → **meine**."
+    - id: t3
+      titulo: "La empresa y la oficina"
+      texto: |
+        Algunas fórmulas útiles. **im Büro** (en la oficina) se aprende tal cual por ahora.
+      ejemplos:
+        - {de: "Ich arbeite im Büro.", es: "Trabajo en la oficina."}
+        - {de: "Die Firma ist groß. Sie hat 500 Mitarbeiter.", es: "La empresa es grande. Tiene 500 empleados."}
+        - {de: "Ich habe viele Kunden.", es: "Tengo muchos clientes."}
+      ojo: "**die Firma** → la empresa es *sie*: *Die Firma ist groß. **Sie** hat …*"
+      check:
+        pregunta: "Wo arbeitest du? — ___ Büro."
+        opciones: [Im, Bei, Als]
+        correcta: 0
+        explicacion: "Fórmula: **im Büro**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich arbeite [als] Ingenieurin [bei] Siemens [in] München."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Paul arbeitet ___ BMW."
+      opciones: [als, bei, in]
+      correcta: 1
+      explicacion: "La empresa → **bei**."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Femenino de «der Kollege»:"
+      opciones: [die Kollegein, die Kollegin, die Kollegerin]
+      correcta: 1
+      explicacion: "Excepción: **die Kollegin**."
+    - id: e4
+      tipo: huecos
+      teoria: t2
+      texto: "Das ist [mein] Kollege Jonas und das ist [meine] Kollegin Sara."
+    - id: e5
+      tipo: ordenar
+      teoria: t1
+      fichas: [arbeite, Ich, als, Koch]
+      soluciones: ["Ich arbeite als Koch."]
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Die Firma ist klein. ___ hat zehn Mitarbeiter."
+      opciones: [Er, Sie, Es]
+      correcta: 1
+      explicacion: "*die Firma* → **sie**."
+    - id: e7
+      tipo: elegir
+      teoria: t1
+      pregunta: "«Trabajo de enfermera en Hamburgo» →"
+      opciones: ["Ich arbeite als Krankenpflegerin in Hamburg.", "Ich arbeite bei Krankenpflegerin in Hamburg.", "Ich arbeite als Krankenpflegerin bei Hamburg."]
+      correcta: 0
+      explicacion: "Profesión → **als**; ciudad → **in**."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mein Job
+      texto: |
+        Ich heiße Sara und ich arbeite als Informatikerin bei Lumen in Frankfurt. Lumen ist eine
+        Software-Firma. Die Firma ist nicht groß: sie hat dreißig Mitarbeiter. Ich arbeite im Büro und manchmal
+        zu Hause. Meine Chefin heißt Frau Lang. Sie ist sehr nett. Meine Kollegen sind auch nett.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was ist Sara von Beruf?", opciones: [Ingenieurin, Informatikerin, Chefin], correcta: 1}
+        - {tipo: vf, enunciado: "Die Firma hat dreihundert Mitarbeiter.", correcta: false}
+        - {tipo: vf, enunciado: "Sara arbeitet manchmal zu Hause.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En una cena con amigos, alguien que no conoces te pregunta por tu trabajo.
+      rol_tutor: >-
+        Du bist Tom, ein Freund von Freunden, bei einem Abendessen. Frag den Lerner nach seiner
+        Arbeit: Was bist du von Beruf? Wo arbeitest du? Bei welcher Firma? Wie sind die Kollegen?
+        Erzähl auch von dir: du arbeitest als Verkäufer bei Zara in Köln. Sprich sehr langsam und
+        sehr einfach.
+      objetivos:
+        - {id: als, texto: "Di de qué trabajas (Ich arbeite als …)"}
+        - {id: bei, texto: "Di dónde o en qué empresa trabajas (bei … / in …)"}
+        - {id: companeros, texto: "Di algo de tus compañeros o tu jefe"}

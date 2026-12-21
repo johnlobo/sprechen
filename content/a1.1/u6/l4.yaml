@@ -1,0 +1,129 @@
+id: a1.1-u6-l4
+titulo: "Repaso: Mein erster Arbeitstag"
+repaso: true
+objetivos:
+  - Presentarte en tu primer día de trabajo
+  - Usar todo lo de A1.1 en una conversación
+vocabulario: [willkommen, beruf, als, bei, kollege, kollegin, chef, chefin, buero, arbeiten, sprechen, kommen, freut-mich]
+
+gramatica:
+  tema: repaso-a1-1
+  teoria:
+    - id: t1
+      titulo: "Presentarte en el trabajo"
+      texto: |
+        El primer día te presentarán a muchas personas. Con lo que has aprendido en A1.1 puedes
+        decir todo esto (con **Sie** a tu jefe y a quien no conoces):
+      cabecera: ["qué", "frase"]
+      tabla:
+        - ["saludo", "Guten Morgen! Freut mich."]
+        - ["nombre", "Ich heiße … / Ich bin …"]
+        - ["origen", "Ich komme aus … und wohne jetzt in …"]
+        - ["trabajo", "Ich arbeite als … im Team von Frau …"]
+        - ["idiomas", "Ich spreche Spanisch, Englisch und ein bisschen Deutsch."]
+        - ["pedir ayuda", "Wie bitte? Langsam, bitte."]
+      check:
+        pregunta: "Te presentan a tu nueva jefa. Dices…"
+        opciones: ["Hallo! Wie geht's?", "Guten Morgen, Frau Lang! Freut mich.", "Tschüss, Frau Lang!"]
+        correcta: 1
+        explicacion: "Saludo formal + **Freut mich**."
+    - id: t2
+      titulo: "Resumen de A1.1: el orden de la frase"
+      cabecera: ["tipo de frase", "orden", "ejemplo"]
+      tabla:
+        - ["afirmación", "… + **verbo (2.º)** + …", "Heute **arbeite** ich im Büro."]
+        - ["pregunta con W", "W + **verbo** + persona", "Wo **arbeiten** Sie?"]
+        - ["pregunta sí/no", "**verbo** + persona + …", "**Sprechen** Sie Englisch?"]
+        - ["negación", "nicht (verbo) / kein (sustantivo)", "Ich habe **keine** Zeit. Ich arbeite **nicht** am Sonntag."]
+      check:
+        pregunta: "¿Cuál es correcta?"
+        opciones: ["Morgen ich habe eine Besprechung.", "Morgen habe ich eine Besprechung.", "Habe ich morgen eine Besprechung."]
+        correcta: 1
+        explicacion: "Afirmación: *Morgen* (1) + **habe** (2) + *ich*."
+    - id: t3
+      titulo: "Resumen de A1.1: artículos"
+      cabecera: ["", "der", "die", "das", "plural"]
+      tabla:
+        - ["nominativo", "der / ein / kein / mein", "die / eine / keine / meine", "das / ein / kein / mein", "die / – / keine / meine"]
+        - ["acusativo", "**den / einen / keinen / meinen**", "die / eine / keine / meine", "das / ein / kein / mein", "die / – / keine / meine"]
+      ojo: "En acusativo **solo cambia el masculino**: siempre **-en**."
+      check:
+        pregunta: "Ich habe ___ Computer. (der Computer, «no tengo»)"
+        opciones: [kein, keinen, keine]
+        correcta: 1
+        explicacion: "Acusativo masculino → **keinen**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Guten Morgen! Ich [heiße; heißen] Ana López. Ich [arbeite; arbeiten] als Ingenieurin im Team von Frau Lang."
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "Preguntas a tu jefe si habla inglés:"
+      opciones: ["Sie sprechen Englisch?", "Sprechen Sie Englisch?", "Was sprechen Sie Englisch?"]
+      correcta: 1
+      explicacion: "Sí/no: **verbo** primero."
+    - id: e3
+      tipo: elegir
+      teoria: t3
+      pregunta: "Das ist ___ Kollege Jonas."
+      opciones: [mein, meine, meinen]
+      correcta: 0
+      explicacion: "Nominativo masculino (*Das ist …*) → **mein**."
+    - id: e4
+      tipo: huecos
+      teoria: t2
+      texto: "Am Montag [habe; haben] ich eine Besprechung. Am Freitag arbeite ich [nicht]."
+    - id: e5
+      tipo: ordenar
+      teoria: t2
+      fichas: [Wo, Sie, arbeiten]
+      soluciones: ["Wo arbeiten Sie?"]
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Haben Sie ___ Computer für mich? (der Computer)"
+      opciones: [ein, einen, eine]
+      correcta: 1
+      explicacion: "Acusativo masculino → **einen**."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Willkommen im Team!
+      texto: |
+        Liebe Kolleginnen und Kollegen,
+        ab heute ist Ana López im Team. Ana kommt aus Spanien, aus Valencia, und wohnt jetzt in
+        Frankfurt. Sie ist Ingenieurin und arbeitet im Projekt «Sonne». Sie spricht Spanisch,
+        Englisch und ein bisschen Deutsch. Herzlich willkommen, Ana!
+        Viele Grüße, Thomas Berger (Chef)
+      preguntas:
+        - {tipo: elegir, enunciado: "Woher kommt Ana?", opciones: [aus Frankfurt, aus Valencia, aus Madrid], correcta: 1}
+        - {tipo: vf, enunciado: "Ana spricht sehr gut Deutsch.", correcta: false}
+        - {tipo: vf, enunciado: "Thomas Berger ist der Chef.", correcta: true}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: >-
+        Conversación libre: es tu primer día en una empresa alemana. Tu nueva compañera Sara te
+        saluda, te enseña la oficina y quiere conocerte.
+      rol_tutor: >-
+        Du bist Sara, Informatikerin bei der Firma Lumen in Frankfurt. Heute ist der erste
+        Arbeitstag des Lerners. Begrüße ihn («Herzlich willkommen!»), stell dich vor und frag nach
+        ihm: Name, woher er kommt, wo er wohnt, was er von Beruf ist, welche Sprachen er spricht,
+        ob er Familie hat. Erzähl kurz vom Büro und vom Chef (Herr Berger, sehr nett; Besprechung
+        immer am Montag um neun). Duzt euch (in der Firma duzen sich alle). Frag immer nur eine
+        Sache. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: presentarse, texto: "Preséntate: nombre, origen y ciudad"}
+        - {id: trabajo, texto: "Di tu profesión (Ich bin … / Ich arbeite als …)"}
+        - {id: idiomas, texto: "Di qué idiomas hablas"}
+        - {id: preguntar, texto: "Haz al menos dos preguntas a Sara"}

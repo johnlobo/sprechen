@@ -381,3 +381,49 @@
 - {id: auto, de: "Auto", cat: sust, art: das, pl: "Autos", es: "coche", nivel: A1}
 - {id: problem, de: "Problem", cat: sust, art: das, pl: "Probleme", es: "problema", nivel: A1}
 - {id: termin, de: "Termin", cat: sust, art: der, pl: "Termine", es: "cita; reunión", nivel: A1}
+
+# --- Profesiones y trabajo (A1.1 U6)
+- {id: beruf, de: "Beruf", cat: sust, art: der, pl: "Berufe", es: "profesión", nivel: A1}
+- {id: arzt, de: "Arzt", cat: sust, art: der, pl: "Ärzte", es: "médico", nivel: A1}
+- {id: aerztin, de: "Ärztin", cat: sust, art: die, pl: "Ärztinnen", es: "médica", nivel: A1}
+- {id: ingenieur, de: "Ingenieur", cat: sust, art: der, pl: "Ingenieure", es: "ingeniero", nivel: A1}
+- {id: ingenieurin, de: "Ingenieurin", cat: sust, art: die, pl: "Ingenieurinnen", es: "ingeniera", nivel: A1}
+- {id: verkaeufer, de: "Verkäufer", cat: sust, art: der, pl: "Verkäufer", es: "vendedor, dependiente", nivel: A1}
+- {id: verkaeuferin, de: "Verkäuferin", cat: sust, art: die, pl: "Verkäuferinnen", es: "vendedora, dependienta", nivel: A1}
+- {id: koch, de: "Koch", cat: sust, art: der, pl: "Köche", es: "cocinero", nivel: A1}
+- {id: koechin, de: "Köchin", cat: sust, art: die, pl: "Köchinnen", es: "cocinera", nivel: A1}
+- {id: informatiker, de: "Informatiker", cat: sust, art: der, pl: "Informatiker", es: "informático", nivel: A1}
+- {id: informatikerin, de: "Informatikerin", cat: sust, art: die, pl: "Informatikerinnen", es: "informática", nivel: A1}
+- {id: student, de: "Student", cat: sust, art: der, pl: "Studenten", es: "estudiante (hombre)", nivel: A1}
+- {id: studentin, de: "Studentin", cat: sust, art: die, pl: "Studentinnen", es: "estudiante (mujer)", nivel: A1}
+- {id: krankenpfleger, de: "Krankenpfleger", cat: sust, art: der, pl: "Krankenpfleger", es: "enfermero", nivel: A1}
+- {id: krankenpflegerin, de: "Krankenpflegerin", cat: sust, art: die, pl: "Krankenpflegerinnen", es: "enfermera", nivel: A1}
+- {id: firma, de: "Firma", cat: sust, art: die, pl: "Firmen", es: "empresa", nivel: A1}
+- {id: buero, de: "Büro", cat: sust, art: das, pl: "Büros", es: "oficina", nivel: A1}
+- {id: kollege, de: "Kollege", cat: sust, art: der, pl: "Kollegen", es: "compañero de trabajo", nivel: A1}
+- {id: kollegin, de: "Kollegin", cat: sust, art: die, pl: "Kolleginnen", es: "compañera de trabajo", nivel: A1}
+- {id: chef, de: "Chef", cat: sust, art: der, pl: "Chefs", es: "jefe", nivel: A1}
+- {id: chefin, de: "Chefin", cat: sust, art: die, pl: "Chefinnen", es: "jefa", nivel: A1}
+- {id: kunde, de: "Kunde", cat: sust, art: der, pl: "Kunden", es: "cliente (hombre)", nivel: A1}
+- {id: kundin, de: "Kundin", cat: sust, art: die, pl: "Kundinnen", es: "cliente (mujer)", nivel: A1}
+- {id: computer, de: "Computer", cat: sust, art: der, pl: "Computer", es: "ordenador", nivel: A1}
+- {id: projekt, de: "Projekt", cat: sust, art: das, pl: "Projekte", es: "proyecto", nivel: A1}
+- {id: besprechung, de: "Besprechung", cat: sust, art: die, pl: "Besprechungen", es: "reunión (de trabajo)", nivel: A1}
+- {id: arbeitstag, de: "Arbeitstag", cat: sust, art: der, pl: "Arbeitstage", es: "jornada, día de trabajo", nivel: A1}
+- {id: als, de: "als", cat: prep, es: "como (arbeiten als = trabajar de)", nivel: A1}
+- {id: bei, de: "bei", cat: prep, es: "en (una empresa): bei Siemens", nivel: A1}
+- id: telefonieren
+  de: telefonieren
+  cat: verbo
+  es: hablar por teléfono
+  nivel: A1
+  formas: [telefoniere, telefonierst, telefoniert]
+- {id: immer, de: "immer", cat: adv, es: "siempre", nivel: A1}
+- {id: oft, de: "oft", cat: adv, es: "a menudo", nivel: A1}
+- {id: manchmal, de: "manchmal", cat: adv, es: "a veces", nivel: A1}
+- {id: nie, de: "nie", cat: adv, es: "nunca", nivel: A1}
+- {id: viel, de: "viel", cat: adv, es: "mucho", nivel: A1, formas: [viele]}
+- {id: es-gibt, de: "es gibt", cat: frase, es: "hay (es gibt + acusativo)", nivel: A1}
+- {id: willkommen, de: "Herzlich willkommen!", cat: frase, es: "¡Bienvenido/a!", nivel: A1}
+- {id: mitarbeiter, de: "Mitarbeiter", cat: sust, art: der, pl: "Mitarbeiter", es: "empleado", nivel: A1}
+- {id: nett, de: "nett", cat: adj, es: "simpático, amable", nivel: A1}

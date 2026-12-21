@@ -287,3 +287,97 @@
 - {id: noch-etwas, de: "Noch etwas?", cat: frase, es: "¿Algo más?", nivel: A1}
 - {id: kellner, de: "Kellner", cat: sust, art: der, pl: "Kellner", es: "camarero", nivel: A1}
 - {id: kellnerin, de: "Kellnerin", cat: sust, art: die, pl: "Kellnerinnen", es: "camarera", nivel: A1}
+
+# --- Días, horas y actividades (A1.1 U5)
+- {id: montag, de: "Montag", cat: sust, art: der, pl: "Montage", es: "lunes", nivel: A1}
+- {id: dienstag, de: "Dienstag", cat: sust, art: der, pl: "Dienstage", es: "martes", nivel: A1}
+- {id: mittwoch, de: "Mittwoch", cat: sust, art: der, pl: "Mittwoche", es: "miércoles", nivel: A1}
+- {id: donnerstag, de: "Donnerstag", cat: sust, art: der, pl: "Donnerstage", es: "jueves", nivel: A1}
+- {id: freitag, de: "Freitag", cat: sust, art: der, pl: "Freitage", es: "viernes", nivel: A1}
+- {id: samstag, de: "Samstag", cat: sust, art: der, pl: "Samstage", es: "sábado", nivel: A1}
+- {id: sonntag, de: "Sonntag", cat: sust, art: der, pl: "Sonntage", es: "domingo", nivel: A1}
+- {id: wochenende, de: "Wochenende", cat: sust, art: das, pl: "Wochenenden", es: "fin de semana", nivel: A1}
+- {id: woche, de: "Woche", cat: sust, art: die, pl: "Wochen", es: "semana", nivel: A1}
+- {id: heute, de: "heute", cat: adv, es: "hoy", nivel: A1}
+- {id: morgen-adv, de: "morgen", cat: adv, es: "mañana (el día siguiente)", nivel: A1}
+- {id: morgens, de: "morgens", cat: adv, es: "por las mañanas", nivel: A1}
+- {id: abends, de: "abends", cat: adv, es: "por las noches (tarde-noche)", nivel: A1}
+- {id: frei, de: "frei", cat: adj, es: "libre (Ich habe frei = tengo el día libre)", nivel: A1}
+- {id: zeit, de: "Zeit", cat: sust, art: die, pl: "Zeiten", es: "tiempo", nivel: A1}
+- {id: freizeit, de: "Freizeit", cat: sust, art: die, es: "tiempo libre", nivel: A1}
+- {id: uhr, de: "Uhr", cat: sust, art: die, pl: "Uhren", es: "reloj; (la hora) … en punto", nivel: A1}
+- {id: halb, de: "halb", cat: adj, es: "media (halb neun = las ocho y media)", nivel: A1}
+- {id: viertel, de: "Viertel", cat: sust, art: das, pl: "Viertel", es: "cuarto", nivel: A1}
+- {id: nach, de: "nach", cat: prep, es: "después de; y (en la hora)", nivel: A1}
+- {id: vor, de: "vor", cat: prep, es: "antes de; menos (en la hora)", nivel: A1}
+- {id: um, de: "um", cat: prep, es: "a (las …): um acht Uhr", nivel: A1}
+- {id: wann, de: "wann?", cat: adv, es: "¿cuándo?", nivel: A1}
+- {id: wie-spaet, de: "Wie spät ist es?", cat: frase, es: "¿Qué hora es?", nivel: A1}
+- {id: sport, de: "Sport", cat: sust, art: der, es: "deporte", nivel: A1}
+- {id: musik, de: "Musik", cat: sust, art: die, es: "música", nivel: A1}
+- {id: nicht, de: "nicht", cat: adv, es: "no (niega el verbo o un adjetivo)", nivel: A1}
+- {id: doch, de: "doch", cat: adv, es: "¡sí! (contra una pregunta negativa)", nivel: A1}
+- {id: zu-hause, de: "zu Hause", cat: frase, es: "en casa", nivel: A1}
+- id: arbeiten
+  de: arbeiten
+  cat: verbo
+  es: trabajar
+  nivel: A1
+  formas: [arbeite, arbeitest, arbeitet]
+- id: fruehstuecken
+  de: frühstücken
+  cat: verbo
+  es: desayunar
+  nivel: A1
+  formas: [frühstücke, frühstückst, frühstückt]
+- id: schlafen
+  de: schlafen
+  cat: verbo
+  es: dormir
+  nivel: A1
+  formas: [schlafe, schläfst, schläft, schlaft]
+- id: kochen
+  de: kochen
+  cat: verbo
+  es: cocinar
+  nivel: A1
+  formas: [koche, kochst, kocht]
+- id: spielen
+  de: spielen
+  cat: verbo
+  es: jugar; tocar (un instrumento)
+  nivel: A1
+  formas: [spiele, spielst, spielt]
+- id: machen
+  de: machen
+  cat: verbo
+  es: hacer
+  nivel: A1
+  formas: [mache, machst, macht]
+- id: hoeren
+  de: hören
+  cat: verbo
+  es: oír, escuchar
+  nivel: A1
+  formas: [höre, hörst, hört]
+- id: lesen
+  de: lesen
+  cat: verbo
+  es: leer
+  nivel: A1
+  formas: [lese, liest, lest]
+- id: schwimmen
+  de: schwimmen
+  cat: verbo
+  es: nadar
+  nivel: A1
+  formas: [schwimme, schwimmst, schwimmt]
+- id: gehen
+  de: gehen
+  cat: verbo
+  es: ir (a pie)
+  nivel: A1
+  formas: [gehe, gehst, geht]
+- {id: auto, de: "Auto", cat: sust, art: das, pl: "Autos", es: "coche", nivel: A1}
+- {id: problem, de: "Problem", cat: sust, art: das, pl: "Probleme", es: "problema", nivel: A1}
+- {id: termin, de: "Termin", cat: sust, art: der, pl: "Termine", es: "cita; reunión", nivel: A1}

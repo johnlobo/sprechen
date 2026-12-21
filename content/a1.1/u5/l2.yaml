@@ -1,0 +1,134 @@
+id: a1.1-u5-l2
+titulo: "Wie spät ist es?"
+objetivos:
+  - Decir y preguntar la hora
+  - Decir a qué hora haces algo
+vocabulario: [wie-spaet, uhr, halb, viertel, nach, vor, um, wann, fruehstuecken, schlafen, morgens, abends]
+
+gramatica:
+  tema: uhrzeit
+  teoria:
+    - id: t1
+      titulo: "La hora en la conversación"
+      texto: |
+        Para preguntar: **Wie spät ist es?** o **Wie viel Uhr ist es?** Se responde con **Es ist …**.
+        Las horas en punto llevan **Uhr**; con *nach* (y) y *vor* (menos) no.
+      cabecera: ["hora", "se dice"]
+      tabla:
+        - ["8:00", "Es ist **acht Uhr**."]
+        - ["8:05", "Es ist **fünf nach** acht."]
+        - ["8:15", "Es ist **Viertel nach** acht."]
+        - ["8:45", "Es ist **Viertel vor** neun."]
+        - ["8:50", "Es ist **zehn vor** neun."]
+      check:
+        pregunta: "9:15 →"
+        opciones: ["Viertel vor neun", "Viertel nach neun", "Viertel nach zehn"]
+        correcta: 1
+        explicacion: "15 minutos **después** de las 9: *Viertel **nach** neun*."
+    - id: t2
+      titulo: "halb: la trampa de la media"
+      texto: |
+        **halb** + la hora **siguiente**: *halb neun* no es *las nueve y media*, sino **las ocho y
+        media** («media hacia las nueve»).
+      cabecera: ["hora", "se dice", "literalmente"]
+      tabla:
+        - ["7:30", "**halb acht**", "media hacia las ocho"]
+        - ["8:30", "**halb neun**", "media hacia las nueve"]
+        - ["12:30", "**halb eins**", "media hacia la una"]
+      ojo: "Es el error más típico de los hispanohablantes: **halb neun = 8:30**."
+      check:
+        pregunta: "«Es ist halb drei» es…"
+        opciones: ["3:30", "2:30", "3:00"]
+        correcta: 1
+        explicacion: "*halb drei* = media hacia las tres = **2:30**."
+    - id: t3
+      titulo: "¿A qué hora? Wann? — Um …"
+      texto: |
+        Para preguntar **cuándo** se hace algo: **Wann …?** o **Um wie viel Uhr …?** Se responde con
+        **um** + la hora. En horarios oficiales (trenes, trabajo) se usan las 24 horas:
+        *um 14:30 Uhr* = *um vierzehn Uhr dreißig*.
+      ejemplos:
+        - {de: "Wann frühstückst du? — Um sieben Uhr.", es: "¿Cuándo desayunas? — A las siete."}
+        - {de: "Ich arbeite von neun bis fünf.", es: "Trabajo de nueve a cinco."}
+        - {de: "Der Termin ist um vierzehn Uhr dreißig.", es: "La cita es a las 14:30."}
+      ojo: "**schlafen** cambia la vocal: *du schl**ä**fst, er schl**ä**ft*."
+      check:
+        pregunta: "Wann beginnt der Kurs? — ___ zehn Uhr."
+        opciones: [Am, Um, Im]
+        correcta: 1
+        explicacion: "Con la hora: **um**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: elegir
+      teoria: t1
+      pregunta: "10:45 →"
+      opciones: ["Viertel nach zehn", "Viertel vor elf", "Viertel vor zehn"]
+      correcta: 1
+      explicacion: "Faltan 15 minutos para las 11: *Viertel **vor** elf*."
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "6:30 →"
+      opciones: ["halb sechs", "halb sieben", "sechs halb"]
+      correcta: 1
+      explicacion: "Media hacia las siete: **halb sieben**."
+    - id: e3
+      tipo: huecos
+      teoria: t1
+      texto: "Wie [spät] ist es? — Es ist zehn [nach] vier. (4:10)"
+    - id: e4
+      tipo: huecos
+      teoria: t3
+      texto: "[Wann] frühstückst du? — [Um] halb acht."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "Am Sonntag ___ mein Sohn bis zehn Uhr."
+      opciones: [schlaft, schläft, schlafst]
+      correcta: 1
+      explicacion: "Con **er**: a → ä: *schläft*."
+    - id: e6
+      tipo: ordenar
+      teoria: t3
+      fichas: [frühstücke, um, Ich, sieben]
+      soluciones: ["Ich frühstücke um sieben."]
+    - id: e7
+      tipo: elegir
+      teoria: t2
+      pregunta: "El tren sale a las 11:30. Te dicen…"
+      opciones: ["um halb elf", "um halb zwölf", "um elf halb"]
+      correcta: 1
+      explicacion: "11:30 = media hacia las doce: **halb zwölf**."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein Tag von Herrn Klein
+      texto: |
+        Herr Klein steht um sechs Uhr auf. Er frühstückt um halb sieben: Kaffee und ein Brötchen.
+        Um Viertel nach sieben fährt er zur Arbeit. Er arbeitet von acht bis vier.
+        Abends kocht er und um elf schläft er.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wann frühstückt Herr Klein?", opciones: ["um 7:30", "um 6:30", "um 6:00"], correcta: 1}
+        - {tipo: vf, enunciado: "Herr Klein arbeitet acht Stunden.", correcta: true}
+        - {tipo: elegir, enunciado: "Wann fährt er zur Arbeit?", opciones: ["7:15", "7:45", "6:45"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llamas a una consulta médica para pedir cita. La recepcionista te propone horas.
+      rol_tutor: >-
+        Du arbeitest an der Rezeption einer Arztpraxis. Der Lerner möchte einen Termin. Frag, wann
+        er Zeit hat (welcher Tag?), und schlag Uhrzeiten vor, auch mit «halb» und «Viertel» (zum
+        Beispiel «Am Dienstag um halb zehn?»). Bestätige am Ende Tag und Uhrzeit. Sieze den Lerner.
+        Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: dia, texto: "Di qué día puedes"}
+        - {id: hora, texto: "Acepta o propón una hora (um … Uhr / um halb …)"}
+        - {id: confirmar, texto: "Repite el día y la hora para confirmar"}

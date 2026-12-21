@@ -1,0 +1,129 @@
+id: a1.1-u5-l4
+titulo: "Repaso: Keine Zeit!"
+repaso: true
+objetivos:
+  - Negar con «kein» y distinguirlo de «nicht»
+  - Contar cómo es tu semana
+vocabulario: [kein, nicht, doch, zeit, woche, montag, freitag, wochenende, arbeiten, frei, um, halb, gern]
+
+gramatica:
+  tema: kein-nicht-doch
+  teoria:
+    - id: t1
+      titulo: "kein: «no» delante de un sustantivo"
+      texto: |
+        **kein** niega un sustantivo que iría con *ein/eine* o **sin artículo**. Toma las mismas
+        terminaciones que *ein*: **kein / keine**, y en acusativo masculino **keinen**.
+      cabecera: ["afirmativo", "negativo"]
+      tabla:
+        - ["Ich habe **ein** Auto.", "Ich habe **kein** Auto."]
+        - ["Ich habe **eine** Schwester.", "Ich habe **keine** Schwester."]
+        - ["Ich möchte **einen** Kaffee.", "Ich möchte **keinen** Kaffee."]
+        - ["Ich habe Zeit.", "Ich habe **keine** Zeit."]
+        - ["Ich habe Kinder.", "Ich habe **keine** Kinder."]
+      ojo: "En plural siempre **keine**: *keine Kinder, keine Geschwister*."
+      check:
+        pregunta: "Heute habe ich ___ Zeit. (die Zeit)"
+        opciones: [nicht, kein, keine]
+        correcta: 2
+        explicacion: "Sustantivo sin artículo, femenino → **keine** Zeit."
+    - id: t2
+      titulo: "¿nicht o kein?"
+      texto: |
+        - **kein**: delante de un sustantivo **sin artículo** o con *ein*.
+        - **nicht**: para el verbo, un adjetivo, *gern*, un día o una hora, o un sustantivo con
+          **der/die/das**.
+      cabecera: ["kein", "nicht"]
+      tabla:
+        - ["Ich trinke **keinen** Kaffee.", "Ich trinke **nicht** gern Kaffee."]
+        - ["Das ist **kein** Problem.", "Das ist **nicht** gut."]
+        - ["Ich habe **keine** Kinder.", "Ich arbeite **nicht** am Freitag."]
+      check:
+        pregunta: "Ich arbeite ___ am Montag."
+        opciones: [nicht, kein, keinen]
+        correcta: 0
+        explicacion: "Niegas el verbo (cuándo trabajas) → **nicht**."
+    - id: t3
+      titulo: "doch: ¡sí! contra una pregunta negativa"
+      texto: |
+        Si la pregunta es **negativa** y quieres decir *sí*, no se dice *ja*, sino **doch**.
+      ejemplos:
+        - {de: "Hast du keine Zeit? — Doch, ich habe Zeit.", es: "¿No tienes tiempo? — ¡Sí, sí tengo!"}
+        - {de: "Arbeitest du heute nicht? — Doch!", es: "¿Hoy no trabajas? — ¡Sí (trabajo)!"}
+        - {de: "Arbeitest du heute nicht? — Nein.", es: "¿Hoy no trabajas? — No (no trabajo)."}
+      check:
+        pregunta: "«Kommst du nicht?» Y sí vas. Respondes…"
+        opciones: [Ja!, Doch!, Nein!]
+        correcta: 1
+        explicacion: "Sí ante una pregunta negativa → **Doch**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich habe [keine] Kinder und [kein] Auto. (die Kinder, das Auto)"
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Möchten Sie einen Kaffee? — Nein, danke, ich möchte ___ Kaffee."
+      opciones: [kein, keine, keinen]
+      correcta: 2
+      explicacion: "Acusativo masculino (*der Kaffee*) → **keinen**."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Ich koche ___ gern."
+      opciones: [kein, nicht]
+      correcta: 1
+      explicacion: "Con *gern* → **nicht**."
+    - id: e4
+      tipo: huecos
+      teoria: t2
+      texto: "Am Sonntag arbeite ich [nicht]. Ich habe am Sonntag [keine] Termine."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "Hast du am Freitag keine Zeit? — ___, um drei habe ich Zeit."
+      opciones: [Ja, Doch, Nein]
+      correcta: 1
+      explicacion: "Respuesta positiva a una pregunta negativa → **Doch**."
+    - id: e6
+      tipo: ordenar
+      teoria: t1
+      fichas: [habe, Ich, Zeit, keine]
+      soluciones: ["Ich habe keine Zeit."]
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Eine Nachricht von Jonas
+      texto: |
+        Hallo! Hast du diese Woche Zeit? Am Montag und am Dienstag habe ich keine Zeit: ich arbeite
+        bis acht. Am Mittwoch spiele ich Fußball. Aber am Donnerstag habe ich frei.
+        Trinken wir am Donnerstag um halb fünf einen Kaffee? Kein Problem, wenn nicht. Jonas
+      preguntas:
+        - {tipo: vf, enunciado: "Jonas hat am Montag Zeit.", correcta: false}
+        - {tipo: elegir, enunciado: "Was macht Jonas am Mittwoch?", opciones: [Er arbeitet., Er spielt Fußball., Er hat frei.], correcta: 1}
+        - {tipo: elegir, enunciado: "Wann möchte Jonas Kaffee trinken?", opciones: ["Donnerstag, 5:30", "Donnerstag, 4:30", "Dienstag, 4:30"], correcta: 1}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: >-
+        Conversación libre: una amiga quiere quedar esta semana. Le cuentas tu semana (trabajo,
+        horarios, tiempo libre) y buscáis un día y una hora.
+      rol_tutor: >-
+        Du bist Julia, eine Freundin. Du möchtest diese Woche etwas mit dem Lerner machen. Frag nach
+        seiner Woche: Wann arbeitest du? Hast du am … Zeit? Stell auch einmal eine negative Frage
+        (zum Beispiel «Hast du am Freitag keine Zeit?»). Du hast am Montag und am Mittwoch keine
+        Zeit. Findet zusammen einen Tag und eine Uhrzeit. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: semana, texto: "Cuenta qué días y a qué horas trabajas"}
+        - {id: kein, texto: "Usa «kein/keine» (Ich habe keine Zeit …)"}
+        - {id: nicht, texto: "Usa «nicht» (Ich arbeite nicht am …)"}
+        - {id: quedar, texto: "Acordad un día y una hora (um …)"}

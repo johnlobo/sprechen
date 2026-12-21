@@ -1,0 +1,141 @@
+id: a1.1-u5-l1
+titulo: "Am Montag arbeite ich."
+objetivos:
+  - Decir los días de la semana
+  - Contar qué días trabajas y cuándo tienes libre
+vocabulario: [montag, dienstag, mittwoch, donnerstag, freitag, samstag, sonntag, wochenende, woche,
+              heute, morgen-adv, arbeiten, frei]
+
+gramatica:
+  tema: wochentage-arbeiten-position2
+  teoria:
+    - id: t1
+      titulo: "Los días de la semana"
+      texto: |
+        Todos los días son masculinos (**der**) y se escriben con mayúscula. Para decir *el lunes*
+        (cuándo pasa algo) se usa **am**: *am Montag*.
+      cabecera: ["día", "cuándo"]
+      tabla:
+        - ["der Montag (lunes)", "**am** Montag"]
+        - ["der Dienstag (martes)", "**am** Dienstag"]
+        - ["der Mittwoch (miércoles)", "**am** Mittwoch"]
+        - ["der Donnerstag (jueves)", "**am** Donnerstag"]
+        - ["der Freitag (viernes)", "**am** Freitag"]
+        - ["der Samstag (sábado)", "**am** Samstag"]
+        - ["der Sonntag (domingo)", "**am** Sonntag"]
+        - ["das Wochenende (fin de semana)", "**am** Wochenende"]
+      ojo: "*heute* = hoy, *morgen* = mañana (el día). No lo confundas con *Guten Morgen*."
+      check:
+        pregunta: "«El viernes trabajo» → «___ Freitag arbeite ich.»"
+        opciones: [Am, Im, Um]
+        correcta: 0
+        explicacion: "Con los días: **am** Montag, **am** Freitag."
+    - id: t2
+      titulo: "arbeiten: una -e- de más"
+      texto: |
+        Cuando la raíz del verbo termina en **-t** o **-d** (*arbeit-en*), se añade una **-e-** con
+        *du*, *er/sie/es* e *ihr*, para poder pronunciarlo.
+      cabecera: ["persona", "arbeiten"]
+      tabla:
+        - ["ich", "arbeit**e**"]
+        - ["du", "arbeit**est**"]
+        - ["er / sie / es", "arbeit**et**"]
+        - ["wir / sie / Sie", "arbeit**en**"]
+        - ["ihr", "arbeit**et**"]
+      ejemplos:
+        - {de: "Arbeitest du heute?", es: "¿Trabajas hoy?"}
+        - {de: "Meine Frau arbeitet am Samstag.", es: "Mi mujer trabaja el sábado."}
+      ojo: "Nunca *du arbeitst* ni *er arbeitt*: **du arbeitest, er arbeitet**."
+      check:
+        pregunta: "Marco ___ am Montag."
+        opciones: [arbeitt, arbeitet, arbeitest]
+        correcta: 1
+        explicacion: "Con **er**: *arbeit-**e**-t*."
+    - id: t3
+      titulo: "El día delante: el verbo sigue en 2.º lugar"
+      texto: |
+        Puedes empezar la frase con el día o con *heute*/*morgen*. El verbo **sigue en segunda
+        posición** y la persona pasa detrás.
+      cabecera: ["1.ª posición", "2.ª: verbo", "resto"]
+      tabla:
+        - ["Ich", "**arbeite**", "am Montag."]
+        - ["Am Montag", "**arbeite**", "ich."]
+        - ["Heute", "**habe**", "ich frei."]
+      ojo: "*Am Montag* cuenta como **una sola posición**: nunca *Am Montag ich arbeite*."
+      check:
+        pregunta: "¿Cuál es correcta?"
+        opciones: ["Am Sonntag ich habe frei.", "Am Sonntag habe ich frei.", "Am Sonntag frei habe ich."]
+        correcta: 1
+        explicacion: "*Am Sonntag* (1) + **habe** (2) + *ich frei*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "[Am] Montag arbeite ich und [am] Wochenende habe ich frei."
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "Du [arbeitest; arbeiten] viel! — Ja, und mein Mann [arbeitet; arbeiten] auch viel."
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "Hoy es jueves, mañana es…"
+      opciones: [Mittwoch, Freitag, Dienstag]
+      correcta: 1
+      explicacion: "Donnerstag → **Freitag**."
+    - id: e4
+      tipo: elegir
+      teoria: t3
+      pregunta: "Heute ___ ich frei."
+      opciones: [habe, hat, ich habe]
+      correcta: 0
+      explicacion: "*Heute* (1) + verbo (2) + *ich*."
+    - id: e5
+      tipo: ordenar
+      teoria: t3
+      fichas: [Am, arbeite, ich, Samstag]
+      soluciones: ["Am Samstag arbeite ich."]
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "Ihr ___ am Wochenende, oder?"
+      opciones: [arbeitet, arbeitt, arbeiten]
+      correcta: 0
+      explicacion: "Con **ihr**: *arbeit-**e**-t*."
+    - id: e7
+      tipo: huecos
+      teoria: t3
+      texto: "Morgen [arbeite; arbeiten] ich. Am Sonntag [habe; haben] ich frei."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die Woche von Lena
+      texto: |
+        Lena arbeitet in einem Büro. Von Montag bis Donnerstag arbeitet sie acht Stunden.
+        Am Freitag arbeitet sie nur bis zwölf. Am Wochenende hat sie frei.
+        Am Samstag lernt sie Spanisch und am Sonntag besucht sie ihre Eltern.
+      preguntas:
+        - {tipo: vf, enunciado: "Lena arbeitet am Samstag.", correcta: false}
+        - {tipo: elegir, enunciado: "Was macht Lena am Samstag?", opciones: [Sie arbeitet., Sie lernt Spanisch., Sie besucht ihre Eltern.], correcta: 1}
+        - {tipo: vf, enunciado: "Am Freitag arbeitet Lena nicht den ganzen Tag.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un compañero de trabajo quiere quedar contigo esta semana y pregunta qué días puedes.
+      rol_tutor: >-
+        Du bist Jonas, ein Kollege. Du willst diese Woche mit dem Lerner einen Kaffee trinken. Frag,
+        wann er arbeitet und wann er frei hat (Arbeitest du am Montag? Hast du am Freitag frei?).
+        Sag auch, wann du arbeitest. Am Ende findet ihr einen Tag. Sprich sehr langsam und sehr
+        einfach.
+      objetivos:
+        - {id: dias, texto: "Di qué días trabajas (Am Montag arbeite ich …)"}
+        - {id: libre, texto: "Di cuándo tienes libre (Am … habe ich frei.)"}
+        - {id: quedar, texto: "Propón o acepta un día"}

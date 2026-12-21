@@ -1,0 +1,135 @@
+id: a1.1-u5-l3
+titulo: "Kochst du gern? — Nein, nicht so gern."
+objetivos:
+  - Hacer preguntas de sí o no
+  - Hablar de lo que haces en tu tiempo libre
+  - Negar con «nicht»
+vocabulario: [kochen, spielen, machen, hoeren, lesen, schwimmen, gehen, sport, musik, freizeit, nicht, gern, zu-hause]
+
+gramatica:
+  tema: ja-nein-fragen-nicht
+  teoria:
+    - id: t1
+      titulo: "Preguntas de sí o no: el verbo primero"
+      texto: |
+        Cuando la respuesta es *ja* o *nein*, la pregunta **empieza por el verbo**, y después va la
+        persona. No hay palabra interrogativa.
+      cabecera: ["1.ª: verbo", "persona", "resto", "respuesta"]
+      tabla:
+        - ["**Kochst**", "du", "gern?", "Ja, sehr gern."]
+        - ["**Spielt**", "Marco", "Fußball?", "Nein."]
+        - ["**Haben**", "Sie", "heute Zeit?", "Ja."]
+      ojo: "Compara: *Was **machst** du?* (palabra W + verbo) y ***Machst** du Sport?* (verbo primero)."
+      check:
+        pregunta: "«¿Lees mucho?» se dice…"
+        opciones: ["Du liest viel?", "Liest du viel?", "Was liest du viel?"]
+        correcta: 1
+        explicacion: "Pregunta de sí o no: **verbo** + persona."
+    - id: t2
+      titulo: "Tiempo libre: verbos útiles"
+      texto: |
+        La mayoría son regulares. **lesen** cambia **e → ie** con *du* y *er*: *du liest, er liest*.
+      cabecera: ["verbo", "ejemplo"]
+      tabla:
+        - ["kochen", "Ich koche gern."]
+        - ["Sport machen", "Machst du Sport?"]
+        - ["Musik hören", "Er hört Musik."]
+        - ["Fußball / Gitarre spielen", "Wir spielen Fußball."]
+        - ["schwimmen", "Sie schwimmt am Samstag."]
+        - ["lesen", "Du **liest** gern, oder?"]
+      ojo: "*spielen* es jugar **y** tocar un instrumento: *Ich spiele Gitarre*."
+      check:
+        pregunta: "Meine Mutter ___ abends."
+        opciones: [lest, liest, lese]
+        correcta: 1
+        explicacion: "Con **er/sie**: e → ie: *liest*."
+    - id: t3
+      titulo: "nicht: negar el verbo o un adjetivo"
+      texto: |
+        **nicht** niega una acción o una cualidad. Normalmente va **al final** de la frase, o
+        **delante** de lo que niega (*gern*, un adjetivo, *am Sonntag*…).
+      ejemplos:
+        - {de: "Ich arbeite heute nicht.", es: "Hoy no trabajo."}
+        - {de: "Ich koche nicht gern.", es: "No me gusta cocinar."}
+        - {de: "Der Kaffee ist nicht gut.", es: "El café no está bueno."}
+        - {de: "Am Sonntag arbeite ich nicht.", es: "El domingo no trabajo."}
+      ojo: "En alemán no hay doble *no*: ***Nein**, ich koche **nicht** gern* (no *Nein, ich nicht koche*)."
+      check:
+        pregunta: "«No me gusta nadar» →"
+        opciones: ["Ich schwimme nicht gern.", "Ich nicht schwimme gern.", "Ich schwimme gern nicht."]
+        correcta: 0
+        explicacion: "**nicht** va delante de *gern*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: ordenar
+      teoria: t1
+      fichas: [du, Kochst, gern]
+      soluciones: ["Kochst du gern?"]
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Preguntas a tu jefe si hace deporte:"
+      opciones: ["Machen Sie Sport?", "Sie machen Sport?", "Was Sie machen Sport?"]
+      correcta: 0
+      explicacion: "Sí/no: verbo primero (*Machen*) + **Sie**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Was machst du in der Freizeit? — Ich [lese; lesen] und ich [höre; hören] Musik."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Mein Bruder ___ Gitarre."
+      opciones: [spielt, macht, liest]
+      correcta: 0
+      explicacion: "Tocar un instrumento: **spielen**."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "«Hoy no trabajo» →"
+      opciones: ["Heute ich arbeite nicht.", "Heute arbeite ich nicht.", "Heute nicht arbeite ich."]
+      correcta: 1
+      explicacion: "*Heute* + **verbo** + *ich*, y **nicht** al final."
+    - id: e6
+      tipo: huecos
+      teoria: t3
+      texto: "Schwimmst du gern? — Nein, ich schwimme [nicht] gern. Ich bin lieber zu Hause."
+    - id: e7
+      tipo: ordenar
+      teoria: t3
+      fichas: [koche, Ich, gern, nicht]
+      soluciones: ["Ich koche nicht gern."]
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Freizeit im Büro
+      texto: |
+        Im Büro sprechen die Kollegen über die Freizeit.
+        Jonas spielt am Wochenende Fußball. Er kocht nicht gern.
+        Sara liest viel und hört gern Musik. Sport macht sie nicht.
+        Herr Klein schwimmt am Samstag und am Sonntag kocht er für die Familie.
+      preguntas:
+        - {tipo: vf, enunciado: "Jonas kocht gern.", correcta: false}
+        - {tipo: elegir, enunciado: "Wer macht keinen Sport?", opciones: [Jonas, Sara, Herr Klein], correcta: 1}
+        - {tipo: vf, enunciado: "Herr Klein kocht am Sonntag.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En la pausa del café, una compañera nueva te pregunta qué haces en tu tiempo libre.
+      rol_tutor: >-
+        Du bist Sara, eine neue Kollegin. In der Kaffeepause fragst du den Lerner nach seiner
+        Freizeit, immer mit Ja/Nein-Fragen (Machst du Sport? Kochst du gern? Liest du gern?). Erzähl
+        auch von dir: du liest viel, hörst gern Musik, aber du kochst nicht gern. Sprich sehr langsam
+        und sehr einfach.
+      objetivos:
+        - {id: hobbies, texto: "Di dos cosas que haces en tu tiempo libre"}
+        - {id: negar, texto: "Di algo que no haces o no te gusta (… nicht gern)"}
+        - {id: preguntar, texto: "Haz una pregunta de sí o no a Sara (Machst du …? / Kochst du …?)"}

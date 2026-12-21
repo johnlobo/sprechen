@@ -289,3 +289,9 @@ def test_evaluar_redaccion(client, monkeypatch):
     assert (r["earned"], r["total"]) == (3, 5)   # 2 puntos + comprensible, de 4 + 1
     assert client.post("/api/evaluar", json={"test": "a1.1-test", "item": "r1", "texto": ""}).json()["earned"] == 0
     assert client.post("/api/evaluar", json={"test": "a1.1-test", "item": "s1", "texto": "x"}).status_code == 404
+
+
+def test_nivelacion(client):
+    n = client.get("/api/nivelacion").json()
+    assert [b["id"] for b in n["bloques"]] == ["a1.1", "a1.2", "a2.1", "a2.2", "b1.1", "b1.2"]
+    assert 0 < n["umbral"] <= 1

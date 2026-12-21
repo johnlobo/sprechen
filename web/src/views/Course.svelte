@@ -3,11 +3,15 @@
   import * as api from '../lib/api.js';
   import { allProgress } from '../lib/progress.js';
   import { attempts, summary } from '../lib/tests.js';
+  import { LEVELS, placedIndex } from '../lib/exam.js';
 
   let { user } = $props();
   let subs = $state([]);
   let progress = $state(new Map());
   let tests = $state(new Map());   // id del test -> {passed, best}
+  let placed = $state(-1);         // índice en LEVELS desbloqueado por el test de nivel
+  let loaded = $state(false);
+  let skipped = $state(localStorage.getItem('sprechen.nivel.skip') === '1');
   let error = $state('');
 
   onMount(async () => {
@@ -16,6 +20,8 @@
       subs = c;
       progress = new Map(p.map((r) => [r.lesson, r]));
       tests = summary(a);
+      placed = placedIndex(a);
+      loaded = true;
     } catch (e) {
       error = 'No se pudo cargar el curso: ' + e.message;
     }
@@ -24,7 +30,10 @@
   // La siguiente lección sin completar, para el botón «Continuar»
   // primero una lección a medias; si no hay, la primera sin completar
   // Un subnivel está bloqueado si el anterior tiene test y no está aprobado.
-  const locked = (i) => i > 0 && !!subs[i - 1].test && !tests.get(subs[i - 1].test.id)?.passed;
+  const locked = (i) => i > 0 && LEVELS.indexOf(subs[i].id) > placed && !!subs[i - 1].test && !tests.get(subs[i - 1].test.id)?.passed;
+  // Primera vez: sin lecciones empezadas ni test de nivel
+  const firstTime = $derived(loaded && !skipped && progress.size === 0 && placed < 0);
+  const skip = () => { localStorage.setItem('sprechen.nivel.skip', '1'); skipped = true; };
   const flat = $derived(subs.flatMap((s, i) => (locked(i) ? [] : s.unidades.flatMap((u) => u.lecciones))));
   const next = $derived(flat.find((l) => progress.get(l.id)?.state) ?? flat.find((l) => !progress.get(l.id)?.completed));
 </script>
@@ -32,7 +41,19 @@
 <div class="top"><a href="#/">← Inicio</a></div>
 <h1>Curso</h1>
 {#if error}<p class="err">{error}</p>{/if}
-{#if next}
+{#if firstTime}
+  <div class="card pop-in" style="margin-top: 12px">
+    <b>¿Ya sabes algo de alemán?</b>
+    <p class="small">Haz el test de nivel (unos 10 minutos) y empieza directamente en tu subnivel.</p>
+    <div class="row" style="flex-wrap: nowrap">
+      <button class="next" onclick={skip}>Empezar desde cero</button>
+      <button class="primary next" onclick={() => (location.hash = '#/nivelacion')}>Hacer el test</button>
+    </div>
+  </div>
+{:else}
+  <p class="small" style="margin: 6px 0 0"><a href="#/nivelacion">📍 Test de nivel</a>{#if placed >= 0} <span class="mut">· tu nivel: {LEVELS[placed].toUpperCase()}</span>{/if}</p>
+{/if}
+{#if next && !firstTime}
   <button class="primary next" style="margin-top: 12px" onclick={() => (location.hash = '#/leccion/' + next.id)}>Continuar: {next.titulo}</button>
 {/if}
 

@@ -9,6 +9,7 @@
   import Course from './views/Course.svelte';
   import Lesson from './views/Lesson.svelte';
   import Test from './views/Test.svelte';
+  import Nivelacion from './views/Nivelacion.svelte';
 
   const DEFAULTS = { speech_speed: 1.4, correction_mode: 'end' };
 
@@ -19,7 +20,7 @@
   let scenarios = $state([]);
   let settings = $state({ ...DEFAULTS });
 
-  // Rutas en el # (la app es una sola página): #/talk/<escenario>, #/conv/<id>, #/settings, #/curso, #/leccion/<id>, #/test/<id>
+  // Rutas en el # (la app es una sola página): #/talk/<escenario>, #/conv/<id>, #/settings, #/curso, #/leccion/<id>, #/test/<id>, #/nivelacion
   let route = $derived.by(() => {
     const [, name = '', arg = ''] = hash.split('/');
     return { name, arg };
@@ -91,6 +92,8 @@
     {#key route.arg}
       <Test id={route.arg} {settings} {user} />
     {/key}
+  {:else if route.name === 'nivelacion'}
+    <Nivelacion {settings} {user} />
   {:else if route.name === 'settings'}
     <Settings {settings} onsave={saveSettings} />
   {:else}

@@ -58,3 +58,4 @@ export async function evaluar(body) {
   const r = await fetch('api/evaluar', { method: 'POST', headers: headers(), body: JSON.stringify(body) });
   return (await check(r)).json();
 }
+export const nivelacion = () => get('api/nivelacion');

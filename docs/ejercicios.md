@@ -182,3 +182,15 @@ Reglas del formato:
 - Aprobado con `aprobado.total` (60 %) de media y ninguna sección por debajo de `aprobado.minimo` (40 %).
 - Durante el test no se muestra si aciertas. Los intentos se guardan en `test_results` tras cada item
   (se puede seguir otro día). Aprobar desbloquea el subnivel siguiente en el curso.
+
+## Test inicial de nivel (`content/nivelacion.yaml`)
+
+- Un bloque por subnivel (`a1.1` … `b1.2`), en orden. De cada bloque se eligen `elegir` items al azar
+  (tipos `elegir`, `huecos`, `texto`, `escuchar`; sin redacción ni conversación, para que sea corto y
+  sin coste de IA).
+- Se empieza en A1.1 y se sube mientras se consiga al menos `umbral` (70 %) de los puntos del bloque.
+  El resultado es el primer bloque que no se aprueba; si se aprueban todos, B1.2.
+- Se guarda en `test_results` con `test: nivelacion` y `sections.nivel`. Desbloquea en el curso todos
+  los subniveles hasta ese, sin marcar lecciones como hechas.
+- Se ofrece al entrar al curso por primera vez («¿Ya sabes algo de alemán?») y queda siempre un enlace
+  «📍 Test de nivel» en el curso.

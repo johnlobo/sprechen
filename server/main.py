@@ -96,6 +96,13 @@ async def get_test(test_id: str, _uid: str = Depends(current_user)):
     return t
 
 
+@app.get("/api/nivelacion")
+async def nivelacion(_uid: str = Depends(current_user)):
+    if not CURSO.get("nivelacion"):
+        raise HTTPException(404, "No hay test de nivel")
+    return CURSO["nivelacion"]
+
+
 @app.post("/api/evaluar")
 async def evaluar(request: Request, _uid: str = Depends(current_user)):
     """Evalúa la redacción de un test: un punto por cada contenido pedido y uno más si se entiende."""

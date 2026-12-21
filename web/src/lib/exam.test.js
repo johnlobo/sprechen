@@ -36,3 +36,17 @@ test('verdict: 60 % de media y ninguna parte por debajo del 40 %', () => {
   assert.equal(v.passed, false);
   assert.deepEqual(weakTopics({ h1: { earned: 0, total: 2 }, l1: { earned: 1, total: 1 } }, by), ['u1']);
 });
+
+import { sampleBlock, blockPassed, placedIndex } from './exam.js';
+
+test('test de nivel: bloque, umbral y subnivel desbloqueado', () => {
+  const b = { grupos: [{ elegir: 2, items: [{ id: 'a' }, { id: 'b' }, { id: 'c' }] }] };
+  assert.equal(sampleBlock(b).length, 2);
+  assert.equal(blockPassed([{ earned: 3, total: 4 }], 0.7), true);
+  assert.equal(blockPassed([{ earned: 2, total: 4 }], 0.7), false);
+  assert.equal(blockPassed([], 0.7), false);
+  assert.equal(placedIndex([]), -1);
+  assert.equal(placedIndex([{ test: 'nivelacion', finished: true, sections: { nivel: 'a2.1' } },
+    { test: 'nivelacion', finished: true, sections: { nivel: 'a1.2' } },
+    { test: 'a1.1-test', finished: true, sections: {} }]), 2);
+});

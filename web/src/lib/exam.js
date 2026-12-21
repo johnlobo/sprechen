@@ -56,3 +56,24 @@ export function weakTopics(results, byId) {
   }
   return [...t].filter(([, a]) => a.earned / a.total < 0.6).map(([tema]) => tema).sort();
 }
+
+// ---- Test inicial de nivel (adaptativo)
+export const LEVELS = ['a1.1', 'a1.2', 'a2.1', 'a2.2', 'b1.1', 'b1.2'];
+
+// Items de un bloque para este intento: `elegir` al azar de cada grupo.
+export function sampleBlock(block, rand = Math.random) {
+  return block.grupos.flatMap((g) => shuffle(g.items, rand).slice(0, g.elegir));
+}
+
+// ¿Se aprueba el bloque? results: [{earned, total}]
+export function blockPassed(results, umbral) {
+  const e = results.reduce((a, r) => a + r.earned, 0);
+  const t = results.reduce((a, r) => a + r.total, 0);
+  return t > 0 && e / t >= umbral;
+}
+
+// Subnivel desbloqueado por los tests de nivel terminados: el índice más alto en LEVELS (-1 si ninguno).
+export function placedIndex(attempts) {
+  return Math.max(-1, ...attempts.filter((a) => a.test === 'nivelacion' && a.finished)
+    .map((a) => LEVELS.indexOf(a.sections?.nivel)));
+}

@@ -192,37 +192,59 @@ def load_test(path: Path, lex: dict, unit_ids: set) -> dict:
         _fail(where, f"el test necesita exactamente las secciones {SECTIONS}")
     ids = set()
     for name in SECTIONS:
-        groups = secs[name].get("grupos") or []
-        if not groups:
-            _fail(where, f"la sección {name} no tiene grupos")
-        for g in groups:
-            items = g.get("items") or []
-            if not isinstance(g.get("elegir"), int) or not 1 <= g["elegir"] <= len(items):
-                _fail(where, f"{name}: «elegir» debe estar entre 1 y el número de items del grupo")
-            for it in items:
-                w = f"{where} {name} {it.get('id')}"
-                t = it.get("tipo")
-                if t not in TEST_TYPES:
-                    _fail(w, f"tipo no válido en un test: {t!r}")
-                if not ID.match(str(it.get("id", ""))) or it["id"] in ids:
-                    _fail(w, "falta un id válido o está repetido")
-                ids.add(it["id"])
-                if it.get("tema") and it["tema"] not in unit_ids:
-                    _fail(w, f"tema {it['tema']!r} no es una unidad del subnivel")
-                if t == "escuchar":
-                    if not it.get("audio"):
-                        _fail(w, "escuchar necesita audio (el texto que se lee en voz alta)")
-                    _check_exercise(w, {"id": it["id"], "tipo": "texto", "texto": it["audio"],
-                                        "preguntas": it.get("preguntas")}, lex)
-                elif t == "redaccion":
-                    pts = it.get("puntos") or []
-                    if not it.get("consigna") or not pts or len({p.get("id") for p in pts}) != len(pts) \
-                            or any(not p.get("texto") for p in pts):
-                        _fail(w, "redaccion necesita consigna y puntos con id único y texto")
-                else:
-                    _check_exercise(w, it, lex)
+        _check_groups(f"{where} {name}", secs[name].get("grupos") or [], ids, lex, unit_ids, TEST_TYPES)
     data["subnivel"] = sub.upper()
     return data
+
+
+LEVELS = ("a1.1", "a1.2", "a2.1", "a2.2", "b1.1", "b1.2")
+PLACEMENT_TYPES = {"escuchar", "texto", "elegir", "huecos"}
+
+
+def load_placement(path: Path, lex: dict) -> dict:
+    """Test inicial adaptativo: un bloque por subnivel, en orden; se sube mientras se aprueba el bloque."""
+    data = yaml.safe_load(path.read_text())
+    where = "nivelacion.yaml"
+    blocks = data.get("bloques") or []
+    if [b.get("id") for b in blocks] != list(LEVELS):
+        _fail(where, f"los bloques deben ser exactamente {LEVELS}, en orden")
+    if not 0 < float(data.get("umbral", 0)) <= 1:
+        _fail(where, "«umbral» debe estar entre 0 y 1")
+    ids = set()
+    for b in blocks:
+        _check_groups(f"{where} {b['id']}", b.get("grupos") or [], ids, lex, None, PLACEMENT_TYPES)
+    return data
+
+
+def _check_groups(where: str, groups: list, ids: set, lex: dict, unit_ids, types: set):
+    if not groups:
+        _fail(where, "no tiene grupos")
+    for g in groups:
+        items = g.get("items") or []
+        if not isinstance(g.get("elegir"), int) or not 1 <= g["elegir"] <= len(items):
+            _fail(where, "«elegir» debe estar entre 1 y el número de items del grupo")
+        for it in items:
+            w = f"{where} {it.get('id')}"
+            t = it.get("tipo")
+            if t not in types:
+                _fail(w, f"tipo no válido en un test: {t!r}")
+            if not ID.match(str(it.get("id", ""))) or it["id"] in ids:
+                _fail(w, "falta un id válido o está repetido")
+            ids.add(it["id"])
+            if it.get("tema") and unit_ids is not None and it["tema"] not in unit_ids:
+                _fail(w, f"tema {it['tema']!r} no es una unidad del subnivel")
+            if t == "escuchar":
+                if not it.get("audio"):
+                    _fail(w, "escuchar necesita audio (el texto que se lee en voz alta)")
+                _check_exercise(w, {"id": it["id"], "tipo": "texto", "texto": it["audio"],
+                                    "preguntas": it.get("preguntas")}, lex)
+            elif t == "redaccion":
+                pts = it.get("puntos") or []
+                if not it.get("consigna") or not pts or len({p.get("id") for p in pts}) != len(pts) \
+                        or any(not p.get("texto") for p in pts):
+                    _fail(w, "redaccion necesita consigna y puntos con id único y texto")
+            else:
+                _check_exercise(w, it, lex)
 
 
 def load(root: Path | None = None) -> dict:
@@ -248,7 +270,8 @@ def load(root: Path | None = None) -> dict:
         subs.append({"id": sub_dir.name, "nivel": meta.get("nivel"), "subnivel": meta.get("subnivel"),
                      "titulo": meta.get("titulo"), "puede_hacer": meta.get("puede_hacer"), "unidades": units,
                      "test": test})
-    return {"lexico": lex, "subniveles": subs, "lecciones": lessons, "tests": tests}
+    placement = load_placement(root / "nivelacion.yaml", lex) if (root / "nivelacion.yaml").exists() else None
+    return {"lexico": lex, "subniveles": subs, "lecciones": lessons, "tests": tests, "nivelacion": placement}
 
 
 def test_items(test: dict, section: str):

@@ -34,8 +34,17 @@ def _words(s: str) -> list[str]:
     return re.sub(r"[.,!?¿¡;:«»\"]", " ", s).split()
 
 
+def _check_options(where: str, ops):
+    """Opciones de texto y sin repetir (una coma sin comillas en YAML parte una opción en dos)."""
+    if any(not isinstance(o, str) for o in ops) or len(set(ops)) != len(ops):
+        _fail(where, f"opciones repetidas o que no son texto (¿falta entrecomillar?): {ops}")
+
+
 def _check_exercise(where: str, ex: dict, lex: dict):
     t = ex.get("tipo")
+    for obj in [ex, *(ex.get("preguntas") or [])]:
+        if obj.get("opciones"):
+            _check_options(where, obj["opciones"])
     if t not in TYPES:
         _fail(where, f"tipo desconocido {t!r}")
     if t == "tarjeta":
@@ -122,6 +131,7 @@ def _check_theory(where: str, screens) -> set:
                 _fail(w, "cada ejemplo necesita de y es")
         c = t.get("check")
         if c is not None:
+            _check_options(w, c.get("opciones") or [])
             ops = c.get("opciones") or []
             if not c.get("pregunta") or len(ops) < 2 or not isinstance(c.get("correcta"), int) \
                     or not 0 <= c["correcta"] < len(ops):

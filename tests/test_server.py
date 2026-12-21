@@ -206,6 +206,7 @@ pasos:
     ('{id: e1, tipo: elegir, pregunta: p, opciones: [a, b], correcta: 2}', "rango"),
     ('{id: e1, tipo: huecos, texto: "sin huecos"}', "hueco"),
     ('{id: e1, tipo: dibujar}', "tipo desconocido"),
+    ('{id: e1, tipo: elegir, pregunta: p, opciones: [Ja, bitte., Nein, bitte.], correcta: 0}', "entrecomillar"),
 ])
 def test_content_detecta_errores(tmp_path, ex, msg):
     with pytest.raises(content.ContentError, match=msg):

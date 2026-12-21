@@ -1,0 +1,142 @@
+id: a1.1-u4-l3
+titulo: "Einen Kaffee und den Kuchen, bitte!"
+objetivos:
+  - Usar el acusativo (den, einen) al pedir
+  - Pedir comida y bebida en un café
+vocabulario: [nehmen, moechten, essen, trinken, kuchen, salat, kaffee, speisekarte, kellner, kellnerin, noch-etwas, der, ein]
+
+gramatica:
+  tema: akkusativ-artikel
+  teoria:
+    - id: t1
+      titulo: "El acusativo: la cosa que pides"
+      texto: |
+        En *Ich möchte einen Kaffee*, **ich** es quien pide (el sujeto) y **einen Kaffee** es lo que
+        pides (el complemento directo). En alemán, el complemento directo va en **acusativo**.
+
+        La buena noticia: en acusativo **solo cambia el masculino**. *die*, *das* y el plural se
+        quedan igual.
+      cabecera: ["", "sujeto (nominativo)", "complemento (acusativo)"]
+      tabla:
+        - ["masculino", "**der** / **ein** Kaffee", "**den** / **einen** Kaffee"]
+        - ["femenino", "die / eine Suppe", "die / eine Suppe"]
+        - ["neutro", "das / ein Brot", "das / ein Brot"]
+        - ["plural", "die Brötchen", "die Brötchen"]
+      ejemplos:
+        - {de: "Der Kaffee ist heiß.", es: "El café está caliente. (sujeto: der)"}
+        - {de: "Ich trinke den Kaffee.", es: "Me bebo el café. (complemento: den)"}
+        - {de: "Ich nehme einen Salat.", es: "Tomo una ensalada. (complemento: einen)"}
+      ojo: "Solo **der → den** y **ein → einen**. Todo lo demás no cambia."
+      check:
+        pregunta: "Ich möchte ___ Kuchen. (der Kuchen)"
+        opciones: [der, den, dem]
+        correcta: 1
+        explicacion: "Lo que pides va en acusativo: *der* → **den**."
+    - id: t2
+      titulo: "¿Qué verbos llevan acusativo?"
+      texto: |
+        Casi todos los verbos con complemento directo. En el café: **möchten**, **nehmen**,
+        **essen**, **trinken**, **haben** y la expresión **es gibt** (hay).
+      ejemplos:
+        - {de: "Ich nehme den Apfelkuchen.", es: "Tomo la tarta de manzana."}
+        - {de: "Haben Sie einen Salat?", es: "¿Tiene una ensalada?"}
+        - {de: "Es gibt einen Kuchen.", es: "Hay una tarta."}
+      ojo: "Con **sein** no hay acusativo: *Das ist **ein** Kuchen* (no *einen*)."
+      check:
+        pregunta: "Das ist ___ Salat."
+        opciones: [ein, einen]
+        correcta: 0
+        explicacion: "Con **sein** no hay acusativo: *ein* Salat."
+    - id: t3
+      titulo: "nehmen: la e cambia a i (y algo más)"
+      texto: |
+        **nehmen** (tomar, coger) se usa mucho al pedir. Con *du* y *er/sie/es*: **nimmst**,
+        **nimmt** (cambia la vocal y la *h* se convierte en *m*).
+      cabecera: ["persona", "nehmen"]
+      tabla:
+        - ["ich", "nehme"]
+        - ["du", "**nimmst**"]
+        - ["er / sie / es", "**nimmt**"]
+        - ["wir / sie / Sie", "nehmen"]
+        - ["ihr", "nehmt"]
+      ejemplos:
+        - {de: "Ich nehme einen Tee.", es: "Tomo un té."}
+        - {de: "Was nimmst du?", es: "¿Qué tomas?"}
+      check:
+        pregunta: "Was ___ du?"
+        opciones: [nehmst, nimmst, nimmt]
+        correcta: 1
+        explicacion: "Con **du**: *nimmst*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich möchte [einen] Kaffee und [ein] Wasser, bitte. (der Kaffee, das Wasser)"
+    - id: e2
+      tipo: huecos
+      teoria: t1
+      texto: "Ich nehme [den] Salat und [die] Suppe. (der Salat, die Suppe)"
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "Wir möchten ___ Apfelkuchen."
+      opciones: [ein, einen, eine]
+      correcta: 1
+      explicacion: "*der Apfelkuchen* → **einen** en acusativo."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "___ Kaffee ist sehr gut!"
+      opciones: [Der, Den]
+      correcta: 0
+      explicacion: "Aquí el café es el **sujeto** → nominativo: *der*."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "Marco ___ einen Tee."
+      opciones: [nehmt, nimmt, nehme]
+      correcta: 1
+      explicacion: "Con **er**: *nimmt*."
+    - id: e6
+      tipo: ordenar
+      teoria: t1
+      fichas: [nehme, Ich, den, Kuchen]
+      soluciones: ["Ich nehme den Kuchen."]
+    - id: e7
+      tipo: huecos
+      teoria: t2
+      texto: "Haben Sie [einen] Salat? — Ja, und es gibt auch [eine] Suppe."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die Speisekarte
+      texto: |
+        Café Sonne – Speisekarte
+        Kaffee 2,80 € · Tee 2,50 € · Apfelsaft 3,20 € · Wasser 2,00 €
+        Apfelkuchen 3,90 € · Käsekuchen 4,20 € · Brötchen mit Käse 3,50 € · Tomatensuppe 5,50 €
+        Ana nimmt einen Tee und einen Käsekuchen. Marco nimmt einen Kaffee und die Suppe.
+      preguntas:
+        - {tipo: vf, enunciado: "Ana nimmt einen Kaffee.", correcta: false}
+        - {tipo: elegir, enunciado: "Was isst Marco?", opciones: [einen Apfelkuchen, die Tomatensuppe, ein Brötchen], correcta: 1}
+        - {tipo: elegir, enunciado: "Was kostet der Apfelkuchen?", opciones: ["3,50 €", "3,90 €", "4,20 €"], correcta: 1}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Comes en el Café Sonne. La camarera te trae la carta y toma nota.
+      rol_tutor: >-
+        Du bist Kellnerin im Café Sonne. Auf der Speisekarte: Kaffee, Tee, Apfelsaft, Wasser,
+        Apfelkuchen, Käsekuchen, Brötchen mit Käse, Tomatensuppe. Frag zuerst, was der Gast trinken
+        möchte, dann, was er essen möchte. Wiederhole die Bestellung mit «einen / eine / ein».
+        Frag am Ende «Noch etwas?». Sieze den Gast. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: bebida, texto: "Pide una bebida"}
+        - {id: comida, texto: "Pide algo de comer"}
+        - {id: acusativo, texto: "Usa «einen» con una palabra masculina (einen Kaffee, einen Kuchen …)"}

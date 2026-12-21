@@ -1,0 +1,141 @@
+id: a1.1-u4-l2
+titulo: "Der Kuchen ist lecker!"
+objetivos:
+  - Nombrar comida con su artículo
+  - Distinguir «el» (der/die/das) y «un» (ein/eine)
+vocabulario: [kuchen, brot, broetchen, kaese, wurst, ei, salat, suppe, apfel, lecker, essen, der, die-art, ein]
+
+gramatica:
+  tema: artikel-nominativ
+  teoria:
+    - id: t1
+      titulo: "Tres géneros: der, die, das"
+      texto: |
+        En alemán hay tres géneros: masculino (**der**), femenino (**die**) y neutro (**das**). No
+        coinciden con el español: *la sopa* es **die** Suppe, pero *la manzana* es **der** Apfel y
+        *el pan* es **das** Brot. Por eso cada palabra se aprende con su artículo.
+      cabecera: ["der (masc.)", "die (fem.)", "das (neutro)"]
+      tabla:
+        - ["der Kuchen", "die Suppe", "das Brot"]
+        - ["der Käse", "die Wurst", "das Ei"]
+        - ["der Salat", "die Milch", "das Brötchen"]
+        - ["der Apfel", "die Tasse", "das Wasser"]
+      ojo: "En plural, todos llevan **die**: *die Eier, die Äpfel, die Brötchen*."
+      check:
+        pregunta: "¿Qué artículo lleva «Brot»?"
+        opciones: [der, die, das]
+        correcta: 2
+        explicacion: "**das** Brot (neutro), aunque en español sea masculino."
+    - id: t2
+      titulo: "el o un: der/die/das y ein/eine"
+      texto: |
+        **ein / eine** (*un, una*) se usa cuando la cosa se menciona por primera vez o no es una
+        concreta. **der / die / das** (*el, la*), cuando ya se sabe de cuál hablamos.
+      cabecera: ["", "der", "die", "das"]
+      tabla:
+        - ["el / la", "**der** Kuchen", "**die** Suppe", "**das** Brot"]
+        - ["un / una", "**ein** Kuchen", "**eine** Suppe", "**ein** Brot"]
+      ejemplos:
+        - {de: "Das ist ein Apfelkuchen. Der Kuchen ist lecker!", es: "Es una tarta de manzana. ¡La tarta está rica!"}
+        - {de: "Hier ist eine Suppe. Die Suppe ist warm.", es: "Aquí hay una sopa. La sopa está caliente."}
+      ojo: "**ein** sirve para *der* y para *das*; solo con **die** se añade **-e**: *eine*."
+      check:
+        pregunta: "Das ist ___ Ei."
+        opciones: [ein, eine]
+        correcta: 0
+        explicacion: "*das Ei* → **ein** Ei."
+    - id: t3
+      titulo: "essen: la e cambia a i"
+      texto: |
+        **essen** (comer) cambia como *sprechen*: **e → i** con *du* y *er/sie/es*. Con *du*, la
+        terminación es solo **-t** (la raíz ya acaba en *s*).
+      cabecera: ["persona", "essen"]
+      tabla:
+        - ["ich", "esse"]
+        - ["du", "**isst**"]
+        - ["er / sie / es", "**isst**"]
+        - ["wir / sie / Sie", "essen"]
+        - ["ihr", "esst"]
+      ejemplos:
+        - {de: "Ich esse gern Käse.", es: "Me gusta el queso."}
+        - {de: "Was isst du gern?", es: "¿Qué te gusta comer?"}
+      check:
+        pregunta: "Anna ___ einen Salat."
+        opciones: [esst, isst, esse]
+        correcta: 1
+        explicacion: "Con **er/sie**: e → i → *isst*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: elegir
+      teoria: t1
+      pregunta: "___ Suppe ist lecker."
+      opciones: [Der, Die, Das]
+      correcta: 1
+      explicacion: "**die** Suppe."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "___ Apfel ist rot."
+      opciones: [Der, Die, Das]
+      correcta: 0
+      explicacion: "**der** Apfel (en español es femenino: *la manzana*)."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Das ist [ein] Brötchen. [Das] Brötchen ist lecker."
+    - id: e4
+      tipo: huecos
+      teoria: t2
+      texto: "Hier ist [eine] Wurst und hier ist [ein] Käse. [Der] Käse ist aus der Schweiz."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "Was ___ du gern?"
+      opciones: [esst, isst, essen]
+      correcta: 1
+      explicacion: "Con **du**: *isst*."
+    - id: e6
+      tipo: ordenar
+      teoria: t3
+      fichas: [esse, Ich, Brot, gern]
+      soluciones: ["Ich esse gern Brot."]
+    - id: e7
+      tipo: elegir
+      teoria: t1
+      pregunta: "Plural: «___ Eier»"
+      opciones: [der, die, das]
+      correcta: 1
+      explicacion: "En plural siempre **die**."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Frühstück in Deutschland
+      texto: |
+        In Deutschland ist das Frühstück oft groß. Es gibt Brot oder Brötchen, Käse, Wurst und
+        ein Ei. Viele Leute trinken Kaffee, die Kinder trinken Milch oder Saft.
+        Am Sonntag gibt es oft auch einen Kuchen. Der Kuchen ist meistens selbst gemacht.
+      preguntas:
+        - {tipo: vf, enunciado: "Das Frühstück in Deutschland ist oft klein.", correcta: false}
+        - {tipo: elegir, enunciado: "Was trinken die Kinder?", opciones: [Bier, Milch oder Saft, Kaffee], correcta: 1}
+        - {tipo: vf, enunciado: "Am Sonntag gibt es oft Kuchen.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Desayunas en un hotel con un compañero de trabajo alemán. Habláis de lo que os gusta comer.
+      rol_tutor: >-
+        Du bist Stefan, ein deutscher Kollege. Ihr frühstückt zusammen im Hotel. Sag, was du gern
+        isst und trinkst (Brötchen, Käse, Kaffee), und frag den Lerner: Was isst du gern? Was
+        trinkst du gern? Sag auch, ob etwas lecker ist. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: comer, texto: "Di qué te gusta comer (Ich esse gern …)"}
+        - {id: beber, texto: "Di qué te gusta beber (Ich trinke gern …)"}
+        - {id: opinar, texto: "Di que algo está rico (Der … / Die … / Das … ist lecker.)"}
+        - {id: preguntar, texto: "Pregunta qué le gusta a Stefan"}

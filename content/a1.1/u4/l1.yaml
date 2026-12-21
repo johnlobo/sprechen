@@ -1,0 +1,145 @@
+id: a1.1-u4-l1
+titulo: "Was möchten Sie trinken?"
+objetivos:
+  - Pedir una bebida con «möchten»
+  - Preguntar a otra persona qué quiere
+vocabulario: [moechten, trinken, kaffee, tee, wasser, saft, milch, bier, wein, glas, tasse, cafe, gern]
+
+gramatica:
+  tema: moechten-trinken
+  teoria:
+    - id: t1
+      titulo: "möchten: la forma educada de pedir"
+      texto: |
+        Para pedir algo en un café o una tienda se usa **möchten** (*querría*, *me gustaría*). Es
+        más educado que *wollen* (querer).
+      cabecera: ["persona", "möchten"]
+      tabla:
+        - ["ich", "**möchte**"]
+        - ["du", "**möchtest**"]
+        - ["er / sie / es", "**möchte**"]
+        - ["wir", "**möchten**"]
+        - ["ihr", "**möchtet**"]
+        - ["sie / Sie", "**möchten**"]
+      ejemplos:
+        - {de: "Ich möchte einen Kaffee, bitte.", es: "Querría un café, por favor."}
+        - {de: "Was möchten Sie trinken?", es: "¿Qué quiere tomar?"}
+        - {de: "Möchtest du einen Tee?", es: "¿Quieres un té?"}
+      ojo: "**er/sie** es igual que **ich**: *ich möchte, er möchte* (sin **-t**)."
+      check:
+        pregunta: "Lena ___ ein Wasser."
+        opciones: [möchtet, möchte, möchtest]
+        correcta: 1
+        explicacion: "Lena = **sie** → *möchte*, igual que *ich*."
+    - id: t2
+      titulo: "trinken y gern"
+      texto: |
+        **trinken** (beber) es regular. Para decir que algo **te gusta**, añade **gern** detrás del
+        verbo: *Ich trinke **gern** Tee* = Me gusta (beber) el té.
+      cabecera: ["persona", "trinken"]
+      tabla:
+        - ["ich", "trink**e**"]
+        - ["du", "trink**st**"]
+        - ["er / sie / es", "trink**t**"]
+        - ["wir / sie / Sie", "trink**en**"]
+        - ["ihr", "trink**t**"]
+      ejemplos:
+        - {de: "Ich trinke gern Kaffee.", es: "Me gusta el café."}
+        - {de: "Trinkst du gern Bier?", es: "¿Te gusta la cerveza?"}
+      ojo: "Al hablar de bebidas en general no se pone artículo: *Ich trinke gern **Wein***."
+      check:
+        pregunta: "Marco ___ gern Saft."
+        opciones: [trinke, trinkst, trinkt]
+        correcta: 2
+        explicacion: "Marco = **er** → *trinkt*."
+    - id: t3
+      titulo: "Pedir: un café, una taza, un vaso"
+      texto: |
+        Al pedir se dice *un/una* + la bebida. Fíjate en el artículo:
+
+        - **der** Kaffee, **der** Tee, **der** Saft → Ich möchte **einen** Kaffee.
+        - **das** Wasser, **das** Bier, **das** Glas → Ich möchte **ein** Wasser.
+        - **die** Tasse, **die** Cola → Ich möchte **eine** Tasse Tee.
+
+        Por qué *der* se convierte en **einen** lo verás en la lección 3. Por ahora, apréndelo así.
+      ejemplos:
+        - {de: "Ein Glas Wein, bitte.", es: "Una copa de vino, por favor."}
+        - {de: "Eine Tasse Kaffee, bitte.", es: "Una taza de café, por favor."}
+      check:
+        pregunta: "Ich möchte ___ Bier, bitte."
+        opciones: [ein, eine, einen]
+        correcta: 0
+        explicacion: "*das Bier* → **ein** Bier."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Was [möchten] Sie trinken? — Ich [möchte; möchten] einen Tee, bitte."
+    - id: e2
+      tipo: huecos
+      teoria: t1
+      texto: "[Möchtest; möchten] du ein Wasser? — Nein, danke. Wir [möchten] zwei Bier."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "«Me gusta el té» se dice…"
+      opciones: ["Ich trinke Tee gern.", "Ich trinke gern Tee.", "Ich gern trinke Tee."]
+      correcta: 1
+      explicacion: "**gern** va justo detrás del verbo."
+    - id: e4
+      tipo: elegir
+      teoria: t3
+      pregunta: "Ich möchte ___ Kaffee, bitte."
+      opciones: [ein, eine, einen]
+      correcta: 2
+      explicacion: "*der Kaffee* → **einen** Kaffee."
+    - id: e5
+      tipo: ordenar
+      teoria: t1
+      fichas: [möchten, Was, trinken, Sie]
+      soluciones: ["Was möchten Sie trinken?"]
+    - id: e6
+      tipo: huecos
+      teoria: t2
+      texto: "Du [trinkst; trinken] gern Milch. Mein Vater [trinkt; trinken] gern Wein."
+    - id: e7
+      tipo: elegir
+      teoria: t3
+      pregunta: "Pides agua: «Ich möchte ___ Glas Wasser.»"
+      opciones: [ein, eine, einen]
+      correcta: 0
+      explicacion: "*das Glas* → **ein** Glas."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Im Café
+      texto: |
+        Kellnerin: Guten Tag! Was möchten Sie trinken?
+        Herr Klein: Ich möchte einen Kaffee mit Milch, bitte.
+        Frau Klein: Und ich möchte einen Tee.
+        Kellnerin: Und das Kind?
+        Herr Klein: Ein Glas Apfelsaft, bitte. Er trinkt gern Saft.
+      preguntas:
+        - {tipo: vf, enunciado: "Herr Klein möchte einen Tee.", correcta: false}
+        - {tipo: elegir, enunciado: "Was möchte das Kind?", opciones: [ein Wasser, einen Apfelsaft, eine Milch], correcta: 1}
+        - {tipo: vf, enunciado: "Frau Klein möchte einen Tee.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Entras en un café de Berlín. El camarero se acerca a tu mesa.
+      rol_tutor: >-
+        Du bist Kellner in einem Café in Berlin. Begrüße den Gast und frag, was er trinken möchte.
+        Ihr habt Kaffee, Tee, Wasser, Apfelsaft, Bier und Wein. Frag nach (groß oder klein? mit
+        Milch?) und frag am Ende «Noch etwas?». Sieze den Gast. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: pedir, texto: "Pide una bebida (Ich möchte einen / ein / eine …, bitte.)"}
+        - {id: detalle, texto: "Responde a una pregunta del camarero (mit Milch, groß, …)"}
+        - {id: cortesia, texto: "Usa «bitte» y «danke»"}

@@ -220,3 +220,70 @@
 - {id: enkel, de: "Enkel", cat: sust, art: der, pl: "Enkel", es: "nieto", nivel: A1}
 - {id: gross, de: "groß", cat: adj, es: "grande; alto", nivel: A1, formas: [große, großen]}
 - {id: kein, de: "kein", cat: art, es: "ningún, no … (negación)", nivel: A1, formas: [keine, keinen]}
+
+# --- Café: comida, bebida y precios (A1.1 U4)
+- {id: cafe, de: "Café", cat: sust, art: das, pl: "Cafés", es: "cafetería", nivel: A1}
+- {id: kaffee, de: "Kaffee", cat: sust, art: der, pl: "Kaffees", es: "café (la bebida)", nivel: A1}
+- {id: tee, de: "Tee", cat: sust, art: der, pl: "Tees", es: "té", nivel: A1}
+- {id: wasser, de: "Wasser", cat: sust, art: das, es: "agua", nivel: A1}
+- {id: saft, de: "Saft", cat: sust, art: der, pl: "Säfte", es: "zumo", nivel: A1}
+- {id: milch, de: "Milch", cat: sust, art: die, es: "leche", nivel: A1}
+- {id: bier, de: "Bier", cat: sust, art: das, pl: "Biere", es: "cerveza", nivel: A1}
+- {id: wein, de: "Wein", cat: sust, art: der, pl: "Weine", es: "vino", nivel: A1}
+- {id: glas, de: "Glas", cat: sust, art: das, pl: "Gläser", es: "vaso; copa", nivel: A1}
+- {id: tasse, de: "Tasse", cat: sust, art: die, pl: "Tassen", es: "taza", nivel: A1}
+- {id: kuchen, de: "Kuchen", cat: sust, art: der, pl: "Kuchen", es: "pastel, tarta", nivel: A1}
+- {id: brot, de: "Brot", cat: sust, art: das, pl: "Brote", es: "pan", nivel: A1}
+- {id: broetchen, de: "Brötchen", cat: sust, art: das, pl: "Brötchen", es: "panecillo", nivel: A1}
+- {id: kaese, de: "Käse", cat: sust, art: der, es: "queso", nivel: A1}
+- {id: wurst, de: "Wurst", cat: sust, art: die, pl: "Würste", es: "embutido; salchicha", nivel: A1}
+- {id: ei, de: "Ei", cat: sust, art: das, pl: "Eier", es: "huevo", nivel: A1}
+- {id: salat, de: "Salat", cat: sust, art: der, pl: "Salate", es: "ensalada", nivel: A1}
+- {id: suppe, de: "Suppe", cat: sust, art: die, pl: "Suppen", es: "sopa", nivel: A1}
+- {id: apfel, de: "Apfel", cat: sust, art: der, pl: "Äpfel", es: "manzana", nivel: A1}
+- {id: speisekarte, de: "Speisekarte", cat: sust, art: die, pl: "Speisekarten", es: "carta, menú", nivel: A1}
+- {id: rechnung, de: "Rechnung", cat: sust, art: die, pl: "Rechnungen", es: "cuenta, factura", nivel: A1}
+- {id: euro, de: "Euro", cat: sust, art: der, pl: "Euro", es: "euro", nivel: A1}
+- {id: cent, de: "Cent", cat: sust, art: der, pl: "Cent", es: "céntimo", nivel: A1}
+- {id: der, de: "der", cat: art, es: "el (masculino)", nivel: A1, formas: [den]}
+- {id: die-art, de: "die", cat: art, es: "la; los, las (plural)", nivel: A1}
+- id: moechten
+  de: möchten
+  cat: verbo
+  es: querer, desear (cortés)
+  nivel: A1
+  formas: [möchte, möchtest, möchtet]
+- id: nehmen
+  de: nehmen
+  cat: verbo
+  es: tomar, coger
+  nivel: A1
+  formas: [nehme, nimmst, nimmt, nehmt]
+- id: trinken
+  de: trinken
+  cat: verbo
+  es: beber
+  nivel: A1
+  formas: [trinke, trinkst, trinkt]
+- id: essen
+  de: essen
+  cat: verbo
+  es: comer
+  nivel: A1
+  formas: [esse, isst, esst]
+- id: kosten
+  de: kosten
+  cat: verbo
+  es: costar
+  nivel: A1
+  formas: [kostet]
+- {id: lecker, de: "lecker", cat: adj, es: "rico, sabroso", nivel: A1}
+- {id: gern, de: "gern", cat: adv, es: "con gusto (Ich trinke gern … = me gusta beber …)", nivel: A1}
+- {id: zusammen, de: "zusammen", cat: adv, es: "juntos (pagar todo junto)", nivel: A1}
+- {id: getrennt, de: "getrennt", cat: adv, es: "por separado", nivel: A1}
+- {id: zahlen-bitte, de: "Zahlen, bitte!", cat: frase, es: "¡La cuenta, por favor!", nivel: A1}
+- {id: was-kostet, de: "Was kostet das?", cat: frase, es: "¿Cuánto cuesta?", nivel: A1}
+- {id: stimmt-so, de: "Stimmt so.", cat: frase, es: "Quédese con el cambio.", nivel: A1}
+- {id: noch-etwas, de: "Noch etwas?", cat: frase, es: "¿Algo más?", nivel: A1}
+- {id: kellner, de: "Kellner", cat: sust, art: der, pl: "Kellner", es: "camarero", nivel: A1}
+- {id: kellnerin, de: "Kellnerin", cat: sust, art: die, pl: "Kellnerinnen", es: "camarera", nivel: A1}

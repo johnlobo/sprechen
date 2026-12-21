@@ -1,0 +1,136 @@
+id: a1.1-u4-l4
+titulo: "Repaso: Zahlen, bitte!"
+repaso: true
+objetivos:
+  - Preguntar y entender precios
+  - Pedir y pagar en un café
+vocabulario: [euro, cent, kosten, was-kostet, rechnung, zahlen-bitte, zusammen, getrennt, stimmt-so, moechten, nehmen, kaffee, kuchen]
+
+gramatica:
+  tema: preise-bezahlen
+  teoria:
+    - id: t1
+      titulo: "Los precios"
+      texto: |
+        Para preguntar el precio: **Was kostet …?** (una cosa) o **Was kosten …?** (varias).
+        En los precios, la coma separa euros y céntimos, y al hablar se dice **Euro** en medio.
+      cabecera: ["escrito", "se dice"]
+      tabla:
+        - ["2,80 €", "zwei Euro achtzig"]
+        - ["3,50 €", "drei Euro fünfzig"]
+        - ["12,90 €", "zwölf Euro neunzig"]
+        - ["0,50 €", "fünfzig Cent"]
+      ejemplos:
+        - {de: "Was kostet der Kuchen? — Drei Euro neunzig.", es: "¿Cuánto cuesta la tarta? — 3,90 €."}
+        - {de: "Was kosten zwei Kaffee?", es: "¿Cuánto cuestan dos cafés?"}
+      ojo: "**Euro** no lleva plural al hablar de precios: *zehn **Euro*** (no *Euros*)."
+      check:
+        pregunta: "«4,20 €» se dice…"
+        opciones: ["vier Euro zwanzig", "vierzig Euro zwei", "vier Euros zwanzig"]
+        correcta: 0
+        explicacion: "Euros + **Euro** + céntimos: *vier Euro zwanzig*."
+    - id: t2
+      titulo: "Pagar en un café"
+      texto: |
+        En Alemania normalmente pagas en la mesa. Estas son las frases que oirás y dirás:
+      cabecera: ["frase", "significa"]
+      tabla:
+        - ["**Zahlen, bitte!**", "¡La cuenta, por favor!"]
+        - ["**Zusammen oder getrennt?**", "¿Todo junto o por separado?"]
+        - ["**Das macht** 7,40 Euro.", "Son 7,40 €."]
+        - ["**Stimmt so.**", "Quédese con el cambio."]
+        - ["Mit **Karte**, bitte.", "Con tarjeta, por favor."]
+      ojo: "La propina se dice al pagar: si son 7,40 €, das 8 € y dices *Acht Euro, bitte* o *Stimmt so*."
+      check:
+        pregunta: "El camarero pregunta «Zusammen oder getrennt?». Pagas tú todo:"
+        opciones: ["Getrennt, bitte.", "Zusammen, bitte.", "Stimmt so."]
+        correcta: 1
+        explicacion: "**Zusammen** = todo junto."
+    - id: t3
+      titulo: "Resumen: artículos en el café"
+      cabecera: ["", "Das ist … (nominativo)", "Ich möchte … (acusativo)"]
+      tabla:
+        - ["der Kaffee", "ein Kaffee", "**einen** Kaffee"]
+        - ["die Suppe", "eine Suppe", "eine Suppe"]
+        - ["das Wasser", "ein Wasser", "ein Wasser"]
+      check:
+        pregunta: "Ich nehme ___ Tee. (der Tee)"
+        opciones: [ein, einen]
+        correcta: 1
+        explicacion: "Masculino en acusativo → **einen**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: elegir
+      teoria: t1
+      pregunta: "«3,90 €» se dice…"
+      opciones: ["drei Euro neunzig", "neunzig Euro drei", "drei Euro neunzehn"]
+      correcta: 0
+      explicacion: "*drei Euro neunzig*."
+    - id: e2
+      tipo: huecos
+      teoria: t1
+      texto: "Was [kostet; kosten] der Kuchen? — Vier [Euro] zwanzig."
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "Was ___ zwei Tassen Tee?"
+      opciones: [kostet, kosten]
+      correcta: 1
+      explicacion: "Varias cosas → **kosten**."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Quieres pagar. Dices…"
+      opciones: ["Zahlen, bitte!", "Noch etwas?", "Guten Appetit!"]
+      correcta: 0
+      explicacion: "**Zahlen, bitte!** = la cuenta, por favor."
+    - id: e5
+      tipo: huecos
+      teoria: t3
+      texto: "Ich nehme [einen] Kaffee und [eine] Suppe. Und mein Kollege nimmt [ein] Wasser."
+    - id: e6
+      tipo: ordenar
+      teoria: t1
+      fichas: [kostet, Was, das]
+      soluciones: ["Was kostet das?"]
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Die Rechnung
+      texto: |
+        Ana: Zahlen, bitte!
+        Kellner: Zusammen oder getrennt?
+        Ana: Getrennt, bitte. Ich habe einen Tee und einen Käsekuchen.
+        Kellner: Das macht sechs Euro siebzig.
+        Ana: Sieben Euro, bitte. Stimmt so.
+        Marco: Und ich habe einen Kaffee und die Suppe.
+        Kellner: Das macht acht Euro dreißig.
+      preguntas:
+        - {tipo: vf, enunciado: "Ana und Marco zahlen zusammen.", correcta: false}
+        - {tipo: elegir, enunciado: "Was kostet es für Ana?", opciones: ["6,70 €", "7,60 €", "8,30 €"], correcta: 0}
+        - {tipo: vf, enunciado: "Ana gibt dreißig Cent Trinkgeld.", correcta: true}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: >-
+        Conversación libre: estás en un café con un compañero de trabajo. Pides, preguntas algún
+        precio y al final pagáis por separado.
+      rol_tutor: >-
+        Du bist Kellner im Café Sonne (Kaffee 2,80 €, Tee 2,50 €, Apfelsaft 3,20 €, Apfelkuchen
+        3,90 €, Käsekuchen 4,20 €, Tomatensuppe 5,50 €). Nimm die Bestellung auf, antworte auf Fragen
+        nach Preisen und frag dann, ob der Gast noch etwas möchte. Wenn er zahlen will, frag
+        «Zusammen oder getrennt?» und sag den Preis («Das macht …»). Sieze den Gast. Sprich sehr
+        langsam und sehr einfach.
+      objetivos:
+        - {id: pedir, texto: "Pide algo de beber y de comer"}
+        - {id: precio, texto: "Pregunta un precio (Was kostet …?)"}
+        - {id: pagar, texto: "Pide la cuenta (Zahlen, bitte!)"}
+        - {id: separado, texto: "Responde a «Zusammen oder getrennt?»"}

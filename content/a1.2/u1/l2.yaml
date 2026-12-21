@@ -1,0 +1,135 @@
+id: a1.2-u1-l2
+titulo: "Im Mai, am Montag, um acht Uhr"
+objetivos:
+  - Decir los meses y las estaciones
+  - Usar um, am, im y von … bis
+vocabulario: [monat, januar, februar, maerz, april, mai, juni, juli, august, september, oktober, november,
+              dezember, jahreszeit, fruehling, sommer, herbst, winter, urlaub, geburtstag]
+
+gramatica:
+  tema: zeitangaben-um-am-im
+  teoria:
+    - id: t1
+      titulo: "Meses y estaciones: todos son der"
+      texto: |
+        Los meses se parecen mucho al español. Todos los meses y las cuatro estaciones son **der**.
+      cabecera: ["Jahreszeit", "Monate"]
+      tabla:
+        - ["der **Frühling**", "März, April, Mai"]
+        - ["der **Sommer**", "Juni, Juli, August"]
+        - ["der **Herbst**", "September, Oktober, November"]
+        - ["der **Winter**", "Dezember, Januar, Februar"]
+      ojo: "Se escriben con **mayúscula**, como todos los sustantivos: *der Mai*, *der Winter*."
+      check:
+        pregunta: "«septiembre» en alemán:"
+        opciones: [Septimber, September, Setember]
+        correcta: 1
+        explicacion: "**September**, casi como en español."
+    - id: t2
+      titulo: "¿Cuándo? um, am, im"
+      texto: |
+        Para decir **cuándo**, el alemán usa tres palabras distintas según la información:
+      cabecera: ["", "para…", "ejemplos"]
+      tabla:
+        - ["**um**", "la hora", "um acht Uhr, um halb zehn"]
+        - ["**am**", "el día y las partes del día", "am Montag, am Wochenende, am Vormittag, am Abend"]
+        - ["**im**", "el mes y la estación", "im Mai, im Sommer, im Winter"]
+      ojo: "En español decimos *en mayo* pero *el lunes*: en alemán **im** Mai, **am** Montag. Y nunca artículo extra: *am Montag*, no *am der Montag*."
+      check:
+        pregunta: "Ich habe ___ August Urlaub."
+        opciones: [um, am, im]
+        correcta: 2
+        explicacion: "Mes → **im**."
+    - id: t3
+      titulo: "De … a …: von … bis …"
+      texto: |
+        Para un periodo se usa **von … bis …** con horas, días o meses.
+        Para preguntar: **Wann?** (¿cuándo?) o **Von wann bis wann?** (¿de cuándo a cuándo?).
+      ejemplos:
+        - {de: "Ich arbeite von neun bis fünf (Uhr).", es: "Trabajo de nueve a cinco."}
+        - {de: "Der Kurs ist von Montag bis Freitag.", es: "El curso es de lunes a viernes."}
+        - {de: "Von Juni bis August habe ich viel Arbeit.", es: "De junio a agosto tengo mucho trabajo."}
+      check:
+        pregunta: "«de lunes a jueves» →"
+        opciones: ["am Montag bis Donnerstag", "von Montag bis Donnerstag", "von Montag zu Donnerstag"]
+        correcta: 1
+        explicacion: "Periodo: **von … bis …**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t2
+      texto: "Mein Geburtstag ist [im] Mai. Der Kurs ist [am] Montag [um] acht Uhr."
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "___ Sommer habe ich Urlaub."
+      opciones: [Um, Am, Im]
+      correcta: 2
+      explicacion: "Estación → **im**."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Wir haben ___ Wochenende frei."
+      opciones: [um, am, im]
+      correcta: 1
+      explicacion: "*das Wochenende* es una parte de la semana → **am**."
+    - id: e4
+      tipo: huecos
+      teoria: t3
+      texto: "Ich arbeite [von] Montag [bis] Freitag, [von] neun [bis] fünf Uhr."
+    - id: e5
+      tipo: elegir
+      teoria: t1
+      pregunta: "¿Qué mes va después de «Juli»?"
+      opciones: [Juni, August, September]
+      correcta: 1
+      explicacion: "Juni, Juli, **August**."
+    - id: e6
+      tipo: ordenar
+      teoria: t2
+      fichas: [habe, Im August, Urlaub, ich]
+      soluciones: ["Im August habe ich Urlaub."]
+    - id: e7
+      tipo: elegir
+      teoria: t2
+      pregunta: "Der Termin ist ___ Dienstag ___ zehn Uhr."
+      opciones: ["am … um", "um … am", "im … um"]
+      correcta: 0
+      explicacion: "Día → **am**; hora → **um**."
+    - id: e8
+      tipo: huecos
+      teoria: t1
+      texto: "Die vier Jahreszeiten: der Frühling, der [Sommer], der [Herbst] und der Winter."
+
+  lectura:
+    - id: e9
+      tipo: texto
+      titulo: Das Jahr von Lena
+      texto: |
+        Lena arbeitet in München. Im Januar und im Februar hat sie viel Arbeit.
+        Im Frühling, im April, hat sie eine Woche Urlaub. Im Sommer arbeitet sie von Montag
+        bis Donnerstag, am Freitag ist sie frei. Und im Dezember? Im Dezember hat sie Geburtstag!
+      preguntas:
+        - {tipo: vf, enunciado: "Lena hat im April Urlaub.", correcta: true}
+        - {tipo: elegir, enunciado: "Wann ist Lena im Sommer frei?", opciones: [am Montag, am Freitag, am Donnerstag], correcta: 1}
+        - {tipo: vf, enunciado: "Lena hat im Mai Geburtstag.", correcta: false}
+
+  conversacion:
+    - id: e10
+      tipo: conversacion
+      escenario: Un compañero de trabajo organiza el calendario del equipo y te pregunta por tu horario y tus vacaciones.
+      rol_tutor: >-
+        Du bist ein Kollege des Lerners und planst den Kalender für das Team. Frag: Von wann bis wann
+        arbeitest du? Wann hast du Urlaub? Wann hast du Geburtstag? Schlag dann einen Termin für ein
+        Teamessen vor (am … um …) und frag, ob das passt. Duze den Lerner. Sprich sehr langsam und
+        sehr einfach.
+      objetivos:
+        - {id: horario, texto: "Di tu horario con von … bis …"}
+        - {id: vacaciones, texto: "Di en qué mes o estación tienes vacaciones (im …)"}
+        - {id: dia-hora, texto: "Di un día y una hora (am … um …)"}

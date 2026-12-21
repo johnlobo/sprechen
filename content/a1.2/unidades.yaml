@@ -1,0 +1,14 @@
+# A1.2: unidades del subnivel (ver docs/niveles.md). Las lecciones de cada unidad están en uN/lM.yaml.
+nivel: A1
+subnivel: A1.2
+titulo: El día a día
+puede_hacer: >-
+  Concertar citas, hablar del horario y del tiempo libre, comprar, orientarte en la ciudad y
+  preguntar el camino, describir tu vivienda y contar en pasado lo que hiciste.
+unidades:
+  - {id: u1, titulo: Termine, tema: "Citas, meses, fechas y verbos separables"}
+  - {id: u2, titulo: Freizeit, tema: "Aficiones, deportes y quedar con amigos"}
+  - {id: u3, titulo: Einkaufen, tema: "Tiendas, ropa y cantidades"}
+  - {id: u4, titulo: In der Stadt, tema: "Lugares, transporte y preguntar el camino"}
+  - {id: u5, titulo: Wohnen, tema: "La casa, los muebles y el alquiler"}
+  - {id: u6, titulo: "💼 Im Büro", tema: "La oficina, las tareas y contar tu día de trabajo"}

@@ -427,3 +427,83 @@
 - {id: willkommen, de: "Herzlich willkommen!", cat: frase, es: "¡Bienvenido/a!", nivel: A1}
 - {id: mitarbeiter, de: "Mitarbeiter", cat: sust, art: der, pl: "Mitarbeiter", es: "empleado", nivel: A1}
 - {id: nett, de: "nett", cat: adj, es: "simpático, amable", nivel: A1}
+
+# --- Termine: verbos separables, meses, fechas y citas (A1.2 U1)
+- id: aufstehen
+  de: aufstehen
+  cat: verbo
+  es: levantarse
+  nivel: A1
+  formas: [stehe, stehst, steht, stehen]
+- id: anfangen
+  de: anfangen
+  cat: verbo
+  es: empezar
+  nivel: A1
+  formas: [fange, fängst, fängt, fangen]
+- id: einkaufen
+  de: einkaufen
+  cat: verbo
+  es: hacer la compra
+  nivel: A1
+  formas: [kaufe, kaufst, kauft, kaufen]
+- id: anrufen
+  de: anrufen
+  cat: verbo
+  es: llamar (por teléfono)
+  nivel: A1
+  formas: [rufe, rufst, ruft, rufen]
+- id: fernsehen
+  de: fernsehen
+  cat: verbo
+  es: ver la tele
+  nivel: A1
+  formas: [sehe, siehst, sieht, sehen]
+- {id: mitkommen, de: "mitkommen", cat: verbo, es: "venir (con alguien), acompañar", nivel: A1}
+- id: absagen
+  de: absagen
+  cat: verbo
+  es: cancelar (una cita)
+  nivel: A1
+  formas: [sage, sagst, sagt, sagen]
+- {id: frueh, de: "früh", cat: adv, es: "temprano", nivel: A1}
+- {id: spaet, de: "spät", cat: adj, es: "tarde", nivel: A1}
+- {id: monat, de: "Monat", cat: sust, art: der, pl: "Monate", es: "mes", nivel: A1}
+- {id: januar, de: "Januar", cat: sust, art: der, es: "enero", nivel: A1}
+- {id: februar, de: "Februar", cat: sust, art: der, es: "febrero", nivel: A1}
+- {id: maerz, de: "März", cat: sust, art: der, es: "marzo", nivel: A1}
+- {id: april, de: "April", cat: sust, art: der, es: "abril", nivel: A1}
+- {id: mai, de: "Mai", cat: sust, art: der, es: "mayo", nivel: A1}
+- {id: juni, de: "Juni", cat: sust, art: der, es: "junio", nivel: A1}
+- {id: juli, de: "Juli", cat: sust, art: der, es: "julio", nivel: A1}
+- {id: august, de: "August", cat: sust, art: der, es: "agosto", nivel: A1}
+- {id: september, de: "September", cat: sust, art: der, es: "septiembre", nivel: A1}
+- {id: oktober, de: "Oktober", cat: sust, art: der, es: "octubre", nivel: A1}
+- {id: november, de: "November", cat: sust, art: der, es: "noviembre", nivel: A1}
+- {id: dezember, de: "Dezember", cat: sust, art: der, es: "diciembre", nivel: A1}
+- {id: jahreszeit, de: "Jahreszeit", cat: sust, art: die, pl: "Jahreszeiten", es: "estación (del año)", nivel: A1}
+- {id: fruehling, de: "Frühling", cat: sust, art: der, es: "primavera", nivel: A1}
+- {id: sommer, de: "Sommer", cat: sust, art: der, es: "verano", nivel: A1}
+- {id: herbst, de: "Herbst", cat: sust, art: der, es: "otoño", nivel: A1}
+- {id: winter, de: "Winter", cat: sust, art: der, es: "invierno", nivel: A1}
+- {id: urlaub, de: "Urlaub", cat: sust, art: der, pl: "Urlaube", es: "vacaciones", nivel: A1}
+- {id: geburtstag, de: "Geburtstag", cat: sust, art: der, pl: "Geburtstage", es: "cumpleaños", nivel: A1}
+- {id: am, de: "am", cat: prep, es: "el (+ día o parte del día): am Montag, am Abend", nivel: A1}
+- {id: im, de: "im", cat: prep, es: "en (+ mes o estación): im Mai, im Sommer", nivel: A1}
+- {id: von, de: "von", cat: prep, es: "de, desde (von … bis …)", nivel: A1}
+- {id: bis, de: "bis", cat: prep, es: "hasta", nivel: A1}
+- {id: vormittag, de: "Vormittag", cat: sust, art: der, pl: "Vormittage", es: "mañana (hasta las 12)", nivel: A1}
+- {id: nachmittag, de: "Nachmittag", cat: sust, art: der, pl: "Nachmittage", es: "tarde (después de comer)", nivel: A1}
+- {id: datum, de: "Datum", cat: sust, art: das, pl: "Daten", es: "fecha", nivel: A1}
+- {id: praxis, de: "Praxis", cat: sust, art: die, pl: "Praxen", es: "consulta (del médico)", nivel: A1}
+- {id: krank, de: "krank", cat: adj, es: "enfermo", nivel: A1}
+- {id: leider, de: "leider", cat: adv, es: "por desgracia, lo siento pero…", nivel: A1}
+- id: passen
+  de: passen
+  cat: verbo
+  es: venir bien, ir bien (una fecha)
+  nivel: A1
+  formas: [passt]
+- {id: das-passt, de: "Das passt.", cat: frase, es: "Me va bien.", nivel: A1}
+- {id: geht-es, de: "Geht es am … um …?", cat: frase, es: "¿Le/te va bien el … a las …?", nivel: A1}
+- {id: tut-mir-leid, de: "Tut mir leid.", cat: frase, es: "Lo siento.", nivel: A1}

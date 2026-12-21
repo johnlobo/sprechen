@@ -1,0 +1,144 @@
+id: a1.2-u1-l3
+titulo: "Haben Sie am Montag Zeit?"
+objetivos:
+  - Proponer, aceptar y rechazar una cita
+  - Decir la fecha (am dritten Mai)
+  - Cancelar una cita
+vocabulario: [termin, datum, vormittag, nachmittag, passen, das-passt, geht-es, leider, tut-mir-leid, absagen, krank, praxis]
+
+gramatica:
+  tema: termine-vereinbaren-datum
+  teoria:
+    - id: t1
+      titulo: "Proponer una cita y responder"
+      texto: |
+        Con estas frases puedes quedar con cualquiera: un compañero, el médico, un cliente.
+        **passen** (venir bien) casi siempre se usa así: *Das passt* / *Das passt leider nicht*.
+      cabecera: ["para…", "alemán"]
+      tabla:
+        - ["pedir una cita", "Ich möchte einen Termin machen."]
+        - ["preguntar si tiene tiempo", "Haben Sie am Montag Zeit?"]
+        - ["proponer día y hora", "Geht es am Dienstag um zehn Uhr?"]
+        - ["aceptar", "Ja, das passt. / Ja, das geht."]
+        - ["rechazar", "Nein, das passt leider nicht. / Tut mir leid, da habe ich keine Zeit."]
+        - ["concretar la parte del día", "am Vormittag / am Nachmittag"]
+      ojo: "**leider** suaviza el «no»: *Am Montag habe ich leider keine Zeit.*"
+      check:
+        pregunta: "Para aceptar una propuesta dices:"
+        opciones: ["Das passt.", "Tut mir leid.", "Leider nicht."]
+        correcta: 0
+        explicacion: "**Das passt** = me va bien."
+    - id: t2
+      titulo: "La fecha: am + número ordinal"
+      texto: |
+        Para decir **qué día del mes**, se usa **am** + el número ordinal terminado en **-ten**.
+        Del 1 al 19 se añade **-ten**; desde el 20, **-sten**. Tres son irregulares: *ersten*, *dritten*, *siebten*.
+        Por escrito se pone un punto: *am 3. Mai* = *am dritten Mai*.
+      cabecera: ["escrito", "se dice"]
+      tabla:
+        - ["am 1. Mai", "am **ersten** Mai"]
+        - ["am 2. Mai", "am zwei**ten** Mai"]
+        - ["am 3. Mai", "am **dritten** Mai"]
+        - ["am 4. Mai", "am vier**ten** Mai"]
+        - ["am 7. Mai", "am **siebten** Mai"]
+        - ["am 12. Mai", "am zwölf**ten** Mai"]
+        - ["am 20. Mai", "am zwanzig**sten** Mai"]
+        - ["am 31. Mai", "am einunddreißig**sten** Mai"]
+      check:
+        pregunta: "«am 4. Juni» se dice:"
+        opciones: [am vier Juni, am vierten Juni, am viersten Juni]
+        correcta: 1
+        explicacion: "Del 1 al 19: **-ten** → *am vierten Juni*."
+    - id: t3
+      titulo: "Cancelar: absagen"
+      texto: |
+        **absagen** (cancelar) es un verbo separable: *Ich sage den Termin **ab***.
+        Para disculparte: **Tut mir leid** + el motivo.
+      ejemplos:
+        - {de: "Tut mir leid, ich bin krank.", es: "Lo siento, estoy enfermo."}
+        - {de: "Ich sage den Termin am Freitag ab.", es: "Cancelo la cita del viernes."}
+        - {de: "Sagst du die Besprechung ab?", es: "¿Cancelas tú la reunión?"}
+      check:
+        pregunta: "«Cancelo la cita» →"
+        opciones: ["Ich absage den Termin.", "Ich sage den Termin ab.", "Ich sage ab den Termin."]
+        correcta: 1
+        explicacion: "Separable: *sage* en posición 2 y **ab** al final."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: elegir
+      teoria: t1
+      pregunta: "«¿Tiene tiempo el jueves?» →"
+      opciones: ["Haben Sie am Donnerstag Zeit?", "Sind Sie am Donnerstag Zeit?", "Haben Sie im Donnerstag Zeit?"]
+      correcta: 0
+      explicacion: "*Zeit haben* (tener tiempo) y día → **am**."
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "Der Termin ist am 3. Mai, also am [dritten] Mai."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "«am 1. April» se dice:"
+      opciones: [am einsten April, am ersten April, am einten April]
+      correcta: 1
+      explicacion: "Irregular: **ersten**."
+    - id: e4
+      tipo: huecos
+      teoria: t3
+      texto: "Ich bin krank. Ich [sage; absagen] den Termin [ab]."
+    - id: e5
+      tipo: ordenar
+      teoria: t1
+      fichas: [Sie, Haben, am Montag, Zeit]
+      soluciones: ["Haben Sie am Montag Zeit?"]
+    - id: e6
+      tipo: huecos
+      teoria: t2
+      texto: "Mein Geburtstag ist am 20. Juli, am [zwanzigsten] Juli."
+    - id: e7
+      tipo: elegir
+      teoria: t1
+      pregunta: "«¿Le va bien el martes por la mañana?» →"
+      opciones: ["Geht es am Dienstag am Vormittag?", "Geht es im Dienstag um Vormittag?", "Geht es um Dienstag am Vormittag?"]
+      correcta: 0
+      explicacion: "Día y parte del día → **am** … **am** …"
+    - id: e8
+      tipo: elegir
+      teoria: t1
+      pregunta: "Am Montag? — Nein, das passt ___ nicht."
+      opciones: [leider, gern, auch]
+      correcta: 0
+      explicacion: "**leider** = por desgracia: suaviza el «no»."
+
+  lectura:
+    - id: e9
+      tipo: texto
+      titulo: Eine Nachricht von der Praxis
+      texto: |
+        Guten Tag, Frau García, hier ist die Praxis Dr. Weber.
+        Ihr Termin am Montag, am fünften März, um neun Uhr passt leider nicht:
+        Dr. Weber ist am Montag nicht da. Geht es am Mittwoch, am siebten März, um halb elf?
+        Die Telefonnummer ist 089 45 23 10. Vielen Dank!
+      preguntas:
+        - {tipo: vf, enunciado: "Der alte Termin ist am Montag um neun Uhr.", correcta: true}
+        - {tipo: elegir, enunciado: "Wann ist der neue Termin?", opciones: ["am 5. März um neun", "am 7. März um halb elf", "am 7. März um elf"], correcta: 1}
+        - {tipo: vf, enunciado: "Dr. Weber ist am Montag in der Praxis.", correcta: false}
+
+  conversacion:
+    - id: e10
+      tipo: conversacion
+      escenario: Una compañera quiere una reunión contigo esta semana. Las primeras propuestas no te van bien.
+      rol_tutor: >-
+        Du bist eine Kollegin des Lerners und möchtest diese Woche eine Besprechung mit ihm. Schlag
+        zuerst zwei Termine vor (Geht es am … um …?). Frag dann: Wann hast du Zeit? Akzeptiere seinen
+        Vorschlag und wiederhole Tag und Uhrzeit. Duze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: rechazar, texto: "Rechaza una propuesta con leider (Das passt leider nicht)"}
+        - {id: proponer, texto: "Propón tú un día y una hora (Geht es am … um …?)"}
+        - {id: confirmar, texto: "Confirma la cita (Ja, das passt)"}

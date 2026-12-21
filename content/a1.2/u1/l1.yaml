@@ -1,0 +1,143 @@
+id: a1.2-u1-l1
+titulo: "Ich stehe um sieben Uhr auf."
+objetivos:
+  - Usar verbos separables (aufstehen, anfangen, einkaufen…)
+  - Contar tu rutina con horas
+vocabulario: [aufstehen, anfangen, einkaufen, anrufen, fernsehen, mitkommen, frueh, spaet]
+
+gramatica:
+  tema: trennbare-verben
+  teoria:
+    - id: t1
+      titulo: "Verbos separables: el prefijo se va al final"
+      texto: |
+        Algunos verbos tienen un **prefijo** (*auf*, *an*, *ein*, *fern*, *mit*…) que se **separa**.
+        El verbo conjugado va en **posición 2**, como siempre, y el prefijo va **al final de la frase**.
+        En el diccionario se escriben juntos: *auf|stehen*, *an|fangen*.
+      cabecera: ["infinitivo", "en la frase"]
+      tabla:
+        - ["**auf**stehen (levantarse)", "Ich stehe um sieben Uhr **auf**."]
+        - ["**an**fangen (empezar)", "Der Kurs fängt um neun **an**."]
+        - ["**ein**kaufen (hacer la compra)", "Wir kaufen am Samstag **ein**."]
+        - ["**an**rufen (llamar)", "Ich rufe heute Frau Weber **an**."]
+        - ["**fern**sehen (ver la tele)", "Am Abend sehe ich **fern**."]
+        - ["**mit**kommen (venir con)", "Paul kommt auch **mit**."]
+      ojo: "Nunca *Ich aufstehe*: el prefijo **no** va pegado al verbo conjugado; va al final."
+      check:
+        pregunta: "«Me levanto a las seis» →"
+        opciones: ["Ich aufstehe um sechs Uhr.", "Ich stehe um sechs Uhr auf.", "Ich stehe auf um sechs Uhr."]
+        correcta: 1
+        explicacion: "Verbo en posición 2 (*stehe*) y el prefijo **auf** al final."
+    - id: t2
+      titulo: "Se conjuga solo la parte del verbo"
+      texto: |
+        La parte del verbo se conjuga como un verbo normal; el prefijo no cambia nunca.
+        Ojo con dos verbos que cambian la vocal con **du** y **er/sie/es**:
+        *anfangen → du f**ä**ngst an* y *fernsehen → du s**ie**hst fern*.
+      cabecera: ["", "aufstehen", "anfangen", "fernsehen"]
+      tabla:
+        - ["ich", "stehe … auf", "fange … an", "sehe … fern"]
+        - ["du", "stehst … auf", "f**ä**ngst … an", "s**ie**hst … fern"]
+        - ["er/sie/es", "steht … auf", "f**ä**ngt … an", "s**ie**ht … fern"]
+        - ["wir", "stehen … auf", "fangen … an", "sehen … fern"]
+        - ["ihr", "steht … auf", "fangt … an", "seht … fern"]
+        - ["sie/Sie", "stehen … auf", "fangen … an", "sehen … fern"]
+      check:
+        pregunta: "Die Arbeit ___ um acht Uhr ___."
+        opciones: ["fangt … an", "fängt … an", "anfängt … –"]
+        correcta: 1
+        explicacion: "*er/sie/es* → **fängt** (con ä), y **an** al final."
+    - id: t3
+      titulo: "Preguntas y verbos separables con möchte"
+      texto: |
+        En las preguntas el verbo va en **posición 1** (sí/no) o **2** (con *wann*, *was*…), y el prefijo
+        sigue **al final**.
+        Con **möchte** el verbo separable va **entero** (junto) al final, en infinitivo.
+      ejemplos:
+        - {de: "Wann stehst du auf?", es: "¿A qué hora te levantas?"}
+        - {de: "Kommst du mit?", es: "¿Vienes (conmigo / con nosotros)?"}
+        - {de: "Kaufst du heute ein?", es: "¿Haces tú la compra hoy?"}
+        - {de: "Ich möchte mitkommen.", es: "Quiero ir (con vosotros)."}
+      check:
+        pregunta: "«¿Ves la tele por la noche?» →"
+        opciones: ["Fernsiehst du am Abend?", "Siehst du am Abend fern?", "Siehst fern du am Abend?"]
+        correcta: 1
+        explicacion: "Pregunta sí/no: verbo en posición 1 (*Siehst*) y **fern** al final."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich [stehe; aufstehen] um sieben Uhr [auf]."
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "Der Kurs [fängt; anfangen] um neun Uhr [an]."
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "Was machst du am Abend? — Ich ___."
+      opciones: ["sehe fern", "fernsehe", "fern sehe"]
+      correcta: 0
+      explicacion: "*sehe* en posición 2 y **fern** al final."
+    - id: e4
+      tipo: ordenar
+      teoria: t1
+      fichas: [kaufe, Ich, am Samstag, ein]
+      soluciones: ["Ich kaufe am Samstag ein."]
+    - id: e5
+      tipo: huecos
+      teoria: t2
+      texto: "Paul [sieht; fernsehen] am Abend [fern]. Und du? [Siehst; fernsehen] du auch [fern]?"
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "«¿Vienes con nosotros?» →"
+      opciones: ["Kommst du mit?", "Mitkommst du?", "Du mitkommst?"]
+      correcta: 0
+      explicacion: "Verbo en posición 1 y **mit** al final."
+    - id: e7
+      tipo: elegir
+      teoria: t3
+      pregunta: "Ich möchte heute ___."
+      opciones: [mitkommen, "komme mit", "mit kommen"]
+      correcta: 0
+      explicacion: "Con *möchte*, el verbo va **entero** al final: *mitkommen*."
+    - id: e8
+      tipo: ordenar
+      teoria: t3
+      fichas: [stehst, Wann, du, auf]
+      soluciones: ["Wann stehst du auf?"]
+
+  lectura:
+    - id: e9
+      tipo: texto
+      titulo: Mein Montag
+      texto: |
+        Am Montag stehe ich früh auf, um halb sieben. Ich frühstücke um sieben Uhr.
+        Um acht Uhr fange ich im Büro an. Am Vormittag rufe ich viele Kunden an.
+        Am Abend kaufe ich ein. Dann koche ich und sehe ein bisschen fern.
+        Um elf Uhr schlafe ich. Das ist spät, oder?
+      preguntas:
+        - {tipo: vf, enunciado: "Die Person steht um sieben Uhr auf.", correcta: false}
+        - {tipo: elegir, enunciado: "Wann fängt die Person im Büro an?", opciones: [um sieben Uhr, um acht Uhr, um halb sieben], correcta: 1}
+        - {tipo: vf, enunciado: "Am Abend sieht die Person fern.", correcta: true}
+
+  conversacion:
+    - id: e10
+      tipo: conversacion
+      escenario: Tu nuevo compañero de piso quiere conocer tu rutina y te invita a hacer la compra con él.
+      rol_tutor: >-
+        Du bist der neue Mitbewohner des Lerners. Frag nach seinem Tag: Wann stehst du auf? Wann
+        fängt deine Arbeit an? Was machst du am Abend? Benutze trennbare Verben (aufstehen,
+        anfangen, einkaufen, fernsehen). Lade ihn dann ein: Ich kaufe am Samstag ein. Kommst du mit?
+        Duze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: levantarse, texto: "Di a qué hora te levantas (Ich stehe um … auf)"}
+        - {id: separable, texto: "Cuenta algo de tu tarde con otro verbo separable (einkaufen, fernsehen…)"}
+        - {id: invitacion, texto: "Responde a la invitación (Ja, ich komme mit / Nein, leider …)"}

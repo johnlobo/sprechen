@@ -1,0 +1,115 @@
+id: a1.2-u1-l4
+titulo: "Repaso: Ein Termin in der Praxis"
+repaso: true
+objetivos:
+  - Pedir cita en el médico por teléfono
+  - Repasar verbos separables, um/am/im y las fechas
+vocabulario: [termin, praxis, krank, anrufen, absagen, aufstehen, anfangen, passen, das-passt, leider, tut-mir-leid]
+
+gramatica:
+  tema: repaso-a1-2-u1
+  teoria:
+    - id: t1
+      titulo: "Llamar a la consulta"
+      texto: |
+        Así suele ir una llamada para pedir cita. La recepción dice el nombre de la consulta;
+        tú saludas, dices tu nombre y lo que necesitas.
+      ejemplos:
+        - {de: "Praxis Dr. Klein, guten Tag!", es: "Consulta del Dr. Klein, buenos días."}
+        - {de: "Guten Tag, mein Name ist Ana López. Ich möchte einen Termin machen.", es: "Buenos días, me llamo Ana López. Quería pedir cita."}
+        - {de: "Ich bin krank.", es: "Estoy enfermo/a."}
+        - {de: "Geht es morgen um neun Uhr?", es: "¿Le va bien mañana a las nueve?"}
+        - {de: "Ja, das passt. Vielen Dank!", es: "Sí, me va bien. ¡Muchas gracias!"}
+      check:
+        pregunta: "Para pedir cita dices:"
+        opciones: ["Ich möchte einen Termin machen.", "Ich bin einen Termin.", "Ich habe einen Termin machen."]
+        correcta: 0
+        explicacion: "**Ich möchte einen Termin machen.** (*möchte* + infinitivo al final)."
+    - id: t2
+      titulo: "Resumen de la unidad"
+      texto: |
+        - **Verbos separables**: verbo conjugado en posición 2, prefijo al final: *Ich rufe morgen **an***.
+          Con *möchte*, todo junto al final: *Ich möchte morgen **anrufen***.
+        - **um** + hora, **am** + día / parte del día / fecha, **im** + mes / estación.
+        - **Fechas**: *am dritten Mai*, *am zwanzigsten Juni*.
+      cabecera: ["", "ejemplo"]
+      tabla:
+        - ["um", "um halb neun"]
+        - ["am", "am Freitag, am Vormittag, am 3. (dritten) Mai"]
+        - ["im", "im Juni, im Winter"]
+        - ["von … bis", "von Montag bis Mittwoch"]
+      check:
+        pregunta: "Der Termin ist ___ 12. Oktober ___ zehn Uhr."
+        opciones: ["im … am", "am … um", "um … im"]
+        correcta: 1
+        explicacion: "Fecha → **am**; hora → **um**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t2
+      texto: "Ich [rufe; anrufen] heute in der Praxis [an]. Der Arzt [fängt; anfangen] um acht Uhr [an]."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Praxis Dr. Klein, guten Tag! — ___"
+      opciones: ["Guten Tag, mein Name ist Paul Weber. Ich möchte einen Termin machen.", "Tschüss, ich bin Termin.", "Guten Tag, ich habe krank."]
+      correcta: 0
+      explicacion: "Saludas, dices tu nombre y pides cita."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Haben Sie [am] Donnerstag Zeit? — Ja, [am] Nachmittag. Geht es [um] vier Uhr?"
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "«el 7 de marzo» →"
+      opciones: [am siebten März, am sieben März, im siebten März]
+      correcta: 0
+      explicacion: "Fecha: **am siebten** (irregular)."
+    - id: e5
+      tipo: ordenar
+      teoria: t2
+      fichas: [sage, Ich, den Termin, ab]
+      soluciones: ["Ich sage den Termin ab."]
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "Ich möchte morgen früh ___."
+      opciones: [anrufen, "rufe an", "an rufen"]
+      correcta: 0
+      explicacion: "Con *möchte*, el verbo separable va **entero** al final."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Eine Nachricht an Sara
+      texto: |
+        Hallo Sara, tut mir leid, ich bin krank. Am Freitag komme ich leider nicht mit.
+        Ich habe am Montag um acht Uhr einen Termin in der Praxis Dr. Klein.
+        Geht es am Samstag, am zwölften Juni? Ich rufe morgen an.
+        Bis bald, Tom
+      preguntas:
+        - {tipo: vf, enunciado: "Tom ist krank.", correcta: true}
+        - {tipo: elegir, enunciado: "Wann hat Tom einen Termin beim Arzt?", opciones: [am Freitag, am Montag um acht, am Samstag], correcta: 1}
+        - {tipo: elegir, enunciado: "Welches Datum hat der Samstag?", opciones: [der 12. Juni, der 20. Juni, der 2. Juni], correcta: 0}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Estás enfermo y llamas a la consulta del médico para pedir cita.
+      rol_tutor: >-
+        Du arbeitest an der Rezeption der Praxis Dr. Klein. Melde dich am Telefon (Praxis Dr. Klein,
+        guten Tag!). Frag nach dem Namen und lass ihn buchstabieren. Frag, was das Problem ist.
+        Schlag einen Termin vor, der leider nicht passt, damit der Lerner einen anderen vorschlägt.
+        Wiederhole am Ende Datum und Uhrzeit. Sieze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: pedir, texto: "Pide cita (Ich möchte einen Termin machen)"}
+        - {id: motivo, texto: "Di qué te pasa (Ich bin krank)"}
+        - {id: fecha, texto: "Acuerda un día y una hora (am … um …)"}
+        - {id: nombre, texto: "Di o deletrea tu nombre"}

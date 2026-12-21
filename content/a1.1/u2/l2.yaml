@@ -1,0 +1,142 @@
+id: a1.1-u2-l2
+titulo: "Zahlen bis 1000"
+objetivos:
+  - Decir los números hasta 1000
+  - Entender una calle con su número
+vocabulario: [zwanzig, dreissig, vierzig, fuenfzig, sechzig, siebzig, achtzig, neunzig, hundert, tausend,
+              zahl, strasse, hausnummer, postleitzahl, richtig]
+
+gramatica:
+  tema: zahlen-bis-1000
+  teoria:
+    - id: t1
+      titulo: "Las decenas: -zig"
+      texto: |
+        Las decenas terminan en **-zig**, menos el 30, que termina en **-ßig**. Como con el 16 y
+        el 17, **sechzig** y **siebzig** pierden letras.
+      cabecera: ["número", "alemán"]
+      tabla:
+        - ["20", "**zwanzig**"]
+        - ["30", "**dreißig**"]
+        - ["40", "**vierzig**"]
+        - ["50", "**fünfzig**"]
+        - ["60", "**sechzig**"]
+        - ["70", "**siebzig**"]
+        - ["80", "**achtzig**"]
+        - ["90", "**neunzig**"]
+      ojo: "**dreißig** se escribe con **ß** (o *dreissig* si no tienes la tecla)."
+      check:
+        pregunta: "¿Cómo se dice 70?"
+        opciones: [siebenzig, siebzig, siebzehn]
+        correcta: 1
+        explicacion: "70 = **siebzig** (sin *-en*); **siebzehn** es 17."
+    - id: t2
+      titulo: "Del 21 al 99: al revés que en español"
+      texto: |
+        En alemán se dice **primero la unidad**, después **und** y al final la decena, todo en una
+        palabra: 21 = *ein-und-zwanzig* («uno y veinte»). El 1 pierde la *s*: **ein**undzwanzig.
+      cabecera: ["número", "se dice", "literalmente"]
+      tabla:
+        - ["21", "**einundzwanzig**", "uno y veinte"]
+        - ["34", "**vierunddreißig**", "cuatro y treinta"]
+        - ["57", "**siebenundfünfzig**", "siete y cincuenta"]
+        - ["99", "**neunundneunzig**", "nueve y noventa"]
+      ejemplos:
+        - {de: "fünfundzwanzig", es: "25"}
+        - {de: "zweiundfünfzig", es: "52"}
+      ojo: "Cuidado al escuchar: **fünfundzwanzig** es 25, no 52. Apunta primero la cifra que oyes al final."
+      check:
+        pregunta: "¿Qué número es «zweiundsechzig»?"
+        opciones: ["26", "62", "72"]
+        correcta: 1
+        explicacion: "*zwei* (2) **und** *sechzig* (60) = **62**."
+    - id: t3
+      titulo: "Centenas y mil"
+      texto: |
+        **hundert** (100) y **tausend** (1000) se ponen delante, también todo junto. El resto del
+        número se dice como ya sabes.
+      cabecera: ["número", "alemán"]
+      tabla:
+        - ["100", "**hundert** / einhundert"]
+        - ["200", "**zweihundert**"]
+        - ["312", "**dreihundertzwölf**"]
+        - ["365", "**dreihundertfünfundsechzig**"]
+        - ["1000", "**tausend** / eintausend"]
+      ojo: "En una dirección, el número va **detrás** de la calle: *Gartenstraße 34*. El código postal tiene 5 cifras y va **delante** de la ciudad: *80331 München*."
+      check:
+        pregunta: "¿Qué número es «dreihundertzwölf»?"
+        opciones: ["312", "302", "320"]
+        correcta: 0
+        explicacion: "*dreihundert* (300) + *zwölf* (12) = **312**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "30 = [dreißig]. 60 = [sechzig]. 90 = [neunzig]."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "¿Cómo se escribe 30?"
+      opciones: [dreizig, dreißig, dreizehn]
+      correcta: 1
+      explicacion: "30 es la excepción: **dreißig**, con **ß**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "21 = [einundzwanzig]. 45 = [fünfundvierzig]. 88 = [achtundachtzig]."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Escuchas «fünfundzwanzig». Apuntas…"
+      opciones: ["52", "25", "205"]
+      correcta: 1
+      explicacion: "*fünf* (5) **und** *zwanzig* (20) = **25**."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "¿Cuál es una dirección alemana bien escrita?"
+      opciones: ["34 Gartenstraße, München 80331", "Gartenstraße 34, 80331 München", "Gartenstraße, 80331 34 München"]
+      correcta: 1
+      explicacion: "Calle + número; después, código postal + ciudad."
+    - id: e6
+      tipo: huecos
+      teoria: t3
+      texto: "100 = [hundert|einhundert]. 1000 = [tausend|eintausend]. 200 = [zweihundert]."
+    - id: e7
+      tipo: ordenar
+      teoria: t3
+      fichas: [Hausnummer, ist, Die, fünfzehn]
+      soluciones: ["Die Hausnummer ist fünfzehn."]
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die Adressen im Kurs
+      texto: |
+        Lena Huber: Gartenstraße 34, 80331 München.
+        Marco Rossi: Bahnhofstraße 7, 80335 München.
+        Frau Weber: Schillerstraße 112, 80336 München.
+        Alle wohnen in München.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie ist die Hausnummer von Lena?", opciones: [dreiundvierzig, vierunddreißig, vierzig], correcta: 1}
+        - {tipo: elegir, enunciado: "Wie ist die Hausnummer von Frau Weber?", opciones: [hundertzwölf, hundertzwanzig, zwölf], correcta: 0}
+        - {tipo: vf, enunciado: "Marco wohnt in der Bahnhofstraße 70.", correcta: false}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Subes a un taxi en Múnich. El taxista te pregunta adónde vas.
+      rol_tutor: >-
+        Du bist Taxifahrer in München. Begrüße den Lerner und frag nach der Adresse: zuerst die
+        Straße, dann die Hausnummer. Wiederhole die Hausnummer in Worten zur Kontrolle (zum Beispiel
+        «Vierunddreißig, richtig?»). Sprich sehr langsam und sehr einfach, nur kurze Sätze.
+      objetivos:
+        - {id: calle, texto: "Di la calle y el número (Gartenstraße 34, bitte.)"}
+        - {id: confirmar, texto: "Confirma o corrige el número (Ja, richtig. / Nein, …)"}
+        - {id: gracias, texto: "Da las gracias o despídete"}

@@ -1,0 +1,119 @@
+id: a1.1-u2-l4
+titulo: "Repaso: An der Rezeption"
+repaso: true
+objetivos:
+  - Dar todos tus datos de contacto en una recepción
+  - Entender y repetir números y letras
+vocabulario: [rezeption, formular, nachname, telefonnummer, adresse, strasse, hausnummer, postleitzahl,
+              e-mail, buchstabieren, wie-bitte, langsam, moment-bitte]
+
+gramatica:
+  tema: repaso-u2
+  teoria:
+    - id: t1
+      titulo: "Tus datos en una recepción"
+      texto: |
+        En una recepción te harán estas preguntas, siempre con **Sie**. Recuerda: el verbo va
+        en **segunda posición** (*Jetzt **buchstabiere** ich*).
+      cabecera: ["te preguntan", "respondes"]
+      tabla:
+        - ["Wie heißen Sie?", "Ich heiße Paulo Costa."]
+        - ["Wie schreibt man das?", "C, O, S, T, A."]
+        - ["Wie ist die Telefonnummer?", "Null, eins, fünf, zwei, …"]
+        - ["Wie ist die Adresse?", "Lindenstraße 23, 10115 Berlin."]
+        - ["Wie ist die E-Mail-Adresse?", "paulo Punkt costa ät web Punkt de"]
+      ojo: "En las recepciones también oirás **Ihr Name**, **Ihre Adresse** (su nombre, su dirección, de usted). Lo verás en la unidad 3."
+      check:
+        pregunta: "La recepcionista habla muy rápido. Dices…"
+        opciones: ["Langsam, bitte!", "Guten Abend!", "Ja, richtig."]
+        correcta: 0
+        explicacion: "**Langsam, bitte!** = Despacio, por favor."
+    - id: t2
+      titulo: "Resumen: los números"
+      cabecera: ["números", "regla", "ejemplo"]
+      tabla:
+        - ["0–12", "palabra propia", "zwölf"]
+        - ["13–19", "unidad + **zehn**", "vierzehn, **sechzehn**, **siebzehn**"]
+        - ["20–90", "unidad + **zig**", "vierzig, **dreißig**, **sechzig**, **siebzig**"]
+        - ["21–99", "unidad + **und** + decena", "achtundvierzig (48)"]
+        - ["100–1000", "**hundert**, **tausend** delante", "dreihundertzwölf (312)"]
+      check:
+        pregunta: "¿Cómo se escribe 76?"
+        opciones: [siebenundsechzig, sechsundsiebzig, siebzigsechs]
+        correcta: 1
+        explicacion: "Primero la unidad: *sechs* (6) **und** *siebzig* (70)."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: elegir
+      teoria: t2
+      pregunta: "48 = ___"
+      opciones: [vierundachtzig, achtundvierzig, vierzigacht]
+      correcta: 1
+      explicacion: "*acht* (8) **und** *vierzig* (40)."
+    - id: e2
+      tipo: huecos
+      teoria: t1
+      texto: "Wie [schreibt] man das? — L, I, N, D, E, N."
+    - id: e3
+      tipo: ordenar
+      teoria: t1
+      fichas: [Sie, Wie, heißen]
+      soluciones: ["Wie heißen Sie?"]
+    - id: e4
+      tipo: huecos
+      teoria: t1
+      texto: "Jetzt [buchstabiere; buchstabieren] ich: G, A, R, C, I, A."
+    - id: e5
+      tipo: huecos
+      teoria: t2
+      texto: "17 = [siebzehn]. 30 = [dreißig]. 99 = [neunundneunzig]."
+    - id: e6
+      tipo: elegir
+      teoria: t1
+      pregunta: "Te preguntan «Wie ist die Adresse?». Respondes…"
+      opciones: ["Ich heiße Costa.", "Lindenstraße 23, 10115 Berlin.", "Null, eins, fünf, zwei."]
+      correcta: 1
+      explicacion: "*Adresse* = dirección: calle, número, código postal y ciudad."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: An der Rezeption
+      texto: |
+        Rezeption: Guten Morgen! Wie heißen Sie, bitte?
+        Herr Costa: Guten Morgen. Ich heiße Paulo Costa.
+        Rezeption: Wie schreibt man das?
+        Herr Costa: C, O, S, T, A.
+        Rezeption: Danke. Und wie ist die Telefonnummer?
+        Herr Costa: Null, eins, fünf, zwei, drei, acht, sechs, vier, neun.
+        Rezeption: Wie bitte? Langsam, bitte!
+        Herr Costa: Null – eins – fünf – zwei – drei – acht – sechs – vier – neun.
+        Rezeption: Danke, Herr Costa. Moment, bitte.
+      preguntas:
+        - {tipo: vf, enunciado: "Herr Costa buchstabiert den Nachnamen.", correcta: true}
+        - {tipo: elegir, enunciado: "Wie ist die Telefonnummer?", opciones: ["0152 38649", "0125 38649", "0152 36849"], correcta: 0}
+        - {tipo: vf, enunciado: "Herr Costa sagt die Nummer nur einmal.", correcta: false}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: >-
+        Primer día en una empresa alemana. En la recepción tienes que dar tus datos para la tarjeta
+        de visitante.
+      rol_tutor: >-
+        Du arbeitest an der Rezeption der Firma Berger in Frankfurt. Ein neuer Mitarbeiter kommt
+        zum ersten Mal. Begrüße ihn und frag nacheinander nach dem Namen (lass den Nachnamen
+        buchstabieren), der Telefonnummer, der E-Mail-Adresse und der Adresse. Frag immer nur eine
+        Sache und wiederhole Zahlen zur Kontrolle. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: nombre, texto: "Di tu nombre y deletrea tu apellido"}
+        - {id: telefono, texto: "Di tu número de teléfono"}
+        - {id: email, texto: "Di tu email"}
+        - {id: direccion, texto: "Di tu dirección (calle, número, código postal y ciudad)"}
+        - {id: repetir, texto: "Pide que te repitan o que hablen despacio, si hace falta"}

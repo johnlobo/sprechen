@@ -1,0 +1,159 @@
+id: a1.1-u2-l3
+titulo: "Wie schreibt man das?"
+objetivos:
+  - Deletrear tu nombre
+  - Dar tu email y tu dirección
+vocabulario: [buchstabieren, schreiben, wie-schreibt-man-das, nachname, adresse, e-mail, punkt, aet, hier]
+
+gramatica:
+  tema: alfabeto-verbo-posicion-2
+  teoria:
+    - id: t1
+      titulo: "El alfabeto: las letras que suenan distinto"
+      texto: |
+        La mayoría de las letras se dicen casi como en español. Estas son las que más cuestan:
+      cabecera: ["letra", "se dice", "letra", "se dice"]
+      tabla:
+        - ["**E**", "e", "**I**", "i"]
+        - ["**J**", "jot", "**V**", "fau"]
+        - ["**W**", "ve", "**Y**", "ýpsilon"]
+        - ["**Z**", "tset", "**H**", "ha"]
+        - ["**Ä**", "e (abierta)", "**Ö / Ü**", "ö / ü"]
+        - ["**ß**", "es-tset", "**CH**", "tse-ha"]
+      ejemplos:
+        - {de: "Wie schreibt man das?", es: "¿Cómo se escribe?"}
+        - {de: "Ich buchstabiere: W, E, B, E, R.", es: "Lo deletreo: W, E, B, E, R."}
+      ojo: "La **W** alemana suena como nuestra *v* (*ve*), y la **V**, como *f* (*fau*)."
+      check:
+        pregunta: "La letra W se pronuncia…"
+        opciones: ["ve", "doble ve", "fau"]
+        correcta: 0
+        explicacion: "**W** = *ve*; **V** = *fau*."
+    - id: t2
+      titulo: "Email y dirección en voz alta"
+      texto: |
+        Al dictar un email, los signos tienen nombre propio:
+      cabecera: ["signo", "se dice"]
+      tabla:
+        - ["**@**", "ät"]
+        - ["**.**", "Punkt"]
+        - ["**-**", "Strich (o Bindestrich)"]
+        - ["**_**", "Unterstrich"]
+      ejemplos:
+        - {de: "ana Punkt lopez ät web Punkt de", es: "ana.lopez@web.de"}
+        - {de: "Die Adresse ist Lindenstraße 23, 10115 Berlin.", es: "La dirección es Lindenstraße 23, 10115 Berlín."}
+      check:
+        pregunta: "¿Cómo se dice «@» en un email?"
+        opciones: [Punkt, ät, Strich]
+        correcta: 1
+        explicacion: "**@** = *ät*; **.** = *Punkt*."
+    - id: t3
+      titulo: "schreiben y buchstabieren: presente regular"
+      texto: |
+        Son verbos regulares: quitas **-en** y añades las terminaciones de siempre.
+      cabecera: ["", "schreiben (escribir)", "buchstabieren (deletrear)"]
+      tabla:
+        - ["ich", "schreib**e**", "buchstabier**e**"]
+        - ["du", "schreib**st**", "buchstabier**st**"]
+        - ["er / sie / es / **man**", "schreib**t**", "buchstabier**t**"]
+        - ["wir / sie / Sie", "schreib**en**", "buchstabier**en**"]
+        - ["ihr", "schreib**t**", "buchstabier**t**"]
+      ojo: "**man** (*se*, uno) va con la forma de *er*: **Wie schreibt man das?** = ¿Cómo se escribe?"
+      check:
+        pregunta: "Du ___ die Adresse."
+        opciones: [schreibe, schreibst, schreiben]
+        correcta: 1
+        explicacion: "Con **du**: terminación **-st**."
+    - id: t4
+      titulo: "El verbo, siempre en 2.ª posición"
+      texto: |
+        En una frase afirmativa, el verbo va **en segunda posición**. En la primera puede ir la
+        persona, pero también otra palabra, como **jetzt** (ahora) o **hier** (aquí). Entonces la
+        persona pasa **detrás del verbo**.
+      cabecera: ["1.ª posición", "2.ª: verbo", "resto"]
+      tabla:
+        - ["Ich", "**wohne**", "jetzt in Berlin."]
+        - ["Jetzt", "**wohne**", "ich in Berlin."]
+        - ["Hier", "**ist**", "die Adresse."]
+      ojo: "Nunca *Jetzt ich wohne…*: si la frase empieza por otra palabra, el verbo va justo después."
+      check:
+        pregunta: "¿Cuál es correcta?"
+        opciones: ["Jetzt ich wohne in Bonn.", "Jetzt wohne ich in Bonn.", "Jetzt wohnen ich in Bonn."]
+        correcta: 1
+        explicacion: "**Jetzt** ocupa la 1.ª posición, el verbo va 2.º y después **ich**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t3
+      texto: "Wie [schreibt; schreiben] man das? — Ich [buchstabiere; buchstabieren]: W, E, B, E, R."
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "ana.lopez@web.de = ana [Punkt] lopez [ät|at] web [Punkt] de"
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "Deletreas «Vera». La primera letra se dice…"
+      opciones: ["ve", "fau", "be"]
+      correcta: 1
+      explicacion: "La **V** alemana se dice *fau*."
+    - id: e4
+      tipo: elegir
+      teoria: t4
+      pregunta: "Jetzt ___ ich in Hamburg."
+      opciones: [wohne, wohnt, wohnen]
+      correcta: 0
+      explicacion: "El verbo va en 2.ª posición y concuerda con **ich**: *wohne*."
+    - id: e5
+      tipo: ordenar
+      teoria: t3
+      fichas: [schreibt, Wie, man, das]
+      soluciones: ["Wie schreibt man das?"]
+    - id: e6
+      tipo: huecos
+      teoria: t4
+      texto: "Hier [ist; sein] die E-Mail-Adresse. Jetzt [schreibe; schreiben] ich die E-Mail."
+    - id: e7
+      tipo: elegir
+      teoria: t3
+      pregunta: "Frau Weber ___ den Namen."
+      opciones: [buchstabiere, buchstabiert, buchstabieren]
+      correcta: 1
+      explicacion: "Frau Weber = **sie** → terminación **-t**."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Das Formular
+      texto: |
+        Anmeldung Deutschkurs
+        Vorname: Sofía
+        Nachname: García López
+        Straße und Hausnummer: Lindenstraße 23
+        Postleitzahl und Stadt: 10115 Berlin
+        Telefon: 0176 4589 2310
+        E-Mail: sofia.garcia@web.de
+      preguntas:
+        - {tipo: vf, enunciado: "Sofía wohnt in Berlin.", correcta: true}
+        - {tipo: elegir, enunciado: "Wie ist die Hausnummer?", opciones: [zweiunddreißig, dreiundzwanzig, dreizehn], correcta: 1}
+        - {tipo: elegir, enunciado: "Wie sagt man die E-Mail-Adresse?", opciones: ["sofia Punkt garcia ät web Punkt de", "sofia ät garcia Punkt web ät de", "sofia Strich garcia ät web Punkt de"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Te apuntas por teléfono a un curso de alemán. En la secretaría te piden tus datos.
+      rol_tutor: >-
+        Du arbeitest im Büro einer Sprachschule und nimmst eine Anmeldung am Telefon auf. Frag nach
+        dem Vornamen und dem Nachnamen und bitte den Lerner, den Nachnamen zu buchstabieren («Wie
+        schreibt man das?»). Frag dann nach der E-Mail-Adresse. Wiederhole alles zur Kontrolle.
+        Frag immer nur eine Sache. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: nombre, texto: "Di tu nombre y apellido"}
+        - {id: deletrear, texto: "Deletrea tu apellido letra a letra"}
+        - {id: email, texto: "Di tu email (con «Punkt» y «ät»)"}

@@ -117,3 +117,66 @@
 - {id: lehrerin, de: "Lehrerin", cat: sust, art: die, pl: "Lehrerinnen", es: "profesora", nivel: A1}
 - {id: freund, de: "Freund", cat: sust, art: der, pl: "Freunde", es: "amigo", nivel: A1}
 - {id: freundin, de: "Freundin", cat: sust, art: die, pl: "Freundinnen", es: "amiga", nivel: A1}
+
+# --- Números (A1.1 U2)
+- {id: "null", de: "null", cat: num, es: "cero", nivel: A1}
+- {id: eins, de: "eins", cat: num, es: "uno", nivel: A1}
+- {id: zwei, de: "zwei", cat: num, es: "dos", nivel: A1, formas: [zwo]}
+- {id: drei, de: "drei", cat: num, es: "tres", nivel: A1}
+- {id: vier, de: "vier", cat: num, es: "cuatro", nivel: A1}
+- {id: fuenf, de: "fünf", cat: num, es: "cinco", nivel: A1}
+- {id: sechs, de: "sechs", cat: num, es: "seis", nivel: A1}
+- {id: sieben, de: "sieben", cat: num, es: "siete", nivel: A1}
+- {id: acht, de: "acht", cat: num, es: "ocho", nivel: A1}
+- {id: neun, de: "neun", cat: num, es: "nueve", nivel: A1}
+- {id: zehn, de: "zehn", cat: num, es: "diez", nivel: A1}
+- {id: elf, de: "elf", cat: num, es: "once", nivel: A1}
+- {id: zwoelf, de: "zwölf", cat: num, es: "doce", nivel: A1}
+- {id: dreizehn, de: "dreizehn", cat: num, es: "trece", nivel: A1}
+- {id: sechzehn, de: "sechzehn", cat: num, es: "dieciséis", nivel: A1}
+- {id: siebzehn, de: "siebzehn", cat: num, es: "diecisiete", nivel: A1}
+- {id: zwanzig, de: "zwanzig", cat: num, es: "veinte", nivel: A1}
+- {id: dreissig, de: "dreißig", cat: num, es: "treinta", nivel: A1}
+- {id: vierzig, de: "vierzig", cat: num, es: "cuarenta", nivel: A1}
+- {id: fuenfzig, de: "fünfzig", cat: num, es: "cincuenta", nivel: A1}
+- {id: sechzig, de: "sechzig", cat: num, es: "sesenta", nivel: A1}
+- {id: siebzig, de: "siebzig", cat: num, es: "setenta", nivel: A1}
+- {id: achtzig, de: "achtzig", cat: num, es: "ochenta", nivel: A1}
+- {id: neunzig, de: "neunzig", cat: num, es: "noventa", nivel: A1}
+- {id: hundert, de: "hundert", cat: num, es: "cien", nivel: A1}
+- {id: tausend, de: "tausend", cat: num, es: "mil", nivel: A1}
+
+# --- Contacto y datos (A1.1 U2)
+- {id: zahl, de: "Zahl", cat: sust, art: die, pl: "Zahlen", es: "número (cifra)", nivel: A1}
+- {id: nummer, de: "Nummer", cat: sust, art: die, pl: "Nummern", es: "número (de teléfono, de casa…)", nivel: A1}
+- {id: telefonnummer, de: "Telefonnummer", cat: sust, art: die, pl: "Telefonnummern", es: "número de teléfono", nivel: A1}
+- {id: handy, de: "Handy", cat: sust, art: das, pl: "Handys", es: "móvil (teléfono)", nivel: A1}
+- {id: adresse, de: "Adresse", cat: sust, art: die, pl: "Adressen", es: "dirección", nivel: A1}
+- {id: strasse, de: "Straße", cat: sust, art: die, pl: "Straßen", es: "calle", nivel: A1}
+- {id: hausnummer, de: "Hausnummer", cat: sust, art: die, pl: "Hausnummern", es: "número (de la casa)", nivel: A1}
+- {id: postleitzahl, de: "Postleitzahl", cat: sust, art: die, pl: "Postleitzahlen", es: "código postal", nivel: A1}
+- {id: e-mail, de: "E-Mail", cat: sust, art: die, pl: "E-Mails", es: "email, correo electrónico", nivel: A1}
+- {id: punkt, de: "Punkt", cat: sust, art: der, pl: "Punkte", es: "punto", nivel: A1}
+- {id: aet, de: "ät", cat: frase, es: "arroba (@) en un email", nivel: A1}
+- {id: nachname, de: "Nachname", cat: sust, art: der, pl: "Nachnamen", es: "apellido", nivel: A1}
+- {id: rezeption, de: "Rezeption", cat: sust, art: die, pl: "Rezeptionen", es: "recepción", nivel: A1}
+- {id: formular, de: "Formular", cat: sust, art: das, pl: "Formulare", es: "formulario", nivel: A1}
+- id: buchstabieren
+  de: buchstabieren
+  cat: verbo
+  es: deletrear
+  nivel: A1
+  formas: [buchstabiere, buchstabierst, buchstabiert]
+- id: schreiben
+  de: schreiben
+  cat: verbo
+  es: escribir
+  nivel: A1
+  formas: [schreibe, schreibst, schreibt]
+- {id: wie-bitte, de: "Wie bitte?", cat: frase, es: "¿Cómo? / ¿Perdón? (no he entendido)", nivel: A1}
+- {id: noch-einmal, de: "noch einmal", cat: frase, es: "otra vez", nivel: A1}
+- {id: langsam, de: "langsam", cat: adj, es: "despacio, lento", nivel: A1}
+- {id: richtig, de: "richtig", cat: adj, es: "correcto", nivel: A1}
+- {id: hier, de: "hier", cat: adv, es: "aquí", nivel: A1}
+- {id: moment-bitte, de: "Moment, bitte.", cat: frase, es: "Un momento, por favor.", nivel: A1}
+- {id: wie-schreibt-man-das, de: "Wie schreibt man das?", cat: frase, es: "¿Cómo se escribe?", nivel: A1}

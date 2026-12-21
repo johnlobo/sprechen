@@ -1,0 +1,147 @@
+id: a1.1-u2-l1
+titulo: "Null, eins, zwei … Die Telefonnummer"
+objetivos:
+  - Contar de 0 a 20
+  - Dar y pedir un número de teléfono
+  - Pedir que te repitan algo despacio
+vocabulario: ["null", eins, zwei, drei, vier, fuenf, sechs, sieben, acht, neun, zehn, elf, zwoelf,
+              dreizehn, sechzehn, siebzehn, zwanzig, telefonnummer, handy, wie-bitte, noch-einmal, langsam]
+
+gramatica:
+  tema: zahlen-0-20
+  teoria:
+    - id: t1
+      titulo: "Los números del 0 al 12"
+      texto: |
+        Del 0 al 12 cada número tiene su propia palabra: hay que aprenderlos de memoria.
+      tabla:
+        - ["0 **null**", "1 **eins**", "2 **zwei**", "3 **drei**"]
+        - ["4 **vier**", "5 **fünf**", "6 **sechs**", "7 **sieben**"]
+        - ["8 **acht**", "9 **neun**", "10 **zehn**", "11 **elf**"]
+        - ["12 **zwölf**", "", "", ""]
+      ejemplos:
+        - {de: "null, eins, zwei, drei, vier, fünf", es: "0, 1, 2, 3, 4, 5"}
+        - {de: "sechs, sieben, acht, neun, zehn, elf, zwölf", es: "6, 7, 8, 9, 10, 11, 12"}
+      ojo: "Por teléfono, para no confundir **zwei** con **drei**, muchos alemanes dicen **zwo**."
+      check:
+        pregunta: "¿Cómo se dice 11?"
+        opciones: [elf, zwölf, eins]
+        correcta: 0
+        explicacion: "11 es **elf**; 12 es **zwölf**."
+    - id: t2
+      titulo: "Del 13 al 20: número + zehn"
+      texto: |
+        Del 13 al 19 se dice la unidad y después **-zehn** (diez), todo junto: *drei + zehn = dreizehn*.
+        Dos números pierden letras: **sechzehn** (sin la *s* de *sechs*) y **siebzehn** (sin *-en*).
+      cabecera: ["número", "alemán", "cómo se forma"]
+      tabla:
+        - ["13", "**dreizehn**", "drei + zehn"]
+        - ["14", "**vierzehn**", "vier + zehn"]
+        - ["15", "**fünfzehn**", "fünf + zehn"]
+        - ["16", "**sechzehn**", "sech(s) + zehn"]
+        - ["17", "**siebzehn**", "sieb(en) + zehn"]
+        - ["18", "**achtzehn**", "acht + zehn"]
+        - ["19", "**neunzehn**", "neun + zehn"]
+        - ["20", "**zwanzig**", "palabra propia"]
+      ojo: "Escribe **sechzehn** y **siebzehn**, nunca *sechszehn* ni *siebenzehn*."
+      check:
+        pregunta: "¿Cómo se escribe 17?"
+        opciones: [siebenzehn, siebzehn, siebzig]
+        correcta: 1
+        explicacion: "*sieben* pierde **-en**: **siebzehn**."
+    - id: t3
+      titulo: "Al teléfono: dar y pedir un número"
+      texto: |
+        Para pedir un número se pregunta con **Wie ist …?** (¿Cuál es…?). El verbo va en
+        **segunda posición**, como en todas las preguntas con W.
+
+        Los números de teléfono se dicen **cifra a cifra** (o de dos en dos). Si no entiendes,
+        pide que te lo repitan:
+
+        - **Wie bitte?** ¿Cómo? / ¿Perdón?
+        - **Noch einmal, bitte.** Otra vez, por favor.
+        - **Langsam, bitte.** Despacio, por favor.
+      ejemplos:
+        - {de: "Wie ist die Telefonnummer?", es: "¿Cuál es el número de teléfono?"}
+        - {de: "Die Nummer ist null, eins, sieben, sechs.", es: "El número es 0176."}
+        - {de: "Wie bitte? Noch einmal, bitte.", es: "¿Cómo? Otra vez, por favor."}
+      ojo: "«¿Cuál es…?» con un número o un dato no es *Was ist…?*, sino **Wie ist…?**"
+      check:
+        pregunta: "Quieres saber el número de móvil de Lena:"
+        opciones: ["Was ist die Handynummer?", "Wie ist die Handynummer?", "Wer ist die Handynummer?"]
+        correcta: 1
+        explicacion: "Para preguntar por un número o un dato: **Wie ist …?**"
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "3 + 4 = [sieben]. 5 + 5 = [zehn]. 6 + 6 = [zwölf]."
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "8 + 8 = [sechzehn]. 10 + 7 = [siebzehn]. 10 + 10 = [zwanzig]."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "¿Cómo se escribe 16?"
+      opciones: [sechszehn, sechzehn, sechzig]
+      correcta: 1
+      explicacion: "*sechs* pierde la **s**: **sechzehn**."
+    - id: e4
+      tipo: elegir
+      teoria: t1
+      pregunta: "2 + 10 = ___"
+      opciones: [zwölf, zwanzig, elf]
+      correcta: 0
+      explicacion: "12 es **zwölf**; **zwanzig** es 20."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "No has entendido el número. Dices…"
+      opciones: ["Wie bitte?", "Wie heißt du?", "Tschüss!"]
+      correcta: 0
+      explicacion: "**Wie bitte?** es la forma educada de pedir que te repitan algo."
+    - id: e6
+      tipo: ordenar
+      teoria: t3
+      fichas: [ist, Wie, die, Telefonnummer]
+      soluciones: ["Wie ist die Telefonnummer?"]
+    - id: e7
+      tipo: huecos
+      teoria: t3
+      texto: "Die Nummer [ist; sein] null, eins, fünf, eins. — Noch [einmal], bitte! Und [langsam], bitte."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Am Telefon
+      texto: |
+        Marco: Lena, wie ist die Nummer von Frau Weber?
+        Lena: Null, eins, sieben, drei, acht, neun, zwei.
+        Marco: Wie bitte? Langsam, bitte!
+        Lena: Null – eins – sieben – drei – acht – neun – zwei.
+        Marco: Null, eins, sieben, drei, acht, neun, zwei. Danke, Lena!
+      preguntas:
+        - {tipo: vf, enunciado: "Lena sagt die Nummer von Frau Weber.", correcta: true}
+        - {tipo: elegir, enunciado: "Wie ist die Nummer?", opciones: ["0173 892", "0137 892", "0173 829"], correcta: 0}
+        - {tipo: vf, enunciado: "Marco sagt «Noch einmal, bitte».", correcta: false}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una compañera del curso quiere tu número de móvil para el grupo de la clase.
+      rol_tutor: >-
+        Du bist Lena aus dem Deutschkurs und machst eine Handy-Gruppe für den Kurs. Frag den Lerner
+        nach seiner Handynummer. Wiederhole die Nummer Zahl für Zahl zur Kontrolle und frag, ob sie
+        richtig ist. Sag dann auch deine Nummer (null, eins, fünf, eins, vier, sieben, zwei, neun),
+        Zahl für Zahl. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: numero, texto: "Di tu número de móvil cifra a cifra"}
+        - {id: repetir, texto: "Pide que te repitan o que hablen despacio (Wie bitte? / Noch einmal, bitte. / Langsam, bitte.)"}
+        - {id: gracias, texto: "Da las gracias o despídete"}

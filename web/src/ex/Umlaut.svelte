@@ -12,7 +12,7 @@
   });
   function put(ch) {
     const box = root.closest('.ex') ?? document;
-    const el = last && !last.disabled && document.contains(last) ? last : box.querySelector('input:not(:disabled)');
+    const el = last && !last.disabled && document.contains(last) ? last : box.querySelector('input:not(:disabled), textarea:not(:disabled)');
     if (!el) return;
     const s = el.selectionStart ?? el.value.length, e = el.selectionEnd ?? s;
     el.setRangeText(ch, s, e, 'end');

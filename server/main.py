@@ -88,6 +88,45 @@ async def lexico(_uid: str = Depends(current_user)):
     return list(CURSO["lexico"].values())
 
 
+@app.get("/api/tests/{test_id}")
+async def get_test(test_id: str, _uid: str = Depends(current_user)):
+    t = CURSO["tests"].get(test_id)
+    if not t:
+        raise HTTPException(404, "Test no encontrado")
+    return t
+
+
+@app.post("/api/evaluar")
+async def evaluar(request: Request, _uid: str = Depends(current_user)):
+    """Evalúa la redacción de un test: un punto por cada contenido pedido y uno más si se entiende."""
+    body = await request.json()
+    task = content.test_item(CURSO, str(body.get("test", "")), str(body.get("item", "")), "redaccion")
+    if not task:
+        raise HTTPException(404, "Tarea no encontrada")
+    text = str(body.get("texto", "")).strip()[:3000]
+    total = len(task["puntos"]) + 1
+    if not text:
+        return {"earned": 0, "total": total, "puntos": [{"id": p["id"], "cumplido": False} for p in task["puntos"]],
+                "comprensible": False, "items": [], "summary": ""}
+    data = None
+    for attempt in (1, 2):
+        try:
+            out, _engine = await llm.complete(prompts.writing_messages(task, text), max_tokens=1200)
+            data = llm.parse_json(out)
+            break
+        except Exception as e:
+            print(f"evaluar (intento {attempt}): {type(e).__name__}: {e}", flush=True)
+    if data is None:
+        raise HTTPException(502, "No se pudo evaluar el texto")
+    done = {str(p.get("id")): bool(p.get("cumplido")) for p in data.get("puntos") or [] if isinstance(p, dict)}
+    puntos = [{"id": p["id"], "cumplido": done.get(p["id"], False)} for p in task["puntos"]]
+    ok = bool(data.get("comprensible"))
+    items = [{k: str(i.get(k, ""))[:500] for k in ("original", "corrected", "explanation")}
+             for i in data.get("items", []) if isinstance(i, dict)][:5]
+    return {"earned": sum(p["cumplido"] for p in puntos) + int(ok), "total": total, "puntos": puntos,
+            "comprensible": ok, "items": items, "summary": str(data.get("summary", ""))[:1000]}
+
+
 @app.get("/api/lecciones/{lesson_id}")
 async def leccion(lesson_id: str, _uid: str = Depends(current_user)):
     l = CURSO["lecciones"].get(lesson_id)

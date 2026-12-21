@@ -51,3 +51,10 @@ export async function* chat(body) {
     }
   }
 }
+
+// Tests de paso de nivel
+export const test = (id) => get('api/tests/' + encodeURIComponent(id));
+export async function evaluar(body) {
+  const r = await fetch('api/evaluar', { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+  return (await check(r)).json();
+}

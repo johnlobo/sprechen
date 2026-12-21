@@ -1,0 +1,242 @@
+# Test de paso de A1.1. En cada intento se eligen al azar `elegir` items de cada grupo.
+# Puntos: 1 por pregunta / hueco; redacción: 1 por punto cumplido + 1 si se entiende; conversación: 1 por objetivo.
+id: a1.1-test
+titulo: "Test de A1.1"
+aprobado: {total: 60, minimo: 40}
+
+secciones:
+  horen:
+    grupos:
+      - elegir: 3
+        items:
+          - id: h1
+            tipo: escuchar
+            tema: u1
+            audio: |
+              Guten Tag! Ich heiße Pablo Ruiz. Ich komme aus Spanien, aus Sevilla.
+              Jetzt wohne ich in Hamburg. Ich spreche Spanisch, Englisch und ein bisschen Deutsch.
+            preguntas:
+              - {tipo: elegir, enunciado: "Woher kommt Pablo?", opciones: [aus Hamburg, aus Sevilla, aus Madrid], correcta: 1}
+              - {tipo: vf, enunciado: "Pablo spricht sehr gut Deutsch.", correcta: false}
+          - id: h2
+            tipo: escuchar
+            tema: u2
+            audio: |
+              Hallo, hier ist Lena. Meine Handynummer ist null, eins, sieben, sechs, vier, fünf, acht, zwei.
+              Noch einmal: null, eins, sieben, sechs, vier, fünf, acht, zwei.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie ist die Nummer von Lena?", opciones: ["0176 4582", "0167 4582", "0176 4528"], correcta: 0}
+          - id: h3
+            tipo: escuchar
+            tema: u3
+            audio: |
+              Das ist meine Familie. Mein Vater heißt Klaus, er ist 64. Meine Mutter heißt Petra.
+              Ich habe zwei Brüder und keine Schwester.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie alt ist der Vater?", opciones: ["46", "64", "60"], correcta: 1}
+              - {tipo: vf, enunciado: "Die Person hat eine Schwester.", correcta: false}
+          - id: h4
+            tipo: escuchar
+            tema: u4
+            audio: |
+              Kellner: Was möchten Sie trinken?
+              Frau: Einen Tee, bitte. Und einen Apfelkuchen.
+              Kellner: Das macht sechs Euro vierzig.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was trinkt die Frau?", opciones: [einen Kaffee, einen Tee, ein Wasser], correcta: 1}
+              - {tipo: elegir, enunciado: "Wie viel kostet es?", opciones: ["6,40 €", "4,60 €", "6,14 €"], correcta: 0}
+          - id: h5
+            tipo: escuchar
+            tema: u5
+            audio: |
+              Hallo Jonas, hier ist Sara. Am Freitag habe ich keine Zeit. Aber am Samstag habe ich frei.
+              Trinken wir am Samstag um halb vier einen Kaffee?
+            preguntas:
+              - {tipo: elegir, enunciado: "Wann möchte Sara Kaffee trinken?", opciones: ["Freitag, 3:30", "Samstag, 4:30", "Samstag, 3:30"], correcta: 2}
+              - {tipo: vf, enunciado: "Sara hat am Freitag Zeit.", correcta: false}
+          - id: h6
+            tipo: escuchar
+            tema: u6
+            audio: |
+              Ich heiße Tom und ich arbeite als Informatiker bei Bosch in Stuttgart.
+              Ich arbeite oft zu Hause. Am Montag gibt es immer eine Besprechung im Büro.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was ist Tom von Beruf?", opciones: [Ingenieur, Informatiker, Verkäufer], correcta: 1}
+              - {tipo: vf, enunciado: "Die Besprechung ist am Montag.", correcta: true}
+
+  lesen:
+    grupos:
+      - elegir: 2
+        items:
+          - id: l1
+            tipo: texto
+            tema: u2
+            titulo: Anmeldung
+            texto: |
+              Vorname: Marta
+              Nachname: Gómez
+              Adresse: Bergstraße 47, 50667 Köln
+              Telefon: 0221 386 914
+              E-Mail: marta.gomez@mail.de
+              Beruf: Krankenpflegerin
+            preguntas:
+              - {tipo: elegir, enunciado: "Wo wohnt Marta?", opciones: [in Bergstraße 74, in Köln, in Berlin], correcta: 1}
+              - {tipo: vf, enunciado: "Marta ist Ärztin.", correcta: false}
+              - {tipo: elegir, enunciado: "Wie ist die Hausnummer?", opciones: [siebenundvierzig, vierundsiebzig, vierzig], correcta: 0}
+          - id: l2
+            tipo: texto
+            tema: u3
+            titulo: Eine E-Mail
+            texto: |
+              Hallo Ana,
+              wie geht's? Hier ist ein Foto von meiner Familie. Das sind meine Eltern. Sie wohnen in Graz.
+              Das ist meine Schwester Julia. Sie ist 30, verheiratet und hat zwei Kinder.
+              Ich bin ledig und habe keine Kinder. Liebe Grüße, Max
+            preguntas:
+              - {tipo: vf, enunciado: "Die Eltern von Max wohnen in Graz.", correcta: true}
+              - {tipo: elegir, enunciado: "Wie viele Kinder hat Julia?", opciones: [keine, ein Kind, zwei Kinder], correcta: 2}
+              - {tipo: vf, enunciado: "Max ist verheiratet.", correcta: false}
+          - id: l3
+            tipo: texto
+            tema: u4
+            titulo: Café Mozart
+            texto: |
+              Café Mozart – Öffnungszeiten: Montag bis Freitag 8 bis 18 Uhr, Samstag 9 bis 14 Uhr.
+              Am Sonntag ist das Café geschlossen.
+              Kaffee 2,90 € · Tee 2,60 € · Käsekuchen 4,10 € · Brötchen mit Käse 3,80 €
+            preguntas:
+              - {tipo: vf, enunciado: "Am Sonntag ist das Café offen.", correcta: false}
+              - {tipo: elegir, enunciado: "Was kostet ein Tee?", opciones: ["2,90 €", "2,60 €", "4,10 €"], correcta: 1}
+              - {tipo: elegir, enunciado: "Wann öffnet das Café am Samstag?", opciones: [um acht Uhr, um neun Uhr, um vierzehn Uhr], correcta: 1}
+          - id: l4
+            tipo: texto
+            tema: u6
+            titulo: Neu im Team
+            texto: |
+              Liebe Kolleginnen und Kollegen,
+              ab Montag ist Herr Okafor im Team. Er kommt aus Nigeria und wohnt jetzt in Frankfurt.
+              Er arbeitet als Ingenieur im Projekt «Wind». Er spricht Englisch, Französisch und ein
+              bisschen Deutsch. Die Besprechung ist am Dienstag um zehn Uhr.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was ist Herr Okafor von Beruf?", opciones: [Informatiker, Ingenieur, Chef], correcta: 1}
+              - {tipo: vf, enunciado: "Herr Okafor spricht sehr gut Deutsch.", correcta: false}
+              - {tipo: elegir, enunciado: "Wann ist die Besprechung?", opciones: ["Montag, 10 Uhr", "Dienstag, 10 Uhr", "Dienstag, 12 Uhr"], correcta: 1}
+
+  schreiben:
+    grupos:
+      - elegir: 5
+        items:
+          - {id: s1, tipo: huecos, tema: u1, texto: "Ich [bin] Lena. Und wie [heißt] du?"}
+          - {id: s2, tipo: huecos, tema: u1, texto: "Woher [kommen] Sie? — Ich [komme] aus Mexiko."}
+          - {id: s3, tipo: huecos, tema: u2, texto: "45 = [fünfundvierzig]. 17 = [siebzehn]."}
+          - {id: s4, tipo: huecos, tema: u3, texto: "Das ist [meine] Mutter und das ist [mein] Vater."}
+          - {id: s5, tipo: huecos, tema: u3, texto: "Du [hast] zwei Kinder, oder? — Ja, und ich [bin] verheiratet."}
+          - {id: s6, tipo: huecos, tema: u4, texto: "Ich möchte [einen] Kaffee und [ein] Wasser, bitte."}
+          - {id: s7, tipo: huecos, tema: u5, texto: "Am Sonntag [arbeite] ich [nicht]."}
+          - {id: s8, tipo: huecos, tema: u5, texto: "Ich habe [keine] Zeit. — [Doch], du hast Zeit!"}
+          - {id: s9, tipo: huecos, tema: u6, texto: "Ich arbeite [als] Verkäuferin [bei] Zara."}
+          - id: s10
+            tipo: elegir
+            tema: u5
+            pregunta: "8:30 = ___"
+            opciones: [halb acht, halb neun, acht halb]
+            correcta: 1
+          - id: s11
+            tipo: elegir
+            tema: u6
+            pregunta: "Heute ___ eine Besprechung."
+            opciones: [es gibt, gibt es, ist es]
+            correcta: 1
+          - id: s12
+            tipo: elegir
+            tema: u4
+            pregunta: "Was isst du? — Ich ___ einen Salat."
+            opciones: [esse, isst, esst]
+            correcta: 0
+      - elegir: 1
+        items:
+          - id: r1
+            tipo: redaccion
+            tema: u6
+            consigna: >-
+              Escribe un mensaje corto (unas 30 palabras) a tu nuevo equipo de trabajo para
+              presentarte.
+            puntos:
+              - {id: nombre, texto: "Dice su nombre"}
+              - {id: origen, texto: "Dice de dónde es o dónde vive"}
+              - {id: trabajo, texto: "Dice su profesión o en qué trabaja"}
+              - {id: idiomas, texto: "Dice qué idiomas habla"}
+          - id: r2
+            tipo: redaccion
+            tema: u3
+            consigna: >-
+              Una amiga alemana te pregunta por tu familia. Escríbele un mensaje corto (unas 30
+              palabras).
+            puntos:
+              - {id: personas, texto: "Nombra al menos a dos personas de su familia"}
+              - {id: edad, texto: "Dice la edad de alguien"}
+              - {id: tener, texto: "Usa «haben» para decir qué tiene (hermanos, hijos…) o no tiene"}
+              - {id: pregunta, texto: "Hace una pregunta a la amiga"}
+          - id: r3
+            tipo: redaccion
+            tema: u5
+            consigna: >-
+              Un compañero quiere quedar contigo esta semana. Escríbele un mensaje corto (unas 30
+              palabras).
+            puntos:
+              - {id: no, texto: "Dice un día en que no puede (keine Zeit / nicht)"}
+              - {id: dia, texto: "Propone un día"}
+              - {id: hora, texto: "Propone una hora"}
+              - {id: que, texto: "Dice qué hacer (por ejemplo, tomar un café)"}
+
+  sprechen:
+    grupos:
+      - elegir: 1
+        items:
+          - id: k1
+            tipo: conversacion
+            tema: u1
+            escenario: >-
+              Parte oral: un examinador te hace preguntas para conocerte. Responde con frases
+              completas.
+            rol_tutor: >-
+              Du bist Prüfer in einer Deutschprüfung A1. Stell dem Lerner nacheinander einfache
+              Fragen: Name, Herkunft, Wohnort, Sprachen, Beruf, Familie. Frag immer nur eine Sache
+              und sag nicht, ob die Antwort richtig ist. Nach sechs Fragen bedanke dich. Sieze den
+              Lerner.
+            objetivos:
+              - {id: nombre, texto: "Di tu nombre"}
+              - {id: origen, texto: "Di de dónde eres y dónde vives"}
+              - {id: idiomas, texto: "Di qué idiomas hablas"}
+              - {id: trabajo, texto: "Di tu profesión"}
+              - {id: familia, texto: "Di algo de tu familia"}
+          - id: k2
+            tipo: conversacion
+            tema: u4
+            escenario: >-
+              Parte oral: estás en un café. Pide algo de beber y de comer, pregunta un precio y paga.
+            rol_tutor: >-
+              Du bist Kellner in einer Deutschprüfung A1 (Rollenspiel im Café). Speisekarte: Kaffee
+              2,80 €, Tee 2,50 €, Wasser 2,00 €, Apfelkuchen 3,90 €, Brötchen mit Käse 3,50 €. Nimm
+              die Bestellung auf, antworte auf Preisfragen und kassiere am Ende. Hilf nicht zu viel.
+              Sieze den Gast.
+            objetivos:
+              - {id: bebida, texto: "Pide una bebida"}
+              - {id: comida, texto: "Pide algo de comer"}
+              - {id: precio, texto: "Pregunta un precio"}
+              - {id: pagar, texto: "Pide la cuenta o paga"}
+          - id: k3
+            tipo: conversacion
+            tema: u5
+            escenario: >-
+              Parte oral: un compañero quiere quedar contigo. Habla de tu semana y acordad un día y
+              una hora.
+            rol_tutor: >-
+              Du bist ein Kollege in einer Deutschprüfung A1 (Rollenspiel: einen Termin finden). Du
+              hast am Montag und am Mittwoch keine Zeit. Frag den Lerner nach seiner Woche und findet
+              zusammen einen Tag und eine Uhrzeit. Hilf nicht zu viel.
+            objetivos:
+              - {id: semana, texto: "Cuenta qué días trabajas o tienes libre"}
+              - {id: negar, texto: "Di un día en que no puedes (keine Zeit / nicht)"}
+              - {id: proponer, texto: "Propón un día"}
+              - {id: hora, texto: "Acordad una hora"}

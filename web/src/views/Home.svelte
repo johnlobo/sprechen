@@ -6,7 +6,7 @@
   let recent = $state([]);
   let error = $state('');
 
-  const title = (key) => scenarios.find((s) => s.key === key)?.title ?? (key.includes('/') ? 'Lección ' + key.split('/')[0] : key);
+  const title = (key) => scenarios.find((s) => s.key === key)?.title ?? (key.includes('/') ? (key.split('/')[0].endsWith('-test') ? 'Test ' : 'Lección ') + key.split('/')[0] : key);
   const fecha = (iso) => new Date(iso).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 
   onMount(async () => {

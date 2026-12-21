@@ -175,11 +175,61 @@ def load_lesson(path: Path, lex: dict) -> dict:
     return data
 
 
+SECTIONS = ("horen", "lesen", "schreiben", "sprechen")
+TEST_TYPES = {"escuchar", "texto", "elegir", "huecos", "redaccion", "conversacion"}
+
+
+def load_test(path: Path, lex: dict, unit_ids: set) -> dict:
+    """Test de paso de un subnivel: 4 secciones con grupos de preguntas; en cada intento se eligen
+    `elegir` preguntas al azar de cada grupo."""
+    data = yaml.safe_load(path.read_text())
+    sub = path.parent.name
+    where = f"{sub}/test.yaml"
+    if data.get("id") != f"{sub}-test" or not data.get("titulo"):
+        _fail(where, f"el test necesita titulo e id {sub + '-test'!r}")
+    secs = data.get("secciones") or {}
+    if set(secs) != set(SECTIONS):
+        _fail(where, f"el test necesita exactamente las secciones {SECTIONS}")
+    ids = set()
+    for name in SECTIONS:
+        groups = secs[name].get("grupos") or []
+        if not groups:
+            _fail(where, f"la sección {name} no tiene grupos")
+        for g in groups:
+            items = g.get("items") or []
+            if not isinstance(g.get("elegir"), int) or not 1 <= g["elegir"] <= len(items):
+                _fail(where, f"{name}: «elegir» debe estar entre 1 y el número de items del grupo")
+            for it in items:
+                w = f"{where} {name} {it.get('id')}"
+                t = it.get("tipo")
+                if t not in TEST_TYPES:
+                    _fail(w, f"tipo no válido en un test: {t!r}")
+                if not ID.match(str(it.get("id", ""))) or it["id"] in ids:
+                    _fail(w, "falta un id válido o está repetido")
+                ids.add(it["id"])
+                if it.get("tema") and it["tema"] not in unit_ids:
+                    _fail(w, f"tema {it['tema']!r} no es una unidad del subnivel")
+                if t == "escuchar":
+                    if not it.get("audio"):
+                        _fail(w, "escuchar necesita audio (el texto que se lee en voz alta)")
+                    _check_exercise(w, {"id": it["id"], "tipo": "texto", "texto": it["audio"],
+                                        "preguntas": it.get("preguntas")}, lex)
+                elif t == "redaccion":
+                    pts = it.get("puntos") or []
+                    if not it.get("consigna") or not pts or len({p.get("id") for p in pts}) != len(pts) \
+                            or any(not p.get("texto") for p in pts):
+                        _fail(w, "redaccion necesita consigna y puntos con id único y texto")
+                else:
+                    _check_exercise(w, it, lex)
+    data["subnivel"] = sub.upper()
+    return data
+
+
 def load(root: Path | None = None) -> dict:
-    """Devuelve {"lexico": {...}, "subniveles": [...], "lecciones": {id: leccion}}."""
+    """Devuelve {"lexico", "subniveles", "lecciones": {id: leccion}, "tests": {id: test}}."""
     root = root or config.CONTENT_DIR
     lex = load_lexicon(root)
-    lessons, subs = {}, []
+    lessons, subs, tests = {}, [], {}
     for sub_dir in sorted(p for p in root.iterdir() if p.is_dir() and p.name != "lexico"):
         meta = yaml.safe_load((sub_dir / "unidades.yaml").read_text())
         units = []
@@ -190,13 +240,39 @@ def load(root: Path | None = None) -> dict:
                 lessons[l["id"]] = l
             units.append({**u, "lecciones": [{"id": l["id"], "titulo": l["titulo"], "objetivos": l["objetivos"],
                                               "repaso": bool(l.get("repaso"))} for l in ls]})
+        test = None
+        if (sub_dir / "test.yaml").exists():
+            t = load_test(sub_dir / "test.yaml", lex, {u["id"] for u in units})
+            tests[t["id"]] = t
+            test = {"id": t["id"], "titulo": t["titulo"]}
         subs.append({"id": sub_dir.name, "nivel": meta.get("nivel"), "subnivel": meta.get("subnivel"),
-                     "titulo": meta.get("titulo"), "puede_hacer": meta.get("puede_hacer"), "unidades": units})
-    return {"lexico": lex, "subniveles": subs, "lecciones": lessons}
+                     "titulo": meta.get("titulo"), "puede_hacer": meta.get("puede_hacer"), "unidades": units,
+                     "test": test})
+    return {"lexico": lex, "subniveles": subs, "lecciones": lessons, "tests": tests}
+
+
+def test_items(test: dict, section: str):
+    for g in test["secciones"][section]["grupos"]:
+        yield from g["items"]
+
+
+def test_item(curso: dict, test_id: str, item_id: str, tipo: str) -> dict | None:
+    """Un item de un test por id y tipo (para la conversación y la redacción, que se evalúan en el servidor)."""
+    t = curso.get("tests", {}).get(test_id)
+    if not t:
+        return None
+    for sec in SECTIONS:
+        for it in test_items(t, sec):
+            if it["id"] == item_id and it["tipo"] == tipo:
+                return {**it, "subnivel": t["subnivel"]}
+    return None
 
 
 def conversation(curso: dict, lesson_id: str, ex_id: str) -> dict | None:
     """El ejercicio de conversación de una lección, con el vocabulario de la lección."""
+    if lesson_id in curso.get("tests", {}):
+        it = test_item(curso, lesson_id, ex_id, "conversacion")
+        return {**it, "vocabulario": []} if it else None
     l = curso["lecciones"].get(lesson_id)
     if not l:
         return None

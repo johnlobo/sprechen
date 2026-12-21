@@ -168,3 +168,17 @@ Reglas del formato:
 - `lesson_progress`: usuario, lección, paso completado, puntuación, fecha.
 - `exercise_attempts`: usuario, ejercicio, acierto, respuesta, fecha (alimenta repaso y estadísticas).
 - `srs_cards`: usuario, palabra o tema, estado FSRS, próxima revisión.
+
+## Tests de paso de subnivel (`content/<subnivel>/test.yaml`)
+
+- Cuatro secciones fijas: `horen`, `lesen`, `schreiben`, `sprechen`. Cada una tiene `grupos`, y en cada
+  intento se eligen al azar `elegir` items de cada grupo, así que cada intento es distinto.
+- Tipos de item: `escuchar` (`audio` que se lee en voz alta, como máximo 2 veces, y `preguntas`),
+  `texto`, `elegir`, `huecos`, `redaccion` (`consigna` y `puntos`, evaluada por la IA en `/api/evaluar`)
+  y `conversacion` (como en las lecciones, puntúa por objetivos cumplidos).
+- Cada item lleva `tema: uN` para recomendar qué unidades repasar.
+- Puntos: 1 por pregunta o hueco; redacción, 1 por punto cumplido + 1 si se entiende; conversación,
+  1 por objetivo. Nota de cada sección en %, nota final = media de las cuatro.
+- Aprobado con `aprobado.total` (60 %) de media y ninguna sección por debajo de `aprobado.minimo` (40 %).
+- Durante el test no se muestra si aciertas. Los intentos se guardan en `test_results` tras cada item
+  (se puede seguir otro día). Aprobar desbloquea el subnivel siguiente en el curso.

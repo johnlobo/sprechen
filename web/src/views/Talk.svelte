@@ -186,7 +186,7 @@
   <h2>Correcciones</h2>
   <Corrections items={result?.items ?? []} summary={result?.summary ?? ''} />
   {#if lesson}
-    <button class="primary next" style="margin-top: 14px" onclick={() => lesson.ondone(result)}>Terminar la lección</button>
+    <button class="primary next" style="margin-top: 14px" onclick={() => lesson.ondone(result)}>{lesson.doneLabel ?? 'Terminar la lección'}</button>
   {:else}
     <p class="row"><a href="#/">Volver al inicio</a></p>
   {/if}

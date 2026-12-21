@@ -258,3 +258,34 @@ def test_correct_con_objetivos(client, monkeypatch):
                                           "messages": [{"role": "user", "content": "hallo ich bin ana"}]})
     objs = {o["id"]: o["cumplido"] for o in r.json()["objetivos"]}
     assert objs == {"saludar": True, "nombre": False, "preguntar": False, "despedirse": False}
+
+
+# ---------------------------------------------------------------- test de paso de nivel
+def test_test_de_a1_1(client):
+    t = client.get("/api/tests/a1.1-test").json()
+    assert set(t["secciones"]) == {"horen", "lesen", "schreiben", "sprechen"}
+    assert client.get("/api/curso").json()[0]["test"]["id"] == "a1.1-test"
+    assert client.get("/api/tests/nada").status_code == 404
+
+
+def test_conversacion_del_test_usa_el_contenido(client, monkeypatch):
+    async def fake_complete(messages, max_tokens=600):
+        assert "bebida: Pide una bebida" in messages[0]["content"]
+        return '{"items": [], "summary": "Bien", "objetivos": [{"id": "bebida", "cumplido": true}]}', "openrouter"
+    monkeypatch.setattr(llm, "complete", fake_complete)
+    r = client.post("/api/correct", json={"leccion": "a1.1-test", "ejercicio": "k2",
+                                          "messages": [{"role": "user", "content": "einen kaffee bitte"}]})
+    objs = {o["id"]: o["cumplido"] for o in r.json()["objetivos"]}
+    assert objs == {"bebida": True, "comida": False, "precio": False, "pagar": False}
+
+
+def test_evaluar_redaccion(client, monkeypatch):
+    async def fake_complete(messages, max_tokens=600):
+        assert "nombre: Dice su nombre" in messages[0]["content"]
+        return ('{"puntos": [{"id": "nombre", "cumplido": true}, {"id": "idiomas", "cumplido": true}], '
+                '"comprensible": true, "items": [], "summary": "Bien"}'), "openrouter"
+    monkeypatch.setattr(llm, "complete", fake_complete)
+    r = client.post("/api/evaluar", json={"test": "a1.1-test", "item": "r1", "texto": "Ich heiße Ana."}).json()
+    assert (r["earned"], r["total"]) == (3, 5)   # 2 puntos + comprensible, de 4 + 1
+    assert client.post("/api/evaluar", json={"test": "a1.1-test", "item": "r1", "texto": ""}).json()["earned"] == 0
+    assert client.post("/api/evaluar", json={"test": "a1.1-test", "item": "s1", "texto": "x"}).status_code == 404

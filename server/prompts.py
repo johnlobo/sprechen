@@ -63,7 +63,8 @@ def system_prompt(scenario: str, correction_mode: str, lesson: dict | None = Non
     inline = INLINE if correction_mode == "inline" else ""
     if lesson:
         objs = "; ".join(o["texto"] for o in lesson["objetivos"])
-        return (lesson["rol_tutor"].strip() + A1_RULES.format(sub=lesson["subnivel"], vocab=", ".join(lesson["vocabulario"]))
+        return (lesson["rol_tutor"].strip() + A1_RULES.format(sub=lesson["subnivel"],
+                                                                   vocab=", ".join(lesson["vocabulario"]) or "einfache Wörter dieses Niveaus")
                 + OBJECTIVES.format(objs=objs) + inline)
     s = SCENARIOS.get(scenario) or SCENARIOS["smalltalk"]
     return s["system"] + RULES + inline
@@ -110,3 +111,28 @@ def correction_messages(learner_lines: list[str], objectives: list[dict] | None 
         system += OBJECTIVES_CHECK.format(objs="\n".join(f"  {o['id']}: {o['texto']}" for o in objectives))
     return [{"role": "system", "content": system},
             {"role": "user", "content": "Frases del alumno:\n" + joined}]
+
+
+WRITING_SYSTEM = """Eres examinador de alemán (nivel {sub} del MCER). Evalúas un texto breve escrito por un
+alumno hispanohablante para la parte escrita de un examen. La tarea era:
+
+{consigna}
+
+Comprueba si el texto cumple cada uno de estos puntos (aunque tenga errores, cuenta como cumplido si
+se entiende lo que quiere decir):
+{puntos}
+
+Decide también si el texto, en conjunto, es comprensible para un alemán («comprensible»).
+Señala como mucho 5 errores importantes de gramática o vocabulario; no cuentes como error la falta de
+mayúsculas, signos de puntuación o diéresis. Explica en español y cita las palabras alemanas con «».
+
+Responde SOLO con JSON válido, sin texto antes ni después:
+{{"puntos": [{{"id": "...", "cumplido": true}}], "comprensible": true,
+  "items": [{{"original": "...", "corrected": "...", "explanation": "..."}}],
+  "summary": "Una o dos frases en español: qué está bien y qué mejorar."}}"""
+
+
+def writing_messages(task: dict, text: str) -> list[dict]:
+    pts = "\n".join(f"  {p['id']}: {p['texto']}" for p in task["puntos"])
+    system = WRITING_SYSTEM.format(sub=task["subnivel"], consigna=task["consigna"].strip(), puntos=pts)
+    return [{"role": "system", "content": system}, {"role": "user", "content": "Texto del alumno:\n" + text}]

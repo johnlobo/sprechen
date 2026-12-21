@@ -9,7 +9,9 @@
   import Corrections from './Corrections.svelte';
 
   // lesson (opcional): {leccion, ejercicio, objetivos, ondone(result)} cuando la conversación es el paso 4 de una lección
-  let { scenario, settings, user, lesson = null } = $props();
+  // player (opcional): en una lección se usa el mismo reproductor que el resto de la lección; algunos
+  // navegadores (sobre todo en el móvil) dejan mudo un segundo AudioContext creado más tarde.
+  let { scenario, settings, user, lesson = null, player: shared = null } = $props();
   const lessonRef = $derived(lesson ? { leccion: lesson.leccion, ejercicio: lesson.ejercicio } : null);
 
   // start | thinking | speaking | idle | listening | transcribing | correcting | done
@@ -23,7 +25,8 @@
   let conv = $state(null);
   let mic = null;
   let destroyed = false;
-  const player = new Player();
+  // svelte-ignore state_referenced_locally
+  const player = shared ?? new Player();
 
   const history = () => messages.filter((m) => m.content).map(({ role, content }) => ({ role, content }));
 
@@ -55,6 +58,7 @@
     streaming = true;
     error = '';
     const hist = history().slice(-40);
+    player.unlock().catch(() => {});   // por si el micrófono dejó el audio suspendido o interrumpido
     messages.push({ role: 'assistant', content: '' });
     const msg = messages[messages.length - 1];
     let pend = '', full = '', engine = '';

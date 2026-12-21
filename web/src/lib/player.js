@@ -11,7 +11,8 @@ export class Player {
   // Llamar desde un clic: los navegadores solo dejan sonar audio tras un gesto del usuario.
   async unlock() {
     if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (this.ctx.state === 'suspended') await this.ctx.resume();
+    // 'suspended' antes del primer clic; 'interrupted' en iOS tras usar el micrófono o una llamada
+    if (this.ctx.state !== 'running') await this.ctx.resume();
   }
 
   // bufferPromise: Promise<ArrayBuffer> (WAV). Devuelve una promesa que se cumple cuando acaba de sonar.

@@ -154,7 +154,7 @@
         {:else if item.kind === 'texto'}
           <Texto ex={item.ex} {index} speed={settings.speech_speed} {player} ondone={done} />
         {:else if item.kind === 'conversacion'}
-          <Talk {settings} {user}
+          <Talk {settings} {user} {player}
             scenario={{ key: `${lesson.id}/${item.ex.id}`, title: lesson.titulo, description: item.ex.escenario }}
             lesson={{ leccion: lesson.id, ejercicio: item.ex.id, objetivos: item.ex.objetivos, ondone: finishLesson }} />
         {/if}

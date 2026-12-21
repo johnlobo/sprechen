@@ -1,0 +1,129 @@
+id: a1.1-u3-l3
+titulo: "Wie alt bist du?"
+objetivos:
+  - Decir y preguntar la edad
+  - Decir tu estado civil
+vocabulario: [wie-alt, alt, jung, jahr, verheiratet, ledig, geschieden, partner, partnerin, mann, frau]
+
+gramatica:
+  tema: alter-familienstand
+  teoria:
+    - id: t1
+      titulo: "La edad: con sein, no con haben"
+      texto: |
+        En español *tienes* años; en alemán **eres** años: la edad va con **sein**.
+        Puedes decir solo el número o añadir **Jahre alt**.
+      cabecera: ["pregunta", "respuesta"]
+      tabla:
+        - ["Wie alt **bist** du?", "Ich **bin** 34. / Ich **bin** 34 Jahre alt."]
+        - ["Wie alt **sind** Sie?", "Ich **bin** 52 Jahre alt."]
+        - ["Wie alt **ist** dein Sohn?", "Er **ist** sechs."]
+      ojo: "Nunca *Ich habe 34 Jahre*: se dice **Ich bin 34 (Jahre alt)**."
+      check:
+        pregunta: "«Tengo 28 años» se dice…"
+        opciones: ["Ich habe 28 Jahre.", "Ich bin 28 Jahre alt.", "Ich bin 28 Jahre."]
+        correcta: 1
+        explicacion: "La edad va con **sein**: *Ich bin 28 (Jahre alt)*."
+    - id: t2
+      titulo: "El estado civil"
+      texto: |
+        También va con **sein**. Estas palabras no cambian para hombre o mujer.
+      cabecera: ["alemán", "español"]
+      tabla:
+        - ["Ich bin **verheiratet**.", "Estoy casado/a."]
+        - ["Ich bin **ledig**.", "Estoy soltero/a."]
+        - ["Ich bin **geschieden**.", "Estoy divorciado/a."]
+      ejemplos:
+        - {de: "Bist du verheiratet?", es: "¿Estás casado/a?"}
+        - {de: "Ja, mein Mann heißt Tom.", es: "Sí, mi marido se llama Tom."}
+        - {de: "Nein, ich bin ledig, aber ich habe eine Partnerin.", es: "No, estoy soltero, pero tengo pareja."}
+      ojo: "**Mann** es también *marido* y **Frau** *esposa*: *mein Mann, meine Frau*."
+      check:
+        pregunta: "Hablas de tu esposa: «Das ist ___ Frau.»"
+        opciones: [mein, meine]
+        correcta: 1
+        explicacion: "*die Frau* → **meine** Frau."
+    - id: t3
+      titulo: "sein o haben"
+      texto: |
+        - Con **sein**: quién eres, la edad, el estado civil, de dónde eres.
+        - Con **haben**: lo que tienes (hijos, hermanos, pareja).
+      ejemplos:
+        - {de: "Ich bin 40, ich bin verheiratet und ich habe zwei Kinder.", es: "Tengo 40 años, estoy casado y tengo dos hijos."}
+        - {de: "Meine Tochter ist zehn. Sie hat einen Bruder.", es: "Mi hija tiene diez años. Tiene un hermano."}
+      check:
+        pregunta: "Meine Schwester ___ geschieden."
+        opciones: [ist, hat]
+        correcta: 0
+        explicacion: "El estado civil va con **sein**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Wie alt [bist; sein] du? — Ich [bin; sein] dreißig Jahre alt."
+    - id: e2
+      tipo: huecos
+      teoria: t1
+      texto: "Mein Sohn [ist; sein] sieben und meine Tochter [ist; sein] zwölf."
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "Hablas con un cliente mayor: «Wie alt ___ Sie?»"
+      opciones: [bist, sind, haben]
+      correcta: 1
+      explicacion: "Con **Sie**: *sind*."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "No tienes pareja ni te has casado: «Ich bin …»"
+      opciones: [verheiratet, ledig, geschieden]
+      correcta: 1
+      explicacion: "**ledig** = soltero/a."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "Ich ___ verheiratet und ich ___ zwei Kinder."
+      opciones: ["bin … habe", "habe … bin", "bin … bin"]
+      correcta: 0
+      explicacion: "Estado civil → **sein**; tener hijos → **haben**."
+    - id: e6
+      tipo: ordenar
+      teoria: t1
+      fichas: [alt, Wie, du, bist]
+      soluciones: ["Wie alt bist du?"]
+    - id: e7
+      tipo: huecos
+      teoria: t3
+      texto: "Mein Bruder [ist; sein] geschieden. Er [hat; haben] eine Tochter."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Drei Personen im Kurs
+      texto: |
+        Ana ist 29 Jahre alt. Sie ist ledig, aber sie hat einen Partner.
+        Herr Klein ist 56. Er ist verheiratet und hat drei Kinder.
+        Frau Weber ist 45. Sie ist geschieden und hat eine Tochter. Die Tochter ist 16.
+      preguntas:
+        - {tipo: vf, enunciado: "Ana ist verheiratet.", correcta: false}
+        - {tipo: elegir, enunciado: "Wie alt ist Herr Klein?", opciones: [fünfundsechzig, sechsundfünfzig, sechzehn], correcta: 1}
+        - {tipo: vf, enunciado: "Frau Weber hat eine Tochter.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una vecina nueva de tu edificio se presenta en la escalera y charla un poco contigo.
+      rol_tutor: >-
+        Du bist Frau Schulz, eine neue Nachbarin, 63 Jahre alt, verheiratet, mit zwei Kindern. Du
+        siezt den Lerner. Stell dich kurz vor und frag ihn nach seinem Alter und ob er verheiratet
+        ist oder Kinder hat. Erzähl auch ein bisschen von dir. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: edad, texto: "Di tu edad (Ich bin … Jahre alt.)"}
+        - {id: estado, texto: "Di tu estado civil (Ich bin verheiratet / ledig / …)"}
+        - {id: preguntar, texto: "Pregúntale algo a ella (Haben Sie Kinder? / Wie alt sind Sie?)"}

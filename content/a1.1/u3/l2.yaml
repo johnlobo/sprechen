@@ -1,0 +1,147 @@
+id: a1.1-u3-l2
+titulo: "Hast du Geschwister?"
+objetivos:
+  - Decir cuántos hermanos e hijos tienes
+  - Preguntar a otra persona por su familia
+vocabulario: [haben, geschwister, bruder, schwester, kind, grossvater, grossmutter, opa, oma, ein, zwei, drei]
+
+gramatica:
+  tema: haben-plural-familia
+  teoria:
+    - id: t1
+      titulo: "El verbo haben (tener)"
+      texto: |
+        **haben** es casi regular, pero con **du** y **er/sie/es** pierde la **b**:
+        *du ha**st***, *er ha**t***.
+      cabecera: ["persona", "haben"]
+      tabla:
+        - ["ich", "**habe**"]
+        - ["du", "**hast**"]
+        - ["er / sie / es", "**hat**"]
+        - ["wir", "**haben**"]
+        - ["ihr", "**habt**"]
+        - ["sie / Sie", "**haben**"]
+      ejemplos:
+        - {de: "Ich habe zwei Brüder.", es: "Tengo dos hermanos."}
+        - {de: "Anna hat ein Kind.", es: "Anna tiene un hijo."}
+        - {de: "Wir haben drei Kinder.", es: "Tenemos tres hijos."}
+      ojo: "Nunca *du habst* ni *er habt*: **du hast**, **er hat**."
+      check:
+        pregunta: "Marco ___ eine Schwester."
+        opciones: [habe, hast, hat]
+        correcta: 2
+        explicacion: "Marco = **er** → **hat**."
+    - id: t2
+      titulo: "Plurales de la familia"
+      texto: |
+        En alemán el plural no siempre se forma igual: hay que aprenderlo con cada palabra. Algunos
+        ponen diéresis (**ä, ö, ü**). En plural el artículo es siempre **die**.
+      cabecera: ["singular", "plural"]
+      tabla:
+        - ["der Bruder", "die **Brüder**"]
+        - ["die Schwester", "die **Schwestern**"]
+        - ["der Sohn", "die **Söhne**"]
+        - ["die Tochter", "die **Töchter**"]
+        - ["das Kind", "die **Kinder**"]
+        - ["—", "die **Eltern**, die **Geschwister** (solo plural)"]
+      ojo: "**Geschwister** = hermanos y hermanas juntos. *Hast du Geschwister?* = ¿Tienes hermanos?"
+      check:
+        pregunta: "Ich habe zwei ___ (hermanos varones)."
+        opciones: [Bruder, Brüder, Bruders]
+        correcta: 1
+        explicacion: "Plural de *Bruder*: **Brüder**, con diéresis."
+    - id: t3
+      titulo: "«un/una» y preguntas de sí o no"
+      texto: |
+        Para decir *un hermano, una hermana, un hijo* después de *haben*:
+
+        - **eine** con palabras de **die**: *Ich habe **eine** Schwester.*
+        - **ein** con palabras de **das**: *Ich habe **ein** Kind.*
+        - **einen** con palabras de **der**: *Ich habe **einen** Bruder.* (lo verás en la unidad 4)
+
+        En las preguntas que se responden con *sí* o *no*, el **verbo va primero**:
+        ***Hast** du Geschwister? — Ja, ich habe eine Schwester.*
+
+        Para decir que no tienes: ***Nein**, ich habe **keine** Geschwister / **keine** Kinder.*
+        (*kein* lo verás en la unidad 5).
+      ejemplos:
+        - {de: "Hast du Kinder?", es: "¿Tienes hijos?"}
+        - {de: "Ja, ich habe eine Tochter.", es: "Sí, tengo una hija."}
+        - {de: "Haben Sie Geschwister?", es: "¿Tiene usted hermanos?"}
+        - {de: "Nein, ich habe keine Kinder.", es: "No, no tengo hijos."}
+      check:
+        pregunta: "Ich habe ___ Kind."
+        opciones: [ein, eine, einen]
+        correcta: 0
+        explicacion: "*das Kind* → **ein** Kind."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich [habe; haben] zwei Brüder. Und du? [Hast; haben] du Geschwister?"
+    - id: e2
+      tipo: huecos
+      teoria: t1
+      texto: "Lena [hat; haben] eine Schwester. Wir [haben] drei Kinder."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Plural de «die Tochter»:"
+      opciones: [die Tochtern, die Töchter, die Tochters]
+      correcta: 1
+      explicacion: "*die Tochter* → **die Töchter**."
+    - id: e4
+      tipo: elegir
+      teoria: t3
+      pregunta: "Ich habe ___ Schwester."
+      opciones: [ein, eine, einen]
+      correcta: 1
+      explicacion: "*die Schwester* → **eine**."
+    - id: e5
+      tipo: ordenar
+      teoria: t3
+      fichas: [du, Hast, Kinder]
+      soluciones: ["Hast du Kinder?"]
+    - id: e6
+      tipo: huecos
+      teoria: t2
+      texto: "Mein Opa hat vier [Kinder] und neun Enkel. Ich habe zwei [Schwestern]."
+    - id: e7
+      tipo: elegir
+      teoria: t1
+      pregunta: "Ihr ___ zwei Söhne, oder?"
+      opciones: [habt, haben, hat]
+      correcta: 0
+      explicacion: "Con **ihr**: **habt**."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine große Familie
+      texto: |
+        Ich heiße Paul und ich habe eine große Familie. Ich habe drei Geschwister: zwei Brüder und
+        eine Schwester. Meine Schwester hat zwei Kinder, einen Sohn und eine Tochter.
+        Meine Oma und mein Opa wohnen in Wien. Sie haben fünf Enkel.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie viele Geschwister hat Paul?", opciones: [zwei, drei, fünf], correcta: 1}
+        - {tipo: vf, enunciado: "Die Schwester von Paul hat zwei Kinder.", correcta: true}
+        - {tipo: vf, enunciado: "Die Großeltern wohnen in Berlin.", correcta: false}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un compañero nuevo del curso quiere saber cómo es tu familia.
+      rol_tutor: >-
+        Du bist Paul aus dem Deutschkurs. Du hast zwei Brüder und eine Schwester; deine Schwester hat
+        zwei Kinder. Frag den Lerner: Hast du Geschwister? Hast du Kinder? Antworte auch auf seine
+        Fragen. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: hermanos, texto: "Di si tienes hermanos y cuántos (Ich habe … / Ich habe eine Schwester.)"}
+        - {id: hijos, texto: "Di si tienes hijos"}
+        - {id: preguntar, texto: "Pregunta a Paul por su familia (Hast du …?)"}

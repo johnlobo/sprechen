@@ -1,0 +1,118 @@
+id: a1.1-u3-l4
+titulo: "Repaso: Meine Familie und ich"
+repaso: true
+objetivos:
+  - Presentar a tu familia con detalle (nombres, edad, dónde viven)
+  - Hacer preguntas sobre la familia de otra persona
+vocabulario: [familie, eltern, geschwister, kind, haben, mein, dein, alt, verheiratet, ledig, foto, partner, partnerin]
+
+gramatica:
+  tema: repaso-u3
+  teoria:
+    - id: t1
+      titulo: "Resumen: mein, dein, Ihr"
+      texto: |
+        La terminación depende del artículo de la palabra: sin **-e** con *der* y *das*, con **-e**
+        con *die* y con todos los plurales.
+      cabecera: ["", "der Vater", "das Kind", "die Mutter", "die Eltern"]
+      tabla:
+        - ["mi", "mein", "mein", "mein**e**", "mein**e**"]
+        - ["tu", "dein", "dein", "dein**e**", "dein**e**"]
+        - ["su (usted)", "Ihr", "Ihr", "Ihr**e**", "Ihr**e**"]
+      check:
+        pregunta: "Wo wohnen ___ Eltern? (tú)"
+        opciones: [dein, deine]
+        correcta: 1
+        explicacion: "*Eltern* es plural → **deine**."
+    - id: t2
+      titulo: "Resumen: sein y haben"
+      cabecera: ["", "sein", "haben"]
+      tabla:
+        - ["ich", "bin", "habe"]
+        - ["du", "bist", "hast"]
+        - ["er / sie / es", "ist", "hat"]
+        - ["wir", "sind", "haben"]
+        - ["ihr", "seid", "habt"]
+        - ["sie / Sie", "sind", "haben"]
+      ejemplos:
+        - {de: "Meine Mutter ist 60 und sie hat drei Kinder.", es: "Mi madre tiene 60 años y tiene tres hijos."}
+      ojo: "Edad y estado civil con **sein**; hijos, hermanos o pareja con **haben**."
+      check:
+        pregunta: "Wie alt ___ deine Eltern?"
+        opciones: [ist, sind, haben]
+        correcta: 1
+        explicacion: "*deine Eltern* = **sie** (plural) → **sind**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Das sind [meine] Eltern. [Mein] Vater ist 65 und [meine] Mutter ist 62."
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "Du ___ zwei Schwestern, oder?"
+      opciones: [hast, bist, habt]
+      correcta: 0
+      explicacion: "Tener → **haben**; con **du**: *hast*."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Meine Schwester [ist; sein] 35. Sie [ist; sein] verheiratet und [hat; haben] ein Kind."
+    - id: e4
+      tipo: elegir
+      teoria: t1
+      pregunta: "Señora Weber, ¿cómo se llama su hija? «Wie heißt ___ Tochter?»"
+      opciones: [deine, Ihre, Ihr]
+      correcta: 1
+      explicacion: "De usted y con *die Tochter*: **Ihre**."
+    - id: e5
+      tipo: ordenar
+      teoria: t1
+      fichas: [heißt, Wie, Bruder, dein]
+      soluciones: ["Wie heißt dein Bruder?"]
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "«Tenemos tres hijos» se dice…"
+      opciones: ["Wir sind drei Kinder.", "Wir haben drei Kinder.", "Wir habt drei Kinder."]
+      correcta: 1
+      explicacion: "Tener hijos → **haben**; con **wir**: *haben*."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Eine E-Mail von Sofía
+      texto: |
+        Hallo Lena,
+        hier ist ein Foto von meiner Familie! Das sind meine Eltern. Mein Vater ist 63 und meine
+        Mutter ist 60. Sie wohnen in Sevilla. Das ist mein Bruder Javier. Er ist 31 und verheiratet.
+        Er hat zwei Kinder. Und ich? Ich bin ledig, aber ich habe einen Partner: Tom. Er ist Deutscher.
+        Liebe Grüße, Sofía
+      preguntas:
+        - {tipo: elegir, enunciado: "Wo wohnen die Eltern von Sofía?", opciones: [in Berlin, in Sevilla, in Madrid], correcta: 1}
+        - {tipo: vf, enunciado: "Javier hat zwei Kinder.", correcta: true}
+        - {tipo: vf, enunciado: "Sofía ist verheiratet.", correcta: false}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: >-
+        Conversación libre: estás en casa de una amiga alemana y miráis fotos. Ella te pregunta por
+        tu familia y tú por la suya.
+      rol_tutor: >-
+        Du bist Julia, eine deutsche Freundin des Lerners. Ihr schaut Familienfotos an. Frag den
+        Lerner nach seiner Familie: Wer ist das? Wie alt ist er oder sie? Wo wohnt er oder sie? Hast du
+        Geschwister? Antworte auch auf seine Fragen über deine Familie (deine Eltern wohnen in
+        Köln, du hast einen Bruder, Max, 28). Frag immer nur eine Sache. Sprich sehr langsam und sehr
+        einfach.
+      objetivos:
+        - {id: presentar, texto: "Presenta a varias personas de tu familia (Das ist / Das sind …)"}
+        - {id: edad, texto: "Di la edad de alguien de tu familia"}
+        - {id: tener, texto: "Usa «haben»: hermanos, hijos o pareja"}
+        - {id: preguntar, texto: "Pregunta por la familia de Julia"}

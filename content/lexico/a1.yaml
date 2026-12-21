@@ -81,7 +81,7 @@
 - {id: name, de: "Name", cat: sust, art: der, pl: "Namen", es: "nombre", nivel: A1}
 - {id: vorname, de: "Vorname", cat: sust, art: der, pl: "Vornamen", es: "nombre de pila", nivel: A1}
 - {id: herr, de: "Herr", cat: sust, art: der, pl: "Herren", es: "señor", nivel: A1}
-- {id: frau, de: "Frau", cat: sust, art: die, pl: "Frauen", es: "señora; mujer", nivel: A1}
+- {id: frau, de: "Frau", cat: sust, art: die, pl: "Frauen", es: "señora; mujer; esposa", nivel: A1}
 - {id: deutschkurs, de: "Deutschkurs", cat: sust, art: der, pl: "Deutschkurse", es: "curso de alemán", nivel: A1}
 - {id: stadt, de: "Stadt", cat: sust, art: die, pl: "Städte", es: "ciudad", nivel: A1}
 - {id: land, de: "Land", cat: sust, art: das, pl: "Länder", es: "país", nivel: A1}
@@ -180,3 +180,43 @@
 - {id: hier, de: "hier", cat: adv, es: "aquí", nivel: A1}
 - {id: moment-bitte, de: "Moment, bitte.", cat: frase, es: "Un momento, por favor.", nivel: A1}
 - {id: wie-schreibt-man-das, de: "Wie schreibt man das?", cat: frase, es: "¿Cómo se escribe?", nivel: A1}
+
+# --- Familia, edad y estado civil (A1.1 U3)
+- {id: familie, de: "Familie", cat: sust, art: die, pl: "Familien", es: "familia", nivel: A1}
+- {id: vater, de: "Vater", cat: sust, art: der, pl: "Väter", es: "padre", nivel: A1}
+- {id: mutter, de: "Mutter", cat: sust, art: die, pl: "Mütter", es: "madre", nivel: A1}
+- {id: eltern, de: "Eltern", cat: sust, art: die, es: "padres (solo plural)", nivel: A1}
+- {id: bruder, de: "Bruder", cat: sust, art: der, pl: "Brüder", es: "hermano", nivel: A1}
+- {id: schwester, de: "Schwester", cat: sust, art: die, pl: "Schwestern", es: "hermana", nivel: A1}
+- {id: geschwister, de: "Geschwister", cat: sust, art: die, es: "hermanos (solo plural)", nivel: A1}
+- {id: sohn, de: "Sohn", cat: sust, art: der, pl: "Söhne", es: "hijo", nivel: A1}
+- {id: tochter, de: "Tochter", cat: sust, art: die, pl: "Töchter", es: "hija", nivel: A1}
+- {id: kind, de: "Kind", cat: sust, art: das, pl: "Kinder", es: "niño; hijo/a", nivel: A1}
+- {id: grossvater, de: "Großvater", cat: sust, art: der, pl: "Großväter", es: "abuelo", nivel: A1}
+- {id: grossmutter, de: "Großmutter", cat: sust, art: die, pl: "Großmütter", es: "abuela", nivel: A1}
+- {id: opa, de: "Opa", cat: sust, art: der, pl: "Opas", es: "abuelo (coloquial)", nivel: A1}
+- {id: oma, de: "Oma", cat: sust, art: die, pl: "Omas", es: "abuela (coloquial)", nivel: A1}
+- {id: partner, de: "Partner", cat: sust, art: der, pl: "Partner", es: "pareja (hombre)", nivel: A1}
+- {id: partnerin, de: "Partnerin", cat: sust, art: die, pl: "Partnerinnen", es: "pareja (mujer)", nivel: A1}
+- {id: foto, de: "Foto", cat: sust, art: das, pl: "Fotos", es: "foto", nivel: A1}
+- {id: jahr, de: "Jahr", cat: sust, art: das, pl: "Jahre", es: "año", nivel: A1}
+- {id: mein, de: "mein", cat: pron, es: "mi (mío)", nivel: A1, formas: [meine]}
+- {id: dein, de: "dein", cat: pron, es: "tu (tuyo)", nivel: A1, formas: [deine]}
+- {id: ihr-usted, de: "Ihr", cat: pron, es: "su (de usted)", nivel: A1, formas: [Ihre]}
+- {id: ein, de: "ein", cat: art, es: "un, uno", nivel: A1, formas: [eine, einen]}
+- id: haben
+  de: haben
+  cat: verbo
+  es: tener
+  nivel: A1
+  formas: [habe, hast, hat, habt]
+- {id: alt, de: "alt", cat: adj, es: "viejo; (edad) … años", nivel: A1}
+- {id: jung, de: "jung", cat: adj, es: "joven", nivel: A1}
+- {id: wie-alt, de: "Wie alt bist du?", cat: frase, es: "¿Cuántos años tienes?", nivel: A1}
+- {id: verheiratet, de: "verheiratet", cat: adj, es: "casado/a", nivel: A1}
+- {id: ledig, de: "ledig", cat: adj, es: "soltero/a", nivel: A1}
+- {id: geschieden, de: "geschieden", cat: adj, es: "divorciado/a", nivel: A1}
+- {id: das, de: "das", cat: pron, es: "esto, eso (Das ist… / Das sind…)", nivel: A1}
+- {id: enkel, de: "Enkel", cat: sust, art: der, pl: "Enkel", es: "nieto", nivel: A1}
+- {id: gross, de: "groß", cat: adj, es: "grande; alto", nivel: A1, formas: [große, großen]}
+- {id: kein, de: "kein", cat: art, es: "ningún, no … (negación)", nivel: A1, formas: [keine, keinen]}

@@ -1,0 +1,139 @@
+id: a1.1-u3-l1
+titulo: "Das ist meine Familie."
+objetivos:
+  - Nombrar a los miembros de tu familia
+  - Decir «mi» y «tu» (mein, dein) con cada palabra
+vocabulario: [familie, vater, mutter, eltern, bruder, schwester, sohn, tochter, kind, foto, mein, dein, das]
+
+gramatica:
+  tema: possessiv-nominativ
+  teoria:
+    - id: t1
+      titulo: "mein o meine"
+      texto: |
+        En alemán, «mi» cambia según el **artículo** de la palabra que acompaña:
+
+        - Con **der** y **das** (masculino y neutro): **mein**.
+        - Con **die** (femenino y todos los plurales): **meine**.
+
+        Por eso conviene aprender siempre cada sustantivo con su artículo.
+      cabecera: ["artículo", "palabra", "con «mi»"]
+      tabla:
+        - ["der", "der Vater", "**mein** Vater"]
+        - ["das", "das Kind", "**mein** Kind"]
+        - ["die", "die Mutter", "**meine** Mutter"]
+        - ["die (plural)", "die Eltern", "**meine** Eltern"]
+      ejemplos:
+        - {de: "Das ist mein Bruder.", es: "Este es mi hermano."}
+        - {de: "Das ist meine Schwester.", es: "Esta es mi hermana."}
+      ojo: "La **-e** de **meine** sale con **die**: *meine Mutter, meine Tochter, meine Eltern*."
+      check:
+        pregunta: "Das ist ___ Tochter."
+        opciones: [mein, meine]
+        correcta: 1
+        explicacion: "*die Tochter* → **meine** Tochter."
+    - id: t2
+      titulo: "dein, Ihr: tu y su (de usted)"
+      texto: |
+        **dein** (tu) e **Ihr** (su, de usted) funcionan igual que *mein*: sin **-e** con *der* y
+        *das*, con **-e** con *die* y el plural. **Ihr** de usted va siempre con mayúscula.
+      cabecera: ["", "der / das", "die / plural"]
+      tabla:
+        - ["mi", "**mein** Vater", "**meine** Mutter"]
+        - ["tu", "**dein** Vater", "**deine** Mutter"]
+        - ["su (usted)", "**Ihr** Vater", "**Ihre** Mutter"]
+      ejemplos:
+        - {de: "Ist das dein Sohn?", es: "¿Es este tu hijo?"}
+        - {de: "Wie ist Ihre Adresse?", es: "¿Cuál es su dirección?"}
+      check:
+        pregunta: "Wie heißt ___ Bruder? (tú)"
+        opciones: [dein, deine, mein]
+        correcta: 0
+        explicacion: "*der Bruder* → **dein** Bruder."
+    - id: t3
+      titulo: "Das ist … / Das sind …"
+      texto: |
+        Para presentar a alguien en una foto se usa **das** con *sein*: **Das ist** para una persona,
+        **Das sind** para varias. *das* no cambia aunque la persona sea hombre o mujer.
+      ejemplos:
+        - {de: "Das ist mein Vater.", es: "Este es mi padre."}
+        - {de: "Das ist meine Mutter.", es: "Esta es mi madre."}
+        - {de: "Das sind meine Eltern.", es: "Estos son mis padres."}
+      ojo: "Con **Eltern** o **Geschwister** (plural) se dice **sind**: *Das sind meine Eltern*."
+      check:
+        pregunta: "Das ___ meine Eltern."
+        opciones: [ist, sind]
+        correcta: 1
+        explicacion: "*Eltern* es plural → **sind**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Das ist [mein] Vater und das ist [meine] Mutter."
+    - id: e2
+      tipo: huecos
+      teoria: t1
+      texto: "Das ist [mein] Kind. Das sind [meine] Eltern."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Ist das ___ Schwester? (tú)"
+      opciones: [dein, deine, meine]
+      correcta: 1
+      explicacion: "*die Schwester* → **deine** Schwester."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Hablas con tu jefa: «Wie heißt ___ Sohn?»"
+      opciones: [dein, Ihr, Ihre]
+      correcta: 1
+      explicacion: "De usted: **Ihr**; *der Sohn* va sin **-e**."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "Das ___ mein Bruder."
+      opciones: [ist, sind, bin]
+      correcta: 0
+      explicacion: "Una persona → **Das ist**."
+    - id: e6
+      tipo: ordenar
+      teoria: t3
+      fichas: [sind, Das, meine, Eltern]
+      soluciones: ["Das sind meine Eltern."]
+    - id: e7
+      tipo: huecos
+      teoria: t2
+      texto: "Wie heißt [deine] Tochter? — Sie heißt Mia. Und wie heißt [dein] Sohn?"
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Das Familienfoto
+      texto: |
+        Das ist meine Familie. Das sind meine Eltern, Klaus und Petra.
+        Das ist mein Bruder Jonas. Er wohnt in Hamburg.
+        Und das ist meine Schwester Anna. Das Kind von Anna heißt Leo.
+      preguntas:
+        - {tipo: vf, enunciado: "Klaus und Petra sind die Eltern.", correcta: true}
+        - {tipo: elegir, enunciado: "Wer wohnt in Hamburg?", opciones: [der Bruder, die Schwester, der Vater], correcta: 0}
+        - {tipo: vf, enunciado: "Leo ist der Bruder.", correcta: false}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En la pausa del curso, tu compañera Lena te enseña una foto de su familia y quiere ver la tuya.
+      rol_tutor: >-
+        Du bist Lena aus dem Deutschkurs. Du zeigst ein Familienfoto: deine Eltern Klaus und Petra,
+        dein Bruder Jonas und deine Schwester Anna. Stell deine Familie kurz vor (immer mit «Das ist
+        mein … / meine …») und frag dann nach der Familie des Lerners: Wie heißt dein Vater? Wie
+        heißt deine Mutter? Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: presentar, texto: "Presenta a dos personas de tu familia (Das ist mein … / meine …)"}
+        - {id: nombres, texto: "Di cómo se llaman (Er heißt … / Sie heißt …)"}
+        - {id: preguntar, texto: "Pregunta por la familia de Lena (Wie heißt dein … / deine …?)"}

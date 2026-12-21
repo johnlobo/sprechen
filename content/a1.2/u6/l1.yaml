@@ -1,0 +1,124 @@
+id: a1.2-u6-l1
+titulo: "Der Drucker funktioniert nicht!"
+objetivos:
+  - Nombrar el material de oficina
+  - Decir qué hay y qué no funciona
+vocabulario: [schreibtisch, drucker, bildschirm, papier, kuli, kalender, ordner, kaffeemaschine, funktionieren, kaputt, pause, feierabend]
+
+gramatica:
+  tema: buero-es-gibt-kaputt
+  teoria:
+    - id: t1
+      titulo: "En la oficina: es gibt y kein"
+      texto: |
+        Repaso: **es gibt** + acusativo (= hay). Para decir que **no** hay: **es gibt keinen / keine / kein**.
+      ejemplos:
+        - {de: "Im Büro gibt es einen Drucker und eine Kaffeemaschine.", es: "En la oficina hay una impresora y una cafetera."}
+        - {de: "Es gibt kein Papier mehr!", es: "¡Ya no hay papel!"}
+        - {de: "Gibt es hier einen Kuli?", es: "¿Hay un boli por aquí?"}
+      ojo: "**kein … mehr** = ya no hay: *Es gibt **keinen** Kaffee **mehr***."
+      check:
+        pregunta: "Im Büro gibt es ___ Drucker. (no hay)"
+        opciones: ["kein", "keinen", "keine"]
+        correcta: 1
+        explicacion: "*der Drucker* en acusativo → **keinen**."
+    - id: t2
+      titulo: "Algo no funciona"
+      texto: |
+        **funktionieren** es regular (*er funktioniert*). **kaputt** es un adjetivo: va con *sein* y no cambia.
+      ejemplos:
+        - {de: "Der Drucker funktioniert nicht.", es: "La impresora no funciona."}
+        - {de: "Die Kaffeemaschine ist kaputt.", es: "La cafetera está rota."}
+        - {de: "Mein Bildschirm ist dunkel. Was ist das Problem?", es: "Mi pantalla está negra. ¿Cuál es el problema?"}
+        - {de: "Können Sie mir helfen?", es: "¿Me puede ayudar?"}
+      check:
+        pregunta: "«El ordenador no funciona» →"
+        opciones: ["Der Computer funktioniert nicht.", "Der Computer nicht funktioniert.", "Der Computer ist nicht funktioniert."]
+        correcta: 0
+        explicacion: "Verbo en posición 2 y **nicht** detrás."
+    - id: t3
+      titulo: "La jornada: Pause y Feierabend"
+      texto: |
+        **die Pause** (el descanso) y **der Feierabend** (el fin de la jornada) son muy habituales.
+        **Schönen Feierabend!** = ¡que descanses! (al despedirte por la tarde).
+      ejemplos:
+        - {de: "Um zwölf Uhr mache ich Pause.", es: "A las doce hago una pausa."}
+        - {de: "Wann hast du Feierabend? — Um fünf.", es: "¿A qué hora sales del trabajo? — A las cinco."}
+        - {de: "Tschüss, schönen Feierabend!", es: "¡Adiós, que descanses!"}
+      check:
+        pregunta: "«¿A qué hora terminas de trabajar?» →"
+        opciones: ["Wann hast du Feierabend?", "Wann machst du Pause?", "Wann fängst du an?"]
+        correcta: 0
+        explicacion: "**Feierabend** = fin de la jornada."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Es gibt [kein] Papier (das) und [keine] Kulis (plural)."
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "Die Kaffeemaschine ___ kaputt."
+      opciones: ["ist", "hat", "funktioniert"]
+      correcta: 0
+      explicacion: "*kaputt* va con **sein**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Der Drucker [funktioniert; funktionieren] nicht."
+    - id: e4
+      tipo: ordenar
+      teoria: t1
+      fichas: [gibt, Im Büro, einen Drucker, es]
+      soluciones: ["Im Büro gibt es einen Drucker."]
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "Es ist 17 Uhr. Tschüss, schönen ___!"
+      opciones: ["Feierabend", "Pause", "Kalender"]
+      correcta: 0
+      explicacion: "**Schönen Feierabend!**"
+    - id: e6
+      tipo: elegir
+      teoria: t1
+      pregunta: "Es gibt keinen Kaffee ___!"
+      opciones: ["mehr", "noch", "schon"]
+      correcta: 0
+      explicacion: "**kein … mehr** = ya no hay."
+    - id: e7
+      tipo: huecos
+      teoria: t1
+      texto: "Auf dem Schreibtisch gibt es [einen] Bildschirm (der) und [einen] Kalender (der)."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein Montag im Büro
+      texto: |
+        Montag, 8 Uhr. Der Drucker funktioniert nicht und es gibt kein Papier mehr.
+        Die Kaffeemaschine ist auch kaputt, also gibt es keinen Kaffee. Mein Kollege Ben sucht seinen Kuli,
+        und meine Chefin sucht ihren Ordner. Um zwölf machen wir Pause. Und um fünf? Endlich Feierabend!
+      preguntas:
+        - {tipo: vf, enunciado: "Es gibt Kaffee.", correcta: false}
+        - {tipo: elegir, enunciado: "Was sucht die Chefin?", opciones: [ihren Ordner, ihren Kuli, ihren Kalender], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann ist Feierabend?", opciones: [um zwölf, um acht, um fünf], correcta: 2}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Es tu primera semana en la oficina y hay problemas. Hablas con el compañero de informática.
+      rol_tutor: >-
+        Du bist Kollege in der IT-Abteilung. Der Lerner ruft an, weil im Büro etwas nicht funktioniert.
+        Frag: Was ist das Problem? Was funktioniert nicht? Gibt es noch Papier? Schlag eine Lösung vor
+        und frag nach seiner Pause / seinem Feierabend, damit du vorbeikommen kannst. Duze den Lerner.
+        Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: problema, texto: "Di qué no funciona o qué está roto (… funktioniert nicht / ist kaputt)"}
+        - {id: no-hay, texto: "Di qué falta (Es gibt keinen / keine / kein …)"}
+        - {id: hora, texto: "Di cuándo tienes pausa o terminas (Pause / Feierabend um …)"}

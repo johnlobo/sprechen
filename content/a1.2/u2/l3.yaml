@@ -1,0 +1,131 @@
+id: a1.2-u2-l3
+titulo: "Hast du einen Ball? — Nein, ich habe keinen Ball."
+objetivos:
+  - Usar el acusativo con der/ein/kein
+  - Invitar a alguien y responder (Hast du Lust?)
+vocabulario: [ball, fahrrad, kamera, gitarre, buch, karte, kino, konzert, film, brauchen, lust, hast-du-lust, ins-kino]
+
+gramatica:
+  tema: akkusativ-kein
+  teoria:
+    - id: t1
+      titulo: "El acusativo: solo cambia el masculino"
+      texto: |
+        Ya lo viste en el café (*einen Kaffee*): el **complemento directo** va en acusativo.
+        Verbos como **haben, brauchen, kaufen, möchten, nehmen, suchen, finden** llevan acusativo.
+        **Solo cambia el masculino**: *der → den*, *ein → einen*, *kein → keinen*.
+      cabecera: ["", "nominativo (sujeto)", "acusativo (complemento)"]
+      tabla:
+        - ["masculino", "der / ein / kein Ball", "**den / einen / keinen** Ball"]
+        - ["femenino", "die / eine / keine Kamera", "die / eine / keine Kamera"]
+        - ["neutro", "das / ein / kein Fahrrad", "das / ein / kein Fahrrad"]
+        - ["plural", "die / – / keine Bücher", "die / – / keine Bücher"]
+      check:
+        pregunta: "Ich brauche ___ Ball."
+        opciones: ["ein", "einen", "eine"]
+        correcta: 1
+        explicacion: "*der Ball* (masculino) en acusativo → **einen**."
+    - id: t2
+      titulo: "kein en acusativo"
+      texto: |
+        **kein** niega un sustantivo (= *no … ningún*). Sigue las mismas terminaciones que *ein*,
+        y en plural es **keine**.
+      ejemplos:
+        - {de: "Ich habe keinen Ball.", es: "No tengo balón."}
+        - {de: "Ich habe keine Kamera.", es: "No tengo cámara."}
+        - {de: "Hast du kein Fahrrad?", es: "¿No tienes bici?"}
+        - {de: "Wir haben keine Karten.", es: "No tenemos entradas."}
+      ojo: "Con sustantivos se usa **kein**, no *nicht*: *Ich habe **keinen** Ball*, nunca *Ich habe nicht einen Ball*."
+      check:
+        pregunta: "Hast du eine Gitarre? — Nein, ich habe ___ Gitarre."
+        opciones: ["kein", "keine", "keinen"]
+        correcta: 1
+        explicacion: "*die Gitarre* (femenino) → **keine**."
+    - id: t3
+      titulo: "Invitar: Hast du Lust?"
+      texto: |
+        **Hast du Lust?** = ¿te apetece? **ins Kino / ins Konzert gehen** = ir al cine / al concierto
+        (apréndelo como expresión).
+      cabecera: ["para…", "alemán"]
+      tabla:
+        - ["invitar", "Hast du am Samstag Lust? Wir gehen ins Kino."]
+        - ["aceptar", "Ja, gern! / Ja, super!"]
+        - ["rechazar", "Nein, ich habe keine Lust. / Leider habe ich keine Zeit."]
+        - ["preguntar la hora", "Wann? — Um acht Uhr."]
+      check:
+        pregunta: "«No me apetece» →"
+        opciones: ["Ich habe keine Lust.", "Ich habe nicht Lust.", "Ich bin keine Lust."]
+        correcta: 0
+        explicacion: "*die Lust* → **keine Lust**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich brauche [einen] Ball (der) und [eine] Kamera (die)."
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "Hast du ein Fahrrad? — Nein, ich habe [kein] Fahrrad. Ich habe auch [keinen] Ball."
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "Ich finde ___ Film toll. (der Film)"
+      opciones: ["der", "den", "dem"]
+      correcta: 1
+      explicacion: "Complemento masculino → **den**."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Wir haben leider ___ Karten für das Konzert."
+      opciones: ["kein", "keinen", "keine"]
+      correcta: 2
+      explicacion: "Plural → **keine**."
+    - id: e5
+      tipo: ordenar
+      teoria: t3
+      fichas: [Lust, du, Hast, am Samstag]
+      soluciones: ["Hast du am Samstag Lust?"]
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Hast du Lust? Wir gehen ins Kino. — ___ (aceptas)"
+      opciones: ["Ja, gern!", "Nein, keine Lust.", "Leider habe ich keine Zeit."]
+      correcta: 0
+      explicacion: "Para aceptar: **Ja, gern!**"
+    - id: e7
+      tipo: huecos
+      teoria: t1
+      texto: "Sara kauft [ein] Buch (das) und [einen] Film (der)."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Nachricht von Ben
+      texto: |
+        Hi Lisa! Hast du am Freitag Lust? Wir gehen ins Konzert, um neun Uhr.
+        Ich habe zwei Karten! Hast du eine Kamera? Ich habe keine Kamera.
+        Am Samstag spiele ich Fußball. Ich brauche einen Ball. Hast du einen Ball?
+        Bis bald, Ben
+      preguntas:
+        - {tipo: vf, enunciado: "Ben hat zwei Karten für das Konzert.", correcta: true}
+        - {tipo: elegir, enunciado: "Was hat Ben nicht?", opciones: [Karten, eine Kamera, Zeit], correcta: 1}
+        - {tipo: elegir, enunciado: "Was braucht Ben am Samstag?", opciones: [ein Fahrrad, einen Ball, eine Gitarre], correcta: 1}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una amiga te invita al cine el sábado y organizáis lo que necesitáis.
+      rol_tutor: >-
+        Du bist eine Freundin des Lerners. Lade ihn ein: Hast du am Samstag Lust? Wir gehen ins Kino.
+        Frag, wann er Zeit hat. Sag, dass du keine Karten hast, und frag, ob er Karten kauft. Benutze
+        Akkusativ (einen, keinen, keine). Duze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: responder, texto: "Acepta o rechaza la invitación (Ja, gern! / Leider …)"}
+        - {id: hora, texto: "Di cuándo tienes tiempo (am … um …)"}
+        - {id: acusativo, texto: "Usa una frase con einen, keinen o keine"}

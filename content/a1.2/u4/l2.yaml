@@ -1,0 +1,130 @@
+id: a1.2-u4-l2
+titulo: "Ich fahre mit dem Bus."
+objetivos:
+  - Decir cómo vas a un sitio (mit dem Bus, zu Fuß)
+  - Decir adónde vas con zum / zur
+  - Usar einsteigen, aussteigen, umsteigen
+vocabulario: [bus, u-bahn, strassenbahn, zug, taxi, fahrrad, haltestelle, fahrkarte, mit, zu, zu-fuss, einsteigen, aussteigen, umsteigen]
+
+gramatica:
+  tema: mit-zu-dativ-verkehr
+  teoria:
+    - id: t1
+      titulo: "mit + dativo: el medio de transporte"
+      texto: |
+        **mit** (con) **siempre** lleva dativo. Con transportes significa **en**: *mit dem Bus* = en autobús.
+        Excepción: **zu Fuß** = a pie.
+      cabecera: ["", "dativo", "ejemplo"]
+      tabla:
+        - ["der Bus, der Zug", "**dem**", "Ich fahre **mit dem** Bus."]
+        - ["die U-Bahn, die Straßenbahn", "**der**", "Sie fährt **mit der** U-Bahn."]
+        - ["das Fahrrad, das Taxi", "**dem**", "Wir fahren **mit dem** Fahrrad."]
+      ojo: "Nunca *mit den Bus* ni *in Bus*: **mit dem Bus**."
+      check:
+        pregunta: "«Voy en tranvía» →"
+        opciones: ["Ich fahre mit der Straßenbahn.", "Ich fahre mit die Straßenbahn.", "Ich fahre in Straßenbahn."]
+        correcta: 0
+        explicacion: "*die Straßenbahn* → **mit der**."
+    - id: t2
+      titulo: "zu + dativo: adónde vas → zum, zur"
+      texto: |
+        Para decir **adónde** vas a un lugar o persona se usa **zu** + dativo, casi siempre contraído:
+        *zu dem → **zum*** (masculino y neutro), *zu der → **zur*** (femenino).
+        Para preguntar el camino: **Wie komme ich zum / zur …?**
+        Con **ciudades y países** no se usa *zu*, sino **nach**: *Ich fahre nach Berlin*.
+      cabecera: ["", "ejemplo"]
+      tabla:
+        - ["der Bahnhof → **zum**", "Wie komme ich **zum** Bahnhof?"]
+        - ["das Museum → **zum**", "Ich gehe **zum** Museum."]
+        - ["die Post → **zur**", "Wie komme ich **zur** Post?"]
+        - ["der Arzt → **zum**", "Ich muss **zum** Arzt."]
+      check:
+        pregunta: "Wie komme ich ___ Bank? (die Bank)"
+        opciones: ["zum", "zur", "zu die"]
+        correcta: 1
+        explicacion: "Femenino → **zur**."
+    - id: t3
+      titulo: "Subir, bajar, cambiar"
+      texto: |
+        **einsteigen** (subir), **aussteigen** (bajar) y **umsteigen** (hacer transbordo) son separables.
+      ejemplos:
+        - {de: "Wo steige ich aus?", es: "¿Dónde me bajo?"}
+        - {de: "Steigen Sie am Bahnhof um.", es: "Haga transbordo en la estación."}
+        - {de: "Ich steige an der Haltestelle Rathaus ein.", es: "Me subo en la parada Ayuntamiento."}
+        - {de: "Wo kann ich eine Fahrkarte kaufen?", es: "¿Dónde puedo comprar un billete?"}
+      check:
+        pregunta: "«¿Dónde hago transbordo?» →"
+        opciones: ["Wo steige ich um?", "Wo umsteige ich?", "Wo steige um ich?"]
+        correcta: 0
+        explicacion: "Separable: *steige* … **um** al final."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich fahre mit [dem] Bus (der) und meine Schwester fährt mit [der] U-Bahn (die)."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Wie kommst du zur Arbeit? — ___"
+      opciones: ["Mit dem Fahrrad.", "Mit das Fahrrad.", "Im Fahrrad."]
+      correcta: 0
+      explicacion: "*das Fahrrad* → **mit dem**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Wie komme ich [zum] Bahnhof (der)? Und [zur] Post (die)?"
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Ich bin krank. Ich muss ___ Arzt."
+      opciones: ["zum", "zur", "zu"]
+      correcta: 0
+      explicacion: "*der Arzt* → **zum**."
+    - id: e5
+      tipo: ordenar
+      teoria: t3
+      fichas: [steige, Wo, aus, ich]
+      soluciones: ["Wo steige ich aus?"]
+    - id: e6
+      tipo: elegir
+      teoria: t1
+      pregunta: "Das Büro ist nah. Ich gehe ___."
+      opciones: ["zu Fuß", "mit dem Fuß", "mit Fuß"]
+      correcta: 0
+      explicacion: "A pie = **zu Fuß**."
+    - id: e7
+      tipo: huecos
+      teoria: t3
+      texto: "Sie [steigen; umsteigen] am Hauptbahnhof [um]."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wie kommst du zur Arbeit?
+      texto: |
+        Ich arbeite im Zentrum. Ich wohne nicht weit, aber ich gehe nicht zu Fuß: ich fahre mit dem Fahrrad.
+        Mein Kollege Jan wohnt in Potsdam. Er fährt mit dem Zug nach Berlin und steigt am Hauptbahnhof
+        um. Meine Chefin fährt mit dem Auto, aber sie steht oft im Stau.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie kommt die Person zur Arbeit?", opciones: [zu Fuß, mit dem Fahrrad, mit dem Bus], correcta: 1}
+        - {tipo: vf, enunciado: "Jan steigt am Hauptbahnhof um.", correcta: true}
+        - {tipo: elegir, enunciado: "Wer fährt mit dem Auto?", opciones: [Jan, die Chefin, die Person], correcta: 1}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En la estación, preguntas a una empleada cómo llegar a un museo en transporte público.
+      rol_tutor: >-
+        Du arbeitest am Infoschalter im Bahnhof. Der Lerner will zum Museum. Erklär einfach: Fahren
+        Sie mit der U-Bahn, Linie 2. Steigen Sie am Marktplatz um und dann mit dem Bus 100. Frag, ob
+        er eine Fahrkarte hat. Sieze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: preguntar, texto: "Pregunta cómo llegar (Wie komme ich zum / zur …?)"}
+        - {id: transporte, texto: "Pregunta o repite el transporte (mit dem Bus / mit der U-Bahn)"}
+        - {id: separable, texto: "Pregunta dónde subir, bajar o cambiar (Wo steige ich …?)"}

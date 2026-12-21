@@ -1,0 +1,114 @@
+id: a1.2-u4-l4
+titulo: "Repaso: Entschuldigung, wie komme ich …?"
+repaso: true
+objetivos:
+  - Preguntar el camino y entender la respuesta
+  - Repasar el dativo, mit / zum / zur y el imperativo
+vocabulario: [entschuldigung, geradeaus, links, rechts, ampel, weit, nah, haltestelle, bus, zu-fuss, neben, zwischen]
+
+gramatica:
+  tema: repaso-a1-2-u4
+  teoria:
+    - id: t1
+      titulo: "Preguntar el camino: paso a paso"
+      texto: |
+        1. Llama la atención: **Entschuldigung!**
+        2. Pregunta: **Wie komme ich zum / zur …?** o **Wo ist …?**
+        3. Pregunta la distancia: **Ist das weit?**
+        4. Si no entiendes: **Wie bitte? Noch einmal, bitte. Langsam, bitte.**
+        5. Agradece: **Vielen Dank!**
+      ejemplos:
+        - {de: "Entschuldigung, wie komme ich zur Haltestelle?", es: "Perdone, ¿cómo llego a la parada?"}
+        - {de: "Gehen Sie geradeaus und dann rechts. Sie ist neben der Bank.", es: "Siga recto y luego a la derecha. Está al lado del banco."}
+      check:
+        pregunta: "No has entendido. Dices:"
+        opciones: ["Wie bitte? Noch einmal, bitte.", "Geh langsam!", "Das ist nah."]
+        correcta: 0
+        explicacion: "**Wie bitte? Noch einmal, bitte.**"
+    - id: t2
+      titulo: "Resumen: el dativo de la unidad"
+      texto: |
+        - **Lugar (¿dónde?)**: *in, an, auf, neben, hinter, vor, zwischen* + dativo.
+        - **mit** + dativo: *mit dem Bus, mit der U-Bahn*.
+        - **zu** + dativo: *zum Bahnhof, zur Post*.
+        - **Imperativo**: *Gehen Sie …!* / *Geh …!*
+      cabecera: ["", "masculino", "femenino", "neutro"]
+      tabla:
+        - ["dativo", "dem / einem", "der / einer", "dem / einem"]
+        - ["zu + …", "zum", "zur", "zum"]
+        - ["in / an + …", "im / am", "in der / an der", "im / am"]
+      check:
+        pregunta: "Ich fahre mit ___ Zug zum Flughafen. (der Zug)"
+        opciones: ["den", "dem", "der"]
+        correcta: 1
+        explicacion: "*mit* + masculino → **dem**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t2
+      texto: "Wie komme ich [zur] Bank (die)? — Fahren Sie mit [dem] Bus. Die Bank ist neben [dem] Hotel (das)."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "___, wo ist die Post?"
+      opciones: ["Entschuldigung", "Tut mir leid", "Bitte schön"]
+      correcta: 0
+      explicacion: "Para dirigirte a alguien: **Entschuldigung**."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Die Haltestelle ist ___ der Kreuzung."
+      opciones: ["an", "zu", "mit"]
+      correcta: 0
+      explicacion: "Lugar → **an der Kreuzung**."
+    - id: e4
+      tipo: ordenar
+      teoria: t2
+      fichas: [geradeaus, Sie, Gehen, bis zur Ampel]
+      soluciones: ["Gehen Sie geradeaus bis zur Ampel."]
+    - id: e5
+      tipo: elegir
+      teoria: t2
+      pregunta: "Lisa, ___ die U-Bahn! Das geht schnell. (du, nehmen)"
+      opciones: ["nimm", "nehm", "nimmst"]
+      correcta: 0
+      explicacion: "*du nimmst* → **Nimm**."
+    - id: e6
+      tipo: huecos
+      teoria: t2
+      texto: "Das Café ist [im] Zentrum, [zwischen] der Post und dem Museum."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Willkommen im Hotel Stern!
+      texto: |
+        So finden Sie das Hotel: Fahren Sie mit der S-Bahn zum Hauptbahnhof. Dort steigen Sie um:
+        Nehmen Sie die Straßenbahn 4. Steigen Sie an der Haltestelle Marktplatz aus.
+        Gehen Sie dann zu Fuß geradeaus und an der Ampel rechts. Das Hotel Stern ist zwischen der
+        Bank und der Apotheke. Es ist nicht weit: nur fünf Minuten.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wo steigen die Gäste um?", opciones: [am Flughafen, am Hauptbahnhof, am Marktplatz], correcta: 1}
+        - {tipo: vf, enunciado: "Das Hotel ist neben der Kirche.", correcta: false}
+        - {tipo: elegir, enunciado: "Wo gehen die Gäste rechts?", opciones: [an der Ampel, an der Bank, an der Haltestelle], correcta: 0}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Llegas a una ciudad alemana para una reunión de trabajo y no encuentras la oficina. Preguntas a una persona en la calle.
+      rol_tutor: >-
+        Du bist eine Person auf der Straße. Der Lerner sucht ein Büro in der Bahnhofstraße. Erklär
+        den Weg mit Imperativ (Gehen Sie …, Nehmen Sie …) und Ortsangaben (neben der Bank, an der
+        Ampel). Sprich am Anfang ein bisschen zu schnell, damit der Lerner nachfragt. Sieze den
+        Lerner. Sprich sonst sehr langsam und sehr einfach.
+      objetivos:
+        - {id: preguntar, texto: "Pregunta el camino (Entschuldigung, wie komme ich …?)"}
+        - {id: aclarar, texto: "Pide que repita o hable más despacio"}
+        - {id: repetir, texto: "Repite una indicación para confirmar (Also geradeaus und dann links?)"}
+        - {id: distancia, texto: "Pregunta si está lejos (Ist das weit?)"}

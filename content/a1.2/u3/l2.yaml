@@ -1,0 +1,137 @@
+id: a1.2-u3-l2
+titulo: "Ein Kilo Tomaten, bitte!"
+objetivos:
+  - Pedir cantidades (ein Kilo, eine Flasche…)
+  - Formar el plural de los sustantivos
+vocabulario: [kilo, gramm, liter, flasche, packung, stueck, tomate, kartoffel, banane, zwiebel, suchen]
+
+gramatica:
+  tema: mengen-plural
+  teoria:
+    - id: t1
+      titulo: "Cantidades: sin «de»"
+      texto: |
+        En alemán la cantidad va **directamente** delante del producto, **sin «de»**:
+        *ein Kilo Tomaten* (un kilo **de** tomates). Las medidas *Kilo, Gramm, Liter, Stück* no cambian
+        en plural: *zwei Kilo*, *200 Gramm*.
+      cabecera: ["alemán", "español"]
+      tabla:
+        - ["ein Kilo Tomaten", "un kilo de tomates"]
+        - ["200 Gramm Käse", "200 gramos de queso"]
+        - ["ein Liter Milch", "un litro de leche"]
+        - ["eine Flasche Wasser / zwei Flaschen Wasser", "una botella / dos botellas de agua"]
+        - ["eine Packung Kaffee", "un paquete de café"]
+        - ["ein Stück Kuchen / zwei Stück Kuchen", "un trozo / dos trozos de tarta"]
+      check:
+        pregunta: "«un kilo de patatas» →"
+        opciones: ["ein Kilo von Kartoffeln", "ein Kilo Kartoffeln", "ein Kilo de Kartoffeln"]
+        correcta: 1
+        explicacion: "Sin «de»: **ein Kilo Kartoffeln**."
+    - id: t2
+      titulo: "El plural: cinco terminaciones"
+      texto: |
+        El plural alemán siempre lleva **die**, pero la terminación cambia. Apréndelo con cada palabra.
+        Hay unas reglas que ayudan:
+      cabecera: ["terminación", "suele ser…", "ejemplos"]
+      tabla:
+        - ["**-(e)n**", "casi todos los femeninos", "die Tomate → die Tomate**n**, die Flasche → die Flasche**n**"]
+        - ["**-e** (a veces con ¨)", "muchos masculinos", "der Tag → die Tag**e**, der Markt → die M**ä**rkt**e**"]
+        - ["**-er** (con ¨ si puede)", "muchos neutros cortos", "das Buch → die B**ü**ch**er**, das Kind → die Kind**er**"]
+        - ["**-s**", "palabras extranjeras y en -a, -o", "das Auto → die Auto**s**, das Hobby → die Hobby**s**"]
+        - ["**–** (igual)", "masculinos y neutros en -er, -el, -en", "der Lehrer → die Lehrer, der Pullover → die Pullover"]
+      ojo: "En el diccionario de la app, el plural aparece en cada palabra: *die Banane, -n*."
+      check:
+        pregunta: "Plural de «die Banane»:"
+        opciones: ["die Bananes", "die Bananen", "die Banane"]
+        correcta: 1
+        explicacion: "Femenino en -e → **-n**: *Bananen*."
+    - id: t3
+      titulo: "En la tienda"
+      texto: |
+        Frases para comprar en el mercado o en la panadería:
+      ejemplos:
+        - {de: "Was möchten Sie? — Ich möchte ein Kilo Kartoffeln, bitte.", es: "¿Qué desea? — Quería un kilo de patatas, por favor."}
+        - {de: "Ich suche Zwiebeln. Haben Sie Zwiebeln?", es: "Busco cebollas. ¿Tiene cebollas?"}
+        - {de: "Noch etwas? — Nein, danke. Das ist alles.", es: "¿Algo más? — No, gracias. Eso es todo."}
+        - {de: "Was kostet das? — Das macht 4,50 Euro.", es: "¿Cuánto es? — Son 4,50 euros."}
+      check:
+        pregunta: "«Eso es todo» →"
+        opciones: ["Das ist alles.", "Das ist viel.", "Das macht alles."]
+        correcta: 0
+        explicacion: "**Das ist alles.**"
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: elegir
+      teoria: t1
+      pregunta: "«una botella de vino» →"
+      opciones: ["eine Flasche Wein", "eine Flasche von Wein", "ein Flasche Wein"]
+      correcta: 0
+      explicacion: "*die Flasche* → **eine Flasche Wein**, sin «de»."
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "Ich brauche drei [Tomaten; die Tomate], zwei [Zwiebeln; die Zwiebel] und fünf [Bananen; die Banane]."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Plural de «das Buch»:"
+      opciones: ["die Buchs", "die Bücher", "die Buchen"]
+      correcta: 1
+      explicacion: "Neutro corto → **-er** con ¨: *Bücher*."
+    - id: e4
+      tipo: huecos
+      teoria: t1
+      texto: "Ich möchte zwei [Kilo] Kartoffeln und 300 [Gramm] Käse."
+    - id: e5
+      tipo: elegir
+      teoria: t2
+      pregunta: "Plural de «das Auto»:"
+      opciones: ["die Auto", "die Autos", "die Autoen"]
+      correcta: 1
+      explicacion: "Termina en -o → **-s**."
+    - id: e6
+      tipo: ordenar
+      teoria: t3
+      fichas: [ein Kilo Tomaten, möchte, Ich]
+      soluciones: ["Ich möchte ein Kilo Tomaten."]
+    - id: e7
+      tipo: elegir
+      teoria: t3
+      pregunta: "Noch etwas? — ___"
+      opciones: ["Nein, danke. Das ist alles.", "Ja, das ist alles.", "Nein, bitte."]
+      correcta: 0
+      explicacion: "**Das ist alles** = eso es todo."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die Einkaufsliste
+      texto: |
+        Einkaufsliste für Samstag:
+        1 Kilo Kartoffeln, 500 Gramm Tomaten, 3 Zwiebeln, 6 Bananen,
+        2 Liter Milch, 1 Packung Kaffee, 3 Flaschen Wasser, 200 Gramm Käse.
+        Wichtig: Kaffee! Wir haben keinen Kaffee mehr.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie viele Flaschen Wasser?", opciones: [eine, zwei, drei], correcta: 2}
+        - {tipo: vf, enunciado: "Auf der Liste stehen zwei Liter Milch.", correcta: true}
+        - {tipo: elegir, enunciado: "Was ist wichtig?", opciones: [Käse, Kaffee, Milch], correcta: 1}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Compras fruta y verdura en un puesto del mercado.
+      rol_tutor: >-
+        Du verkaufst Obst und Gemüse am Markt. Begrüße den Lerner: Guten Tag! Was möchten Sie?
+        Frag nach der Menge (Wie viel? Ein Kilo?) und frag: Noch etwas? Sag am Ende den Preis.
+        Wenn der Lerner etwas sucht, das du nicht hast, sag: Tut mir leid, wir haben keine …
+        Sieze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: cantidad, texto: "Pide dos productos con su cantidad (ein Kilo …, 200 Gramm …)"}
+        - {id: plural, texto: "Usa un plural (Tomaten, Bananen, Zwiebeln…)"}
+        - {id: terminar, texto: "Termina la compra (Das ist alles / Was kostet das?)"}

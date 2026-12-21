@@ -1,0 +1,133 @@
+id: a1.2-u6-l2
+titulo: "Was hast du gestern gemacht?"
+objetivos:
+  - Contar en pasado con el Perfekt (haben + participio)
+  - Formar participios regulares (gemacht, gearbeitet, telefoniert)
+vocabulario: [gestern, letzte-woche, gemacht, drucken, schicken, kopieren, bericht, praesentation]
+
+gramatica:
+  tema: perfekt-haben-regelmaessig
+  teoria:
+    - id: t1
+      titulo: "El Perfekt: haben + participio al final"
+      texto: |
+        Para contar lo que **hiciste**, en la conversación se usa el **Perfekt**: **haben** conjugado en
+        **posición 2** y el **participio al final** de la frase. Equivale al pretérito perfecto y al
+        indefinido españoles (*he trabajado* / *trabajé*).
+      ejemplos:
+        - {de: "Ich habe gestern viel gearbeitet.", es: "Ayer trabajé mucho."}
+        - {de: "Was hast du am Wochenende gemacht?", es: "¿Qué hiciste el fin de semana?"}
+        - {de: "Wir haben eine Präsentation gemacht.", es: "Hicimos una presentación."}
+      ojo: "Como con los modales: *habe* en posición 2 y el participio **al final**. Algunos verbos de movimiento usan *sein* (*ich bin gefahren*): los verás en A2."
+      check:
+        pregunta: "«Ayer trabajé» →"
+        opciones: ["Ich habe gestern gearbeitet.", "Ich habe gearbeitet gestern.", "Ich gestern habe gearbeitet."]
+        correcta: 0
+        explicacion: "*habe* en posición 2 y **gearbeitet** al final."
+    - id: t2
+      titulo: "Participio regular: ge- + raíz + -t"
+      texto: |
+        Los verbos regulares forman el participio con **ge-** delante y **-t** detrás.
+        Si la raíz termina en **-t** o **-d**, se añade **-et**: *arbeiten → ge**arbeit**et*.
+      cabecera: ["infinitivo", "participio"]
+      tabla:
+        - ["machen", "**ge**mach**t**"]
+        - ["kaufen", "**ge**kauf**t**"]
+        - ["spielen", "**ge**spiel**t**"]
+        - ["hören", "**ge**hör**t**"]
+        - ["schicken", "**ge**schick**t**"]
+        - ["drucken", "**ge**druck**t**"]
+        - ["arbeiten", "**ge**arbeit**et**"]
+      check:
+        pregunta: "Participio de «kochen»:"
+        opciones: ["gekocht", "gekochen", "kochte"]
+        correcta: 0
+        explicacion: "Regular: **ge**koch**t**."
+    - id: t3
+      titulo: "Verbos en -ieren: sin ge-"
+      texto: |
+        Los verbos que terminan en **-ieren** forman el participio **sin ge-**: solo **-t**.
+      cabecera: ["infinitivo", "participio"]
+      tabla:
+        - ["telefonieren", "telefonier**t**"]
+        - ["kopieren", "kopier**t**"]
+        - ["fotografieren", "fotografier**t**"]
+        - ["funktionieren", "funktionier**t**"]
+      check:
+        pregunta: "Ich habe gestern lange ___. (telefonieren)"
+        opciones: ["telefoniert", "getelefoniert", "telefonieren"]
+        correcta: 0
+        explicacion: "-ieren → **sin ge-**: *telefoniert*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Was [hast; haben] du gestern [gemacht; machen]?"
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "Ich habe den Bericht [gedruckt; drucken] und die E-Mail [geschickt; schicken]."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Wir haben letzte Woche viel ___. (arbeiten)"
+      opciones: ["gearbeitet", "gearbeitt", "arbeitet"]
+      correcta: 0
+      explicacion: "Raíz en -t → **-et**: *gearbeitet*."
+    - id: e4
+      tipo: ordenar
+      teoria: t1
+      fichas: [habe, Ich, gestern, Musik, gehört]
+      soluciones: ["Ich habe gestern Musik gehört."]
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "Hast du die Präsentation ___? (kopieren)"
+      opciones: ["kopiert", "gekopiert", "kopieren"]
+      correcta: 0
+      explicacion: "-ieren → **kopiert**."
+    - id: e6
+      tipo: elegir
+      teoria: t1
+      pregunta: "Gestern ___ ich eine Pizza gekauft."
+      opciones: ["habe", "bin", "hat"]
+      correcta: 0
+      explicacion: "*kaufen* → **haben**: *ich habe … gekauft*."
+    - id: e7
+      tipo: huecos
+      teoria: t2
+      texto: "Paul [hat; haben] am Samstag Fußball [gespielt; spielen]."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die Woche von Sara
+      texto: |
+        Letzte Woche hat Sara viel gearbeitet. Am Montag hat sie eine Präsentation gemacht.
+        Am Dienstag und am Mittwoch hat sie mit Kunden telefoniert. Am Donnerstag hat der Drucker nicht
+        funktioniert, aber sie hat den Bericht am Freitag gedruckt und geschickt.
+        Am Wochenende hat sie nur Musik gehört und gekocht.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was hat Sara am Montag gemacht?", opciones: [eine Präsentation, einen Bericht, Musik gehört], correcta: 0}
+        - {tipo: vf, enunciado: "Am Donnerstag hat der Drucker funktioniert.", correcta: false}
+        - {tipo: elegir, enunciado: "Wann hat Sara den Bericht gedruckt?", opciones: [am Donnerstag, am Freitag, am Samstag], correcta: 1}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: El lunes por la mañana, una compañera te pregunta qué hiciste el fin de semana.
+      rol_tutor: >-
+        Du bist eine Kollegin des Lerners. Es ist Montag. Frag: Was hast du am Wochenende gemacht?
+        Hast du Sport gemacht / gekocht / Musik gehört? Erzähl auch kurz von deinem Wochenende im
+        Perfekt mit haben und regelmäßigen Verben. Vermeide Verben mit sein. Duze den Lerner. Sprich
+        sehr langsam und sehr einfach.
+      objetivos:
+        - {id: perfekt, texto: "Cuenta dos cosas que hiciste (Ich habe … gemacht / gekauft…)"}
+        - {id: ieren, texto: "Usa un verbo en -ieren (telefoniert, fotografiert…)"}
+        - {id: preguntar, texto: "Pregunta a tu compañera qué hizo ella (Was hast du … gemacht?)"}

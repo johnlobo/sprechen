@@ -1,0 +1,140 @@
+id: a1.2-u3-l3
+titulo: "Ich will eine Jacke kaufen."
+objetivos:
+  - Usar wollen
+  - Hablar de ropa, tallas y colores
+  - Decir que algo es demasiado grande, caro…
+vocabulario: [wollen, kleidung, jacke, hose, hemd, pullover, schuh, groesse, farbe, rot, blau, schwarz, weiss,
+              teuer, billig, klein, zu-adj, anprobieren]
+
+gramatica:
+  tema: wollen-kleidung-zu
+  teoria:
+    - id: t1
+      titulo: "wollen: querer (de verdad)"
+      texto: |
+        **wollen** es otro modal: expresa una **intención firme** (*quiero*). Para pedir algo
+        educadamente se usa **möchte**; *ich will* suena más directo.
+        Igual que los otros modales: **ich** y **er/sie/es** sin terminación, y el infinitivo al final.
+      cabecera: ["", "wollen"]
+      tabla:
+        - ["ich", "**will**"]
+        - ["du", "willst"]
+        - ["er/sie/es", "**will**"]
+        - ["wir", "wollen"]
+        - ["ihr", "wollt"]
+        - ["sie/Sie", "wollen"]
+      ojo: "*Ich will* = **quiero** (no «voy a»). En una tienda, mejor: *Ich möchte …*"
+      check:
+        pregunta: "Mein Bruder ___ eine Jacke kaufen."
+        opciones: ["willt", "will", "wollen"]
+        correcta: 1
+        explicacion: "*er* → **will**."
+    - id: t2
+      titulo: "La ropa y los colores"
+      texto: |
+        Los colores detrás del verbo **no cambian**: *Die Jacke ist **rot***. *Die Schuhe sind **schwarz***.
+        Para preguntar: **Welche Farbe?** (¿qué color?) y **Welche Größe?** (¿qué talla?).
+      ejemplos:
+        - {de: "Ich suche eine Hose. — Welche Größe? — Größe 40.", es: "Busco un pantalón. — ¿Qué talla? — La 40."}
+        - {de: "Das Hemd ist weiß.", es: "La camisa es blanca."}
+        - {de: "Haben Sie den Pullover auch in Blau?", es: "¿Tiene el jersey también en azul?"}
+      check:
+        pregunta: "Die Schuhe sind ___."
+        opciones: ["schwarz", "schwarze", "schwarzen"]
+        correcta: 0
+        explicacion: "Detrás de *sein* el adjetivo **no cambia**."
+    - id: t3
+      titulo: "Demasiado: zu + adjetivo; probarse"
+      texto: |
+        **zu** delante de un adjetivo = **demasiado**: *Die Jacke ist **zu** groß*.
+        **anprobieren** (probarse) es separable; con *können* va entero al final.
+      ejemplos:
+        - {de: "Kann ich die Jacke anprobieren?", es: "¿Puedo probarme la chaqueta?"}
+        - {de: "Die Hose ist zu klein.", es: "El pantalón es demasiado pequeño."}
+        - {de: "Der Pullover ist schön, aber zu teuer.", es: "El jersey es bonito, pero demasiado caro."}
+      check:
+        pregunta: "«demasiado caro» →"
+        opciones: ["sehr teuer", "zu teuer", "auch teuer"]
+        correcta: 1
+        explicacion: "**zu** = demasiado; *sehr* = muy."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich [will; wollen] heute eine Jacke kaufen. [Willst; wollen] du mitkommen?"
+    - id: e2
+      tipo: elegir
+      teoria: t3
+      pregunta: "«¿Puedo probarme el pantalón?» →"
+      opciones: ["Kann ich die Hose anprobieren?", "Kann ich die Hose probiere an?", "Ich kann anprobieren die Hose?"]
+      correcta: 0
+      explicacion: "Modal en posición 1 y **anprobieren** entero al final."
+    - id: e3
+      tipo: huecos
+      teoria: t3
+      texto: "Die Jacke ist [zu] groß. Haben Sie Größe 38?"
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Das Hemd ist ___. (blanco)"
+      opciones: ["weiß", "weiße", "weißen"]
+      correcta: 0
+      explicacion: "Detrás de *sein* no cambia: **weiß**."
+    - id: e5
+      tipo: ordenar
+      teoria: t1
+      fichas: [will, Sie, einen Pullover, kaufen]
+      soluciones: ["Sie will einen Pullover kaufen."]
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "Ich suche Schuhe. — ___? — 42."
+      opciones: ["Welche Größe", "Welche Farbe", "Wie viel"]
+      correcta: 0
+      explicacion: "Un número de zapato → **Welche Größe?**"
+    - id: e7
+      tipo: elegir
+      teoria: t3
+      pregunta: "Hundert Euro für ein T-Shirt? Das ist ___!"
+      opciones: ["zu teuer", "zu billig", "sehr klein"]
+      correcta: 0
+      explicacion: "**zu teuer** = demasiado caro."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Im Geschäft
+      texto: |
+        Verkäuferin: Guten Tag! Was suchen Sie?
+        Kunde: Ich suche eine Jacke. Ich will eine Jacke für den Winter.
+        Verkäuferin: Welche Größe?
+        Kunde: Größe 50. Kann ich die Jacke in Schwarz anprobieren?
+        Verkäuferin: Ja, natürlich. … Und?
+        Kunde: Sie ist ein bisschen zu klein. Haben Sie Größe 52?
+        Verkäuferin: Ja. Hier, in Blau.
+        Kunde: Super, die passt! Was kostet sie? — 89 Euro. — Gut, ich nehme sie.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was sucht der Kunde?", opciones: [eine Hose, eine Jacke, Schuhe], correcta: 1}
+        - {tipo: vf, enunciado: "Die Jacke in Schwarz ist zu groß.", correcta: false}
+        - {tipo: elegir, enunciado: "Welche Farbe hat die Jacke am Ende?", opciones: [schwarz, rot, blau], correcta: 2}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Buscas un jersey en una tienda de ropa. El primero que te pruebas no te queda bien.
+      rol_tutor: >-
+        Du bist Verkäufer in einem Kleidergeschäft. Frag: Guten Tag, was suchen Sie? Welche Größe?
+        Welche Farbe? Der erste Pullover ist zu klein oder zu teuer, dann zeigst du einen anderen.
+        Sag am Ende den Preis. Sieze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: buscar, texto: "Di qué buscas (Ich suche …)"}
+        - {id: talla-color, texto: "Di tu talla y un color"}
+        - {id: problema, texto: "Di qué problema tiene la prenda (zu groß, zu teuer…)"}
+        - {id: probar, texto: "Pide probártela (Kann ich … anprobieren?)"}

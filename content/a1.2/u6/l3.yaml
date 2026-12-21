@@ -1,0 +1,136 @@
+id: a1.2-u6-l3
+titulo: "Ich habe die E-Mail schon geschrieben."
+objetivos:
+  - Formar participios irregulares (geschrieben, gelesen…)
+  - Participios de verbos separables (angerufen, eingekauft)
+  - Decir qué has hecho ya y qué todavía no (schon / noch nicht)
+vocabulario: [geschrieben, gelesen, gesprochen, gegessen, getrunken, genommen, angerufen, vorbereiten, beantworten, schon, noch-nicht]
+
+gramatica:
+  tema: perfekt-unregelmaessig-trennbar
+  teoria:
+    - id: t1
+      titulo: "Participios irregulares: ge- + … + -en"
+      texto: |
+        Muchos verbos frecuentes forman el participio con **-en**, y a veces cambian la vocal.
+        No hay regla fija: apréndelos de memoria, empezando por estos.
+      cabecera: ["infinitivo", "participio"]
+      tabla:
+        - ["schreiben", "ge**schrieben**"]
+        - ["lesen", "ge**lesen**"]
+        - ["sprechen", "ge**sprochen**"]
+        - ["essen", "ge**gessen**"]
+        - ["trinken", "ge**trunken**"]
+        - ["nehmen", "ge**nommen**"]
+        - ["finden", "ge**funden**"]
+        - ["treffen", "ge**troffen**"]
+      check:
+        pregunta: "Hast du den Bericht ___? (lesen)"
+        opciones: ["gelesen", "gelest", "geliest"]
+        correcta: 0
+        explicacion: "Irregular: **gelesen**."
+    - id: t2
+      titulo: "Separables e inseparables"
+      texto: |
+        - **Separables**: el **ge-** va **entre** el prefijo y el verbo: *an**ge**rufen*, *ein**ge**kauft*.
+        - Prefijos **be-, ver-, er-** (inseparables): **sin ge-**: *beantwortet*, *verkauft*.
+        - *vorbereiten* tiene los dos: *vor* (separable) + *be* → *vor**be**reitet*, sin ge-.
+      cabecera: ["infinitivo", "participio"]
+      tabla:
+        - ["anrufen", "an**ge**rufen"]
+        - ["einkaufen", "ein**ge**kauft"]
+        - ["beantworten", "beantwortet (sin ge-)"]
+        - ["vorbereiten", "vorbereitet (sin ge-)"]
+      check:
+        pregunta: "Ich habe den Kunden ___. (anrufen)"
+        opciones: ["angerufen", "geanrufen", "anrufen"]
+        correcta: 0
+        explicacion: "Separable: *an* + **ge** + *rufen* → **angerufen**."
+    - id: t3
+      titulo: "schon / noch nicht"
+      texto: |
+        Para hablar de tareas: **schon** (ya) y **noch nicht** (todavía no). Van **delante del complemento**,
+        antes del participio.
+      ejemplos:
+        - {de: "Hast du die E-Mail schon beantwortet?", es: "¿Ya has contestado el email?"}
+        - {de: "Ja, ich habe sie schon beantwortet.", es: "Sí, ya lo he contestado."}
+        - {de: "Nein, ich habe den Bericht noch nicht gelesen.", es: "No, todavía no he leído el informe."}
+      check:
+        pregunta: "«Todavía no he comido» →"
+        opciones: ["Ich habe noch nicht gegessen.", "Ich habe gegessen noch nicht.", "Ich noch nicht habe gegessen."]
+        correcta: 0
+        explicacion: "*noch nicht* antes del participio, que va **al final**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich habe die E-Mail [geschrieben; schreiben] und mit dem Chef [gesprochen; sprechen]."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Was hast du in der Pause ___? (trinken)"
+      opciones: ["getrunken", "getrinkt", "getrunkt"]
+      correcta: 0
+      explicacion: "Irregular: **getrunken**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Gestern habe ich [eingekauft; einkaufen] und meine Mutter [angerufen; anrufen]."
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Hast du die Präsentation ___? (vorbereiten)"
+      opciones: ["vorbereitet", "vorgebereitet", "gevorbereitet"]
+      correcta: 0
+      explicacion: "*be-* → sin ge-: **vorbereitet**."
+    - id: e5
+      tipo: ordenar
+      teoria: t3
+      fichas: [habe, Ich, den Bericht, noch nicht, gelesen]
+      soluciones: ["Ich habe den Bericht noch nicht gelesen."]
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Hast du die E-Mail ___ beantwortet? — Ja, gestern."
+      opciones: ["schon", "noch nicht", "nie"]
+      correcta: 0
+      explicacion: "**schon** = ya."
+    - id: e7
+      tipo: huecos
+      teoria: t1
+      texto: "Wir haben im Restaurant Pizza [gegessen; essen] und Wein [getrunken; trinken]."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: To-do-Liste
+      texto: |
+        Chef: Lena, ist alles fertig für die Besprechung morgen?
+        Lena: Fast! Ich habe die Präsentation schon vorbereitet und gedruckt.
+        Ich habe auch Herrn Klein angerufen: er kommt um zehn. Die E-Mails von gestern habe ich
+        schon beantwortet. Aber den Bericht von Ben habe ich noch nicht gelesen.
+        Chef: Kein Problem, das machen wir zusammen.
+      preguntas:
+        - {tipo: vf, enunciado: "Lena hat die Präsentation schon vorbereitet.", correcta: true}
+        - {tipo: elegir, enunciado: "Was hat Lena noch nicht gemacht?", opciones: [die E-Mails beantwortet, den Bericht gelesen, Herrn Klein angerufen], correcta: 1}
+        - {tipo: elegir, enunciado: "Wann kommt Herr Klein?", opciones: [um neun, um zehn, um elf], correcta: 1}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu jefa repasa contigo las tareas antes de una reunión importante.
+      rol_tutor: >-
+        Du bist die Chefin des Lerners. Morgen ist eine wichtige Besprechung. Frag nach Aufgaben im
+        Perfekt: Hast du die Präsentation schon vorbereitet? Hast du Herrn Klein angerufen? Hast du die
+        E-Mail schon geschrieben? Reagiere, wenn etwas noch nicht fertig ist. Benutze nur Verben mit
+        haben. Sieze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: schon, texto: "Di algo que ya has hecho (Ich habe … schon …)"}
+        - {id: noch-nicht, texto: "Di algo que todavía no has hecho (noch nicht)"}
+        - {id: irregular, texto: "Usa un participio irregular o separable (geschrieben, angerufen…)"}

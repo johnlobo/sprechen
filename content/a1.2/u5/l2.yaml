@@ -1,0 +1,128 @@
+id: a1.2-u5-l2
+titulo: "Ich suche meinen Schlüssel!"
+objetivos:
+  - Nombrar los muebles
+  - Usar los posesivos en acusativo (meinen, deinen, Ihren)
+  - Decir dónde está algo en casa
+vocabulario: [tisch, stuhl, bett, schrank, sofa, lampe, regal, kuehlschrank, schluessel]
+
+gramatica:
+  tema: possessiv-akkusativ
+  teoria:
+    - id: t1
+      titulo: "Posesivos en acusativo: como ein / kein"
+      texto: |
+        **mein, dein, Ihr** llevan las **mismas terminaciones que ein y kein**.
+        En acusativo, **solo cambia el masculino**: *mein → mein**en***.
+      cabecera: ["", "nominativo", "acusativo"]
+      tabla:
+        - ["masculino", "mein Schlüssel", "mein**en** Schlüssel"]
+        - ["femenino", "meine Lampe", "meine Lampe"]
+        - ["neutro", "mein Sofa", "mein Sofa"]
+        - ["plural", "meine Stühle", "meine Stühle"]
+      ojo: "Igual con *dein* y *Ihr*: *Ich suche **deinen** Schlüssel. Haben Sie **Ihren** Schlüssel?*"
+      check:
+        pregunta: "Ich suche ___ Schlüssel. (der Schlüssel)"
+        opciones: ["mein", "meinen", "meine"]
+        correcta: 1
+        explicacion: "Masculino en acusativo → **meinen**."
+    - id: t2
+      titulo: "¿Dónde está? Repaso del dativo en casa"
+      texto: |
+        Para decir dónde está algo en casa usas lo que viste en la unidad 4: preposición + **dativo**.
+      ejemplos:
+        - {de: "Der Schlüssel ist auf dem Tisch.", es: "La llave está sobre la mesa."}
+        - {de: "Die Milch ist im Kühlschrank.", es: "La leche está en la nevera."}
+        - {de: "Die Lampe steht neben dem Sofa.", es: "La lámpara está al lado del sofá."}
+        - {de: "Das Buch ist im Regal.", es: "El libro está en la estantería."}
+      check:
+        pregunta: "Die Jacke ist ___ Schrank."
+        opciones: ["im", "in den", "auf das"]
+        correcta: 0
+        explicacion: "Dentro (¿dónde?) → *in dem* = **im**."
+    - id: t3
+      titulo: "Hablar de los muebles"
+      texto: |
+        Con **brauchen**, **kaufen** y **suchen** el mueble va en acusativo.
+        Con **Wie findest du …?** también: *Wie findest du **meinen** Tisch?*
+      ejemplos:
+        - {de: "Ich brauche einen Schrank und zwei Stühle.", es: "Necesito un armario y dos sillas."}
+        - {de: "Wie findest du mein Sofa? — Toll!", es: "¿Qué te parece mi sofá? — ¡Genial!"}
+        - {de: "Wir kaufen einen Kühlschrank.", es: "Compramos una nevera."}
+      check:
+        pregunta: "Wie findest du ___ Tisch? (tu mesa)"
+        opciones: ["dein", "deinen", "deine"]
+        correcta: 1
+        explicacion: "*der Tisch* → **deinen**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich suche [meinen] Schlüssel (der) und [meine] Lampe (die)."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Haben Sie ___ Schlüssel? (usted)"
+      opciones: ["Ihren", "Ihr", "Ihre"]
+      correcta: 0
+      explicacion: "*der Schlüssel* → **Ihren**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Der Schlüssel ist [auf] dem Tisch. Die Milch ist [im] Kühlschrank."
+    - id: e4
+      tipo: elegir
+      teoria: t3
+      pregunta: "Wir brauchen ___ Schrank."
+      opciones: ["ein", "einen", "eine"]
+      correcta: 1
+      explicacion: "*der Schrank* en acusativo → **einen**."
+    - id: e5
+      tipo: ordenar
+      teoria: t1
+      fichas: [finde, Ich, dein Sofa, toll]
+      soluciones: ["Ich finde dein Sofa toll."]
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "Die Lampe steht neben ___ Bett."
+      opciones: ["dem", "das", "den"]
+      correcta: 0
+      explicacion: "*neben* (¿dónde?) + *das Bett* → **dem**."
+    - id: e7
+      tipo: huecos
+      teoria: t1
+      texto: "Kaufst du [deinen] Kühlschrank (der) im Internet?"
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wo ist mein Schlüssel?
+      texto: |
+        Tom: Mia, ich suche meinen Schlüssel! Er ist nicht auf dem Tisch.
+        Mia: Ist er im Regal? Oder neben dem Sofa?
+        Tom: Nein … Und meine Jacke? Ich finde auch meine Jacke nicht!
+        Mia: Deine Jacke ist im Schrank. Und dein Schlüssel … ist in der Jacke!
+      preguntas:
+        - {tipo: elegir, enunciado: "Was sucht Tom?", opciones: [eine Lampe, den Schlüssel, ein Buch], correcta: 1}
+        - {tipo: elegir, enunciado: "Wo ist die Jacke?", opciones: [im Schrank, auf dem Tisch, neben dem Sofa], correcta: 0}
+        - {tipo: vf, enunciado: "Der Schlüssel ist im Regal.", correcta: false}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Te acabas de mudar y una amiga te ayuda a organizar los muebles.
+      rol_tutor: >-
+        Du bist eine Freundin des Lerners und hilfst beim Umzug. Frag: Wo steht das Sofa? Wohin kommt
+        der Tisch? Was brauchst du noch? Sag deine Meinung (Ich finde deinen Schrank toll). Duze den
+        Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: lugar, texto: "Di dónde está o va un mueble (neben dem …, im …)"}
+        - {id: necesitar, texto: "Di qué muebles necesitas (Ich brauche einen …)"}
+        - {id: posesivo, texto: "Usa meinen / deinen en una frase"}

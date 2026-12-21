@@ -1,0 +1,133 @@
+id: a1.2-u2-l2
+titulo: "Ich spiele lieber Tennis."
+objetivos:
+  - Decir qué prefieres con gern, lieber y am liebsten
+  - Dar tu opinión con finden
+  - Reaccionar (Ich auch / Ich nicht)
+vocabulario: [fussball, tennis, yoga, sport, lieber, am-liebsten, finden, toll, langweilig, interessant]
+
+gramatica:
+  tema: gern-lieber-am-liebsten
+  teoria:
+    - id: t1
+      titulo: "gern → lieber → am liebsten"
+      texto: |
+        **gern** (me gusta), **lieber** (prefiero), **am liebsten** (lo que más me gusta).
+        *gern* y *lieber* van **detrás del verbo**. *Am liebsten* suele ir **al principio**, y entonces el
+        verbo va justo después (posición 2).
+      cabecera: ["", "ejemplo", "significa"]
+      tabla:
+        - ["gern", "Ich spiele **gern** Fußball.", "Me gusta jugar al fútbol."]
+        - ["lieber", "Ich spiele **lieber** Tennis.", "Prefiero jugar al tenis."]
+        - ["am liebsten", "**Am liebsten** mache ich Yoga.", "Lo que más me gusta es hacer yoga."]
+      ojo: "Con *am liebsten* delante, el sujeto va **detrás** del verbo: *Am liebsten **schwimme ich***."
+      check:
+        pregunta: "Ich trinke gern Tee, aber ___ trinke ich Kaffee."
+        opciones: ["gern", "lieber", "am lieber"]
+        correcta: 1
+        explicacion: "Para comparar dos cosas: **lieber** (prefiero)."
+    - id: t2
+      titulo: "Dar tu opinión: finden"
+      texto: |
+        **Ich finde … + adjetivo** = me parece… Para preguntar: **Wie findest du …?**
+        Los deportes van **sin artículo**: *Ich finde Fußball langweilig*.
+      ejemplos:
+        - {de: "Wie findest du Yoga?", es: "¿Qué te parece el yoga?"}
+        - {de: "Ich finde Yoga toll!", es: "¡El yoga me parece genial!"}
+        - {de: "Ich finde Tennis langweilig.", es: "El tenis me parece aburrido."}
+        - {de: "Sport ist interessant.", es: "El deporte es interesante."}
+      check:
+        pregunta: "«¿Qué te parece el fútbol?» →"
+        opciones: ["Wie findest du Fußball?", "Was findest du Fußball?", "Wie finden du Fußball?"]
+        correcta: 0
+        explicacion: "**Wie findest du …?**"
+    - id: t3
+      titulo: "Reaccionar: Ich auch / Ich nicht"
+      texto: |
+        Para reaccionar rápido en una conversación:
+      cabecera: ["la otra persona dice", "tú también", "tú no"]
+      tabla:
+        - ["Ich spiele gern Tennis.", "**Ich auch!**", "**Ich nicht.**"]
+        - ["Ich spiele nicht gern Fußball.", "**Ich auch nicht.**", "**Ich schon!** (yo sí)"]
+      check:
+        pregunta: "Ich tanze nicht gern. — ___ (a ti tampoco te gusta)"
+        opciones: ["Ich auch.", "Ich auch nicht.", "Ich schon."]
+        correcta: 1
+        explicacion: "A una frase negativa, «yo tampoco» = **Ich auch nicht**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich spiele gern Fußball, aber ich spiele [lieber] Tennis. Am [liebsten] mache ich Yoga."
+    - id: e2
+      tipo: ordenar
+      teoria: t1
+      fichas: [schwimme, Am liebsten, ich]
+      soluciones: ["Am liebsten schwimme ich."]
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "«Prefiero leer» →"
+      opciones: ["Ich lese lieber.", "Ich lieber lese.", "Ich lese am lieber."]
+      correcta: 0
+      explicacion: "**lieber** detrás del verbo."
+    - id: e4
+      tipo: huecos
+      teoria: t2
+      texto: "Wie [findest; finden] du Tennis? — Ich [finde; finden] Tennis toll!"
+    - id: e5
+      tipo: elegir
+      teoria: t2
+      pregunta: "«El fútbol me parece aburrido» →"
+      opciones: ["Ich finde Fußball langweilig.", "Ich finde langweilig Fußball.", "Fußball finde langweilig."]
+      correcta: 0
+      explicacion: "**Ich finde** + cosa + adjetivo."
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Ich mache gern Sport. — ___ (tú también)"
+      opciones: ["Ich auch!", "Ich auch nicht.", "Ich schon."]
+      correcta: 0
+      explicacion: "Frase positiva + tú también → **Ich auch!**"
+    - id: e7
+      tipo: elegir
+      teoria: t3
+      pregunta: "Ich spiele nicht gern Fußball. — ___ (a ti sí te gusta)"
+      opciones: ["Ich auch.", "Ich nicht.", "Ich schon!"]
+      correcta: 2
+      explicacion: "Contradecir una frase negativa: **Ich schon!**"
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "Sport? Ja, gern!"
+      texto: |
+        Lukas: Ich spiele gern Fußball, aber am liebsten spiele ich Tennis.
+        Emma: Tennis? Ich finde Tennis langweilig. Ich mache lieber Yoga.
+        Lukas: Yoga? Ich nicht! Ich finde Yoga nicht so interessant.
+        Emma: Und schwimmen? Ich schwimme gern.
+        Lukas: Ich auch! Schwimmen am Samstag?
+      preguntas:
+        - {tipo: elegir, enunciado: "Was spielt Lukas am liebsten?", opciones: [Fußball, Tennis, Yoga], correcta: 1}
+        - {tipo: vf, enunciado: "Emma findet Tennis toll.", correcta: false}
+        - {tipo: vf, enunciado: "Lukas und Emma schwimmen gern.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo quiere apuntarse a un deporte contigo y comparáis lo que os gusta.
+      rol_tutor: >-
+        Du bist ein Freund des Lerners und möchtest mit ihm Sport machen. Frag: Machst du gern Sport?
+        Was machst du am liebsten? Wie findest du Fußball / Tennis / Yoga? Sag auch deine Meinung
+        (Ich finde … toll / langweilig) und reagiere mit Ich auch / Ich nicht. Duze den Lerner. Sprich
+        sehr langsam und sehr einfach.
+      objetivos:
+        - {id: preferir, texto: "Di qué prefieres con lieber o am liebsten"}
+        - {id: opinion, texto: "Da tu opinión con Ich finde … + adjetivo"}
+        - {id: reaccionar, texto: "Reacciona con Ich auch / Ich nicht / Ich schon"}

@@ -1,0 +1,111 @@
+id: a1.2-u3-l4
+titulo: "Repaso: Im Kleidergeschäft"
+repaso: true
+objetivos:
+  - Comprar ropa y preguntar por tallas
+  - Repasar los modales y el plural
+vocabulario: [koennen, muessen, wollen, anprobieren, groesse, farbe, teuer, billig, zu-adj, geschaeft, offen]
+
+gramatica:
+  tema: repaso-a1-2-u3
+  teoria:
+    - id: t1
+      titulo: "Los tres modales juntos"
+      texto: |
+        Los tres funcionan igual: **modal en posición 2**, **infinitivo al final**, y en singular
+        **ich** y **er/sie/es** sin terminación.
+      cabecera: ["", "können", "müssen", "wollen"]
+      tabla:
+        - ["ich", "kann", "muss", "will"]
+        - ["du", "kannst", "musst", "willst"]
+        - ["er/sie/es", "kann", "muss", "will"]
+        - ["wir", "können", "müssen", "wollen"]
+        - ["ihr", "könnt", "müsst", "wollt"]
+        - ["sie/Sie", "können", "müssen", "wollen"]
+      check:
+        pregunta: "Wir ___ heute nicht einkaufen. Die Geschäfte sind geschlossen."
+        opciones: ["kann", "können", "könnt"]
+        correcta: 1
+        explicacion: "*wir* → **können**."
+    - id: t2
+      titulo: "En la tienda de ropa: frases clave"
+      cabecera: ["para…", "alemán"]
+      tabla:
+        - ["decir qué buscas", "Ich suche einen Pullover / eine Hose / Schuhe."]
+        - ["talla y color", "Größe 40, in Blau, bitte."]
+        - ["probarte algo", "Kann ich das anprobieren?"]
+        - ["un problema", "Die Hose ist zu klein / zu teuer."]
+        - ["decidir", "Ich nehme die Jacke. / Ich nehme sie."]
+      check:
+        pregunta: "Para decir que te lo llevas:"
+        opciones: ["Ich nehme die Jacke.", "Ich bin die Jacke.", "Ich muss die Jacke."]
+        correcta: 0
+        explicacion: "**nehmen** = llevarse (en una tienda)."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Ich [will; wollen] Schuhe kaufen, aber ich [muss; müssen] heute arbeiten. [Kannst; können] du morgen?"
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "Die Hose ist zu klein. Haben Sie ___?"
+      opciones: ["Größe 42", "Farbe 42", "Kilo 42"]
+      correcta: 0
+      explicacion: "Talla → **Größe**."
+    - id: e3
+      tipo: huecos
+      teoria: t1
+      texto: "Ich brauche zwei [Hemden; das Hemd] und drei [Pullover; der Pullover]."
+    - id: e4
+      tipo: ordenar
+      teoria: t2
+      fichas: [ich, Kann, das, anprobieren]
+      soluciones: ["Kann ich das anprobieren?"]
+    - id: e5
+      tipo: elegir
+      teoria: t1
+      pregunta: "Er ___ am Samstag einkaufen."
+      opciones: ["muss", "musst", "müsst"]
+      correcta: 0
+      explicacion: "*er* → **muss**."
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "Die Schuhe sind schön, aber 200 Euro? Sie sind ___."
+      opciones: ["zu teuer", "zu billig", "zu klein"]
+      correcta: 0
+      explicacion: "**zu teuer** = demasiado caros."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Sale!
+      texto: |
+        Sale im Modehaus Berger! Von Montag bis Samstag sind alle Jacken, Hosen und Pullover 30 % billiger.
+        Hemden kosten nur 19 Euro. Sie wollen Schuhe? Die Schuhe sind leider nicht im Sale.
+        Wir sind von neun bis zwanzig Uhr offen. Am Sonntag ist das Geschäft geschlossen.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was kostet ein Hemd?", opciones: [19 Euro, 30 Euro, 20 Euro], correcta: 0}
+        - {tipo: vf, enunciado: "Die Schuhe sind auch im Sale.", correcta: false}
+        - {tipo: vf, enunciado: "Am Sonntag ist das Modehaus Berger offen.", correcta: false}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Necesitas ropa para una entrevista de trabajo y vas a una tienda.
+      rol_tutor: >-
+        Du bist Verkäuferin in einem Kleidergeschäft. Frag: Guten Tag! Was suchen Sie? Frag nach Größe
+        und Farbe. Biete etwas an, das zu teuer ist, dann etwas Billigeres. Frag: Wollen Sie das
+        anprobieren? Sieze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: buscar, texto: "Di qué ropa buscas y para qué"}
+        - {id: talla, texto: "Di tu talla y el color que quieres"}
+        - {id: modal, texto: "Usa un modal (Ich muss / Kann ich / Ich will …)"}
+        - {id: decidir, texto: "Decide si te lo llevas (Ich nehme … / Das ist zu …)"}

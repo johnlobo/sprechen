@@ -1,0 +1,109 @@
+id: a1.2-u5-l4
+titulo: "Repaso: So wohne ich"
+repaso: true
+objetivos:
+  - Describir tu piso o casa con detalle
+  - Repasar los posesivos, los adjetivos y el dativo de lugar
+vocabulario: [wohnung, zimmer, kueche, wohnzimmer, balkon, hell, ruhig, ziemlich, miete, unser, sofa, tisch]
+
+gramatica:
+  tema: repaso-a1-2-u5
+  teoria:
+    - id: t1
+      titulo: "Describir tu casa: un esquema"
+      texto: |
+        1. **Dónde**: *Ich wohne in Madrid, im Zentrum.*
+        2. **Qué tipo**: *Ich habe eine Wohnung / ein Haus.*
+        3. **Partes**: *Sie hat drei Zimmer, eine Küche, ein Bad und einen Balkon.*
+        4. **Cómo es**: *Das Wohnzimmer ist ziemlich groß und hell.*
+        5. **Qué hay**: *Im Wohnzimmer gibt es ein Sofa und einen Tisch.*
+        6. **Tu opinión**: *Ich finde meine Wohnung schön, aber die Miete ist zu hoch.*
+      check:
+        pregunta: "«En el salón hay un sofá» →"
+        opciones: ["Im Wohnzimmer gibt es ein Sofa.", "Im Wohnzimmer es gibt ein Sofa.", "In Wohnzimmer gibt ein Sofa."]
+        correcta: 0
+        explicacion: "*Im Wohnzimmer* al principio → verbo **gibt** en posición 2 y luego *es*."
+    - id: t2
+      titulo: "Resumen de la unidad"
+      texto: |
+        - **Adjetivo después de sein**: sin terminación (*Die Küche ist neu*).
+        - **Posesivos**: mein, dein, sein, ihr, unser, euer, ihr, Ihr. Terminaciones como *ein*.
+        - **Lugar**: preposición + dativo (*auf dem Tisch, im Schrank*).
+      cabecera: ["", "masculino", "femenino", "neutro", "plural"]
+      tabla:
+        - ["nominativo", "mein / unser", "meine / unsere", "mein / unser", "meine / unsere"]
+        - ["acusativo", "meinen / unseren", "meine / unsere", "mein / unser", "meine / unsere"]
+      check:
+        pregunta: "Lisa sucht ___ Schlüssel."
+        opciones: ["ihren", "seinen", "ihr"]
+        correcta: 0
+        explicacion: "De ella → **ihr**; *der Schlüssel* en acusativo → **ihren**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t2
+      texto: "[Unsere] Wohnung (wir, die Wohnung) ist ziemlich [klein; pequeño], aber sehr hell."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Im Schlafzimmer ___ ein Bett und ein Schrank."
+      opciones: ["gibt es", "es gibt", "ist es"]
+      correcta: 0
+      explicacion: "Verbo en posición 2: **gibt es**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Paul findet [seinen] Balkon (der) toll. Der Tisch steht [auf] dem Balkon."
+    - id: e4
+      tipo: ordenar
+      teoria: t1
+      fichas: [hat, Die Wohnung, drei Zimmer]
+      soluciones: ["Die Wohnung hat drei Zimmer."]
+    - id: e5
+      tipo: elegir
+      teoria: t2
+      pregunta: "Die Lampen sind ___. (nuevas)"
+      opciones: ["neu", "neue", "neuen"]
+      correcta: 0
+      explicacion: "Después de *sein*: sin terminación."
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "Kinder, wo sind ___ Schuhe? (vuestros)"
+      opciones: ["euer", "eure", "unsere"]
+      correcta: 1
+      explicacion: "*ihr* (vosotros) + plural → **eure**."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Unser Haus am See
+      texto: |
+        Wir wohnen nicht in der Stadt: unser Haus ist auf dem Land, an einem See. Es ist alt, aber sehr schön.
+        Es hat vier Zimmer, eine große Küche und zwei Bäder. Im Garten gibt es Bäume und einen Tisch:
+        im Sommer essen wir immer draußen. Die Stadt ist ziemlich weit, wir fahren mit dem Auto.
+        Mein Mann findet das Haus perfekt. Ich finde es manchmal zu ruhig!
+      preguntas:
+        - {tipo: vf, enunciado: "Das Haus ist neu.", correcta: false}
+        - {tipo: elegir, enunciado: "Wie viele Bäder hat das Haus?", opciones: [eins, zwei, vier], correcta: 1}
+        - {tipo: elegir, enunciado: "Wie findet die Frau das Haus manchmal?", opciones: [zu laut, zu ruhig, zu klein], correcta: 1}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Una amiga alemana quiere visitarte y te pregunta cómo es tu casa y tu barrio.
+      rol_tutor: >-
+        Du bist eine Freundin des Lerners aus Deutschland und möchtest ihn besuchen. Frag nach seiner
+        Wohnung: Wie viele Zimmer? Wie ist sie? Gibt es einen Balkon? Wo ist sie, was gibt es in der
+        Nähe? Wo kannst du schlafen? Duze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: describir, texto: "Describe tu casa: partes y cómo son"}
+        - {id: hay, texto: "Di qué hay en una habitación (Im … gibt es …)"}
+        - {id: lugar, texto: "Di dónde está algo con preposición + dativo"}
+        - {id: posesivo, texto: "Usa un posesivo (meine Wohnung, unser Balkon…)"}

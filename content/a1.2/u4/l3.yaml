@@ -1,0 +1,134 @@
+id: a1.2-u4-l3
+titulo: "Gehen Sie geradeaus!"
+objetivos:
+  - Dar y entender indicaciones (geradeaus, links, rechts)
+  - Usar el imperativo con Sie y con du
+vocabulario: [geradeaus, links, rechts, ampel, kreuzung, weit, nah, entschuldigung, strasse]
+
+gramatica:
+  tema: imperativ-wegbeschreibung
+  teoria:
+    - id: t1
+      titulo: "El imperativo con Sie"
+      texto: |
+        Para dar instrucciones a alguien de **usted**: el verbo va **primero** y después **Sie**.
+        Es igual que la pregunta, pero con **punto** o **!**.
+      ejemplos:
+        - {de: "Gehen Sie geradeaus!", es: "¡Siga todo recto!"}
+        - {de: "Nehmen Sie die zweite Straße links.", es: "Tome la segunda calle a la izquierda."}
+        - {de: "Fahren Sie mit dem Bus 100.", es: "Vaya en el autobús 100."}
+        - {de: "Steigen Sie am Bahnhof aus.", es: "Bájese en la estación."}
+      check:
+        pregunta: "«¡Gire a la derecha!» (usted) →"
+        opciones: ["Gehen Sie rechts!", "Sie gehen rechts!", "Geh Sie rechts!"]
+        correcta: 0
+        explicacion: "Imperativo de usted: **verbo + Sie**."
+    - id: t2
+      titulo: "El imperativo con du"
+      texto: |
+        Con **du**: se quita **-st** de la forma de *du* y **no se dice el pronombre**.
+        Los verbos que cambian **e → i/ie** mantienen el cambio; los de **a → ä** no.
+      cabecera: ["du …", "imperativo"]
+      tabla:
+        - ["du gehst", "**Geh** geradeaus!"]
+        - ["du kommst", "**Komm** mit!"]
+        - ["du nimmst (e → i)", "**Nimm** den Bus!"]
+        - ["du sprichst (e → i)", "**Sprich** bitte langsam!"]
+        - ["du fährst (a → ä)", "**Fahr** mit dem Fahrrad!"]
+        - ["du steigst … aus", "**Steig** am Bahnhof **aus**!"]
+      ojo: "*sein* es irregular: **Sei** pünktlich! (¡sé puntual!)"
+      check:
+        pregunta: "___ bitte langsam! (du, sprechen)"
+        opciones: ["Sprichst", "Sprich", "Sprech"]
+        correcta: 1
+        explicacion: "*du sprichst* → quitar *-st* → **Sprich**."
+    - id: t3
+      titulo: "Indicar el camino"
+      cabecera: ["alemán", "español"]
+      tabla:
+        - ["geradeaus", "todo recto"]
+        - ["(nach) links / (nach) rechts", "a la izquierda / derecha"]
+        - ["die erste / zweite / dritte Straße", "la primera / segunda / tercera calle"]
+        - ["an der Ampel / an der Kreuzung", "en el semáforo / en el cruce"]
+        - ["Ist das weit? — Nein, das ist nah.", "¿Está lejos? — No, está cerca."]
+      check:
+        pregunta: "«en el semáforo» →"
+        opciones: ["an der Ampel", "an die Ampel", "in der Ampel"]
+        correcta: 0
+        explicacion: "Lugar (¿dónde?) → *an* + dativo: **an der Ampel**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "[Gehen] Sie geradeaus und [nehmen] Sie die erste Straße rechts."
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "Paul, ___ mit! (du, kommen)"
+      opciones: ["komm", "kommst", "kommen"]
+      correcta: 0
+      explicacion: "*du kommst* → **Komm**."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "___ den Bus 5! (du, nehmen)"
+      opciones: ["Nehm", "Nimm", "Nimmst"]
+      correcta: 1
+      explicacion: "*du nimmst* → **Nimm** (mantiene la i)."
+    - id: e4
+      tipo: ordenar
+      teoria: t1
+      fichas: [Sie, Gehen, an der Ampel, links]
+      soluciones: ["Gehen Sie an der Ampel links."]
+    - id: e5
+      tipo: elegir
+      teoria: t2
+      pregunta: "___ mit dem Fahrrad! (du, fahren)"
+      opciones: ["Fahr", "Fähr", "Fährst"]
+      correcta: 0
+      explicacion: "a → ä **no** se mantiene: **Fahr**."
+    - id: e6
+      tipo: huecos
+      teoria: t3
+      texto: "Ist der Bahnhof [weit]? — Nein, er ist [nah]. Gehen Sie [geradeaus]!"
+    - id: e7
+      tipo: elegir
+      teoria: t2
+      pregunta: "___ pünktlich! (du, sein)"
+      opciones: ["Bist", "Sei", "Sein"]
+      correcta: 1
+      explicacion: "Irregular: **Sei**."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Der Weg zum Museum
+      texto: |
+        Entschuldigung, wie komme ich zum Museum?
+        — Das ist nicht weit. Gehen Sie hier geradeaus bis zur Ampel. An der Ampel gehen Sie links.
+        Dann nehmen Sie die zweite Straße rechts. Das Museum ist dort, neben der Kirche.
+        — Danke! Und gibt es dort auch ein Café?
+        — Ja, direkt neben dem Museum.
+      preguntas:
+        - {tipo: vf, enunciado: "Das Museum ist weit.", correcta: false}
+        - {tipo: elegir, enunciado: "Wo gehen Sie links?", opciones: [an der Ampel, an der Kreuzung, an der Kirche], correcta: 0}
+        - {tipo: elegir, enunciado: "Wo ist das Museum?", opciones: [neben der Kirche, hinter dem Bahnhof, an der Ampel], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu compañero de piso no encuentra una farmacia. Le explicas el camino por teléfono.
+      rol_tutor: >-
+        Du bist der Mitbewohner des Lerners und stehst an einer Kreuzung in der Stadt. Du suchst eine
+        Apotheke. Frag: Wie komme ich zur Apotheke? Ist das weit? Frag nach, wenn etwas unklar ist
+        (Links oder rechts?). Duze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: imperativo, texto: "Da instrucciones con el imperativo de du (Geh…, Nimm…)"}
+        - {id: direcciones, texto: "Usa geradeaus, links o rechts"}
+        - {id: distancia, texto: "Di si está lejos o cerca (weit / nah)"}

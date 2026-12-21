@@ -1,0 +1,124 @@
+id: a1.2-u6-l4
+titulo: "Repaso: Mein Arbeitstag gestern"
+repaso: true
+objetivos:
+  - Contar tu día de trabajo de ayer
+  - Repasar el Perfekt y lo más importante de A1.2
+vocabulario: [gestern, schon, noch-nicht, gemacht, geschrieben, angerufen, besprechung, pause, feierabend, bericht]
+
+gramatica:
+  tema: repaso-a1-2
+  teoria:
+    - id: t1
+      titulo: "Contar tu día: el orden"
+      texto: |
+        Para contar un día en orden, usa marcadores de tiempo **al principio** de la frase.
+        Recuerda: entonces el verbo (*habe*) va **justo después** y el sujeto detrás.
+      ejemplos:
+        - {de: "Zuerst habe ich meine E-Mails gelesen.", es: "Primero leí mis emails."}
+        - {de: "Dann habe ich mit einem Kunden telefoniert.", es: "Luego hablé por teléfono con un cliente."}
+        - {de: "Um zwölf habe ich Pause gemacht und einen Salat gegessen.", es: "A las doce hice una pausa y me comí una ensalada."}
+        - {de: "Am Nachmittag habe ich einen Bericht geschrieben.", es: "Por la tarde escribí un informe."}
+      ojo: "Oirás mucho **war** (fue, era) y **hatte** (tuve, tenía): son el pasado de *sein* y *haben*. Se estudian en A2."
+      check:
+        pregunta: "«Luego escribí un informe» →"
+        opciones: ["Dann habe ich einen Bericht geschrieben.", "Dann ich habe einen Bericht geschrieben.", "Dann habe ich geschrieben einen Bericht."]
+        correcta: 0
+        explicacion: "*Dann* + verbo en posición 2 (**habe**) + sujeto + … + participio al final."
+    - id: t2
+      titulo: "Resumen: el Perfekt"
+      cabecera: ["tipo", "regla", "ejemplos"]
+      tabla:
+        - ["regular", "ge- … -t", "gemacht, gekauft, gearbeitet"]
+        - ["irregular", "ge- … -en", "geschrieben, gelesen, gegessen"]
+        - ["separable", "prefijo + ge + …", "angerufen, eingekauft, angefangen"]
+        - ["-ieren / be- / ver-", "sin ge-", "telefoniert, beantwortet"]
+      check:
+        pregunta: "Participio de «beantworten»:"
+        opciones: ["beantwortet", "gebeantwortet", "beantwortgen"]
+        correcta: 0
+        explicacion: "Prefijo *be-* → **sin ge-**."
+    - id: t3
+      titulo: "Resumen de A1.2"
+      texto: |
+        En A1.2 has aprendido:
+        - **Verbos separables** (*Ich stehe um sieben auf*) y **modales** (*Ich muss arbeiten*): lo segundo, al final.
+        - **um / am / im** y fechas (*am dritten Mai*).
+        - **Acusativo** (*einen, keinen, meinen*) y **dativo** (*mit dem Bus, neben der Post, zum Bahnhof*).
+        - **Imperativo** (*Gehen Sie! / Geh!*) y **posesivos** (*sein, ihr, unser, euer*).
+        - **Perfekt** con *haben*.
+      check:
+        pregunta: "¿Cuál es correcta?"
+        opciones: ["Gestern habe ich mit dem Bus zum Büro gefahren.", "Ich muss heute meinen Chef anrufen.", "Am Montag ich stehe um sieben auf."]
+        correcta: 1
+        explicacion: "*muss* en posición 2, *meinen Chef* en acusativo y **anrufen** al final. (*fahren* usa *sein*: lo verás en A2.)"
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Zuerst [habe; haben] ich meine E-Mails [gelesen; lesen]. Dann habe ich den Kunden [angerufen; anrufen]."
+    - id: e2
+      tipo: elegir
+      teoria: t2
+      pregunta: "Um zwölf habe ich Pause ___."
+      opciones: ["gemacht", "gemachen", "machte"]
+      correcta: 0
+      explicacion: "Regular: **gemacht**."
+    - id: e3
+      tipo: ordenar
+      teoria: t1
+      fichas: [habe, Am Nachmittag, einen Bericht, ich, geschrieben]
+      soluciones: ["Am Nachmittag habe ich einen Bericht geschrieben."]
+    - id: e4
+      tipo: elegir
+      teoria: t2
+      pregunta: "Hast du schon mit Frau Klein ___? (telefonieren)"
+      opciones: ["telefoniert", "getelefoniert", "telefoniergt"]
+      correcta: 0
+      explicacion: "-ieren → **telefoniert**."
+    - id: e5
+      tipo: huecos
+      teoria: t3
+      texto: "Ich [muss; müssen] heute lange arbeiten. Ich [stehe; aufstehen] um sechs Uhr [auf]."
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Ich fahre ___ U-Bahn zur Arbeit."
+      opciones: ["mit der", "mit die", "mit den"]
+      correcta: 0
+      explicacion: "*mit* + dativo, femenino → **mit der**."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Ein langer Tag
+      texto: |
+        Gestern war ein langer Tag. Ich habe um halb acht angefangen und zuerst meine E-Mails beantwortet.
+        Um zehn hatten wir eine Besprechung: ich habe die Präsentation gemacht. Mein Chef hat gesagt: Super!
+        In der Pause habe ich nur einen Kaffee getrunken. Am Nachmittag habe ich mit drei Kunden telefoniert
+        und einen Bericht geschrieben. Um sieben war endlich Feierabend.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was hat die Person zuerst gemacht?", opciones: [Kaffee getrunken, E-Mails beantwortet, telefoniert], correcta: 1}
+        - {tipo: vf, enunciado: "In der Pause hat die Person viel gegessen.", correcta: false}
+        - {tipo: elegir, enunciado: "Wann war Feierabend?", opciones: [um fünf, um sechs, um sieben], correcta: 2}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Por la noche, tu pareja o un amigo te pregunta qué tal fue tu día de trabajo de ayer.
+      rol_tutor: >-
+        Du bist ein Freund des Lerners. Frag: Wie war dein Tag gestern? Was hast du gemacht? Hattest du
+        eine Besprechung? Was hast du in der Pause gegessen? Wann hattest du Feierabend? Frag nach
+        Details. Benutze nur Perfekt mit haben (und war/hatte nur in deinen Fragen). Duze den Lerner.
+        Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: orden, texto: "Cuenta tu día en orden (Zuerst …, Dann …, Am Nachmittag …)"}
+        - {id: regular, texto: "Usa un participio regular (gemacht, gearbeitet, telefoniert…)"}
+        - {id: irregular, texto: "Usa un participio irregular o separable (geschrieben, angerufen…)"}
+        - {id: hora, texto: "Di a qué hora empezaste o terminaste"}

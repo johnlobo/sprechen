@@ -1,0 +1,139 @@
+id: a1.2-u5-l3
+titulo: "Wir suchen eine Wohnung."
+objetivos:
+  - Usar todos los posesivos (sein, ihr, unser, euer)
+  - Entender un anuncio de piso y preguntar por el alquiler
+vocabulario: [sein-pos, ihr-pos, unser, euer, miete, nebenkosten, vermieter, anzeige, quadratmeter, stock]
+
+gramatica:
+  tema: possessiv-alle
+  teoria:
+    - id: t1
+      titulo: "Todos los posesivos"
+      texto: |
+        Ya conoces *mein, dein, Ihr*. Faltan los demás. Ojo: **sein** (de él) e **ihr** (de ella / de ellos).
+      cabecera: ["persona", "posesivo", "ejemplo"]
+      tabla:
+        - ["ich", "mein", "mein Zimmer"]
+        - ["du", "dein", "dein Zimmer"]
+        - ["er / es", "**sein**", "sein Zimmer (de él)"]
+        - ["sie (ella)", "**ihr**", "ihr Zimmer (de ella)"]
+        - ["wir", "**unser**", "unser Zimmer"]
+        - ["ihr (vosotros)", "**euer**", "euer Zimmer"]
+        - ["sie (ellos)", "**ihr**", "ihr Zimmer (de ellos)"]
+        - ["Sie (usted)", "Ihr", "Ihr Zimmer"]
+      ojo: "En español «su» sirve para todo; en alemán depende de **quién** es el dueño: *Paul und **seine** Wohnung*, *Anna und **ihre** Wohnung*."
+      check:
+        pregunta: "Anna wohnt in Berlin. ___ Wohnung ist klein."
+        opciones: ["Seine", "Ihre", "Unsere"]
+        correcta: 1
+        explicacion: "La dueña es Anna (ella) → **ihre**."
+    - id: t2
+      titulo: "Las terminaciones: como ein"
+      texto: |
+        Todos los posesivos llevan las terminaciones de **ein**: **-e** con femenino y plural, **-en**
+        en acusativo masculino. **euer** pierde la *e* cuando lleva terminación: *eu**re***, *eu**ren***.
+      cabecera: ["", "masculino", "femenino", "neutro", "plural"]
+      tabla:
+        - ["nominativo", "unser Balkon", "unser**e** Küche", "unser Bad", "unser**e** Zimmer"]
+        - ["acusativo", "unser**en** Balkon", "unser**e** Küche", "unser Bad", "unser**e** Zimmer"]
+        - ["nominativo", "euer Balkon", "**eure** Küche", "euer Bad", "**eure** Zimmer"]
+      check:
+        pregunta: "Wie findet ihr ___ Küche? (nuestra)"
+        opciones: ["unser", "unsere", "unseren"]
+        correcta: 1
+        explicacion: "*die Küche* → **unsere**."
+    - id: t3
+      titulo: "Un anuncio de piso"
+      texto: |
+        Los anuncios usan muchas abreviaturas. **Kaltmiete** es el alquiler sin gastos; **Warmmiete**,
+        con los **Nebenkosten** (calefacción, agua…).
+      cabecera: ["anuncio", "significa"]
+      tabla:
+        - ["3 Zi.", "3 Zimmer (3 habitaciones, contando el salón)"]
+        - ["70 m²", "70 Quadratmeter"]
+        - ["2. OG", "im zweiten Stock (en la 2.ª planta)"]
+        - ["800 € kalt + 150 € NK", "800 € de alquiler + 150 € de gastos"]
+        - ["ab 1.3.", "libre a partir del 1 de marzo"]
+      ojo: "Para preguntar: **Wie hoch ist die Miete?** / **Ist die Wohnung noch frei?**"
+      check:
+        pregunta: "«NK» en un anuncio significa:"
+        opciones: ["Nebenkosten", "neue Küche", "nicht klein"]
+        correcta: 0
+        explicacion: "**NK** = *Nebenkosten* (gastos)."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Paul wohnt in München. [Seine] Wohnung ist groß. Lisa wohnt in Wien. [Ihre] Wohnung ist klein."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Wir haben ein Haus. ___ Haus hat einen Garten."
+      opciones: ["Unser", "Unsere", "Euer"]
+      correcta: 0
+      explicacion: "*wir* → **unser**; *das Haus* (neutro) sin terminación."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Ist das ___ Wohnung? (vuestra)"
+      opciones: ["euer", "eure", "euere"]
+      correcta: 1
+      explicacion: "*euer* + -e → **eure**."
+    - id: e4
+      tipo: huecos
+      teoria: t2
+      texto: "Wir suchen [unseren] Vermieter (der). Er hat [unsere] Schlüssel (plural)."
+    - id: e5
+      tipo: elegir
+      teoria: t3
+      pregunta: "«2. OG» significa:"
+      opciones: ["im zweiten Stock", "zwei Zimmer", "200 Euro"]
+      correcta: 0
+      explicacion: "**OG** = Obergeschoss: *im zweiten Stock*."
+    - id: e6
+      tipo: ordenar
+      teoria: t3
+      fichas: [die Miete, Wie, ist, hoch]
+      soluciones: ["Wie hoch ist die Miete?"]
+    - id: e7
+      tipo: elegir
+      teoria: t1
+      pregunta: "Herr und Frau Weber suchen ___ Schlüssel."
+      opciones: ["ihren", "seinen", "euren"]
+      correcta: 0
+      explicacion: "Dueños = ellos → **ihr**; masculino en acusativo → **ihren**."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wohnungsanzeige
+      texto: |
+        Schöne 3-Zi.-Wohnung in Hamburg-Altona, 75 m², 3. OG, Balkon, neue Küche.
+        Ruhige Straße, Bus und S-Bahn nah. Miete: 950 € kalt + 180 € NK. Frei ab 1.4.
+        Keine Haustiere. Kontakt: Frau Schulz, 040 12 34 56.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie viele Zimmer hat die Wohnung?", opciones: [zwei, drei, vier], correcta: 1}
+        - {tipo: elegir, enunciado: "Wie hoch sind die Nebenkosten?", opciones: [950 Euro, 180 Euro, 75 Euro], correcta: 1}
+        - {tipo: vf, enunciado: "Die Wohnung ist im ersten Stock.", correcta: false}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llamas a la casera de un piso que has visto en un anuncio.
+      rol_tutor: >-
+        Du bist Frau Schulz, die Vermieterin einer Wohnung in Hamburg. Der Lerner ruft wegen der Anzeige
+        an. Beantworte Fragen zur Miete, zu den Nebenkosten, zu den Zimmern und zum Stock. Frag auch:
+        Was sind Sie von Beruf? Wohnen Sie allein? Schlag einen Besichtigungstermin vor. Sieze den
+        Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: libre, texto: "Pregunta si el piso está libre (Ist die Wohnung noch frei?)"}
+        - {id: miete, texto: "Pregunta por el alquiler o los gastos (Wie hoch ist die Miete?)"}
+        - {id: sobre-ti, texto: "Habla de ti con un posesivo (meine Frau, unser Kind…)"}
+        - {id: cita, texto: "Acuerda una visita (am … um …)"}

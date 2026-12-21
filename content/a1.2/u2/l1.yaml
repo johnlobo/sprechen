@@ -1,0 +1,131 @@
+id: a1.2-u2-l1
+titulo: "Was machst du gern?"
+objetivos:
+  - Hablar de tus aficiones
+  - Conjugar verbos que cambian la vocal (fahren, lesen, treffen…)
+vocabulario: [hobby, tanzen, wandern, fotografieren, singen, lesen, fahren, rad-fahren, treffen, spass]
+
+gramatica:
+  tema: hobbys-verben-vokalwechsel
+  teoria:
+    - id: t1
+      titulo: "Hablar de aficiones con gern"
+      texto: |
+        Ya conoces **gern**: va **después del verbo** y significa que algo te gusta hacer.
+        Para lo que no te gusta: **nicht gern**.
+      ejemplos:
+        - {de: "Was machst du gern?", es: "¿Qué te gusta hacer?"}
+        - {de: "Ich tanze gern.", es: "Me gusta bailar."}
+        - {de: "Ich wandere nicht gern.", es: "No me gusta hacer senderismo."}
+        - {de: "Mein Hobby ist Fotografieren.", es: "Mi afición es la fotografía."}
+      check:
+        pregunta: "«Me gusta cantar» →"
+        opciones: ["Ich gern singe.", "Ich singe gern.", "Gern ich singe."]
+        correcta: 1
+        explicacion: "Verbo en posición 2 y **gern** después."
+    - id: t2
+      titulo: "Verbos que cambian la vocal con du y er/sie/es"
+      texto: |
+        Algunos verbos cambian la vocal **solo** con **du** y **er/sie/es**. Las demás personas son normales.
+        - **a → ä**: *fahren → du f**ä**hrst, er f**ä**hrt*
+        - **e → ie**: *lesen → du l**ie**st, er l**ie**st*
+        - **e → i**: *treffen → du tr**i**ffst, er tr**i**fft*; *sprechen → du spr**i**chst*; *essen → du **i**sst*
+      cabecera: ["", "fahren", "lesen", "treffen"]
+      tabla:
+        - ["ich", "fahre", "lese", "treffe"]
+        - ["du", "f**ä**hrst", "l**ie**st", "tr**i**ffst"]
+        - ["er/sie/es", "f**ä**hrt", "l**ie**st", "tr**i**fft"]
+        - ["wir", "fahren", "lesen", "treffen"]
+        - ["ihr", "fahrt", "lest", "trefft"]
+        - ["sie/Sie", "fahren", "lesen", "treffen"]
+      ojo: "Con **ich** no cambia nunca: *ich fahre*, *ich lese*, *ich treffe*."
+      check:
+        pregunta: "Maria ___ gern Bücher."
+        opciones: ["lest", "liest", "lese"]
+        correcta: 1
+        explicacion: "*er/sie/es* → **liest** (e → ie)."
+    - id: t3
+      titulo: "Das macht Spaß"
+      texto: |
+        Para decir que algo te divierte: **… macht Spaß**. El infinitivo puede ser el sujeto:
+        *Tanzen macht Spaß* (bailar es divertido). **Rad fahren** = montar en bici.
+      ejemplos:
+        - {de: "Rad fahren macht Spaß!", es: "¡Montar en bici es divertido!"}
+        - {de: "Am Wochenende treffe ich Freunde.", es: "El fin de semana quedo con amigos."}
+        - {de: "Fährst du gern Rad?", es: "¿Te gusta montar en bici?"}
+      check:
+        pregunta: "«¿Montas en bici?» (a un amigo) →"
+        opciones: ["Fahrst du Rad?", "Fährst du Rad?", "Fährt du Rad?"]
+        correcta: 1
+        explicacion: "*du* → **fährst** (a → ä)."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t2
+      texto: "Ich fahre gern Rad. Und du? [Fährst; fahren] du auch gern Rad?"
+    - id: e2
+      tipo: huecos
+      teoria: t2
+      texto: "Paul [liest; lesen] gern. Am Samstag [trifft; treffen] er Freunde."
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "«No me gusta bailar» →"
+      opciones: ["Ich tanze nicht gern.", "Ich nicht tanze gern.", "Ich tanze gern nicht."]
+      correcta: 0
+      explicacion: "**nicht gern** va junto, detrás del verbo."
+    - id: e4
+      tipo: ordenar
+      teoria: t1
+      fichas: [machst, Was, gern, du]
+      soluciones: ["Was machst du gern?"]
+    - id: e5
+      tipo: elegir
+      teoria: t2
+      pregunta: "Wir ___ am Sonntag nach Salzburg."
+      opciones: ["fahren", "fährt", "fähren"]
+      correcta: 0
+      explicacion: "Con **wir** no cambia la vocal: *wir fahren*."
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "___ du heute Anna?"
+      opciones: ["Treffst", "Triffst", "Trifft"]
+      correcta: 1
+      explicacion: "*du* → **triffst** (e → i)."
+    - id: e7
+      tipo: huecos
+      teoria: t3
+      texto: "Singen [macht] Spaß!"
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Hobbys im Team
+      texto: |
+        Im Team von Frau Lang gibt es viele Hobbys. Jonas fährt jeden Tag Rad, auch im Winter.
+        Mia tanzt gern und singt im Chor. Herr Braun liest viel und fotografiert gern.
+        Und Frau Lang? Sie wandert am Wochenende. Wandern macht Spaß, sagt sie.
+      preguntas:
+        - {tipo: vf, enunciado: "Jonas fährt nur im Sommer Rad.", correcta: false}
+        - {tipo: elegir, enunciado: "Wer liest viel?", opciones: [Mia, Herr Braun, Frau Lang], correcta: 1}
+        - {tipo: vf, enunciado: "Frau Lang wandert am Wochenende.", correcta: true}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En la pausa del café, una compañera nueva te pregunta qué haces en tu tiempo libre.
+      rol_tutor: >-
+        Du bist eine neue Kollegin des Lerners. In der Kaffeepause fragst du: Was machst du gern?
+        Was ist dein Hobby? Erzähl auch von deinen Hobbys (lesen, Rad fahren). Benutze Verben mit
+        Vokalwechsel (fährst, liest, triffst). Duze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: hobby, texto: "Di dos cosas que te gusta hacer (Ich … gern)"}
+        - {id: no-gusta, texto: "Di algo que no te gusta (nicht gern)"}
+        - {id: preguntar, texto: "Pregunta a tu compañera por sus aficiones"}

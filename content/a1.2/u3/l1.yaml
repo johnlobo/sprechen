@@ -1,0 +1,131 @@
+id: a1.2-u3-l1
+titulo: "Ich muss heute einkaufen."
+objetivos:
+  - Usar müssen y können
+  - Decir adónde vas a comprar y si está abierto
+vocabulario: [muessen, koennen, supermarkt, baeckerei, apotheke, markt, geschaeft, offen, geschlossen]
+
+gramatica:
+  tema: modalverben-muessen-koennen
+  teoria:
+    - id: t1
+      titulo: "Los verbos modales: el infinitivo al final"
+      texto: |
+        **müssen** (tener que) y **können** (poder, saber) son **verbos modales**. El modal va en
+        **posición 2** y el otro verbo va **al final, en infinitivo**. Es la misma idea que con *möchte*.
+      ejemplos:
+        - {de: "Ich muss heute einkaufen.", es: "Hoy tengo que hacer la compra."}
+        - {de: "Kannst du am Samstag kommen?", es: "¿Puedes venir el sábado?"}
+        - {de: "Am Sonntag können wir nicht einkaufen.", es: "El domingo no podemos hacer la compra."}
+      ojo: "El verbo separable va **entero** al final: *Ich muss **einkaufen***, no *Ich muss kaufen ein*."
+      check:
+        pregunta: "«Tengo que trabajar» →"
+        opciones: ["Ich muss arbeiten.", "Ich arbeite muss.", "Ich muss arbeite."]
+        correcta: 0
+        explicacion: "Modal en posición 2 y el infinitivo **arbeiten** al final."
+    - id: t2
+      titulo: "Conjugación de müssen y können"
+      texto: |
+        Los modales son **irregulares en singular**: cambian la vocal y **ich** y **er/sie/es**
+        no llevan terminación (*ich muss*, *er muss*).
+      cabecera: ["", "müssen", "können"]
+      tabla:
+        - ["ich", "**muss**", "**kann**"]
+        - ["du", "musst", "kannst"]
+        - ["er/sie/es", "**muss**", "**kann**"]
+        - ["wir", "müssen", "können"]
+        - ["ihr", "müsst", "könnt"]
+        - ["sie/Sie", "müssen", "können"]
+      check:
+        pregunta: "Paul ___ heute nicht kommen."
+        opciones: ["kannt", "kann", "können"]
+        correcta: 1
+        explicacion: "*er* → **kann** (sin terminación)."
+    - id: t3
+      titulo: "Tiendas y horarios"
+      texto: |
+        Muchas tiendas en Alemania cierran el domingo. Para preguntar: **Ist die Apotheke offen?**
+        o **Wann ist der Supermarkt offen?**
+      ejemplos:
+        - {de: "Der Supermarkt ist von acht bis zwanzig Uhr offen.", es: "El supermercado abre de ocho a ocho."}
+        - {de: "Am Sonntag sind die Geschäfte geschlossen.", es: "El domingo las tiendas están cerradas."}
+        - {de: "Die Bäckerei ist schon offen.", es: "La panadería ya está abierta."}
+      check:
+        pregunta: "«cerrado» →"
+        opciones: ["offen", "geschlossen", "frei"]
+        correcta: 1
+        explicacion: "**geschlossen** = cerrado; *offen* = abierto."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t2
+      texto: "Ich [muss; müssen] heute einkaufen. [Kannst; können] du mitkommen?"
+    - id: e2
+      tipo: ordenar
+      teoria: t1
+      fichas: [muss, Ich, Brot, kaufen]
+      soluciones: ["Ich muss Brot kaufen."]
+    - id: e3
+      tipo: elegir
+      teoria: t1
+      pregunta: "«Hoy no puedo» →"
+      opciones: ["Ich kann heute nicht.", "Ich nicht kann heute.", "Ich können heute nicht."]
+      correcta: 0
+      explicacion: "**kann** en posición 2."
+    - id: e4
+      tipo: elegir
+      teoria: t1
+      pregunta: "Wir müssen am Samstag ___."
+      opciones: ["einkaufen", "kaufen ein", "ein kaufen"]
+      correcta: 0
+      explicacion: "Con un modal, el separable va **entero** al final."
+    - id: e5
+      tipo: huecos
+      teoria: t2
+      texto: "Sara [muss; müssen] heute arbeiten. Ihr [könnt; können] heute nicht kommen."
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Es ist Sonntag. Die Geschäfte sind ___."
+      opciones: ["offen", "geschlossen", "frei"]
+      correcta: 1
+      explicacion: "El domingo casi todo está **geschlossen**."
+    - id: e7
+      tipo: elegir
+      teoria: t2
+      pregunta: "___ du Deutsch sprechen?"
+      opciones: ["Kannst", "Kann", "Könnst"]
+      correcta: 0
+      explicacion: "*du* → **kannst**."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Samstag in der Stadt
+      texto: |
+        Am Samstag muss Anna viel einkaufen. Die Bäckerei ist schon um sieben Uhr offen: Anna kauft Brötchen.
+        Dann kauft sie Obst und Käse am Markt. Der Supermarkt ist bis zwanzig Uhr offen,
+        aber am Sonntag ist alles geschlossen. Am Sonntag kann Anna nicht einkaufen.
+      preguntas:
+        - {tipo: vf, enunciado: "Die Bäckerei ist um sieben Uhr offen.", correcta: true}
+        - {tipo: elegir, enunciado: "Was kauft Anna am Markt?", opciones: [Brötchen, Obst und Käse, Brot], correcta: 1}
+        - {tipo: vf, enunciado: "Am Sonntag kann Anna einkaufen.", correcta: false}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo quiere quedar hoy, pero tú tienes muchas cosas que hacer.
+      rol_tutor: >-
+        Du bist ein Freund des Lerners und möchtest heute etwas mit ihm machen. Frag: Kannst du heute?
+        Hast du Zeit? Der Lerner hat viel zu tun. Frag, was er machen muss, und schlag einen anderen
+        Tag vor. Benutze müssen und können. Duze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: no-puedo, texto: "Di que no puedes (Ich kann heute leider nicht)"}
+        - {id: tengo-que, texto: "Di dos cosas que tienes que hacer (Ich muss …)"}
+        - {id: proponer, texto: "Propón otro día (Kannst du am …?)"}

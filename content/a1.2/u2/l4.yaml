@@ -1,0 +1,111 @@
+id: a1.2-u2-l4
+titulo: "Repaso: Was machen wir am Wochenende?"
+repaso: true
+objetivos:
+  - Quedar con un amigo para el fin de semana
+  - Repasar aficiones, gern/lieber y el acusativo
+vocabulario: [hast-du-lust, lust, ins-kino, lieber, am-liebsten, toll, treffen, fahren, rad-fahren, spass, das-passt]
+
+gramatica:
+  tema: repaso-a1-2-u2
+  teoria:
+    - id: t1
+      titulo: "Quedar con alguien: paso a paso"
+      texto: |
+        1. Invita: **Hast du am Samstag Lust?**
+        2. Propón algo: **Wir fahren Rad / Wir gehen ins Kino.**
+        3. Si no le apetece, propón otra cosa: **Oder spielen wir lieber Tennis?**
+        4. Acordad la hora: **Wann? — Um drei Uhr. — Das passt!**
+      ejemplos:
+        - {de: "Hast du am Sonntag Lust? Wir fahren Rad.", es: "¿Te apetece el domingo? Vamos en bici."}
+        - {de: "Rad fahren? Ich gehe lieber ins Kino.", es: "¿En bici? Prefiero ir al cine."}
+        - {de: "Gut! Um wie viel Uhr? — Um sieben. — Das passt!", es: "¡Vale! ¿A qué hora? — A las siete. — ¡Me va bien!"}
+      check:
+        pregunta: "Para proponer otra cosa dices:"
+        opciones: ["Oder spielen wir lieber Tennis?", "Oder lieber wir Tennis spielen?", "Tennis lieber spielen?"]
+        correcta: 0
+        explicacion: "Verbo en posición 2 (en la pregunta, después de *oder*) y **lieber** detrás."
+    - id: t2
+      titulo: "Resumen de la unidad"
+      texto: |
+        - **Vocal que cambia** con du y er/sie/es: *fährst, liest, triffst, isst*.
+        - **gern → lieber → am liebsten**, detrás del verbo (*am liebsten* suele ir al principio).
+        - **Acusativo**: solo cambia el masculino → **den / einen / keinen**.
+      cabecera: ["", "masculino", "femenino", "neutro", "plural"]
+      tabla:
+        - ["acusativo", "den / einen / keinen", "die / eine / keine", "das / ein / kein", "die / – / keine"]
+      check:
+        pregunta: "Er ___ am Sonntag einen Freund."
+        opciones: ["treffen", "trefft", "trifft"]
+        correcta: 2
+        explicacion: "*er* → **trifft** (e → i)."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t2
+      texto: "[Fährst; fahren] du am Sonntag Rad? — Nein, ich [lese; lesen] lieber ein Buch."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Hast du am Samstag Lust? Wir gehen ins Kino. — Kino? Ich gehe ___ ins Konzert."
+      opciones: ["lieber", "gern lieber", "am lieber"]
+      correcta: 0
+      explicacion: "Prefieres otra cosa → **lieber**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Ich habe [keinen] Ball (der), aber ich habe [ein] Fahrrad (das)."
+    - id: e4
+      tipo: ordenar
+      teoria: t1
+      fichas: [wir, Oder, Tennis, lieber, spielen]
+      soluciones: ["Oder spielen wir lieber Tennis?"]
+    - id: e5
+      tipo: elegir
+      teoria: t2
+      pregunta: "Am liebsten ___ Yoga."
+      opciones: ["ich mache", "mache ich", "machen ich"]
+      correcta: 1
+      explicacion: "*Am liebsten* al principio → verbo en posición 2: **mache ich**."
+    - id: e6
+      tipo: elegir
+      teoria: t1
+      pregunta: "Wann? — Um drei. — ___ (te va bien)"
+      opciones: ["Das passt!", "Keine Lust.", "Ich auch nicht."]
+      correcta: 0
+      explicacion: "**Das passt!** = me va bien."
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Pläne für das Wochenende
+      texto: |
+        Marta: Hallo Tim! Hast du am Samstag Lust? Wir fahren Rad.
+        Tim: Rad fahren? Hm, ich finde Rad fahren ein bisschen langweilig. Gehen wir lieber ins Kino?
+        Marta: Okay! Es gibt einen Film mit Daniel Brühl. Um wie viel Uhr?
+        Tim: Um acht? Am Nachmittag spiele ich Fußball.
+        Marta: Das passt! Ich kaufe die Karten.
+      preguntas:
+        - {tipo: vf, enunciado: "Tim findet Rad fahren toll.", correcta: false}
+        - {tipo: elegir, enunciado: "Was machen Marta und Tim am Samstag?", opciones: [Sie fahren Rad., Sie gehen ins Kino., Sie spielen Fußball.], correcta: 1}
+        - {tipo: elegir, enunciado: "Wer kauft die Karten?", opciones: [Marta, Tim, Daniel], correcta: 0}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Un amigo te escribe para quedar el fin de semana. Tenéis que poneros de acuerdo en qué hacer y a qué hora.
+      rol_tutor: >-
+        Du bist ein Freund des Lerners. Frag: Hast du am Wochenende Lust? Schlag etwas vor, das der
+        Lerner vielleicht nicht so gern macht (wandern), damit er etwas anderes vorschlägt. Frag nach
+        seinen Hobbys und einigt euch auf Tag und Uhrzeit. Duze den Lerner. Sprich sehr langsam und
+        sehr einfach.
+      objetivos:
+        - {id: proponer, texto: "Propón otra actividad con lieber"}
+        - {id: gustos, texto: "Di qué te gusta o no te gusta hacer"}
+        - {id: acordar, texto: "Acordad día y hora (am … um …, Das passt)"}

@@ -1,0 +1,128 @@
+id: a1.2-u5-l1
+titulo: "Meine Wohnung ist hell und ruhig."
+objetivos:
+  - Nombrar las partes de una casa
+  - Describirla con adjetivos (hell, ruhig, ziemlich groß…)
+vocabulario: [wohnung, haus, zimmer, kueche, bad, schlafzimmer, wohnzimmer, balkon, garten, hell, dunkel, ruhig, laut, neu, schoen, ziemlich]
+
+gramatica:
+  tema: wohnung-adjektiv-praedikativ
+  teoria:
+    - id: t1
+      titulo: "El adjetivo después de sein: no cambia"
+      texto: |
+        Cuando el adjetivo va **después de sein** (*ist, sind*), **no lleva terminación**, sea masculino,
+        femenino, neutro o plural. ¡Más fácil que en español!
+      ejemplos:
+        - {de: "Die Wohnung ist hell.", es: "El piso es luminoso."}
+        - {de: "Der Balkon ist klein.", es: "El balcón es pequeño."}
+        - {de: "Das Bad ist neu.", es: "El baño es nuevo."}
+        - {de: "Die Zimmer sind ruhig.", es: "Las habitaciones son tranquilas."}
+      check:
+        pregunta: "Die Küche ist ___. (nueva)"
+        opciones: ["neu", "neue", "neues"]
+        correcta: 0
+        explicacion: "Después de *sein*: **neu**, sin terminación."
+    - id: t2
+      titulo: "Más o menos: sehr, ziemlich, nicht so, zu"
+      texto: |
+        Delante del adjetivo puedes matizar:
+      cabecera: ["alemán", "español"]
+      tabla:
+        - ["Die Wohnung ist **sehr** schön.", "muy bonito"]
+        - ["Das Zimmer ist **ziemlich** groß.", "bastante grande"]
+        - ["Die Küche ist **nicht so** groß.", "no muy grande"]
+        - ["Die Straße ist **zu** laut.", "demasiado ruidosa"]
+      check:
+        pregunta: "«El salón es bastante oscuro» →"
+        opciones: ["Das Wohnzimmer ist ziemlich dunkel.", "Das Wohnzimmer ist zu dunkel.", "Das Wohnzimmer ist dunkles."]
+        correcta: 0
+        explicacion: "**ziemlich** = bastante."
+    - id: t3
+      titulo: "Las partes de la casa"
+      texto: |
+        Muchas palabras se forman con **-zimmer**: *Schlaf**zimmer*** (dormitorio, de *schlafen*),
+        *Wohn**zimmer*** (salón, de *wohnen*). El artículo es el de la **última** palabra: *das Zimmer → das Schlafzimmer*.
+        Para describir tu casa: **Meine Wohnung hat drei Zimmer, eine Küche und ein Bad.**
+      ejemplos:
+        - {de: "Die Wohnung hat zwei Zimmer und einen Balkon.", es: "El piso tiene dos habitaciones y un balcón."}
+        - {de: "Ich wohne in einem Haus mit Garten.", es: "Vivo en una casa con jardín."}
+      check:
+        pregunta: "Artículo de «Wohnzimmer»:"
+        opciones: ["der", "die", "das"]
+        correcta: 2
+        explicacion: "*das Zimmer* → **das** Wohnzimmer."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Das Schlafzimmer ist [ruhig; tranquilo] und das Wohnzimmer ist [hell; luminoso]."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Die Zimmer sind ___. (oscuras)"
+      opciones: ["dunkel", "dunkle", "dunklen"]
+      correcta: 0
+      explicacion: "Después de *sein* no cambia, ni en plural."
+    - id: e3
+      tipo: elegir
+      teoria: t2
+      pregunta: "Die Straße ist ___ laut. Ich kann nicht schlafen!"
+      opciones: ["zu", "nicht so", "ziemlich nicht"]
+      correcta: 0
+      explicacion: "Es un problema → **zu** (demasiado)."
+    - id: e4
+      tipo: huecos
+      teoria: t3
+      texto: "Meine Wohnung hat drei Zimmer, eine [Küche] und ein [Bad]."
+    - id: e5
+      tipo: ordenar
+      teoria: t2
+      fichas: [ist, Die Küche, nicht so, groß]
+      soluciones: ["Die Küche ist nicht so groß."]
+    - id: e6
+      tipo: elegir
+      teoria: t3
+      pregunta: "Artículo de «Schlafzimmer»:"
+      opciones: ["der", "die", "das"]
+      correcta: 2
+      explicacion: "*das Zimmer* → **das** Schlafzimmer."
+    - id: e7
+      tipo: elegir
+      teoria: t1
+      pregunta: "«El jardín es muy bonito» →"
+      opciones: ["Der Garten ist sehr schön.", "Der Garten ist sehr schöner.", "Der Garten sehr schön ist."]
+      correcta: 0
+      explicacion: "*sein* en posición 2 y el adjetivo sin terminación."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Meine neue Wohnung
+      texto: |
+        Hallo Mama! Ich habe jetzt eine Wohnung in Köln. Sie hat zwei Zimmer, eine Küche und ein Bad.
+        Das Wohnzimmer ist sehr hell und ziemlich groß. Das Schlafzimmer ist klein, aber ruhig.
+        Die Küche ist neu. Leider gibt es keinen Balkon und die Straße ist ein bisschen laut.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie viele Zimmer hat die Wohnung?", opciones: [eins, zwei, drei], correcta: 1}
+        - {tipo: vf, enunciado: "Das Schlafzimmer ist groß.", correcta: false}
+        - {tipo: vf, enunciado: "Die Wohnung hat einen Balkon.", correcta: false}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un compañero de trabajo te pregunta cómo es tu casa.
+      rol_tutor: >-
+        Du bist ein Kollege des Lerners. Frag: Wo wohnst du? Wohnst du in einer Wohnung oder in einem
+        Haus? Wie viele Zimmer hat sie? Wie ist die Küche / das Wohnzimmer? Ist es ruhig? Erzähl auch
+        kurz von deiner Wohnung. Duze den Lerner. Sprich sehr langsam und sehr einfach.
+      objetivos:
+        - {id: partes, texto: "Di cuántas habitaciones tiene tu casa y qué partes hay"}
+        - {id: adjetivos, texto: "Describe dos partes con adjetivos (hell, ruhig, groß…)"}
+        - {id: matizar, texto: "Usa sehr, ziemlich, nicht so o zu"}

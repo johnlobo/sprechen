@@ -1,0 +1,128 @@
+id: a1.2-u4-l1
+titulo: "Wo ist die Post? — Neben der Bank."
+objetivos:
+  - Decir dónde está algo (in, an, auf, neben, hinter, vor, zwischen)
+  - Usar el dativo para el lugar
+vocabulario: [bahnhof, post, bank, kirche, museum, hotel, park, krankenhaus, zentrum, platz, ecke, neben, hinter, zwischen]
+
+gramatica:
+  tema: wo-dativ
+  teoria:
+    - id: t1
+      titulo: "¿Dónde? Preposición + dativo"
+      texto: |
+        Para decir **dónde está** algo (*Wo?*) se usan **in, an, auf, neben, hinter, vor, zwischen**
+        y el artículo va en **dativo**. El dativo cambia los tres géneros:
+        *der → **dem***, *die → **der***, *das → **dem***.
+      cabecera: ["", "nominativo", "dativo", "ejemplo"]
+      tabla:
+        - ["masculino", "der / ein", "**dem / einem**", "neben **dem** Bahnhof"]
+        - ["femenino", "die / eine", "**der / einer**", "neben **der** Bank"]
+        - ["neutro", "das / ein", "**dem / einem**", "hinter **dem** Hotel"]
+      ojo: "Ojo: **der** en dativo es femenino (*neben der Post*). Y *in dem* → **im**, *an dem* → **am**: *im Zentrum, am Bahnhof*."
+      check:
+        pregunta: "Die Bank ist neben ___ Post. (die Post)"
+        opciones: ["die", "der", "dem"]
+        correcta: 1
+        explicacion: "Femenino en dativo → **der**."
+    - id: t2
+      titulo: "Las preposiciones de lugar"
+      cabecera: ["preposición", "significa", "ejemplo"]
+      tabla:
+        - ["in", "en, dentro de", "Das Café ist **im** Zentrum."]
+        - ["an", "en, junto a (borde, esquina)", "Die Post ist **an der** Ecke."]
+        - ["auf", "sobre, en (superficie, plaza)", "Der Markt ist **auf dem** Platz."]
+        - ["neben", "al lado de", "Das Hotel ist **neben dem** Museum."]
+        - ["hinter", "detrás de", "Der Park ist **hinter der** Kirche."]
+        - ["vor", "delante de", "Die Haltestelle ist **vor dem** Bahnhof."]
+        - ["zwischen", "entre", "Die Bank ist **zwischen dem** Hotel und **der** Post."]
+      check:
+        pregunta: "«detrás del hospital» →"
+        opciones: ["hinter dem Krankenhaus", "hinter das Krankenhaus", "neben dem Krankenhaus"]
+        correcta: 0
+        explicacion: "*hinter* (detrás) + *das* → **dem**."
+    - id: t3
+      titulo: "Preguntar dónde está algo"
+      ejemplos:
+        - {de: "Entschuldigung, wo ist die Post?", es: "Perdone, ¿dónde está correos?"}
+        - {de: "Gibt es hier eine Bank?", es: "¿Hay un banco por aquí?"}
+        - {de: "Die Post ist am Bahnhof, neben dem Hotel.", es: "Correos está en la estación, al lado del hotel."}
+      texto: |
+        Para preguntar por un lugar concreto: **Wo ist …?**. Si no sabes si existe: **Gibt es hier …?**
+        (con acusativo: *einen Park*, *eine Bank*, *ein Hotel*).
+      check:
+        pregunta: "«¿Hay un parque por aquí?» →"
+        opciones: ["Gibt es hier einen Park?", "Wo ist hier ein Park?", "Gibt es hier ein Park?"]
+        correcta: 0
+        explicacion: "*es gibt* + acusativo: **einen Park**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - id: e1
+      tipo: huecos
+      teoria: t1
+      texto: "Das Café ist neben [dem] Bahnhof (der). Die Apotheke ist neben [der] Kirche (die)."
+    - id: e2
+      tipo: elegir
+      teoria: t1
+      pregunta: "Der Park ist hinter ___ Museum. (das Museum)"
+      opciones: ["das", "dem", "der"]
+      correcta: 1
+      explicacion: "Neutro en dativo → **dem**."
+    - id: e3
+      tipo: huecos
+      teoria: t2
+      texto: "Der Markt ist [auf] dem Platz. Die Post ist [an] der Ecke."
+    - id: e4
+      tipo: elegir
+      teoria: t1
+      pregunta: "Das Hotel ist ___ Zentrum."
+      opciones: ["im", "in die", "am"]
+      correcta: 0
+      explicacion: "*in dem* → **im**."
+    - id: e5
+      tipo: ordenar
+      teoria: t3
+      fichas: [es, Gibt, eine Bank, hier]
+      soluciones: ["Gibt es hier eine Bank?"]
+    - id: e6
+      tipo: elegir
+      teoria: t2
+      pregunta: "Die Bank ist ___ dem Hotel und der Post."
+      opciones: ["zwischen", "neben", "hinter"]
+      correcta: 0
+      explicacion: "Entre dos cosas → **zwischen**."
+    - id: e7
+      tipo: huecos
+      teoria: t1
+      texto: "Die Haltestelle ist vor [dem] Krankenhaus (das)."
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mein Viertel
+      texto: |
+        Ich wohne im Zentrum, in der Goethestraße. Mein Viertel ist super! Am Platz gibt es einen Markt.
+        Neben dem Markt ist eine Bäckerei, und an der Ecke ist eine Apotheke. Die Post ist zwischen
+        der Bank und dem Hotel. Hinter der Kirche ist ein Park. Der Bahnhof ist nicht weit.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wo ist die Apotheke?", opciones: [neben dem Markt, an der Ecke, hinter der Kirche], correcta: 1}
+        - {tipo: vf, enunciado: "Der Park ist hinter der Kirche.", correcta: true}
+        - {tipo: elegir, enunciado: "Was ist zwischen der Bank und dem Hotel?", opciones: [die Post, der Bahnhof, der Markt], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un turista te pregunta por lugares de tu barrio.
+      rol_tutor: >-
+        Du bist ein Tourist in der Stadt des Lerners. Frag: Entschuldigung, wo ist die Post? Gibt es
+        hier eine Apotheke / einen Park? Frag nach zwei oder drei Orten. Sieze den Lerner. Sprich sehr
+        langsam und sehr einfach.
+      objetivos:
+        - {id: lugar, texto: "Di dónde está un lugar con neben, hinter, vor o zwischen + dativo"}
+        - {id: im-am, texto: "Usa im o am (im Zentrum, am Bahnhof…)"}
+        - {id: no-hay, texto: "Di que algo no hay (Es gibt hier keinen / keine …)"}

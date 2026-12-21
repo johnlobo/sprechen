@@ -434,38 +434,35 @@
   cat: verbo
   es: levantarse
   nivel: A1
-  formas: [stehe, stehst, steht, stehen]
+  formas: [stehe, stehst, steht]
 - id: anfangen
   de: anfangen
   cat: verbo
   es: empezar
   nivel: A1
-  formas: [fange, fängst, fängt, fangen]
+  formas: [fange, fängst, fängt]
 - id: einkaufen
   de: einkaufen
   cat: verbo
   es: hacer la compra
   nivel: A1
-  formas: [kaufe, kaufst, kauft, kaufen]
 - id: anrufen
   de: anrufen
   cat: verbo
   es: llamar (por teléfono)
   nivel: A1
-  formas: [rufe, rufst, ruft, rufen]
+  formas: [rufe, rufst, ruft]
 - id: fernsehen
   de: fernsehen
   cat: verbo
   es: ver la tele
   nivel: A1
-  formas: [sehe, siehst, sieht, sehen]
 - {id: mitkommen, de: "mitkommen", cat: verbo, es: "venir (con alguien), acompañar", nivel: A1}
 - id: absagen
   de: absagen
   cat: verbo
   es: cancelar (una cita)
   nivel: A1
-  formas: [sage, sagst, sagt, sagen]
 - {id: frueh, de: "früh", cat: adv, es: "temprano", nivel: A1}
 - {id: spaet, de: "spät", cat: adj, es: "tarde", nivel: A1}
 - {id: monat, de: "Monat", cat: sust, art: der, pl: "Monate", es: "mes", nivel: A1}
@@ -507,3 +504,192 @@
 - {id: das-passt, de: "Das passt.", cat: frase, es: "Me va bien.", nivel: A1}
 - {id: geht-es, de: "Geht es am … um …?", cat: frase, es: "¿Le/te va bien el … a las …?", nivel: A1}
 - {id: tut-mir-leid, de: "Tut mir leid.", cat: frase, es: "Lo siento.", nivel: A1}
+
+# --- Freizeit: aficiones, deportes, gern/lieber, acusativo (A1.2 U2)
+- {id: hobby, de: "Hobby", cat: sust, art: das, pl: "Hobbys", es: "afición, hobby", nivel: A1}
+- {id: tanzen, de: "tanzen", cat: verbo, es: "bailar", nivel: A1, formas: [tanze, tanzt]}
+- {id: wandern, de: "wandern", cat: verbo, es: "hacer senderismo", nivel: A1, formas: [wandere, wanderst, wandert]}
+- {id: fotografieren, de: "fotografieren", cat: verbo, es: "hacer fotos", nivel: A1, formas: [fotografiere, fotografierst, fotografiert]}
+- {id: singen, de: "singen", cat: verbo, es: "cantar", nivel: A1, formas: [singe, singst, singt]}
+- {id: fahren, de: "fahren", cat: verbo, es: "ir (en vehículo), conducir", nivel: A1, formas: [fahre, fährst, fährt, fahrt]}
+- {id: rad-fahren, de: "Rad fahren", cat: frase, es: "montar en bici", nivel: A1}
+- {id: treffen, de: "treffen", cat: verbo, es: "quedar con, encontrarse con", nivel: A1, formas: [treffe, triffst, trifft, trefft]}
+- {id: spass, de: "Das macht Spaß.", cat: frase, es: "Es divertido. / Me divierte.", nivel: A1}
+- {id: fussball, de: "Fußball", cat: sust, art: der, es: "fútbol", nivel: A1}
+- {id: tennis, de: "Tennis", cat: sust, art: das, es: "tenis", nivel: A1}
+- {id: yoga, de: "Yoga", cat: sust, art: das, es: "yoga", nivel: A1}
+- {id: lieber, de: "lieber", cat: adv, es: "más a gusto (prefiero …)", nivel: A1}
+- {id: am-liebsten, de: "am liebsten", cat: adv, es: "lo que más me gusta …", nivel: A1}
+- {id: finden, de: "finden", cat: verbo, es: "encontrar; parecer (Ich finde … toll)", nivel: A1, formas: [finde, findest, findet]}
+- {id: toll, de: "toll", cat: adj, es: "genial", nivel: A1}
+- {id: langweilig, de: "langweilig", cat: adj, es: "aburrido", nivel: A1}
+- {id: interessant, de: "interessant", cat: adj, es: "interesante", nivel: A1}
+- {id: ball, de: "Ball", cat: sust, art: der, pl: "Bälle", es: "pelota, balón", nivel: A1}
+- {id: fahrrad, de: "Fahrrad", cat: sust, art: das, pl: "Fahrräder", es: "bicicleta", nivel: A1}
+- {id: kamera, de: "Kamera", cat: sust, art: die, pl: "Kameras", es: "cámara", nivel: A1}
+- {id: gitarre, de: "Gitarre", cat: sust, art: die, pl: "Gitarren", es: "guitarra", nivel: A1}
+- {id: buch, de: "Buch", cat: sust, art: das, pl: "Bücher", es: "libro", nivel: A1}
+- {id: karte, de: "Karte", cat: sust, art: die, pl: "Karten", es: "entrada; tarjeta; mapa", nivel: A1}
+- {id: kino, de: "Kino", cat: sust, art: das, pl: "Kinos", es: "cine", nivel: A1}
+- {id: konzert, de: "Konzert", cat: sust, art: das, pl: "Konzerte", es: "concierto", nivel: A1}
+- {id: film, de: "Film", cat: sust, art: der, pl: "Filme", es: "película", nivel: A1}
+- {id: brauchen, de: "brauchen", cat: verbo, es: "necesitar", nivel: A1, formas: [brauche, brauchst, braucht]}
+- {id: lust, de: "Lust", cat: sust, art: die, es: "ganas", nivel: A1}
+- {id: hast-du-lust, de: "Hast du Lust?", cat: frase, es: "¿Te apetece?", nivel: A1}
+- {id: ins-kino, de: "ins Kino gehen", cat: frase, es: "ir al cine", nivel: A1}
+
+# --- Einkaufen: modales, plural, tiendas, cantidades, ropa (A1.2 U3)
+- {id: koennen, de: "können", cat: verbo, es: "poder, saber (hacer algo)", nivel: A1, formas: [kann, kannst, könnt]}
+- {id: muessen, de: "müssen", cat: verbo, es: "tener que, deber", nivel: A1, formas: [muss, musst, müsst]}
+- {id: wollen, de: "wollen", cat: verbo, es: "querer", nivel: A1, formas: [will, willst, wollt]}
+- {id: kaufen, de: "kaufen", cat: verbo, es: "comprar", nivel: A1, formas: [kaufe, kaufst, kauft, gekauft]}
+- {id: suchen, de: "suchen", cat: verbo, es: "buscar", nivel: A1, formas: [suche, suchst, sucht]}
+- {id: supermarkt, de: "Supermarkt", cat: sust, art: der, pl: "Supermärkte", es: "supermercado", nivel: A1}
+- {id: baeckerei, de: "Bäckerei", cat: sust, art: die, pl: "Bäckereien", es: "panadería", nivel: A1}
+- {id: apotheke, de: "Apotheke", cat: sust, art: die, pl: "Apotheken", es: "farmacia", nivel: A1}
+- {id: markt, de: "Markt", cat: sust, art: der, pl: "Märkte", es: "mercado", nivel: A1}
+- {id: geschaeft, de: "Geschäft", cat: sust, art: das, pl: "Geschäfte", es: "tienda", nivel: A1}
+- {id: offen, de: "offen", cat: adj, es: "abierto", nivel: A1}
+- {id: geschlossen, de: "geschlossen", cat: adj, es: "cerrado", nivel: A1}
+- {id: kilo, de: "Kilo", cat: sust, art: das, pl: "Kilo", es: "kilo", nivel: A1}
+- {id: gramm, de: "Gramm", cat: sust, art: das, pl: "Gramm", es: "gramo", nivel: A1}
+- {id: liter, de: "Liter", cat: sust, art: der, pl: "Liter", es: "litro", nivel: A1}
+- {id: flasche, de: "Flasche", cat: sust, art: die, pl: "Flaschen", es: "botella", nivel: A1}
+- {id: packung, de: "Packung", cat: sust, art: die, pl: "Packungen", es: "paquete", nivel: A1}
+- {id: stueck, de: "Stück", cat: sust, art: das, pl: "Stück", es: "trozo; unidad", nivel: A1}
+- {id: tomate, de: "Tomate", cat: sust, art: die, pl: "Tomaten", es: "tomate", nivel: A1}
+- {id: kartoffel, de: "Kartoffel", cat: sust, art: die, pl: "Kartoffeln", es: "patata", nivel: A1}
+- {id: banane, de: "Banane", cat: sust, art: die, pl: "Bananen", es: "plátano", nivel: A1}
+- {id: zwiebel, de: "Zwiebel", cat: sust, art: die, pl: "Zwiebeln", es: "cebolla", nivel: A1}
+- {id: kleidung, de: "Kleidung", cat: sust, art: die, es: "ropa", nivel: A1}
+- {id: jacke, de: "Jacke", cat: sust, art: die, pl: "Jacken", es: "chaqueta", nivel: A1}
+- {id: hose, de: "Hose", cat: sust, art: die, pl: "Hosen", es: "pantalón", nivel: A1}
+- {id: hemd, de: "Hemd", cat: sust, art: das, pl: "Hemden", es: "camisa", nivel: A1}
+- {id: pullover, de: "Pullover", cat: sust, art: der, pl: "Pullover", es: "jersey", nivel: A1}
+- {id: schuh, de: "Schuh", cat: sust, art: der, pl: "Schuhe", es: "zapato", nivel: A1}
+- {id: groesse, de: "Größe", cat: sust, art: die, pl: "Größen", es: "talla; tamaño", nivel: A1}
+- {id: farbe, de: "Farbe", cat: sust, art: die, pl: "Farben", es: "color", nivel: A1}
+- {id: rot, de: "rot", cat: adj, es: "rojo", nivel: A1}
+- {id: blau, de: "blau", cat: adj, es: "azul", nivel: A1}
+- {id: schwarz, de: "schwarz", cat: adj, es: "negro", nivel: A1}
+- {id: weiss, de: "weiß", cat: adj, es: "blanco", nivel: A1}
+- {id: teuer, de: "teuer", cat: adj, es: "caro", nivel: A1}
+- {id: billig, de: "billig", cat: adj, es: "barato", nivel: A1}
+- {id: klein, de: "klein", cat: adj, es: "pequeño", nivel: A1}
+- {id: zu-adj, de: "zu (+ adjetivo)", cat: adv, es: "demasiado: zu groß", nivel: A1}
+- id: anprobieren
+  de: anprobieren
+  cat: verbo
+  es: probarse (ropa)
+  nivel: A1
+  formas: [probiere, probierst, probiert]
+
+# --- In der Stadt: lugares, transporte, direcciones, dativo, imperativo (A1.2 U4)
+- {id: bahnhof, de: "Bahnhof", cat: sust, art: der, pl: "Bahnhöfe", es: "estación (de tren)", nivel: A1}
+- {id: post, de: "Post", cat: sust, art: die, es: "correos", nivel: A1}
+- {id: bank, de: "Bank", cat: sust, art: die, pl: "Banken", es: "banco", nivel: A1}
+- {id: kirche, de: "Kirche", cat: sust, art: die, pl: "Kirchen", es: "iglesia", nivel: A1}
+- {id: museum, de: "Museum", cat: sust, art: das, pl: "Museen", es: "museo", nivel: A1}
+- {id: hotel, de: "Hotel", cat: sust, art: das, pl: "Hotels", es: "hotel", nivel: A1}
+- {id: park, de: "Park", cat: sust, art: der, pl: "Parks", es: "parque", nivel: A1}
+- {id: krankenhaus, de: "Krankenhaus", cat: sust, art: das, pl: "Krankenhäuser", es: "hospital", nivel: A1}
+- {id: zentrum, de: "Zentrum", cat: sust, art: das, pl: "Zentren", es: "centro", nivel: A1}
+- {id: platz, de: "Platz", cat: sust, art: der, pl: "Plätze", es: "plaza; sitio", nivel: A1}
+- {id: ecke, de: "Ecke", cat: sust, art: die, pl: "Ecken", es: "esquina", nivel: A1}
+- {id: neben, de: "neben", cat: prep, es: "al lado de", nivel: A1}
+- {id: hinter, de: "hinter", cat: prep, es: "detrás de", nivel: A1}
+- {id: zwischen, de: "zwischen", cat: prep, es: "entre", nivel: A1}
+- {id: an, de: "an", cat: prep, es: "en, junto a (an der Ecke)", nivel: A1}
+- {id: auf, de: "auf", cat: prep, es: "sobre, en (auf dem Platz)", nivel: A1}
+- {id: dem, de: "dem", cat: art, es: "el (dativo, masc./neutro)", nivel: A1}
+- {id: bus, de: "Bus", cat: sust, art: der, pl: "Busse", es: "autobús", nivel: A1}
+- {id: u-bahn, de: "U-Bahn", cat: sust, art: die, pl: "U-Bahnen", es: "metro", nivel: A1}
+- {id: strassenbahn, de: "Straßenbahn", cat: sust, art: die, pl: "Straßenbahnen", es: "tranvía", nivel: A1}
+- {id: zug, de: "Zug", cat: sust, art: der, pl: "Züge", es: "tren", nivel: A1}
+- {id: taxi, de: "Taxi", cat: sust, art: das, pl: "Taxis", es: "taxi", nivel: A1}
+- {id: haltestelle, de: "Haltestelle", cat: sust, art: die, pl: "Haltestellen", es: "parada", nivel: A1}
+- {id: fahrkarte, de: "Fahrkarte", cat: sust, art: die, pl: "Fahrkarten", es: "billete (de transporte)", nivel: A1}
+- {id: mit, de: "mit", cat: prep, es: "con; en (medio de transporte): mit dem Bus", nivel: A1}
+- {id: zu, de: "zu", cat: prep, es: "a (hacia un lugar o persona): zum Bahnhof", nivel: A1}
+- {id: zu-fuss, de: "zu Fuß", cat: frase, es: "a pie", nivel: A1}
+- {id: einsteigen, de: "einsteigen", cat: verbo, es: "subir (al tren, bus)", nivel: A1}
+- {id: aussteigen, de: "aussteigen", cat: verbo, es: "bajar (del tren, bus)", nivel: A1}
+- {id: umsteigen, de: "umsteigen", cat: verbo, es: "hacer transbordo", nivel: A1}
+- {id: geradeaus, de: "geradeaus", cat: adv, es: "todo recto", nivel: A1}
+- {id: links, de: "links", cat: adv, es: "a la izquierda", nivel: A1}
+- {id: rechts, de: "rechts", cat: adv, es: "a la derecha", nivel: A1}
+- {id: ampel, de: "Ampel", cat: sust, art: die, pl: "Ampeln", es: "semáforo", nivel: A1}
+- {id: kreuzung, de: "Kreuzung", cat: sust, art: die, pl: "Kreuzungen", es: "cruce", nivel: A1}
+- {id: weit, de: "weit", cat: adj, es: "lejos", nivel: A1}
+- {id: nah, de: "nah", cat: adj, es: "cerca", nivel: A1}
+- {id: entschuldigung, de: "Entschuldigung!", cat: frase, es: "¡Perdone! / ¡Perdón!", nivel: A1}
+
+# --- Wohnen: casa, muebles, alquiler, posesivos (A1.2 U5)
+- {id: wohnung, de: "Wohnung", cat: sust, art: die, pl: "Wohnungen", es: "piso, apartamento", nivel: A1}
+- {id: haus, de: "Haus", cat: sust, art: das, pl: "Häuser", es: "casa", nivel: A1}
+- {id: zimmer, de: "Zimmer", cat: sust, art: das, pl: "Zimmer", es: "habitación", nivel: A1}
+- {id: kueche, de: "Küche", cat: sust, art: die, pl: "Küchen", es: "cocina", nivel: A1}
+- {id: bad, de: "Bad", cat: sust, art: das, pl: "Bäder", es: "baño", nivel: A1}
+- {id: schlafzimmer, de: "Schlafzimmer", cat: sust, art: das, pl: "Schlafzimmer", es: "dormitorio", nivel: A1}
+- {id: wohnzimmer, de: "Wohnzimmer", cat: sust, art: das, pl: "Wohnzimmer", es: "salón", nivel: A1}
+- {id: balkon, de: "Balkon", cat: sust, art: der, pl: "Balkone", es: "balcón", nivel: A1}
+- {id: garten, de: "Garten", cat: sust, art: der, pl: "Gärten", es: "jardín", nivel: A1}
+- {id: hell, de: "hell", cat: adj, es: "luminoso, claro", nivel: A1}
+- {id: dunkel, de: "dunkel", cat: adj, es: "oscuro", nivel: A1}
+- {id: ruhig, de: "ruhig", cat: adj, es: "tranquilo", nivel: A1}
+- {id: laut, de: "laut", cat: adj, es: "ruidoso; alto (volumen)", nivel: A1}
+- {id: neu, de: "neu", cat: adj, es: "nuevo", nivel: A1}
+- {id: schoen, de: "schön", cat: adj, es: "bonito", nivel: A1}
+- {id: ziemlich, de: "ziemlich", cat: adv, es: "bastante", nivel: A1}
+- {id: tisch, de: "Tisch", cat: sust, art: der, pl: "Tische", es: "mesa", nivel: A1}
+- {id: stuhl, de: "Stuhl", cat: sust, art: der, pl: "Stühle", es: "silla", nivel: A1}
+- {id: bett, de: "Bett", cat: sust, art: das, pl: "Betten", es: "cama", nivel: A1}
+- {id: schrank, de: "Schrank", cat: sust, art: der, pl: "Schränke", es: "armario", nivel: A1}
+- {id: sofa, de: "Sofa", cat: sust, art: das, pl: "Sofas", es: "sofá", nivel: A1}
+- {id: lampe, de: "Lampe", cat: sust, art: die, pl: "Lampen", es: "lámpara", nivel: A1}
+- {id: regal, de: "Regal", cat: sust, art: das, pl: "Regale", es: "estantería", nivel: A1}
+- {id: kuehlschrank, de: "Kühlschrank", cat: sust, art: der, pl: "Kühlschränke", es: "nevera", nivel: A1}
+- {id: schluessel, de: "Schlüssel", cat: sust, art: der, pl: "Schlüssel", es: "llave", nivel: A1}
+- {id: sein-pos, de: "sein", cat: pron, es: "su (de él)", nivel: A1, formas: [seine, seinen]}
+- {id: ihr-pos, de: "ihr", cat: pron, es: "su (de ella / de ellos)", nivel: A1, formas: [ihre, ihren]}
+- {id: unser, de: "unser", cat: pron, es: "nuestro", nivel: A1, formas: [unsere, unseren]}
+- {id: euer, de: "euer", cat: pron, es: "vuestro", nivel: A1, formas: [eure, euren]}
+- {id: miete, de: "Miete", cat: sust, art: die, pl: "Mieten", es: "alquiler", nivel: A1}
+- {id: nebenkosten, de: "Nebenkosten", cat: sust, art: die, es: "gastos de comunidad y suministros", nivel: A1}
+- {id: vermieter, de: "Vermieter", cat: sust, art: der, pl: "Vermieter", es: "casero, arrendador", nivel: A1}
+- {id: anzeige, de: "Anzeige", cat: sust, art: die, pl: "Anzeigen", es: "anuncio", nivel: A1}
+- {id: quadratmeter, de: "Quadratmeter", cat: sust, art: der, pl: "Quadratmeter", es: "metro cuadrado (m²)", nivel: A1}
+- {id: stock, de: "Stock", cat: sust, art: der, es: "planta, piso (im zweiten Stock)", nivel: A1}
+
+# --- Im Büro: material, tareas, Perfekt con haben (A1.2 U6)
+- {id: schreibtisch, de: "Schreibtisch", cat: sust, art: der, pl: "Schreibtische", es: "escritorio", nivel: A1}
+- {id: drucker, de: "Drucker", cat: sust, art: der, pl: "Drucker", es: "impresora", nivel: A1}
+- {id: bildschirm, de: "Bildschirm", cat: sust, art: der, pl: "Bildschirme", es: "pantalla", nivel: A1}
+- {id: papier, de: "Papier", cat: sust, art: das, es: "papel", nivel: A1}
+- {id: kuli, de: "Kuli", cat: sust, art: der, pl: "Kulis", es: "boli", nivel: A1}
+- {id: kalender, de: "Kalender", cat: sust, art: der, pl: "Kalender", es: "calendario, agenda", nivel: A1}
+- {id: ordner, de: "Ordner", cat: sust, art: der, pl: "Ordner", es: "archivador; carpeta", nivel: A1}
+- {id: kaffeemaschine, de: "Kaffeemaschine", cat: sust, art: die, pl: "Kaffeemaschinen", es: "cafetera", nivel: A1}
+- {id: funktionieren, de: "funktionieren", cat: verbo, es: "funcionar", nivel: A1, formas: [funktioniert]}
+- {id: kaputt, de: "kaputt", cat: adj, es: "roto, estropeado", nivel: A1}
+- {id: pause, de: "Pause", cat: sust, art: die, pl: "Pausen", es: "descanso, pausa", nivel: A1}
+- {id: feierabend, de: "Feierabend", cat: sust, art: der, es: "fin de la jornada laboral", nivel: A1}
+- {id: gestern, de: "gestern", cat: adv, es: "ayer", nivel: A1}
+- {id: schon, de: "schon", cat: adv, es: "ya", nivel: A1}
+- {id: noch-nicht, de: "noch nicht", cat: adv, es: "todavía no", nivel: A1}
+- {id: letzte-woche, de: "letzte Woche", cat: frase, es: "la semana pasada", nivel: A1}
+- {id: drucken, de: "drucken", cat: verbo, es: "imprimir", nivel: A1, formas: [drucke, druckst, druckt, gedruckt]}
+- {id: schicken, de: "schicken", cat: verbo, es: "enviar", nivel: A1, formas: [schicke, schickst, schickt, geschickt]}
+- {id: kopieren, de: "kopieren", cat: verbo, es: "copiar, fotocopiar", nivel: A1, formas: [kopiere, kopierst, kopiert]}
+- {id: vorbereiten, de: "vorbereiten", cat: verbo, es: "preparar", nivel: A1, formas: [bereite, bereitest, bereitet, vorbereitet]}
+- {id: beantworten, de: "beantworten", cat: verbo, es: "contestar (a algo)", nivel: A1, formas: [beantworte, beantwortest, beantwortet]}
+- {id: bericht, de: "Bericht", cat: sust, art: der, pl: "Berichte", es: "informe", nivel: A1}
+- {id: praesentation, de: "Präsentation", cat: sust, art: die, pl: "Präsentationen", es: "presentación", nivel: A1}
+- {id: gemacht, de: "gemacht", cat: verbo, es: "hecho (participio de machen)", nivel: A1}
+- {id: geschrieben, de: "geschrieben", cat: verbo, es: "escrito (participio de schreiben)", nivel: A1}
+- {id: gelesen, de: "gelesen", cat: verbo, es: "leído (participio de lesen)", nivel: A1}
+- {id: gesprochen, de: "gesprochen", cat: verbo, es: "hablado (participio de sprechen)", nivel: A1}
+- {id: gegessen, de: "gegessen", cat: verbo, es: "comido (participio de essen)", nivel: A1}
+- {id: getrunken, de: "getrunken", cat: verbo, es: "bebido (participio de trinken)", nivel: A1}
+- {id: genommen, de: "genommen", cat: verbo, es: "tomado (participio de nehmen)", nivel: A1}
+- {id: angerufen, de: "angerufen", cat: verbo, es: "llamado (participio de anrufen)", nivel: A1}

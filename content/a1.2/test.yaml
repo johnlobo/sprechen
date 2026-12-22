@@ -1,0 +1,286 @@
+# Test de paso de A1.2 (cierra el nivel A1). En cada intento se eligen al azar `elegir` items de cada grupo.
+# Puntos: 1 por pregunta / hueco; redacción: 1 por punto cumplido + 1 si se entiende; conversación: 1 por objetivo.
+# Solo se pregunta lo enseñado en A1.1 y A1.2 (Perfekt solo con haben; dativo solo de lugar, con mit y zum/zur).
+id: a1.2-test
+titulo: "Test de A1.2"
+aprobado: {total: 60, minimo: 40}
+
+secciones:
+  horen:
+    grupos:
+      - elegir: 3
+        items:
+          - id: h1
+            tipo: escuchar
+            tema: u1
+            audio: |
+              Frau: Praxis Doktor Weber, guten Tag.
+              Mann: Guten Tag, hier ist Lukas Brandt. Ich möchte einen Termin, bitte.
+              Frau: Geht es am Donnerstag um neun Uhr?
+              Mann: Nein, am Donnerstag arbeite ich. Geht es am Freitag?
+              Frau: Ja, am Freitag um halb elf.
+              Mann: Super, danke!
+            preguntas:
+              - {tipo: elegir, enunciado: "Wann ist der Termin?", opciones: ["Donnerstag, 9 Uhr", "Freitag, 10:30 Uhr", "Freitag, 11:30 Uhr"], correcta: 1}
+              - {tipo: vf, enunciado: "Lukas hat am Donnerstag Zeit.", correcta: false}
+          - id: h2
+            tipo: escuchar
+            tema: u2
+            audio: |
+              Ich heiße Mia. Am Wochenende lese ich gern. Ich spiele auch gern Tennis,
+              aber am liebsten fahre ich Fahrrad. Fernsehen finde ich langweilig.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was macht Mia am liebsten?", opciones: [Tennis spielen, Fahrrad fahren, lesen], correcta: 1}
+              - {tipo: vf, enunciado: "Mia sieht gern fern.", correcta: false}
+          - id: h3
+            tipo: escuchar
+            tema: u3
+            audio: |
+              Verkäufer: Guten Tag, was möchten Sie?
+              Frau: Ein Kilo Tomaten und zweihundert Gramm Käse, bitte.
+              Verkäufer: Sonst noch etwas?
+              Frau: Ja, sechs Eier.
+              Verkäufer: Das macht sieben Euro fünfzig.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie viel Käse kauft die Frau?", opciones: [100 Gramm, 200 Gramm, ein Kilo], correcta: 1}
+              - {tipo: elegir, enunciado: "Wie viel kostet alles?", opciones: ["5,70 €", "7,15 €", "7,50 €"], correcta: 2}
+          - id: h4
+            tipo: escuchar
+            tema: u4
+            audio: |
+              Mann: Entschuldigung, wo ist die Post?
+              Frau: Gehen Sie hier geradeaus und dann die zweite Straße links. Die Post ist neben der Bank.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wo ist die Post?", opciones: [neben der Bank, neben dem Café, neben dem Bahnhof], correcta: 0}
+              - {tipo: vf, enunciado: "Der Mann nimmt die erste Straße links.", correcta: false}
+          - id: h5
+            tipo: escuchar
+            tema: u4
+            audio: |
+              Ich wohne in Köln, aber ich arbeite in Bonn. Ich fahre jeden Tag mit dem Zug nach Bonn.
+              Am Bahnhof steige ich um und fahre mit dem Bus zur Arbeit.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie fährt die Person nach Bonn?", opciones: [mit dem Auto, mit dem Zug, mit dem Fahrrad], correcta: 1}
+              - {tipo: vf, enunciado: "Die Person steigt am Bahnhof um.", correcta: true}
+          - id: h6
+            tipo: escuchar
+            tema: u5
+            audio: |
+              Unsere Wohnung hat drei Zimmer. Das Wohnzimmer ist groß und hell.
+              Die Küche ist ziemlich klein, aber sehr schön. Die Wohnung kostet neunhundert Euro.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie viele Zimmer hat die Wohnung?", opciones: [zwei, drei, vier], correcta: 1}
+              - {tipo: vf, enunciado: "Die Küche ist groß.", correcta: false}
+          - id: h7
+            tipo: escuchar
+            tema: u6
+            audio: |
+              Gestern habe ich viel gearbeitet. Am Morgen habe ich E-Mails geschrieben,
+              dann habe ich mit dem Chef telefoniert. Und am Nachmittag hat der Drucker nicht funktioniert!
+            preguntas:
+              - {tipo: elegir, enunciado: "Was hat die Person am Morgen gemacht?", opciones: [E-Mails geschrieben, Kaffee gekauft, eine Pause gemacht], correcta: 0}
+              - {tipo: vf, enunciado: "Der Drucker hat gut funktioniert.", correcta: false}
+
+  lesen:
+    grupos:
+      - elegir: 2
+        items:
+          - id: l1
+            tipo: texto
+            tema: u1
+            titulo: Ihr Termin
+            texto: |
+              Liebe Frau Schulz,
+              Ihr Termin in der Praxis ist am Dienstag, 14. März, um 15 Uhr.
+              Haben Sie keine Zeit? Dann sagen Sie den Termin bitte bis Montag ab.
+              Telefon: 089 452 310
+              Ihre Praxis Doktor Lang
+            preguntas:
+              - {tipo: elegir, enunciado: "Wann ist der Termin?", opciones: ["Montag um 15 Uhr", "Dienstag um 15 Uhr", "Dienstag um 5 Uhr"], correcta: 1}
+              - {tipo: vf, enunciado: "Frau Schulz kann den Termin bis Montag absagen.", correcta: true}
+              - {tipo: elegir, enunciado: "Wie heißt der Arzt?", opciones: [Doktor Schulz, Doktor Lang, Doktor März], correcta: 1}
+          - id: l2
+            tipo: texto
+            tema: u3
+            titulo: Mode Klein
+            texto: |
+              Sommer bei Mode Klein!
+              Alle T-Shirts: nur 9,90 €. Jacken: jetzt 49 € (vorher 79 €).
+              Hosen in Blau, Schwarz und Grau: 29 €.
+              Montag bis Samstag von 10 bis 20 Uhr.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was kostet eine Jacke jetzt?", opciones: ["79 €", "49 €", "29 €"], correcta: 1}
+              - {tipo: vf, enunciado: "Am Sonntag ist das Geschäft offen.", correcta: false}
+              - {tipo: vf, enunciado: "Es gibt Hosen in Rot.", correcta: false}
+          - id: l3
+            tipo: texto
+            tema: u5
+            titulo: Wohnung in Leipzig
+            texto: |
+              2-Zimmer-Wohnung, 55 m², hell und ruhig.
+              Küche, Bad und Balkon. Der Park ist nicht weit.
+              Miete: 620 € im Monat. Tel. 0341 772 905
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie viele Zimmer hat die Wohnung?", opciones: [ein Zimmer, zwei Zimmer, fünf Zimmer], correcta: 1}
+              - {tipo: vf, enunciado: "Die Wohnung ist laut.", correcta: false}
+              - {tipo: vf, enunciado: "Die Wohnung hat einen Balkon.", correcta: true}
+          - id: l4
+            tipo: texto
+            tema: u6
+            titulo: Eine E-Mail
+            texto: |
+              Hallo Tim,
+              gestern hat Frau Berger angerufen. Sie hat den Termin am Freitag abgesagt.
+              Ich habe den Bericht schon geschrieben, aber die Präsentation habe ich noch nicht gemacht.
+              Hast du morgen Zeit? Dann machen wir die Präsentation zusammen.
+              Viele Grüße, Sandra
+            preguntas:
+              - {tipo: elegir, enunciado: "Wer hat angerufen?", opciones: [Tim, Frau Berger, Sandra], correcta: 1}
+              - {tipo: vf, enunciado: "Sandra hat die Präsentation schon gemacht.", correcta: false}
+              - {tipo: elegir, enunciado: "Was hat Frau Berger gemacht?", opciones: [Sie hat den Termin abgesagt., Sie hat den Bericht geschrieben., Sie hat eine Präsentation gemacht.], correcta: 0}
+
+  schreiben:
+    grupos:
+      - elegir: 6
+        items:
+          - {id: s1, tipo: huecos, tema: u1, texto: "Ich [stehe; aufstehen] um sieben Uhr [auf]."}
+          - {id: s2, tipo: huecos, tema: u1, texto: "Der Film [fängt; anfangen] um acht Uhr [an]."}
+          - {id: s3, tipo: huecos, tema: u1, texto: "Der Kurs ist [im] Mai, [am] Montag, [um] acht Uhr."}
+          - {id: s4, tipo: huecos, tema: u2, texto: "Du [fährst; fahren] gern Fahrrad und Anna [liest; lesen] gern."}
+          - {id: s5, tipo: huecos, tema: u2, texto: "Hast du einen Ball? — Nein, ich habe [keinen] Ball."}
+          - {id: s6, tipo: huecos, tema: u3, texto: "Ich [muss; müssen] heute arbeiten. [Kannst; können] du morgen kommen?"}
+          - {id: s7, tipo: huecos, tema: u3, texto: "Paul [will; wollen] eine Jacke kaufen."}
+          - {id: s8, tipo: huecos, tema: u4, texto: "Ich fahre mit [der] U-Bahn [zum] Bahnhof."}
+          - {id: s9, tipo: huecos, tema: u4, texto: "[Nehmen; nehmen] Sie die erste Straße rechts. [Komm; kommen] bitte schnell, Paul!"}
+          - {id: s10, tipo: huecos, tema: u5, texto: "Ich suche [meinen] Schlüssel. Wo ist [meine] Jacke?"}
+          - {id: s11, tipo: huecos, tema: u5, texto: "Das ist Anna und das ist [ihr] Mann. Wir wohnen hier: das ist [unsere] Wohnung."}
+          - {id: s12, tipo: huecos, tema: u6, texto: "Gestern [habe] ich Tennis [gespielt; spielen]."}
+          - {id: s13, tipo: huecos, tema: u6, texto: "Hast du die E-Mail schon [geschrieben; schreiben]? — Nein, noch [nicht]."}
+          - id: s14
+            tipo: elegir
+            tema: u3
+            pregunta: "Die Jacke kostet 300 Euro. Sie ist ___ teuer! Ich kaufe sie nicht."
+            opciones: [zu, nicht so, gern]
+            correcta: 0
+          - id: s15
+            tipo: elegir
+            tema: u2
+            pregunta: "Ich trinke gern Tee, aber ich trinke ___ Kaffee."
+            opciones: [lieber, liebsten, gerner]
+            correcta: 0
+          - id: s16
+            tipo: elegir
+            tema: u6
+            pregunta: "Ich habe gestern den Chef ___."
+            opciones: [anrufen, angerufen, angeruft]
+            correcta: 1
+          - id: s17
+            tipo: elegir
+            tema: u4
+            pregunta: "Wo ist das Café? — ___ dem Bahnhof."
+            opciones: [Neben, Mit, Nach]
+            correcta: 0
+      - elegir: 1
+        items:
+          - id: r1
+            tipo: redaccion
+            tema: u1
+            consigna: >-
+              Tienes cita con un compañero de trabajo, pero no puedes ir. Escríbele un mensaje
+              corto (unas 30 palabras).
+            puntos:
+              - {id: absage, texto: "Dice que no puede ir o anula la cita"}
+              - {id: motivo, texto: "Da un motivo"}
+              - {id: nuevo, texto: "Propone otro día y otra hora"}
+              - {id: saludo, texto: "Saluda y se despide"}
+          - id: r2
+            tipo: redaccion
+            tema: u6
+            consigna: >-
+              Escribe un email corto (unas 30 palabras) a una compañera: cuéntale qué hiciste
+              ayer en el trabajo.
+            puntos:
+              - {id: hecho, texto: "Cuenta al menos dos cosas que hizo, en Perfekt (habe … gemacht)"}
+              - {id: noch, texto: "Dice algo que todavía no ha hecho (noch nicht)"}
+              - {id: pregunta, texto: "Hace una pregunta a la compañera"}
+              - {id: saludo, texto: "Saluda y se despide"}
+          - id: r3
+            tipo: redaccion
+            tema: u5
+            consigna: >-
+              Un amigo alemán te pregunta por tu nuevo piso. Escríbele un mensaje corto (unas 30
+              palabras).
+            puntos:
+              - {id: zimmer, texto: "Dice cuántas habitaciones tiene"}
+              - {id: adjetivos, texto: "Lo describe con al menos dos adjetivos"}
+              - {id: muebles, texto: "Nombra una habitación o un mueble"}
+              - {id: pregunta, texto: "Hace una pregunta al amigo"}
+
+  sprechen:
+    grupos:
+      - elegir: 1
+        items:
+          - id: k1
+            tipo: conversacion
+            tema: u2
+            escenario: >-
+              Parte oral: un amigo quiere hacer algo contigo el fin de semana. Hablad de lo que os
+              gusta y quedad un día y una hora.
+            rol_tutor: >-
+              Du bist ein Freund in einer Deutschprüfung A1 (Rollenspiel: Pläne für das
+              Wochenende). Du spielst gern Tennis und gehst gern ins Kino. Am Samstagvormittag
+              hast du keine Zeit. Frag den Lerner, was er gern macht, und findet zusammen eine
+              Aktivität, einen Tag und eine Uhrzeit. Hilf nicht zu viel. Duze den Lerner.
+            objetivos:
+              - {id: gustos, texto: "Di qué te gusta hacer (gern, lieber)"}
+              - {id: proponer, texto: "Propón una actividad"}
+              - {id: no, texto: "Di cuándo no puedes"}
+              - {id: quedar, texto: "Acordad un día y una hora"}
+          - id: k2
+            tipo: conversacion
+            tema: u3
+            escenario: >-
+              Parte oral: estás en una tienda de ropa. Busca una prenda, pregunta por el color o la
+              talla y el precio, y decide si la compras.
+            rol_tutor: >-
+              Du bist Verkäufer in einem Kleidergeschäft in einer Deutschprüfung A1. Es gibt
+              Jacken (89 €), Hosen (45 €) und Pullover (39 €) in Blau, Schwarz und Grau. Frag, was
+              der Kunde sucht, antworte auf Fragen zu Farbe, Größe und Preis und lass ihn
+              anprobieren. Hilf nicht zu viel. Sieze den Kunden.
+            objetivos:
+              - {id: buscar, texto: "Di qué buscas"}
+              - {id: color, texto: "Pregunta por un color o una talla"}
+              - {id: precio, texto: "Pregunta el precio"}
+              - {id: decidir, texto: "Di si lo compras o no (y por qué)"}
+          - id: k3
+            tipo: conversacion
+            tema: u4
+            escenario: >-
+              Parte oral: estás en una ciudad alemana y buscas la estación. Pregunta a una persona
+              por la calle cómo llegar.
+            rol_tutor: >-
+              Du bist ein Passant in einer Deutschprüfung A1. Der Bahnhof ist zu Fuß zehn Minuten
+              weit: geradeaus, dann die zweite Straße rechts, er ist neben dem
+              Supermarkt. Man kann auch mit dem Bus Nummer 4 fahren. Antworte auf die Fragen mit
+              einfachen Sätzen. Hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: hablar, texto: "Dirígete a la persona con cortesía (Entschuldigung …)"}
+              - {id: camino, texto: "Pregunta cómo llegar a la estación"}
+              - {id: bus, texto: "Pregunta por el transporte (mit dem Bus …)"}
+              - {id: confirmar, texto: "Repite o confirma el camino"}
+          - id: k4
+            tipo: conversacion
+            tema: u6
+            escenario: >-
+              Parte oral: un examinador te pregunta por tu día de ayer y por tu trabajo. Responde
+              con frases completas.
+            rol_tutor: >-
+              Du bist Prüfer in einer Deutschprüfung A1. Frag den Lerner nacheinander, was er
+              gestern gemacht hat (am Morgen, bei der Arbeit, am Abend), wann er aufsteht und was
+              er im Büro oft macht. Frag immer nur eine Sache und sag nicht, ob die Antwort
+              richtig ist. Nach sechs Fragen bedanke dich. Sieze den Lerner.
+            objetivos:
+              - {id: manana, texto: "Di qué hiciste ayer por la mañana (Perfekt)"}
+              - {id: trabajo, texto: "Di qué hiciste ayer en el trabajo (Perfekt)"}
+              - {id: hora, texto: "Di a qué hora te levantas (aufstehen)"}
+              - {id: rutina, texto: "Di qué haces a menudo en el trabajo"}

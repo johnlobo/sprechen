@@ -69,9 +69,9 @@
 </div>
 
 <style>
-  .form { display: grid; gap: 18px; max-width: 560px; }
-  label { display: grid; gap: 4px; }
+  .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 560px; }
+  label { display: grid; gap: 4px; grid-template-columns: minmax(0, 1fr); }
   .how { flex: 1; min-width: 200px; }
-  select { margin-top: 4px; }
+  select { margin-top: 4px; width: 100%; min-width: 0; text-overflow: ellipsis; }
   .account { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 </style>

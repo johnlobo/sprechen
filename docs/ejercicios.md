@@ -58,6 +58,20 @@ tiene menos de 6, se reutilizan entre dictado y repetir.
   para la nota.
 - No entran en el repaso de fallos antes de la conversación.
 
+## 2c. Repaso espaciado de palabras
+
+Sesión diaria en `#/repaso`, con acceso desde Inicio (`web/src/lib/srs.js`, `views/Repaso.svelte`).
+
+- **Qué entra:** el vocabulario de las lecciones terminadas; antes las palabras que no se sabían en la tabla
+  de la lección (`lesson_progress.unknown`). Máximo 10 nuevas al día y 20 palabras por sesión; lo atrasado va primero.
+- **Calendario:** FSRS (`ts-fsrs`), sin pasos de minutos: un fallo vuelve mañana (y se repite al final de la
+  sesión solo para practicar).
+- **Cómo se pregunta:** se reconoce (alemán → «¿la sabías?») hasta llevar 2 aciertos seguidos, con esperas de
+  7 días como mucho; después se escribe (español → alemán, con artículo). Un fallo vuelve a reconocer.
+- **Datos:** `reviews` (una fila por usuario y palabra: `due` y `state` = {card, racha}) y `review_days` (una por
+  día: `done`, `correct`, `fresh`), que también cuenta para la racha.
+- Pendiente: repaso de gramática y banco de errores con el mismo calendario.
+
 ## 3. Primera fase
 
 Seis tipos cubren el 80 % de las lecciones: `tarjeta`, `huecos`, `elegir`, `ordenar`, `texto` y

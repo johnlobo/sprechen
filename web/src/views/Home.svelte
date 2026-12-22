@@ -6,6 +6,8 @@
   import { attempts, summary } from '../lib/tests.js';
   import { LEVELS, placedIndex } from '../lib/exam.js';
   import { courseState, streakDays } from '../lib/course.js';
+  import { allReviews, allDays } from '../lib/reviews.js';
+  import { learnedWords, dueToday, localDay } from '../lib/srs.js';
   import { convTitle, fecha } from '../lib/format.js';
   import Icon from '../ui/Icon.svelte';
 
@@ -16,15 +18,20 @@
   let placed = $state(-1);
   let recent = $state([]);
   let convDates = $state([]);
+  let reviews = $state([]);
+  let reviewDays = $state([]);
+  let words = $state.raw(new Map());
   let loaded = $state(false);
   let error = $state('');
 
   onMount(async () => {
     try {
-      const [c, p, a, conv] = await Promise.all([
+      const [c, p, a, conv, rev, days, lex] = await Promise.all([
         api.curso(), allProgress().catch(() => []), attempts(user).catch(() => []),
         pb.collection('conversations').getList(1, 50, { sort: '-created', fields: 'id,scenario,created,ended,corrections,summary' }).catch(() => ({ items: [] })),
+        allReviews().catch(() => []), allDays().catch(() => []), api.lexico().catch(() => []),
       ]);
+      reviews = rev; reviewDays = days; words = new Map(lex.map((w) => [w.id, w]));
       subs = c;
       progress = new Map(p.map((r) => [r.lesson, r]));
       tests = summary(a);
@@ -43,9 +50,11 @@
   const current = $derived(next?.sub ?? subs.at(-1));
   const curStats = $derived(current ? cs.subStats(current) : { done: 0, total: 0 });
   const completed = $derived([...progress.values()].filter((r) => r.completed));
+  const today = $derived(dueToday(reviews, learnedWords(subs, progress), words, reviewDays.find((d) => d.day === localDay())?.fresh ?? 0));
+  const nToday = $derived(today.due.length + today.fresh.length);
   const weekAgo = Date.now() - 7 * 864e5;
   const thisWeek = $derived(completed.filter((r) => new Date(r.updated) >= weekAgo).length);
-  const streak = $derived(streakDays([...[...progress.values()].map((r) => r.updated), ...convDates]));
+  const streak = $derived(streakDays([...[...progress.values()].map((r) => r.updated), ...convDates, ...reviewDays.map((d) => d.day + 'T12:00')]));
   const resumeLabel = $derived(next && progress.get(next.id)?.state ? 'Continuar donde lo dejaste' : 'Tu siguiente lección');
   const hello = $derived((user.name || '').split(' ')[0] || 'de nuevo');
   const go = (h) => (location.hash = h);
@@ -94,6 +103,15 @@
     {/if}
   </section>
 
+  <section class="card review">
+    <span class="icon-tile"><Icon name="calendar" /></span>
+    <div class="grow">
+      <h3>Repaso de hoy</h3>
+      <p class="mut small">{#if !loaded}Cargando…{:else if nToday}{today.due.length} por repasar · {today.fresh.length} nuevas{:else if completed.length}Hoy no te toca nada más. ¡Bien!{:else}Aparecerán las palabras de las lecciones que termines.{/if}</p>
+    </div>
+    {#if nToday}<button class="primary" onclick={() => go('#/repaso')}>Repasar</button>{/if}
+  </section>
+
   <section class="stats">
     <div class="card stat"><span class="icon-tile"><Icon name="check" /></span><div><b>{completed.length}</b><span class="mut small">lecciones hechas</span></div></div>
     <div class="card stat"><span class="icon-tile"><Icon name="calendar" /></span><div><b>{thisWeek}</b><span class="mut small">esta semana</span></div></div>
@@ -131,8 +149,8 @@
 <style>
   .dash { display: grid; gap: 16px; grid-template-columns: 1fr; }
   @media (min-width: 1000px) {
-    .dash { grid-template-columns: 1.6fr 1fr; grid-template-areas: 'hero level' 'stats stats' 'talk recent'; }
-    .hero { grid-area: hero; } .level { grid-area: level; } .stats { grid-area: stats; } .talk { grid-area: talk; } .recent { grid-area: recent; }
+    .dash { grid-template-columns: 1.6fr 1fr; grid-template-areas: 'hero level' 'review review' 'stats stats' 'talk recent'; }
+    .review { grid-area: review; } .hero { grid-area: hero; } .level { grid-area: level; } .stats { grid-area: stats; } .talk { grid-area: talk; } .recent { grid-area: recent; }
   }
   .between { justify-content: space-between; }
   .hero { display: grid; gap: 6px; align-content: start; padding: 24px;
@@ -142,6 +160,8 @@
   .lt { margin: 0; font-size: 22px; }
   .objs { margin: 4px 0 8px; padding-left: 18px; color: var(--mut); }
   .go { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; margin-top: 6px; }
+  .review { display: flex; align-items: center; gap: 12px; padding: 14px; }
+  .review .grow { flex: 1; min-width: 0; } .review h3, .review p { margin: 0; }
   .level { display: grid; gap: 6px; align-content: start; }
   .big { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
   .sub { margin: 0 0 6px; }

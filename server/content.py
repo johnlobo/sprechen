@@ -261,7 +261,8 @@ def load(root: Path | None = None) -> dict:
             for l in ls:
                 lessons[l["id"]] = l
             units.append({**u, "lecciones": [{"id": l["id"], "titulo": l["titulo"], "objetivos": l["objetivos"],
-                                              "repaso": bool(l.get("repaso"))} for l in ls]})
+                                              "repaso": bool(l.get("repaso")),
+                                              "vocabulario": l.get("vocabulario") or []} for l in ls]})
         test = None
         if (sub_dir / "test.yaml").exists():
             t = load_test(sub_dir / "test.yaml", lex, {u["id"] for u in units})

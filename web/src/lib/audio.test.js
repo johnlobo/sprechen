@@ -65,3 +65,8 @@ test('repetir admite fallar una palabra o el 30 %', () => {
   assert.ok(speechOk({ hits: 7, total: 10 }));
   assert.ok(!speechOk({ hits: 6, total: 10 }));
 });
+
+test('una fecha o una abreviatura no parten la frase', () => {
+  const l = { pasos: { lectura: [{ texto: 'Mein Geburtstag ist am 20. Juli, am zwanzigsten Juli. Hier ist Dr. Weber aus Köln.' }] } };
+  assert.deepEqual(audioSentences(l).map((s) => s.de), ['Hier ist Dr. Weber aus Köln.']);
+});

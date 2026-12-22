@@ -244,6 +244,12 @@
         "maxSize": 50000
       },
       {
+        "id": "f_sp_lp_unknown",
+        "name": "unknown",
+        "type": "json",
+        "maxSize": 5000
+      },
+      {
         "id": "f_sp_lp_created",
         "name": "created",
         "type": "autodate",
@@ -335,6 +341,127 @@
     ],
     "indexes": [
       "CREATE INDEX idx_sp_tr_owner_test ON test_results (owner, test)"
+    ]
+  },
+  {
+    "id": "pbc_sp_reviews",
+    "name": "reviews",
+    "type": "base",
+    "listRule": "owner = @request.auth.id",
+    "viewRule": "owner = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": "owner = @request.auth.id && (@request.body.owner:isset = false || @request.body.owner = @request.auth.id)",
+    "deleteRule": "owner = @request.auth.id",
+    "fields": [
+      {
+        "id": "f_sp_rv_owner",
+        "name": "owner",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_rv_word",
+        "name": "word",
+        "type": "text",
+        "required": true,
+        "max": 100
+      },
+      {
+        "id": "f_sp_rv_due",
+        "name": "due",
+        "type": "date"
+      },
+      {
+        "id": "f_sp_rv_state",
+        "name": "state",
+        "type": "json",
+        "maxSize": 5000
+      },
+      {
+        "id": "f_sp_rv_created",
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "id": "f_sp_rv_updated",
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_sp_rv_owner_word ON reviews (owner, word)"
+    ]
+  },
+  {
+    "id": "pbc_sp_reviewdays",
+    "name": "review_days",
+    "type": "base",
+    "listRule": "owner = @request.auth.id",
+    "viewRule": "owner = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": "owner = @request.auth.id && (@request.body.owner:isset = false || @request.body.owner = @request.auth.id)",
+    "deleteRule": "owner = @request.auth.id",
+    "fields": [
+      {
+        "id": "f_sp_rd_owner",
+        "name": "owner",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_rd_day",
+        "name": "day",
+        "type": "text",
+        "required": true,
+        "max": 10
+      },
+      {
+        "id": "f_sp_rd_done",
+        "name": "done",
+        "type": "number",
+        "min": 0
+      },
+      {
+        "id": "f_sp_rd_correct",
+        "name": "correct",
+        "type": "number",
+        "min": 0
+      },
+      {
+        "id": "f_sp_rd_fresh",
+        "name": "fresh",
+        "type": "number",
+        "min": 0
+      },
+      {
+        "id": "f_sp_rd_created",
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "id": "f_sp_rd_updated",
+        "name": "updated",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_sp_rd_owner_day ON review_days (owner, day)"
     ]
   }
 ]

@@ -15,7 +15,7 @@ const usable = (s) => /^[A-ZÄÖÜ].*[.!?]$/.test(s) && !/[0-9/…()[\]_«»¿¡
 // Trocea en frases: por puntuación final, por «—» (diálogos en una línea) y por líneas. Antes une las
 // líneas cortadas a mitad de frase (el YAML parte los párrafos largos), salvo las de diálogo («Anna: …»).
 const split = (t) => String(t ?? '').replace(/([^.!?:\n])\n(?![^\n:]{1,20}: )/g, '$1 ')
-  .split(/(?<=[.!?])\s+|\s+—\s+|\n/)
+  .split(/(?<=[.!?])(?<!\d\.|\bDr\.)\s+|\s+—\s+|\n/)
   .map((s) => s.replace(/^—\s*/, '').replace(/^[^:]{1,20}: /, '').trim()).filter(Boolean);
 
 // Lista estable de frases candidatas: [{de, es?}] sin repetidas. El índice sirve de clave.

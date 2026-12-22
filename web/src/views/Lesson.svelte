@@ -105,7 +105,7 @@
 
   async function finishLesson(talkResult) {
     finished = { score, points, objetivos: talkResult?.objetivos ?? [] };
-    await save({ completed: true, score, results, objetivos: finished.objetivos, state: null });
+    await save({ completed: true, score, results, objetivos: finished.objetivos, unknown, state: null });
   }
 </script>
 

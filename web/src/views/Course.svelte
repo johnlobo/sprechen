@@ -141,6 +141,7 @@
   .locked .badge { background: var(--card2); color: var(--mut); }
   .subprog { width: 160px; display: grid; gap: 4px; justify-items: end; }
   .subprog .progress { width: 100%; }
+  @media (max-width: 640px) { .subprog { width: 100%; } .subhead { align-items: flex-start; } }
   .lockmsg { display: flex; align-items: center; gap: 10px; box-shadow: none; background: var(--card2); }
   .units { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
   @media (max-width: 400px) { .units { grid-template-columns: 1fr; } }

@@ -1,0 +1,99 @@
+id: a2.1-u2-l3
+titulo: "Ich gebe der Ärztin meine Karte."
+objetivos:
+  - Decir a quién das, enseñas o traes algo (dativo con artículos)
+  - Decir desde cuándo te pasa algo (seit)
+  - Entender cómo tomar un medicamento
+vocabulario: [geben, zeigen, bringen, seit, patient, medikament, tablette, rezept, versicherungskarte, dreimal-taeglich, untersuchen]
+
+gramatica:
+  tema: dativ-artikel
+  teoria:
+    - id: t1
+      titulo: "Dar algo a alguien: dativo + acusativo"
+      texto: |
+        Con **geben, zeigen, bringen** hay dos complementos: **a quién** (dativo) y **qué** (acusativo).
+        Primero va la **persona** y después la **cosa**. Los artículos en dativo ya los conoces de *mit dem Bus*.
+      cabecera: ["", "¿quién?", "¿a quién? (dativo)"]
+      tabla:
+        - ["masculino", "der / ein / mein Arzt", "**dem / einem / meinem** Arzt"]
+        - ["femenino", "die / eine / meine Ärztin", "**der / einer / meiner** Ärztin"]
+        - ["neutro", "das / ein / mein Kind", "**dem / einem / meinem** Kind"]
+        - ["plural", "die / meine Kinder", "**den / meinen** Kinder**n**"]
+      ojo: "En el plural, el sustantivo añade **-n**: *den Kinder**n***, *den Patiente**n***."
+      check:
+        pregunta: "Ich gebe ___ Ärztin meine Karte."
+        opciones: ["der", "die", "dem"]
+        correcta: 0
+        explicacion: "*die Ärztin* en dativo → **der** Ärztin."
+    - id: t2
+      titulo: "Con estas preposiciones, siempre dativo"
+      texto: |
+        **mit, zu, bei, von, nach, aus** y **seit** llevan siempre dativo. **seit** dice desde
+        cuándo pasa algo que **sigue ahora**, así que el verbo va en **presente**.
+      ejemplos:
+        - {de: "Ich habe seit gestern Fieber.", es: "Tengo fiebre desde ayer."}
+        - {de: "Mein Rücken tut seit einer Woche weh.", es: "Me duele la espalda desde hace una semana."}
+        - {de: "Seit wann haben Sie Schmerzen?", es: "¿Desde cuándo tiene dolor?"}
+        - {de: "Ich bin heute bei meiner Ärztin.", es: "Hoy estoy en mi médica."}
+      check:
+        pregunta: "Er hat seit ___ Tagen Husten. (tres)"
+        opciones: ["drei", "dritte", "der drei"]
+        correcta: 0
+        explicacion: "**seit drei Tagen** = desde hace tres días (*Tage* + **-n**)."
+    - id: t3
+      titulo: "Cómo tomar un medicamento"
+      texto: |
+        «Tomar» una pastilla es **nehmen** (no *trinken* ni *essen*).
+      ejemplos:
+        - {de: "Nehmen Sie dreimal täglich eine Tablette.", es: "Tome una pastilla tres veces al día."}
+        - {de: "Nehmen Sie die Tablette nach dem Essen.", es: "Tome la pastilla después de comer."}
+        - {de: "Der Arzt gibt dem Patienten ein Rezept.", es: "El médico le da una receta al paciente."}
+      check:
+        pregunta: "«después de comer» →"
+        opciones: ["nach dem Essen", "nach das Essen", "vor dem Essen"]
+        correcta: 0
+        explicacion: "**nach** + dativo: *das Essen* → **dem** Essen."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Der Arzt gibt [dem] Kind (das) eine Tablette und [der] Mutter (die) das Rezept."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich zeige ___ Arzt mein Bein.", opciones: ["dem", "den", "der"], correcta: 0, explicacion: "*der Arzt*, ¿a quién? → **dem** Arzt."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Sie", "gibt", "dem Arzt", "die Versicherungskarte"], soluciones: ["Sie gibt dem Arzt die Versicherungskarte."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "___ wann haben Sie Kopfschmerzen? — Seit Montag.", opciones: ["Seit", "Von", "Bis"], correcta: 0, explicacion: "**Seit wann?** = ¿desde cuándo?"}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Ich habe seit [einer; eine] Woche Husten. Morgen gehe ich zu [meinem; mein] Arzt."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "___ Sie die Tabletten dreimal täglich.", opciones: ["Nehmen", "Essen", "Trinken"], correcta: 0, explicacion: "Los medicamentos se toman con **nehmen**."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Die Ärztin hilft [den] Patienten (plural). Mein Vater bringt [meiner; meine] Mutter einen Tee."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Bei der Ärztin
+      texto: |
+        Ärztin: Guten Tag, Herr Roth. Was fehlt Ihnen?
+        Herr Roth: Ich habe seit drei Tagen Halsschmerzen und seit gestern auch Fieber.
+        Ärztin: Zeigen Sie mir bitte den Hals. Ja, er ist sehr rot. Ich gebe Ihnen ein Rezept.
+        Nehmen Sie dreimal täglich eine Tablette, immer nach dem Essen.
+        Herr Roth: Kann ich arbeiten?
+        Ärztin: Nein, bleiben Sie bis Freitag zu Hause. Trinken Sie viel Tee. Gute Besserung!
+      preguntas:
+        - {tipo: vf, enunciado: "Herr Roth hat seit einer Woche Fieber.", correcta: false}
+        - {tipo: elegir, enunciado: "Wann nimmt er die Tabletten?", opciones: ["nach dem Essen", "vor dem Essen", "nur am Abend"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was gibt die Ärztin Herrn Roth?", opciones: ["ein Rezept", "einen Tee", "eine Karte"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Estás en la consulta. La médica te pregunta qué te pasa y desde cuándo.
+      rol_tutor: >-
+        Du bist Ärztin. Frag den Lerner: Was fehlt Ihnen? Seit wann haben Sie Schmerzen? Haben Sie Fieber?
+        Nehmen Sie Medikamente? Gib ihm am Ende ein Rezept und sag, wie oft er die Tabletten nehmen
+        muss (dreimal täglich, nach dem Essen). Sag: Gute Besserung! Sieze den Lerner.
+      objetivos:
+        - {id: sintoma, texto: "Explica qué te pasa"}
+        - {id: desde, texto: "Di desde cuándo (seit gestern, seit drei Tagen…)"}
+        - {id: tomar, texto: "Di si tomas algo o pregunta cómo tomarlo (nehmen)"}

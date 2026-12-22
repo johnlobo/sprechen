@@ -1,0 +1,86 @@
+id: a2.1-u4-l4
+titulo: "Repaso: Homeoffice, ja oder nein?"
+repaso: true
+objetivos:
+  - Defender tu opinión sobre el teletrabajo
+  - Repasar weil, dass, denn y deshalb
+vocabulario: [homeoffice, arbeitsweg, konzentriert, meinung, vorteil, nachteil, weil, dass, deshalb, stressig, allein, sparen]
+
+gramatica:
+  tema: repaso-a2-1-u4
+  teoria:
+    - id: t1
+      titulo: "Dar tu opinión: un esquema"
+      texto: |
+        1. **Opinión**: *Ich finde, dass Homeoffice praktisch ist.*
+        2. **Razón**: *…, weil ich zu Hause konzentriert arbeiten kann.*
+        3. **La otra cara**: *Aber ein Nachteil ist, dass ich allein bin.*
+        4. **Conclusión**: *Deshalb arbeite ich zwei Tage im Büro.*
+      ejemplos:
+        - {de: "Ich arbeite gern zu Hause, weil es ruhig ist.", es: "Me gusta trabajar en casa porque hay tranquilidad."}
+        - {de: "Ich spare Zeit, denn ich habe keinen Arbeitsweg.", es: "Ahorro tiempo, pues no tengo trayecto al trabajo."}
+        - {de: "Ich glaube, dass der Kontakt wichtig ist.", es: "Creo que el contacto es importante."}
+      check:
+        pregunta: "Ich finde Homeoffice gut, weil ich ___."
+        opciones: ["Zeit spare", "spare Zeit", "Zeit sparen"]
+        correcta: 0
+        explicacion: "*weil* → verbo conjugado al final."
+    - id: t2
+      titulo: "Resumen: ¿dónde va el verbo?"
+      texto: |
+        La palabra que une las frases decide el orden.
+      cabecera: ["conector", "significado", "verbo"]
+      tabla:
+        - ["weil", "porque", "al **final**"]
+        - ["dass", "que", "al **final**"]
+        - ["denn", "pues", "orden **normal**"]
+        - ["und, aber, oder", "y, pero, o", "orden **normal**"]
+        - ["deshalb", "por eso", "**justo detrás**"]
+      check:
+        pregunta: "Der Arbeitsweg ist lang, deshalb ___ um sechs auf."
+        opciones: ["stehe ich", "ich stehe", "ich aufstehe"]
+        correcta: 0
+        explicacion: "*deshalb* + verbo + sujeto."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: ordenar, teoria: t1, fichas: ["Ich", "finde", "dass", "Homeoffice", "praktisch", "ist"], soluciones: ["Ich finde, dass Homeoffice praktisch ist."]}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Ich fahre ins Büro, ___ ich dort Kollegen treffe.", opciones: ["weil", "denn", "deshalb"], correcta: 0, explicacion: "El verbo (*treffe*) está al final → **weil**."}
+    - {id: e3, tipo: huecos, teoria: t2, texto: "Zu Hause ist es laut, [deshalb; por eso] arbeite ich im Büro."}
+    - {id: e4, tipo: huecos, teoria: t1, texto: "Ein Nachteil ist, dass man oft allein [ist; sein]. Ein Vorteil ist, dass man Geld [spart; sparen]."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich bin müde, ___ ich habe viel gearbeitet.", opciones: ["denn", "weil", "dass"], correcta: 0, explicacion: "Orden normal → **denn**."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Mein Chef sagt, dass ich zu Hause ___.", opciones: ["arbeiten kann", "kann arbeiten", "arbeiten können"], correcta: 0, explicacion: "Infinitivo + modal al final."}
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Drei Meinungen
+      texto: |
+        Sandra: Ich liebe Homeoffice! Mein Arbeitsweg war eine Stunde lang. Jetzt habe ich mehr Zeit für
+        meine Kinder.
+        Herr Vogt: Ich finde, dass man im Büro besser arbeitet. Zu Hause bin ich nicht konzentriert, weil
+        meine Kinder laut sind.
+        Mia: Meiner Meinung nach ist beides gut. Ich arbeite zwei Tage zu Hause und drei Tage im Büro. So
+        bin ich nicht allein und spare auch Zeit.
+      preguntas:
+        - {tipo: vf, enunciado: "Herr Vogt arbeitet gern zu Hause.", correcta: false}
+        - {tipo: elegir, enunciado: "Warum liebt Sandra Homeoffice?", opciones: ["Weil sie mehr Zeit für ihre Kinder hat.", "Weil es zu Hause laut ist.", "Weil sie allein ist."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wie oft arbeitet Mia zu Hause?", opciones: ["zwei Tage", "drei Tage", "nie"], correcta: 0}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Tu jefe quiere saber qué opina el equipo sobre el teletrabajo.
+      rol_tutor: >-
+        Du bist Herr Vogt, der Chef des Lerners, und findest Homeoffice nicht so gut. Frag nach seiner Meinung: Wie
+        finden Sie Homeoffice? Warum? Was sind die Vorteile und die Nachteile? Glauben Sie, dass man zu
+        Hause gut arbeiten kann? Wie viele Tage möchten Sie zu Hause arbeiten? Sieze den Lerner.
+      objetivos:
+        - {id: opinion, texto: "Da tu opinión (Ich finde / glaube, dass …)"}
+        - {id: razon, texto: "Justifícala con weil"}
+        - {id: contra, texto: "Di una ventaja y una desventaja"}
+        - {id: propuesta, texto: "Di cuántos días quieres trabajar en casa"}

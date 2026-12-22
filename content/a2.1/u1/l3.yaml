@@ -1,0 +1,100 @@
+id: a2.1-u1-l3
+titulo: "Ich habe meinen Koffer verloren!"
+objetivos:
+  - Contar experiencias y contratiempos de viaje
+  - Usar participios sin ge- (verloren, vergessen, besucht)
+  - Preguntar si alguien ha hecho algo alguna vez (schon einmal / noch nie)
+vocabulario: [erlebnis, verlieren, vergessen, verpassen, besuchen, bekommen, gesehen, kennengelernt, koffer, pass, schon-einmal, noch-nie]
+
+gramatica:
+  tema: partizip-ohne-ge
+  teoria:
+    - id: t1
+      titulo: "Participios sin ge-: be-, ver-, er-"
+      texto: |
+        Los verbos que empiezan por **be-**, **ver-** o **er-** nunca llevan **ge-**. Pueden terminar
+        en **-t** (regulares) o en **-en** (irregulares). A veces el participio es igual que el infinitivo.
+      cabecera: ["infinitivo", "participio", "significado"]
+      tabla:
+        - ["besuchen", "**besucht**", "visitado"]
+        - ["verpassen", "**verpasst**", "perdido (el tren)"]
+        - ["bekommen", "**bekommen**", "recibido"]
+        - ["vergessen", "**vergessen**", "olvidado"]
+        - ["verlieren", "**verloren**", "perdido (un objeto)"]
+      ojo: "Dos verbos para «perder»: **verlieren** (la maleta, la llave) y **verpassen** (el tren, el avión)."
+      check:
+        pregunta: "«He perdido el tren» →"
+        opciones: ["Ich habe den Zug verpasst.", "Ich habe den Zug verloren.", "Ich habe den Zug geverpasst."]
+        correcta: 0
+        explicacion: "Con un tren: **verpassen**, y el participio va sin ge-."
+    - id: t2
+      titulo: "sehen y kennenlernen"
+      texto: |
+        **sehen** es irregular: **gesehen**. **kennenlernen** (conocer a alguien por primera vez) es
+        separable: *kennen + ge + lernt* → **kennengelernt**. Los dos llevan **haben**.
+      ejemplos:
+        - {de: "Ich habe in Berlin nette Leute kennengelernt.", es: "En Berlín conocí a gente simpática."}
+        - {de: "Hast du den Film schon gesehen?", es: "¿Ya has visto la película?"}
+        - {de: "Wir haben unsere Freunde besucht.", es: "Visitamos a nuestros amigos."}
+      check:
+        pregunta: "Wo hast du deine Freundin ___?"
+        opciones: ["kennengelernt", "gekennenlernt", "kennenlernen"]
+        correcta: 0
+        explicacion: "Separable: el **ge** va en medio → **kennengelernt**."
+    - id: t3
+      titulo: "¿Alguna vez…? schon einmal / noch nie"
+      texto: |
+        Para preguntar por experiencias se usa **schon einmal** (alguna vez). Para decir que no,
+        **noch nie** (nunca hasta ahora). Van antes de *in Wien*, *den Bus*, etc.
+      ejemplos:
+        - {de: "Bist du schon einmal in Wien gewesen?", es: "¿Has estado alguna vez en Viena?"}
+        - {de: "Ja, ich bin schon einmal in Wien gewesen.", es: "Sí, ya he estado una vez en Viena."}
+        - {de: "Nein, ich bin noch nie in Wien gewesen.", es: "No, nunca he estado en Viena."}
+        - {de: "Hast du schon einmal deinen Pass verloren?", es: "¿Has perdido alguna vez el pasaporte?"}
+      check:
+        pregunta: "Ich bin ___ in Mexiko gewesen. (nunca)"
+        opciones: ["noch nie", "schon einmal", "noch nicht einmal"]
+        correcta: 0
+        explicacion: "**noch nie** = nunca hasta ahora."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich habe meinen Koffer [verloren; verlieren] und meinen Pass zu Hause [vergessen; vergessen]."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Letzte Woche haben wir unsere Großmutter ___.", opciones: ["besucht", "gebesucht", "besuchen"], correcta: 0, explicacion: "**be-** → sin ge-: **besucht**."}
+    - {id: e3, tipo: elegir, teoria: t1, pregunta: "Der Bus ist weg! Wir haben den Bus ___.", opciones: ["verpasst", "verloren", "vergessen"], correcta: 0, explicacion: "Un bus o un tren se *pierde* con **verpassen**."}
+    - {id: e4, tipo: ordenar, teoria: t3, fichas: ["Bist", "du", "schon einmal", "in Berlin", "gewesen"], soluciones: ["Bist du schon einmal in Berlin gewesen?", "Bist du in Berlin schon einmal gewesen?"]}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Im Urlaub habe ich das Meer [gesehen; sehen] und viele Leute [kennengelernt; kennenlernen]."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "Hast du schon einmal Sushi gegessen? — Nein, ___.", opciones: ["noch nie", "schon einmal", "schon oft"], correcta: 0, explicacion: "Con *Nein*: **noch nie**."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Hast du meine E-Mail [bekommen; bekommen]? Ich habe sie gestern geschickt."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mein Erlebnis in Wien
+      texto: |
+        Letztes Jahr bin ich nach Wien geflogen. Am Flughafen habe ich auf meinen Koffer gewartet,
+        aber er ist nicht gekommen. Die Firma hat meinen Koffer verloren! Ich habe also eine Hose und ein
+        Hemd gekauft. Im Geschäft habe ich Clara kennengelernt. Sie hat mein Problem verstanden und wir
+        haben zusammen einen Kaffee getrunken. Am Montag habe ich den Koffer bekommen. Und Clara?
+        Wir sind heute verheiratet!
+      preguntas:
+        - {tipo: vf, enunciado: "Der Mann hat seinen Koffer am Flughafen bekommen.", correcta: false}
+        - {tipo: elegir, enunciado: "Wo hat er Clara kennengelernt?", opciones: [im Geschäft, am Flughafen, im Hotel], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann hat er den Koffer bekommen?", opciones: [am Montag, am Freitag, nie], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Hablas con un amigo sobre experiencias de viaje, buenas y malas.
+      rol_tutor: >-
+        Du bist Jonas, ein Freund des Lerners. Ihr sprecht über Erlebnisse auf Reisen. Frag im Perfekt: Bist du
+        schon einmal in Österreich gewesen? Hast du schon einmal deinen Koffer verloren? Hast du schon
+        einmal einen Zug verpasst? Wen hast du im Urlaub kennengelernt? Erzähl auch kurz von dir. Duze den Lerner.
+      objetivos:
+        - {id: experiencia, texto: "Di algo que has hecho alguna vez (schon einmal)"}
+        - {id: nunca, texto: "Di algo que nunca has hecho (noch nie)"}
+        - {id: problema, texto: "Cuenta un contratiempo (Ich habe … verloren / vergessen / verpasst)"}

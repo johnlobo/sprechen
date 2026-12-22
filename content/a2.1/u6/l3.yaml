@@ -1,0 +1,101 @@
+id: a2.1-u6-l3
+titulo: "Kann ich etwas ausrichten?"
+objetivos:
+  - Contestar al teléfono en el trabajo y pasar una llamada
+  - Tomar un recado y transmitirlo con sollen
+vocabulario: [am-apparat, nachricht, ausrichten, zurueckrufen, verbinden, sollen, bescheid-sagen, auf-wiederhoeren, worum-geht-es, nicht-da]
+
+gramatica:
+  tema: telefon-sollen
+  teoria:
+    - id: t1
+      titulo: "Contestar al teléfono"
+      texto: |
+        En Alemania se contesta diciendo la **empresa** y el **apellido**, no «¿sí?». Al
+        despedirse se dice **Auf Wiederhören** (*hören*, oír), no *Auf Wiedersehen*.
+      ejemplos:
+        - {de: "Firma Sommer, Klein am Apparat, guten Tag.", es: "Empresa Sommer, le habla Klein, buenos días."}
+        - {de: "Ich möchte bitte mit Frau Roth sprechen.", es: "Quisiera hablar con la señora Roth, por favor."}
+        - {de: "Worum geht es, bitte?", es: "¿De qué se trata, por favor?"}
+        - {de: "Einen Moment, ich verbinde Sie.", es: "Un momento, le paso."}
+      check:
+        pregunta: "Quieres hablar con el señor Klein. Dices:"
+        opciones: ["Ich möchte mit Herrn Klein sprechen.", "Ich möchte Herr Klein sprechen mit.", "Ich will Herrn Klein sagen."]
+        correcta: 0
+        explicacion: "**mit** + dativo: *Herr* → *Herr**n** Klein*."
+    - id: t2
+      titulo: "Si no está: tomar un recado"
+      texto: |
+        **etwas ausrichten** es dar un recado; **zurückrufen**, devolver la llamada. Los dos son separables.
+      ejemplos:
+        - {de: "Frau Roth ist heute leider nicht da.", es: "La señora Roth no está hoy, lo siento."}
+        - {de: "Kann ich ihr etwas ausrichten?", es: "¿Quiere que le dé algún recado?"}
+        - {de: "Kann er mich bitte zurückrufen?", es: "¿Me puede devolver la llamada, por favor?"}
+        - {de: "Ich sage ihm Bescheid.", es: "Yo le aviso."}
+      check:
+        pregunta: "La persona no está. Ofreces tomar un recado:"
+        opciones: ["Kann ich etwas ausrichten?", "Kann ich etwas verbinden?", "Kann ich Sie zurück?"]
+        correcta: 0
+        explicacion: "**ausrichten** = dar un recado."
+    - id: t3
+      titulo: "Transmitir el encargo: sollen"
+      texto: |
+        **sollen** dice que **otra persona** quiere que hagas algo. Es perfecto para pasar recados:
+        *Herr Klein dice que le llames → Du **sollst** Herrn Klein anrufen*.
+      cabecera: ["", "sollen"]
+      tabla:
+        - ["ich / er / sie", "**soll**"]
+        - ["du", "**sollst**"]
+        - ["wir / sie / Sie", "**sollen**"]
+        - ["ihr", "**sollt**"]
+      ojo: "*Ich **muss** anrufen* = es necesario. *Ich **soll** anrufen* = me lo ha pedido alguien."
+      check:
+        pregunta: "Frau Roth hat angerufen. Du ___ sie zurückrufen."
+        opciones: ["sollst", "soll", "sollen"]
+        correcta: 0
+        explicacion: "*du* → **sollst**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Firma Becker, Lena Vogt am ___, guten Tag!", opciones: ["Apparat", "Telefonnummer", "Anruf"], correcta: 0, explicacion: "**am Apparat** = al aparato."}
+    - {id: e2, tipo: ordenar, teoria: t2, fichas: ["Kann", "ich", "ihm", "etwas", "ausrichten"], soluciones: ["Kann ich ihm etwas ausrichten?"]}
+    - {id: e3, tipo: huecos, teoria: t3, texto: "Der Chef hat angerufen. Du [sollst; sollen] den Bericht schicken und wir [sollen; sollen] um drei kommen."}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Herr Klein ist nicht da. Er ___ Sie morgen zurück.", opciones: ["ruft", "sagt", "verbindet"], correcta: 0, explicacion: "Separable: *zurückrufen* → **ruft** … zurück."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Ich möchte mit [Herrn; Herr] Klein sprechen. — Einen Moment, ich [verbinde; verbinden] Sie."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Al final de una llamada dices:", opciones: ["Auf Wiederhören!", "Am Apparat!", "Gute Besserung!"], correcta: 0, explicacion: "Por teléfono: **Auf Wiederhören**."}
+    - {id: e7, tipo: elegir, teoria: t3, pregunta: "Die Ärztin sagt, dass ich viel trinken ___.", opciones: ["soll", "sollst", "soll zu"], correcta: 0, explicacion: "Encargo de otra persona: *ich* **soll**."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein Anruf in der Firma
+      texto: |
+        Lena: Firma Sommer, Lena Vogt am Apparat, guten Tag!
+        Herr Braun: Guten Tag, hier ist Thomas Braun. Ich möchte bitte mit Frau Roth sprechen.
+        Lena: Frau Roth ist heute leider nicht da. Worum geht es denn?
+        Herr Braun: Es geht um den Termin am Dienstag. Ich muss ihn verschieben.
+        Lena: Kann ich ihr etwas ausrichten?
+        Herr Braun: Ja, sie soll mich bitte bis morgen zurückrufen. Meine Nummer hat sie.
+        Lena: Gut, ich sage ihr Bescheid. Auf Wiederhören!
+      preguntas:
+        - {tipo: vf, enunciado: "Lena verbindet Herrn Braun mit Frau Roth.", correcta: false}
+        - {tipo: elegir, enunciado: "Worum geht es?", opciones: ["um einen Termin", "um eine Rechnung", "um eine Reise"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was soll Frau Roth machen?", opciones: ["Herrn Braun zurückrufen", "am Dienstag kommen", "eine E-Mail schreiben"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Suena el teléfono en tu oficina. Preguntan por tu jefa, que hoy no está.
+      rol_tutor: >-
+        Du bist Thomas Braun, ein Kunde, und rufst in der Firma des Lerners an. Warte, bis er sich meldet, oder sag:
+        Guten Tag, hier ist Braun. Du möchtest mit Frau Roth sprechen. Es geht um einen Termin, den du verschieben musst.
+        Bitte um einen Rückruf und gib langsam deine Telefonnummer. Sieze den Lerner.
+      objetivos:
+        - {id: contestar, texto: "Contesta con tu nombre (… am Apparat)"}
+        - {id: ausente, texto: "Di que la jefa no está (Frau Roth ist nicht da)"}
+        - {id: recado, texto: "Ofrece tomar un recado (Kann ich etwas ausrichten?)"}
+        - {id: despedida, texto: "Despídete (Auf Wiederhören!)"}

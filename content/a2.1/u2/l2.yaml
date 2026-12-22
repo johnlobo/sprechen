@@ -1,0 +1,103 @@
+id: a2.1-u2-l2
+titulo: "Kannst du mir helfen?"
+objetivos:
+  - Usar los pronombres en dativo (mir, dir, ihm…)
+  - Usar verbos que siempre llevan dativo (helfen, gefallen, gehören)
+vocabulario: [helfen, gefallen, gehoeren, schmecken, danken, mir, dir, ihm, uns, ihnen-usted, gute-besserung]
+
+gramatica:
+  tema: dativ-pronomen
+  teoria:
+    - id: t1
+      titulo: "Los pronombres en dativo"
+      texto: |
+        El dativo responde a **¿a quién?** (*wem?*): *me, te, le, nos, os, les*. Ya conoces una frase con
+        dativo: *Wie geht es **Ihnen**?*
+      cabecera: ["sujeto", "dativo", "ejemplo"]
+      tabla:
+        - ["ich", "**mir**", "Hilfst du mir?"]
+        - ["du", "**dir**", "Wie geht es dir?"]
+        - ["er / es", "**ihm**", "Ich helfe ihm."]
+        - ["sie (ella)", "**ihr**", "Es geht ihr gut."]
+        - ["wir", "**uns**", "Er hilft uns."]
+        - ["ihr", "**euch**", "Wie geht es euch?"]
+        - ["sie / Sie", "**ihnen / Ihnen**", "Kann ich Ihnen helfen?"]
+      ojo: "**ihr** tiene ahora otro uso más: *a ella*. El contexto lo aclara: *Ich helfe **ihr***."
+      check:
+        pregunta: "Wie geht es deinem Bruder? — Es geht ___ gut."
+        opciones: ["ihm", "ihr", "er"]
+        correcta: 0
+        explicacion: "Él → **ihm**."
+    - id: t2
+      titulo: "Verbos que siempre llevan dativo"
+      texto: |
+        Con estos verbos, la persona va en **dativo**, nunca en acusativo. *helfen* cambia la vocal:
+        *du hilfst, er hilft*.
+      cabecera: ["verbo", "ejemplo", "español"]
+      tabla:
+        - ["helfen", "Kannst du **mir** helfen?", "¿Me puedes ayudar?"]
+        - ["danken", "Ich danke **dir**.", "Te doy las gracias."]
+        - ["gehören", "Das Buch gehört **ihm**.", "El libro es suyo."]
+        - ["gefallen", "Die Stadt gefällt **mir**.", "La ciudad me gusta."]
+        - ["schmecken", "Der Kuchen schmeckt **uns**.", "La tarta nos gusta."]
+      check:
+        pregunta: "Kannst du ___ bitte helfen? (a mí)"
+        opciones: ["mir", "mich", "ich"]
+        correcta: 0
+        explicacion: "*helfen* + **dativo** → **mir**."
+    - id: t3
+      titulo: "gefallen funciona como «gustar»"
+      texto: |
+        En español decimos *la ciudad me gusta*; en alemán, igual: *Die Stadt gefällt mir*. Una cosa:
+        **gefällt**; varias: **gefallen**. Para comida y bebida se usa **schmecken**.
+      ejemplos:
+        - {de: "Die Jacke gefällt mir sehr gut.", es: "La chaqueta me gusta mucho."}
+        - {de: "Die Schuhe gefallen mir nicht.", es: "Los zapatos no me gustan."}
+        - {de: "Schmeckt dir die Suppe?", es: "¿Te gusta la sopa?"}
+        - {de: "Gefällt Ihnen das Hotel?", es: "¿Le gusta el hotel?"}
+      check:
+        pregunta: "Die Bilder ___ mir."
+        opciones: ["gefallen", "gefällt", "gefalle"]
+        correcta: 0
+        explicacion: "*Die Bilder* es plural → **gefallen**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Wie geht es [dir; du]? — Danke, es geht [mir; ich] gut."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Frau Müller hat ein Problem. Ich helfe ___.", opciones: ["ihr", "sie", "ihm"], correcta: 0, explicacion: "A ella → **ihr**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Kann", "ich", "Ihnen", "helfen"], soluciones: ["Kann ich Ihnen helfen?"]}
+    - {id: e4, tipo: huecos, teoria: t3, texto: "Das Kleid [gefällt; gefallen] mir, aber die Schuhe [gefallen; gefallen] mir nicht."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Mhm, lecker! Der Kuchen ___ mir sehr gut.", opciones: ["schmeckt", "gehört", "hilft"], correcta: 0, explicacion: "Comida → **schmecken**."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Wem gehört das Handy? — Es gehört ___.", opciones: ["ihm", "ihn", "er"], correcta: 0, explicacion: "*gehören* + dativo → **ihm**."}
+    - {id: e7, tipo: huecos, teoria: t2, texto: "Du [hilfst; helfen] uns immer. Wir danken [dir; du]!"}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Hilfe im Krankenhaus
+      texto: |
+        Seit Montag bin ich im Krankenhaus: mein Bein ist kaputt! Mir geht es schon gut, aber ich kann
+        nicht aufstehen. Zum Glück hilft mir meine Familie. Mein Mann bringt mir Bücher und meine
+        Tochter zeigt mir Fotos. Das Zimmer gefällt mir, es ist groß und hell. Nur das Essen schmeckt mir
+        nicht. Gestern hat uns meine Freundin Ana besucht. Ihr Kuchen hat uns sehr gut geschmeckt!
+      preguntas:
+        - {tipo: vf, enunciado: "Das Essen im Krankenhaus schmeckt der Frau.", correcta: false}
+        - {tipo: elegir, enunciado: "Wer bringt Bücher?", opciones: [ihr Mann, ihre Tochter, ihre Freundin], correcta: 0}
+        - {tipo: elegir, enunciado: "Wie findet sie das Zimmer?", opciones: ["Es gefällt ihr.", "Es ist zu klein.", "Es ist dunkel."], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una vecina se ha hecho daño en la pierna y hablas con ella en la escalera.
+      rol_tutor: >-
+        Du bist Frau Weber, die Nachbarin des Lerners. Dein Bein tut weh und du brauchst Hilfe: Du musst
+        einkaufen und zur Apotheke. Frag: Können Sie mir helfen? Wann können Sie mir helfen? Frag auch:
+        Wie geht es Ihnen? Gefällt Ihnen das Haus? Sag am Ende: Ich danke Ihnen! Sieze den Lerner.
+      objetivos:
+        - {id: estado, texto: "Pregunta cómo está (Wie geht es Ihnen?) o di cómo estás tú"}
+        - {id: ayudar, texto: "Ofrece ayuda (Ich helfe Ihnen / Kann ich Ihnen helfen?)"}
+        - {id: gustar, texto: "Di si te gusta la casa o el barrio (… gefällt mir)"}

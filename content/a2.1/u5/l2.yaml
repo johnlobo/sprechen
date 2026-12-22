@@ -1,0 +1,103 @@
+id: a2.1-u5-l2
+titulo: "Genauso gut, aber günstiger!"
+objetivos:
+  - Decir que dos cosas son iguales (genauso … wie)
+  - Usar los comparativos irregulares (besser, mehr, lieber, höher)
+  - Comparar ofertas y precios
+vocabulario: [besser, mehr, weniger, hoch, genauso, vergleichen, unterschied, angebot, qualitaet, preis]
+
+gramatica:
+  tema: komparativ-unregelmaessig-wie
+  teoria:
+    - id: t1
+      titulo: "Los irregulares"
+      texto: |
+        Son pocos, pero salen todos los días. *lieber* ya lo conoces.
+      cabecera: ["base", "comparativo", "español"]
+      tabla:
+        - ["gut", "**besser**", "mejor"]
+        - ["viel", "**mehr**", "más"]
+        - ["wenig", "**weniger**", "menos"]
+        - ["gern", "**lieber**", "preferir"]
+        - ["hoch", "**höher**", "más alto"]
+        - ["nah", "**näher**", "más cerca"]
+      ojo: "**mehr** solo va con sustantivos y verbos: *mehr Geld*, *mehr arbeiten*. Con adjetivos, **-er**."
+      check:
+        pregunta: "Dieses Handy ist ___ als mein altes Handy. (gut)"
+        opciones: ["besser", "guter", "mehr gut"]
+        correcta: 0
+        explicacion: "*gut* → **besser**."
+    - id: t2
+      titulo: "Igual de … que: genauso … wie"
+      texto: |
+        Cuando dos cosas son **iguales**, el adjetivo no cambia y *que/como* se dice **wie**.
+        Con **nicht so … wie** dices que algo lo es menos.
+      ejemplos:
+        - {de: "Der Bus ist genauso teuer wie der Zug.", es: "El autobús es igual de caro que el tren."}
+        - {de: "Mein Büro ist nicht so groß wie dein Büro.", es: "Mi oficina no es tan grande como la tuya."}
+        - {de: "Die Qualität ist genauso gut wie früher.", es: "La calidad es igual de buena que antes."}
+      ojo: "Diferentes → *-er **als***. Iguales → *genauso … **wie***."
+      check:
+        pregunta: "Anna ist genauso alt ___ Ben."
+        opciones: ["wie", "als", "dass"]
+        correcta: 0
+        explicacion: "*genauso … **wie***."
+    - id: t3
+      titulo: "Comparar ofertas"
+      texto: |
+        Frases útiles para comprar:
+      ejemplos:
+        - {de: "Was ist der Unterschied?", es: "¿Cuál es la diferencia?"}
+        - {de: "Der Preis ist höher, aber die Qualität ist besser.", es: "El precio es más alto, pero la calidad es mejor."}
+        - {de: "Das Angebot hier ist günstiger.", es: "La oferta de aquí es más económica."}
+        - {de: "Ich möchte weniger bezahlen.", es: "Quiero pagar menos."}
+      check:
+        pregunta: "Der Preis ist ___ als letztes Jahr. (hoch)"
+        opciones: ["höher", "hocher", "höcher"]
+        correcta: 0
+        explicacion: "*hoch* pierde la *c*: **höher**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Tee ist [besser; gut] für den Hals als Kaffee. Trink [mehr; viel] Tee!"}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Das Hemd ist genauso teuer ___ die Hose.", opciones: ["wie", "als", "so"], correcta: 0, explicacion: "Iguales → **wie**."}
+    - {id: e3, tipo: elegir, teoria: t2, pregunta: "Köln ist größer ___ Bonn.", opciones: ["als", "wie", "so"], correcta: 0, explicacion: "Comparativo *-er* → **als**."}
+    - {id: e4, tipo: ordenar, teoria: t2, fichas: ["Mein Auto", "ist", "nicht so", "schnell", "wie", "dein Auto"], soluciones: ["Mein Auto ist nicht so schnell wie dein Auto."]}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Ich trinke gern Wein, aber ich trinke [lieber; gern] Bier. Bier kostet auch [weniger; wenig]."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "Was ist der ___ zwischen den zwei Angeboten?", opciones: ["Unterschied", "Preis", "Nachteil"], correcta: 0, explicacion: "*der Unterschied zwischen* = la diferencia entre."}
+    - {id: e7, tipo: huecos, teoria: t3, texto: "Die Miete ist [höher; hoch], aber die Wohnung liegt [näher; nah] am Zentrum."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Zwei Kaffeemaschinen
+      texto: |
+        Kundin: Guten Tag, ich möchte zwei Kaffeemaschinen vergleichen. Was ist der Unterschied?
+        Verkäufer: Diese hier kostet 80 Euro, die andere 150 Euro. Der Preis ist höher, aber die Qualität
+        ist besser. Sie ist auch leiser.
+        Kundin: Schmeckt der Kaffee auch besser?
+        Verkäufer: Ehrlich? Nein, er schmeckt genauso gut.
+        Kundin: Und ist sie schneller?
+        Verkäufer: Nein, sie ist genauso schnell wie die andere.
+        Kundin: Dann nehme ich die günstige Maschine. Ich möchte lieber weniger bezahlen!
+      preguntas:
+        - {tipo: vf, enunciado: "Der Kaffee schmeckt mit beiden Maschinen gleich gut.", correcta: true}
+        - {tipo: elegir, enunciado: "Warum kostet eine Maschine mehr?", opciones: ["Weil die Qualität besser ist.", "Weil sie schneller ist.", "Weil sie größer ist."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was kauft die Kundin?", opciones: ["die Maschine für 80 Euro", "die Maschine für 150 Euro", "nichts"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Quieres comprar un ordenador y el vendedor te enseña dos ofertas.
+      rol_tutor: >-
+        Du bist Verkäufer in einem Computergeschäft. Du hast zwei Angebote: Computer A kostet 500 Euro, Computer B 900
+        Euro. B ist schneller und besser, A ist kleiner und günstiger. Der Bildschirm ist genauso groß. Frag:
+        Was ist wichtig für Sie? Wie viel möchten Sie bezahlen? Sieze den Lerner.
+      objetivos:
+        - {id: diferencia, texto: "Pregunta por la diferencia (Was ist der Unterschied?)"}
+        - {id: comparar, texto: "Compara los dos con un comparativo + als"}
+        - {id: decidir, texto: "Di cuál compras y por qué"}

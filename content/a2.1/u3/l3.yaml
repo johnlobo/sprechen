@@ -1,0 +1,102 @@
+id: a2.1-u3-l3
+titulo: "Der Zug hat Verspätung."
+objetivos:
+  - Comprar un billete y preguntar por el andén
+  - Decir a qué lugares vas (ans Meer, in die Berge, auf die Insel)
+vocabulario: [gleis, verspaetung, abfahrt, ankunft, hin-und-zurueck, einfache-fahrt, see-lago, wald, insel, berg, meer]
+
+gramatica:
+  tema: reiseziele-bahnhof
+  teoria:
+    - id: t1
+      titulo: "En la estación"
+      texto: |
+        El verbo **fahren** sirve también para trenes. **ab** (desde) y **an** (llegada) aparecen en los paneles.
+      ejemplos:
+        - {de: "Einmal nach Köln, hin und zurück, bitte.", es: "Uno a Colonia, ida y vuelta, por favor."}
+        - {de: "Von welchem Gleis fährt der Zug?", es: "¿De qué vía sale el tren?"}
+        - {de: "Der Zug fährt von Gleis sieben.", es: "El tren sale de la vía siete."}
+        - {de: "Der Zug hat zehn Minuten Verspätung.", es: "El tren tiene diez minutos de retraso."}
+        - {de: "Muss ich umsteigen?", es: "¿Tengo que hacer transbordo?"}
+      check:
+        pregunta: "Quieres volver también en tren. Pides:"
+        opciones: ["Einmal nach Bonn, hin und zurück, bitte.", "Einmal nach Bonn, einfache Fahrt, bitte.", "Einmal von Bonn, bitte."]
+        correcta: 0
+        explicacion: "**hin und zurück** = ida y vuelta."
+    - id: t2
+      titulo: "¿Adónde vas de viaje?"
+      texto: |
+        Cada tipo de lugar tiene su preposición. Son las mismas de siempre: **an** para agua y bordes,
+        **auf** para islas, **in** para montañas y bosques, **nach** para ciudades y países.
+      cabecera: ["lugar", "Wohin? (acusativo)", "Wo? (dativo)"]
+      tabla:
+        - ["das Meer", "**ans** Meer", "**am** Meer"]
+        - ["der See", "**an den** See", "**am** See"]
+        - ["die Berge", "**in die** Berge", "**in den** Bergen"]
+        - ["der Wald", "**in den** Wald", "**im** Wald"]
+        - ["die Insel", "**auf die** Insel", "**auf der** Insel"]
+        - ["Berlin, Italien", "**nach** Berlin", "**in** Berlin"]
+      ojo: "*an das* → **ans**; *an dem* → **am**. Con países con artículo: **in die** Schweiz, no *nach*."
+      check:
+        pregunta: "Im Sommer fahren wir ___ Meer."
+        opciones: ["ans", "am", "ins"]
+        correcta: 0
+        explicacion: "¿Adónde? + agua → **ans** Meer."
+    - id: t3
+      titulo: "La misma frase, dos preguntas"
+      texto: |
+        Fíjate en el cambio entre ir y estar.
+      ejemplos:
+        - {de: "Wir fahren in die Berge.", es: "Vamos a la montaña."}
+        - {de: "Wir machen Urlaub in den Bergen.", es: "Pasamos las vacaciones en la montaña."}
+        - {de: "Am Sonntag gehen wir in den Wald.", es: "El domingo vamos al bosque."}
+        - {de: "Das Hotel liegt am See.", es: "El hotel está junto al lago."}
+      check:
+        pregunta: "Unser Hotel liegt ___ Insel."
+        opciones: ["auf der", "auf die", "in die"]
+        correcta: 0
+        explicacion: "¿Dónde está? → dativo: **auf der** Insel."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Der Zug kommt nicht um zehn, er kommt um halb elf. Er hat ___.", opciones: ["Verspätung", "Abfahrt", "Gleis"], correcta: 0, explicacion: "*die Verspätung* = el retraso."}
+    - {id: e2, tipo: huecos, teoria: t2, texto: "Meine Eltern fahren [ans; an + das] Meer und wir fahren in [die] Berge (plural)."}
+    - {id: e3, tipo: elegir, teoria: t2, pregunta: "Im August fliegen wir ___ Insel.", opciones: ["auf eine", "auf einer", "nach eine"], correcta: 0, explicacion: "¿Adónde? → acusativo: **auf eine** Insel."}
+    - {id: e4, tipo: ordenar, teoria: t1, fichas: ["Von", "welchem Gleis", "fährt", "der Zug"], soluciones: ["Von welchem Gleis fährt der Zug?"]}
+    - {id: e5, tipo: huecos, teoria: t3, texto: "Das Hotel liegt [am; an + dem] See. Morgen gehen wir in [den] Wald (der)."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Nächste Woche fahre ich ___ Hamburg.", opciones: ["nach", "in", "zu"], correcta: 0, explicacion: "Ciudades sin artículo → **nach**."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Einmal nach Dresden, hin und [zurück], bitte. — Der Zug fährt von [Gleis; vía] vier."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Am Bahnhof
+      texto: |
+        Reisende: Guten Tag. Einmal nach Lindau, bitte. Hin und zurück.
+        Mann: Gern. Fahren Sie heute?
+        Reisende: Ja. Wann ist die Abfahrt?
+        Mann: Um 10:15 Uhr von Gleis drei. Aber der Zug hat heute zwanzig Minuten Verspätung.
+        Reisende: Muss ich umsteigen?
+        Mann: Ja, in Ulm. Die Ankunft in Lindau ist um zwei. Machen Sie Urlaub am See?
+        Reisende: Ja, eine Woche. Und dann fahre ich in die Berge!
+      preguntas:
+        - {tipo: vf, enunciado: "Der Zug ist heute pünktlich.", correcta: false}
+        - {tipo: elegir, enunciado: "Wo muss die Frau umsteigen?", opciones: [in Ulm, in Lindau, am See], correcta: 0}
+        - {tipo: elegir, enunciado: "Wohin fährt sie nach dem See?", opciones: ["in die Berge", "ans Meer", "nach Ulm"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Estás en la taquilla de la estación y compras un billete.
+      rol_tutor: >-
+        Du verkaufst Fahrkarten am Bahnhof. Frag: Wohin möchten Sie fahren? Einfache Fahrt oder hin und
+        zurück? Wann möchten Sie fahren? Sag das Gleis und den Preis. Sag, dass der Zug zehn Minuten Verspätung
+        hat. Frag auch: Machen Sie Urlaub? Am Meer oder in den Bergen? Sieze den Lerner.
+      objetivos:
+        - {id: billete, texto: "Pide un billete (Einmal nach …, hin und zurück)"}
+        - {id: preguntar, texto: "Pregunta por la vía, la hora o el transbordo"}
+        - {id: destino, texto: "Di adónde vas de vacaciones (ans Meer, in die Berge…)"}

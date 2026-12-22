@@ -1,0 +1,104 @@
+id: a2.1-u3-l2
+titulo: "Wohin stelle ich den Koffer?"
+objetivos:
+  - Decir dónde está algo y dónde lo pones
+  - Usar stellen / stehen, legen / liegen y hängen
+vocabulario: [stellen, legen, haengen, stehen, liegen, unter, ueber, wand, boden, tasche, handtuch]
+
+gramatica:
+  tema: wechselpraepositionen
+  teoria:
+    - id: t1
+      titulo: "Nueve preposiciones con dos casos"
+      texto: |
+        **in, an, auf, unter, über, vor, hinter, neben, zwischen** funcionan todas igual:
+        **Wo?** (está quieto) → **dativo**; **Wohin?** (lo pones, cambia de sitio) → **acusativo**.
+      cabecera: ["", "Wo? (dativo)", "Wohin? (acusativo)"]
+      tabla:
+        - ["der Tisch", "auf **dem** Tisch", "auf **den** Tisch"]
+        - ["die Wand", "an **der** Wand", "an **die** Wand"]
+        - ["das Bett", "unter **dem** Bett", "unter **das** Bett"]
+      check:
+        pregunta: "El libro está en la mesa: Das Buch ist auf ___ Tisch."
+        opciones: ["dem", "den", "der"]
+        correcta: 0
+        explicacion: "Está quieto → **Wo?** → **dem**."
+    - id: t2
+      titulo: "Poner y estar: parejas de verbos"
+      texto: |
+        En español casi siempre decimos *poner* y *estar*. El alemán dice **en qué postura**: de pie,
+        tumbado o colgado.
+      cabecera: ["postura", "poner (Wohin?)", "estar (Wo?)"]
+      tabla:
+        - ["de pie", "**stellen**", "**stehen**"]
+        - ["tumbado", "**legen**", "**liegen**"]
+        - ["colgado", "**hängen**", "**hängen**"]
+      ejemplos:
+        - {de: "Ich stelle den Koffer neben den Schrank.", es: "Pongo la maleta al lado del armario."}
+        - {de: "Der Koffer steht neben dem Schrank.", es: "La maleta está al lado del armario."}
+        - {de: "Ich lege das Handtuch auf das Bett.", es: "Pongo la toalla en la cama."}
+        - {de: "Das Handtuch liegt auf dem Bett.", es: "La toalla está en la cama."}
+      check:
+        pregunta: "Ich ___ das Buch auf den Tisch. (tumbado)"
+        opciones: ["lege", "liege", "stehe"]
+        correcta: 0
+        explicacion: "Poner tumbado → **legen**; estar tumbado → *liegen*."
+    - id: t3
+      titulo: "auf, an, über, unter"
+      texto: |
+        **auf** = encima, tocando (horizontal). **an** = pegado a algo vertical, como una pared.
+        **über** = por encima, sin tocar. **unter** = debajo.
+      ejemplos:
+        - {de: "Das Bild hängt an der Wand.", es: "El cuadro está en la pared."}
+        - {de: "Ich hänge das Bild an die Wand.", es: "Cuelgo el cuadro en la pared."}
+        - {de: "Die Lampe hängt über dem Tisch.", es: "La lámpara cuelga sobre la mesa."}
+        - {de: "Die Schuhe stehen unter dem Bett.", es: "Los zapatos están debajo de la cama."}
+      check:
+        pregunta: "Das Foto hängt ___ der Wand."
+        opciones: ["an", "auf", "unter"]
+        correcta: 0
+        explicacion: "Superficie vertical → **an**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t2, pregunta: "Wo ist mein Handy? — Es ___ auf dem Tisch.", opciones: ["liegt", "legt", "stellt"], correcta: 0, explicacion: "Está tumbado → **liegen**."}
+    - {id: e2, tipo: huecos, teoria: t1, texto: "Ich stelle den Koffer unter [das] Bett (das). Jetzt steht er unter [dem] Bett."}
+    - {id: e3, tipo: elegir, teoria: t3, pregunta: "Wir hängen das Bild an ___ Wand.", opciones: ["die", "der", "den"], correcta: 0, explicacion: "*Wohin?* → acusativo: **die** Wand."}
+    - {id: e4, tipo: ordenar, teoria: t2, fichas: ["Ich", "lege", "die Tasche", "auf den Stuhl"], soluciones: ["Ich lege die Tasche auf den Stuhl."]}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Die Flasche [steht; stehen] auf dem Tisch. Das Handtuch [liegt; liegen] auf dem Boden."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Die Jacke hängt ___ Schrank.", opciones: ["im", "in den", "ins"], correcta: 0, explicacion: "¿Dónde está colgada? → dativo → **im**."}
+    - {id: e7, tipo: huecos, teoria: t3, texto: "Die Lampe hängt [über; encima] dem Bett und die Tasche steht [neben; al lado] dem Stuhl."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wo ist der Pass?
+      texto: |
+        Eva: Paul, wo ist mein Pass? Das Taxi kommt in zehn Minuten!
+        Paul: Du hast ihn gestern auf den Tisch gelegt.
+        Eva: Auf dem Tisch liegt nur dein Buch.
+        Paul: Vielleicht in der Tasche? Die Tasche steht neben der Tür.
+        Eva: Nein. Und unter dem Bett stehen nur deine Schuhe.
+        Paul: Warte … Du hast deine Jacke in den Schrank gehängt. Ist er in der Jacke?
+        Eva: Ja! Hier ist er! Danke, Schatz.
+      preguntas:
+        - {tipo: vf, enunciado: "Der Pass liegt auf dem Tisch.", correcta: false}
+        - {tipo: elegir, enunciado: "Wo ist der Pass?", opciones: ["in der Jacke", "in der Tasche", "unter dem Bett"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wo steht die Tasche?", opciones: ["neben der Tür", "auf dem Stuhl", "im Schrank"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Compartes habitación de hotel con un compañero y estáis colocando las cosas.
+      rol_tutor: >-
+        Du bist Paul und teilst ein Hotelzimmer mit dem Lerner. Ihr packt die Koffer aus. Frag: Wohin stellen wir die
+        Koffer? Wohin hängst du deine Jacke? Wohin legst du die Handtücher? Frag dann, wo etwas ist: Wo
+        ist mein Handy? Wo liegt der Schlüssel? Duze den Lerner.
+      objetivos:
+        - {id: poner, texto: "Di dónde pones algo (Ich stelle / lege … auf den / in den …)"}
+        - {id: colgar, texto: "Di dónde cuelgas la chaqueta (Ich hänge …)"}
+        - {id: estar, texto: "Di dónde está algo (… liegt / steht auf dem …)"}

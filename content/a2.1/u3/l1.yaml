@@ -1,0 +1,100 @@
+id: a2.1-u3-l1
+titulo: "Haben Sie ein Zimmer frei?"
+objetivos:
+  - Pedir una habitación (noches, personas, desayuno)
+  - Distinguir ¿dónde? (im Hotel) de ¿adónde? (ins Hotel)
+vocabulario: [reservieren, einzelzimmer, doppelzimmer, nacht, fruehstueck, inklusive, gast, schwimmbad, fuer, wohin, person]
+
+gramatica:
+  tema: wo-wohin-in
+  teoria:
+    - id: t1
+      titulo: "En el hotel: für + acusativo"
+      texto: |
+        **für** (para) lleva siempre **acusativo**. Con *Nacht* y *Person*, solo cambia el número.
+      ejemplos:
+        - {de: "Ich möchte ein Doppelzimmer reservieren.", es: "Quisiera reservar una habitación doble."}
+        - {de: "Für wie viele Nächte?", es: "¿Para cuántas noches?"}
+        - {de: "Für zwei Nächte und zwei Personen.", es: "Para dos noches y dos personas."}
+        - {de: "Ist das Frühstück inklusive?", es: "¿Está incluido el desayuno?"}
+        - {de: "Das Zimmer ist für meinen Bruder.", es: "La habitación es para mi hermano."}
+      check:
+        pregunta: "Das Zimmer ist für ___ Chef. (mi)"
+        opciones: ["meinen", "meinem", "mein"]
+        correcta: 0
+        explicacion: "*für* + acusativo: *der Chef* → **meinen** Chef."
+    - id: t2
+      titulo: "¿Dónde? o ¿adónde?: wo / wohin"
+      texto: |
+        Ya sabes decir **dónde** está algo: *in* + **dativo**. Si dices **adónde** vas o metes algo, la
+        misma preposición lleva **acusativo**.
+      cabecera: ["", "Wo? → dativo", "Wohin? → acusativo"]
+      tabla:
+        - ["der Park", "**im** Park", "**in den** Park"]
+        - ["die Stadt", "**in der** Stadt", "**in die** Stadt"]
+        - ["das Hotel", "**im** Hotel", "**ins** Hotel"]
+      ojo: "*in dem* → **im**; *in das* → **ins**. Por eso *ins Kino gehen* (adónde), pero *im Kino sein* (dónde)."
+      check:
+        pregunta: "Wohin gehen wir? — Wir gehen ___ Schwimmbad."
+        opciones: ["ins", "im", "in der"]
+        correcta: 0
+        explicacion: "¿Adónde? → acusativo: *in das* → **ins**."
+    - id: t3
+      titulo: "La pista: ¿hay movimiento hacia allí?"
+      texto: |
+        - *sein, wohnen, bleiben, essen* → estás allí → **Wo?** → dativo.
+        - *gehen, fahren, kommen* → vas hacia allí → **Wohin?** → acusativo.
+      ejemplos:
+        - {de: "Wir essen heute im Hotel.", es: "Hoy comemos en el hotel."}
+        - {de: "Wir gehen jetzt ins Restaurant.", es: "Ahora vamos al restaurante."}
+        - {de: "Die Gäste sind in der Bar.", es: "Los huéspedes están en el bar."}
+        - {de: "Kommst du mit in die Stadt?", es: "¿Te vienes a la ciudad?"}
+      check:
+        pregunta: "Ich bleibe heute ___ Hotel."
+        opciones: ["im", "ins", "in das"]
+        correcta: 0
+        explicacion: "*bleiben*: estás allí → dativo → **im**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich möchte ein Einzelzimmer [für] drei Nächte [reservieren; reservar]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Wo ist dein Bruder? — Er ist ___ Schwimmbad.", opciones: ["im", "ins", "in den"], correcta: 0, explicacion: "*Wo?* → dativo → **im**."}
+    - {id: e3, tipo: elegir, teoria: t2, pregunta: "Am Abend gehen wir ___ Stadt.", opciones: ["in die", "in der", "im"], correcta: 0, explicacion: "*Wohin?* → acusativo: **in die** Stadt."}
+    - {id: e4, tipo: ordenar, teoria: t1, fichas: ["Ist", "das Frühstück", "inklusive"], soluciones: ["Ist das Frühstück inklusive?"]}
+    - {id: e5, tipo: huecos, teoria: t3, texto: "Wir wohnen in [einem; ein] Hotel. Heute gehen wir in [den; der] Park."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "___ fahrt ihr im Sommer? — Nach Italien.", opciones: ["Wohin", "Wo", "Woher"], correcta: 0, explicacion: "¿Adónde? → **Wohin**."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Das Doppelzimmer ist für [meine; mein] Eltern. Sie bleiben zwei [Nächte; noche]."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: An der Hotelrezeption
+      texto: |
+        Rezeption: Guten Abend! Kann ich Ihnen helfen?
+        Gast: Ja, haben Sie ein Doppelzimmer frei? Für zwei Nächte.
+        Rezeption: Moment … Ja, das Zimmer kostet 95 Euro pro Nacht, Frühstück inklusive.
+        Gast: Gut, wir nehmen das Zimmer. Gibt es ein Schwimmbad?
+        Rezeption: Ja, im Garten. Das Restaurant ist auch noch offen, bis zehn.
+        Gast: Super, dann gehen wir zuerst ins Restaurant und morgen ins Schwimmbad!
+      preguntas:
+        - {tipo: vf, enunciado: "Das Frühstück kostet extra.", correcta: false}
+        - {tipo: elegir, enunciado: "Wie lange bleiben die Gäste?", opciones: ["zwei Nächte", "eine Nacht", "zehn Nächte"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wohin gehen sie zuerst?", opciones: ["ins Restaurant", "ins Schwimmbad", "in den Garten"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llegas a un hotel sin reserva y hablas con la recepción.
+      rol_tutor: >-
+        Du arbeitest an der Rezeption von einem Hotel. Frag: Ein Einzelzimmer oder ein Doppelzimmer? Für wie viele
+        Nächte? Für wie viele Personen? Mit Frühstück? Nenne den Preis. Sag, dass es ein Schwimmbad und
+        ein Restaurant gibt, und frag: Wohin gehen Sie heute Abend? Sieze den Lerner.
+      objetivos:
+        - {id: habitacion, texto: "Pide una habitación (Einzelzimmer / Doppelzimmer)"}
+        - {id: noches, texto: "Di para cuántas noches o personas (für …)"}
+        - {id: pregunta, texto: "Pregunta el precio o si el desayuno está incluido"}
+        - {id: adonde, texto: "Di adónde vas esta noche (Ich gehe ins … / in die …)"}

@@ -1,0 +1,100 @@
+id: a2.1-u6-l4
+titulo: "Repaso: Ein Anruf für die Chefin"
+repaso: true
+objetivos:
+  - Atender una llamada completa y pasar el recado
+  - Repasar los pasados y las subordinadas de A2.1
+vocabulario: [vertrag, nochmal, anruf, nachricht, ausrichten, zurueckrufen, sollen, dringend, verschieben, war, hatte, konnte]
+
+gramatica:
+  tema: repaso-a2-1
+  teoria:
+    - id: t1
+      titulo: "La llamada: paso a paso"
+      texto: |
+        1. **Contestar**: *Firma Sommer, Klein am Apparat.*
+        2. **Preguntar**: *Worum geht es?*
+        3. **Explicar**: *Sie ist leider auf Dienstreise.*
+        4. **Recado**: *Kann ich etwas ausrichten?*
+        5. **Confirmar**: *Können Sie das bitte nochmal sagen?*
+      ejemplos:
+        - {de: "Es geht um den Vertrag.", es: "Se trata del contrato."}
+        - {de: "Können Sie das bitte nochmal sagen?", es: "¿Puede repetirlo, por favor?"}
+        - {de: "Sie sollen Herrn Braun zurückrufen.", es: "Tiene que devolverle la llamada al señor Braun."}
+        - {de: "Er hat gesagt, dass es dringend ist.", es: "Ha dicho que es urgente."}
+      check:
+        pregunta: "Le pasas el recado a tu jefa: «Er hat gesagt, dass ___.»"
+        opciones: ["es dringend ist", "es ist dringend", "ist es dringend"]
+        correcta: 0
+        explicacion: "*dass* → verbo al final."
+    - id: t2
+      titulo: "Resumen: ¿qué pasado uso?"
+      texto: |
+        Al hablar, el pasado se reparte así:
+      cabecera: ["verbo", "pasado", "ejemplo"]
+      tabla:
+        - ["sein, haben", "war, hatte", "Ich **war** krank."]
+        - ["müssen, können, wollen", "musste, konnte, wollte", "Ich **musste** arbeiten."]
+        - ["movimiento, cambio", "sein + participio", "Ich **bin gefahren**."]
+        - ["todo lo demás", "haben + participio", "Ich **habe angerufen**."]
+      check:
+        pregunta: "Gestern ___ ich krank, deshalb ___ ich zu Hause geblieben."
+        opciones: ["war … bin", "hatte … habe", "bin … war"]
+        correcta: 0
+        explicacion: "*sein* → **war**; *bleiben* → **bin** … geblieben."
+    - id: t3
+      titulo: "Resumen de A2.1"
+      texto: |
+        - **Dativo**: *mir, dir, ihm*; *dem, der, den -n*; *helfen, gefallen*.
+        - **¿Dónde o adónde?**: *im Büro* / *ins Büro*.
+        - **Subordinadas**: *weil, dass* + verbo al final.
+        - **Comparar**: *besser als*, *genauso gut wie*, *am besten*.
+      check:
+        pregunta: "Ich helfe ___, weil sie viel Arbeit ___."
+        opciones: ["ihr … hat", "sie … hat", "ihr … haben"]
+        correcta: 0
+        explicacion: "*helfen* + dativo → **ihr**; *weil* → **hat** al final."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t2, texto: "Ich [war; sein] gestern nicht da, weil ich zum Arzt gehen [musste; müssen]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Herr Braun ___ dreimal angerufen.", opciones: ["hat", "ist", "war"], correcta: 0, explicacion: "*anrufen* → **haben**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Er", "sagt", "dass", "der Vertrag", "fertig", "ist"], soluciones: ["Er sagt, dass der Vertrag fertig ist."]}
+    - {id: e4, tipo: huecos, teoria: t3, texto: "Ich gebe [Ihnen; Sie] meine Nummer. Können Sie [mir; ich] bitte helfen?"}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Am Telefon spreche ich nicht so gut ___ im Büro.", opciones: ["wie", "als", "dass"], correcta: 0, explicacion: "*nicht so … **wie***."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Frau Roth, Sie ___ den Kunden bitte zurückrufen.", opciones: ["sollen", "soll", "sollt"], correcta: 0, explicacion: "*Sie* → **sollen**."}
+    - {id: e7, tipo: huecos, teoria: t2, texto: "Wir [wollten; wollen] pünktlich sein, aber der Zug [hatte; haben] Verspätung."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Notiz für Frau Roth
+      texto: |
+        Liebe Frau Roth, während Ihrer Reise gab es drei Anrufe:
+        Herr Braun wollte mit Ihnen sprechen. Er kann am Dienstag nicht kommen, weil er krank ist. Sie sollen
+        ihn bis morgen zurückrufen.
+        Frau Weber hatte eine Frage zum Vertrag. Ich konnte ihr helfen, alles ist fertig.
+        Ihr Mann hat auch angerufen. Er hat gesagt, dass er heute kocht und dass Sie bitte pünktlich
+        nach Hause kommen sollen! Viele Grüße, Lena
+      preguntas:
+        - {tipo: vf, enunciado: "Lena konnte Frau Weber helfen.", correcta: true}
+        - {tipo: elegir, enunciado: "Warum kann Herr Braun am Dienstag nicht kommen?", opciones: ["Weil er krank ist.", "Weil er auf Dienstreise ist.", "Weil er kocht."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wen soll Frau Roth zurückrufen?", opciones: [Herrn Braun, Frau Weber, ihren Mann], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Atiendes una llamada urgente para tu jefa, que está de viaje de trabajo.
+      rol_tutor: >-
+        Du bist Frau Weber, eine Kundin, und rufst an. Du möchtest dringend mit Frau Roth sprechen: Der Vertrag ist noch nicht
+        fertig und du brauchst ihn bis Freitag. Du hast gestern schon angerufen, aber niemand war da.
+        Frag: Wo ist Frau Roth? Wann kommt sie zurück? Kann sie mich zurückrufen? Sieze den Lerner.
+      objetivos:
+        - {id: contestar, texto: "Contesta y pregunta de qué se trata (Worum geht es?)"}
+        - {id: ausencia, texto: "Explica dónde está tu jefa y cuándo vuelve"}
+        - {id: pasado, texto: "Explica por qué nadie contestó ayer (war / hatte / konnte)"}
+        - {id: recado, texto: "Toma el recado y confírmalo"}

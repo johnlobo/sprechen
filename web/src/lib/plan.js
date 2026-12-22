@@ -98,5 +98,12 @@ export const shuffle = (a, rand = Math.random) => a.map((v) => [rand(), v]).sort
 // primera). Las de verdadero/falso no se barajan.
 export const optionOrder = (q, rand = Math.random) => (q.tipo === 'vf' ? [true, false] : shuffle((q.opciones ?? []).map((_, i) => i), rand));
 
+// Pregunta con los huecos resueltos; «habe … bin» rellena dos huecos seguidos.
+export function fillBlanks(q, answer) {
+  const n = (q.match(/_{2,}/g) ?? []).length;
+  const parts = n > 1 ? answer.split(/\s*…\s*/) : [answer];
+  return q.replace(/_{2,}/g, () => parts.shift() ?? '…');
+}
+
 // La ronda de escribir solo lleva las palabras que no sabía en la tabla; si no hay ninguna, se salta.
 export const skipWriting = (item, unknown) => item?.kind === 'tarjeta' && item.ex.modo === 'es-de' && !unknown.length;

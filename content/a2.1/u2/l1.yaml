@@ -1,0 +1,100 @@
+id: a2.1-u2-l1
+titulo: "Mein Kopf tut weh!"
+objetivos:
+  - Nombrar partes del cuerpo y síntomas
+  - Decir qué te duele
+vocabulario: [kopf, hals, bauch, ruecken, zahn, bein, fuss, wehtun, schmerzen, fieber, husten, schnupfen]
+
+gramatica:
+  tema: wehtun-schmerzen
+  teoria:
+    - id: t1
+      titulo: "Me duele…: wehtun"
+      texto: |
+        **wehtun** es separable: *tut … weh*. Lo que duele es el sujeto, como en español. Con una
+        parte se dice **tut**; con varias, **tun**.
+      ejemplos:
+        - {de: "Mein Kopf tut weh.", es: "Me duele la cabeza."}
+        - {de: "Meine Beine tun weh.", es: "Me duelen las piernas."}
+        - {de: "Tut dein Hals auch weh?", es: "¿También te duele la garganta?"}
+      check:
+        pregunta: "Meine Füße ___ weh."
+        opciones: ["tun", "tut", "tue"]
+        correcta: 0
+        explicacion: "*Füße* es plural → **tun weh**."
+    - id: t2
+      titulo: "Tengo dolor de…: -schmerzen"
+      texto: |
+        También puedes decir **haben** + parte del cuerpo + **schmerzen**, todo en **una palabra** y
+        sin artículo. Lo mismo con *Fieber, Husten* y *Schnupfen*: sin artículo.
+      cabecera: ["parte", "dolor", "ejemplo"]
+      tabla:
+        - ["der Kopf", "Kopf**schmerzen**", "Ich habe Kopfschmerzen."]
+        - ["der Hals", "Hals**schmerzen**", "Sie hat Halsschmerzen."]
+        - ["der Bauch", "Bauch**schmerzen**", "Er hat Bauchschmerzen."]
+        - ["der Rücken", "Rücken**schmerzen**", "Ich habe Rückenschmerzen."]
+        - ["der Zahn", "Zahn**schmerzen**", "Hast du Zahnschmerzen?"]
+      check:
+        pregunta: "«Tengo dolor de garganta y fiebre» →"
+        opciones: ["Ich habe Halsschmerzen und Fieber.", "Ich habe Hals Schmerzen und ein Fieber.", "Ich bin Halsschmerzen und Fieber."]
+        correcta: 0
+        explicacion: "Una sola palabra, con **haben** y sin artículo."
+    - id: t3
+      titulo: "Tut mir weh / Was tut Ihnen weh?"
+      texto: |
+        En la consulta oirás **mir, dir, Ihnen** (*a mí, a ti, a usted*). Así se dice **a quién** le duele,
+        y entonces la parte del cuerpo lleva *der, die, das*. En la próxima lección lo verás a fondo.
+      ejemplos:
+        - {de: "Was tut Ihnen weh?", es: "¿Qué le duele?"}
+        - {de: "Der Rücken tut mir weh.", es: "Me duele la espalda."}
+        - {de: "Tut dir der Bauch weh?", es: "¿Te duele la tripa?"}
+        - {de: "Was fehlt Ihnen denn?", es: "¿Qué le pasa? (médico)"}
+      check:
+        pregunta: "El médico pregunta: «Was tut Ihnen weh?» Respondes:"
+        opciones: ["Der Hals tut mir weh.", "Ich tue Hals weh.", "Ihnen tut der Hals weh."]
+        correcta: 0
+        explicacion: "*Der Hals tut **mir** weh* = me duele la garganta."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Mein Rücken [tut; tun] weh und meine Beine [tun; tun] auch weh."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Ich habe zu viel gegessen. Jetzt habe ich ___.", opciones: ["Bauchschmerzen", "Zahnschmerzen", "Rückenschmerzen"], correcta: 0, explicacion: "*der Bauch* = la tripa."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Mein", "Hals", "tut", "sehr", "weh"], soluciones: ["Mein Hals tut sehr weh."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Bist du krank? — Ja, ich ___ Fieber und Husten.", opciones: ["habe", "bin", "tue"], correcta: 0, explicacion: "Los síntomas van con **haben**."}
+    - {id: e5, tipo: huecos, teoria: t3, texto: "Was tut [Ihnen; usted] weh? — Der Zahn tut [mir; yo] weh."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Der Computer ist schlecht für den Kopf. Am Abend habe ich oft ___.", opciones: ["Kopfschmerzen", "Schnupfen", "Husten"], correcta: 0, explicacion: "*der Kopf* → **Kopfschmerzen**."}
+    - {id: e7, tipo: huecos, teoria: t2, texto: "Meine Tochter ist krank. Sie [hat; haben] Fieber und Halsschmerzen."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Der Mann ist krank
+      texto: |
+        Clara: Guten Morgen, Schatz! Stehst du auf?
+        Tim: Nein … Ich bin krank. Mein Kopf tut weh und ich habe Schnupfen.
+        Clara: Hast du Fieber?
+        Tim: Ja, bestimmt! Mein Hals tut auch weh. Und mein Rücken. Und meine Füße!
+        Clara: Hm, das Fieberthermometer sagt: kein Fieber. Heute ist Samstag und wir müssen
+        die Küche putzen.
+        Tim: Oh. Jetzt tun auch meine Arme weh!
+      preguntas:
+        - {tipo: vf, enunciado: "Tim hat Fieber.", correcta: false}
+        - {tipo: elegir, enunciado: "Was hat Tim?", opciones: [Schnupfen, Zahnschmerzen, Husten], correcta: 0}
+        - {tipo: elegir, enunciado: "Was müssen sie heute machen?", opciones: ["die Küche putzen", "zum Arzt gehen", "arbeiten"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Estás enfermo y llamas a la oficina. Tu compañera te pregunta qué tienes.
+      rol_tutor: >-
+        Du bist Clara, eine Kollegin des Lerners. Er ruft an und ist krank. Frag: Was hast du? Was tut dir weh?
+        Hast du Fieber? Hast du auch Husten? Gehst du zum Arzt? Sag am Ende: Gute Besserung!
+        Benutze Wörter wie Kopf, Hals, Bauch. Duze den Lerner.
+      objetivos:
+        - {id: doler, texto: "Di qué te duele (Mein … tut weh)"}
+        - {id: sintoma, texto: "Di dos síntomas con haben (Ich habe Fieber, Husten, …schmerzen)"}
+        - {id: hoy, texto: "Di qué haces hoy (Ich bleibe zu Hause, Ich gehe zum Arzt…)"}

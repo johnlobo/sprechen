@@ -1,0 +1,100 @@
+id: a2.1-u4-l3
+titulo: "Stadt oder Land?"
+objetivos:
+  - Hablar de ventajas y desventajas
+  - Usar deshalb y denn para unir ideas
+  - Poner bien el verbo en subordinadas con Perfekt y verbos separables
+vocabulario: [vorteil, nachteil, deshalb, denn, leben, dorf, natur, verkehr, luft, allein]
+
+gramatica:
+  tema: weil-denn-deshalb
+  teoria:
+    - id: t1
+      titulo: "Tres maneras de dar razones"
+      texto: |
+        **weil** y **denn** introducen la **causa**; **deshalb** (por eso), la **consecuencia**.
+        La diferencia está en la posición del verbo.
+      cabecera: ["", "verbo", "ejemplo"]
+      tabla:
+        - ["weil", "al final", "Ich wohne hier, **weil** es ruhig **ist**."]
+        - ["denn", "orden normal", "Ich wohne hier, **denn** es **ist** ruhig."]
+        - ["deshalb", "justo detrás", "Es ist ruhig, **deshalb wohne** ich hier."]
+      ojo: "**deshalb** ocupa la posición 1, así que el verbo va inmediatamente después: *deshalb **wohne** ich*."
+      check:
+        pregunta: "Die Luft ist gut, deshalb ___ gern hier."
+        opciones: ["lebe ich", "ich lebe", "ich gern lebe"]
+        correcta: 0
+        explicacion: "*deshalb* + **verbo** + sujeto."
+    - id: t2
+      titulo: "Al final: separables y Perfekt"
+      texto: |
+        En las subordinadas, el verbo **separable se junta** otra vez. Con el Perfekt, **haben / sein**
+        va el último, detrás del participio.
+      cabecera: ["frase normal", "subordinada"]
+      tabla:
+        - ["Ich **stehe** früh **auf**.", "…, weil ich früh **aufstehe**."]
+        - ["Er **ruft** mich **an**.", "…, dass er mich **anruft**."]
+        - ["Ich **habe** viel **gearbeitet**.", "…, weil ich viel **gearbeitet habe**."]
+        - ["Sie **ist** nach Ulm **gefahren**.", "…, dass sie nach Ulm **gefahren ist**."]
+      check:
+        pregunta: "Ich bin müde, weil ich schlecht ___."
+        opciones: ["geschlafen habe", "habe geschlafen", "geschlafen bin"]
+        correcta: 0
+        explicacion: "Participio + *haben* conjugado, el último."
+    - id: t3
+      titulo: "Ventajas y desventajas"
+      texto: |
+        Para comparar dos opciones: **ein Vorteil ist, dass …** y **ein Nachteil ist, dass …**.
+      ejemplos:
+        - {de: "Ein Vorteil ist, dass die Luft gut ist.", es: "Una ventaja es que el aire es bueno."}
+        - {de: "Ein Nachteil ist, dass es wenige Geschäfte gibt.", es: "Una desventaja es que hay pocas tiendas."}
+        - {de: "Ich lebe gern in der Stadt, denn es gibt viele Kinos.", es: "Me gusta vivir en la ciudad, pues hay muchos cines."}
+        - {de: "Es gibt viel Verkehr, deshalb ist es laut.", es: "Hay mucho tráfico, por eso hay ruido."}
+      check:
+        pregunta: "Ein Nachteil ist, dass ___."
+        opciones: ["es laut ist", "es ist laut", "ist es laut"]
+        correcta: 0
+        explicacion: "*dass* → verbo al final."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Ich nehme den Bus, ___ ich habe kein Auto.", opciones: ["denn", "weil", "deshalb"], correcta: 0, explicacion: "Orden normal (*ich habe*) → **denn**."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich habe kein Auto, ___ nehme ich den Bus.", opciones: ["deshalb", "weil", "denn"], correcta: 0, explicacion: "Consecuencia, con el verbo justo detrás → **deshalb**."}
+    - {id: e3, tipo: huecos, teoria: t2, texto: "Ich gehe früh ins Bett, weil ich um fünf [aufstehe; aufstehen]."}
+    - {id: e4, tipo: ordenar, teoria: t1, fichas: ["Es", "regnet", "deshalb", "bleiben", "wir", "zu Hause"], soluciones: ["Es regnet, deshalb bleiben wir zu Hause."]}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Weißt du, dass Ben nach Köln ___?", opciones: ["umgezogen ist", "ist umgezogen", "umgezogen hat"], correcta: 0, explicacion: "Participio + **ist** al final."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Ein [Vorteil; ventaja] ist, dass die Natur schön [ist; sein]."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Ich", "bin", "glücklich", "weil", "sie", "angerufen", "hat"], soluciones: ["Ich bin glücklich, weil sie angerufen hat."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Leben auf dem Dorf
+      texto: |
+        Vor einem Jahr sind wir aufs Land gezogen. Mein Mann war glücklich, denn er liebt die Natur.
+        Die Vorteile: Die Luft ist gut, es gibt wenig Verkehr und die Kinder können allein draußen spielen.
+        Aber es gibt auch Nachteile. Der Bus fährt nur zweimal am Tag, deshalb brauchen wir zwei
+        Autos. Und abends bin ich manchmal allein, weil meine Freundinnen in der Stadt leben.
+        Trotzdem glaube ich, dass wir hier bleiben.
+      preguntas:
+        - {tipo: vf, enunciado: "Die Familie hat zwei Autos, weil der Bus selten fährt.", correcta: true}
+        - {tipo: elegir, enunciado: "Was ist ein Vorteil?", opciones: ["Es gibt wenig Verkehr.", "Es gibt viele Busse.", "Die Freundinnen leben hier."], correcta: 0}
+        - {tipo: elegir, enunciado: "Möchte die Familie zurück in die Stadt?", opciones: ["Nein, sie bleibt auf dem Dorf.", "Ja, nächstes Jahr.", "Ja, der Mann möchte zurück."], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo no sabe si mudarse a un pueblo o quedarse en la ciudad y te pide consejo.
+      rol_tutor: >-
+        Du bist Jonas, ein Freund des Lerners. Du möchtest vielleicht auf ein Dorf umziehen und fragst nach seiner Meinung:
+        Lebst du lieber in der Stadt oder auf dem Land? Warum? Was sind die Vorteile? Was sind die
+        Nachteile? Sag auch deine Meinung mit weil oder dass. Duze den Lerner.
+      objetivos:
+        - {id: preferencia, texto: "Di dónde prefieres vivir y por qué"}
+        - {id: ventaja, texto: "Di una ventaja (Ein Vorteil ist, dass …)"}
+        - {id: desventaja, texto: "Di una desventaja"}
+        - {id: consecuencia, texto: "Une dos ideas con deshalb o denn"}

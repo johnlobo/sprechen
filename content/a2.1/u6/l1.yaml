@@ -1,0 +1,104 @@
+id: a2.1-u6-l1
+titulo: "Wo warst du gestern?"
+objetivos:
+  - Usar war y hatte para hablar del pasado
+  - Explicar por qué alguien no estaba
+vocabulario: [war, hatte, frueher, vorgestern, dienstreise, stress, besetzt, erreichen, nicht-da, anruf]
+
+gramatica:
+  tema: praeteritum-sein-haben
+  teoria:
+    - id: t1
+      titulo: "war: el pasado de sein"
+      texto: |
+        Con **sein** y **haben**, los alemanes casi nunca usan el Perfekt al hablar. Prefieren el
+        **Präteritum**, una sola palabra. *ich* y *er* son **iguales**, sin terminación.
+      cabecera: ["", "sein → war", "ejemplo"]
+      tabla:
+        - ["ich", "**war**", "Ich war krank."]
+        - ["du", "**warst**", "Wo warst du?"]
+        - ["er / sie / es", "**war**", "Das Essen war gut."]
+        - ["wir", "**waren**", "Wir waren in Rom."]
+        - ["ihr", "**wart**", "Wart ihr müde?"]
+        - ["sie / Sie", "**waren**", "Waren Sie gestern hier?"]
+      check:
+        pregunta: "Wo ___ ihr gestern?"
+        opciones: ["wart", "waren", "warst"]
+        correcta: 0
+        explicacion: "*ihr* → **wart**."
+    - id: t2
+      titulo: "hatte: el pasado de haben"
+      texto: |
+        Igual que antes: *ich* y *er* son iguales. Fíjate en la **doble t**.
+      cabecera: ["", "haben → hatte", "ejemplo"]
+      tabla:
+        - ["ich", "**hatte**", "Ich hatte keine Zeit."]
+        - ["du", "**hattest**", "Hattest du Stress?"]
+        - ["er / sie / es", "**hatte**", "Sie hatte Fieber."]
+        - ["wir", "**hatten**", "Wir hatten Glück."]
+        - ["ihr", "**hattet**", "Hattet ihr Hunger?"]
+        - ["sie / Sie", "**hatten**", "Sie hatten viel Arbeit."]
+      ojo: "Con los demás verbos, al hablar se sigue usando el Perfekt: *Ich **war** krank und **habe** viel **geschlafen***."
+      check:
+        pregunta: "Gestern ___ ich leider keine Zeit."
+        opciones: ["hatte", "habe", "war"]
+        correcta: 0
+        explicacion: "Pasado de *haben* → **hatte**."
+    - id: t3
+      titulo: "No estaba localizable"
+      texto: |
+        Frases típicas de oficina para explicar una ausencia:
+      ejemplos:
+        - {de: "Ich konnte dich nicht erreichen.", es: "No pude localizarte."}
+        - {de: "Es war immer besetzt.", es: "Siempre comunicaba."}
+        - {de: "Ich war auf Dienstreise in Hamburg.", es: "Estaba de viaje de trabajo en Hamburgo."}
+        - {de: "Frau Roth war gestern nicht da.", es: "La señora Roth no estaba ayer."}
+        - {de: "Früher hatte ich mehr Stress.", es: "Antes tenía más estrés."}
+      check:
+        pregunta: "Herr Klein war ___ Dienstreise."
+        opciones: ["auf", "in", "zu"]
+        correcta: 0
+        explicacion: "Fórmula fija: **auf** Dienstreise."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Wo [warst; sein] du gestern? — Ich [war; sein] zu Hause."}
+    - {id: e2, tipo: huecos, teoria: t2, texto: "Wir [hatten; haben] viel Stress und mein Chef [hatte; haben] keine Zeit."}
+    - {id: e3, tipo: elegir, teoria: t1, pregunta: "Die Kollegen ___ vorgestern auf Dienstreise.", opciones: ["waren", "war", "hatten"], correcta: 0, explicacion: "Plural de *sein* → **waren**."}
+    - {id: e4, tipo: ordenar, teoria: t2, fichas: ["Gestern", "hatte", "ich", "keine Zeit"], soluciones: ["Gestern hatte ich keine Zeit."]}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Ich habe dreimal angerufen, aber es war immer ___.", opciones: ["besetzt", "krank", "früher"], correcta: 0, explicacion: "*besetzt* = comunicando."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "___ du gestern viele Anrufe?", opciones: ["Hattest", "Warst", "Hatte"], correcta: 0, explicacion: "*Anrufe haben* → *du* **hattest**."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Früher [waren; sein] meine Eltern Lehrer. Sie [hatten; haben] viele Ferien."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wo waren Sie?
+      texto: |
+        Kunde: Guten Tag, Frau Roth. Endlich! Ich habe gestern fünfmal angerufen.
+        Frau Roth: Oh, das tut mir leid. Gestern war ich auf Dienstreise in Bremen.
+        Kunde: Und vorgestern? Da war es immer besetzt.
+        Frau Roth: Ja, vorgestern hatten wir ein Problem mit dem Telefon. Es war ein Tag mit viel Stress!
+        Kunde: Kein Problem. Früher waren Sie immer da, deshalb hatte ich ein bisschen Angst.
+        Frau Roth: Heute habe ich viel Zeit für Sie. Was kann ich für Sie tun?
+      preguntas:
+        - {tipo: vf, enunciado: "Frau Roth war gestern im Büro.", correcta: false}
+        - {tipo: elegir, enunciado: "Was war vorgestern das Problem?", opciones: ["das Telefon", "die Dienstreise", "der Kunde"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wie oft hat der Kunde gestern angerufen?", opciones: [fünfmal, einmal, dreimal], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un compañero te ha llamado varias veces y no te encontraba. Ahora quiere saber dónde estabas.
+      rol_tutor: >-
+        Du bist Tim, ein Kollege des Lerners, am Telefon. Du konntest ihn gestern und vorgestern nicht erreichen. Frag mit
+        war und hatte: Wo warst du gestern? Hattest du viel Arbeit? Warst du krank? Wie war dein
+        Wochenende? Erzähl auch kurz, dass du viel Stress hattest. Duze den Lerner.
+      objetivos:
+        - {id: donde, texto: "Di dónde estabas (Ich war …)"}
+        - {id: tener, texto: "Usa hatte (Ich hatte viel Arbeit / keine Zeit…)"}
+        - {id: preguntar, texto: "Pregúntale algo a él con war o hatte"}

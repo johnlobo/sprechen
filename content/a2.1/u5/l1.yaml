@@ -1,0 +1,104 @@
+id: a2.1-u5-l1
+titulo: "Der Zug ist schneller als der Bus."
+objetivos:
+  - Comparar dos cosas con -er als
+  - Usar los adjetivos que añaden diéresis (größer, wärmer)
+vocabulario: [als-comp, schnell, guenstig, bequem, modern, warm, kalt, lang, kurz, sauber, groesser]
+
+gramatica:
+  tema: komparativ
+  teoria:
+    - id: t1
+      titulo: "Más … que: -er als"
+      texto: |
+        En español añadimos *más*. En alemán, el adjetivo lleva la terminación **-er**, y *que* se
+        dice **als**.
+      cabecera: ["adjetivo", "comparativo", "ejemplo"]
+      tabla:
+        - ["schnell", "schnell**er**", "Der Zug ist schneller **als** der Bus."]
+        - ["klein", "klein**er**", "Mein Zimmer ist kleiner als dein Zimmer."]
+        - ["modern", "modern**er**", "Das Hotel ist moderner als das Haus."]
+        - ["teuer", "teu**rer**", "Taxis sind teurer als Busse."]
+        - ["dunkel", "dunk**ler**", "Die Küche ist dunkler als das Bad."]
+      ojo: "Nunca *mehr schnell*: siempre **schneller**, aunque la palabra sea larga: *interessant**er***."
+      check:
+        pregunta: "«El avión es más rápido que el tren» →"
+        opciones: ["Das Flugzeug ist schneller als der Zug.", "Das Flugzeug ist mehr schnell als der Zug.", "Das Flugzeug ist schneller wie der Zug."]
+        correcta: 0
+        explicacion: "**-er** + **als**."
+    - id: t2
+      titulo: "Con diéresis: a → ä, o → ö, u → ü"
+      texto: |
+        Muchos adjetivos cortos añaden **diéresis** además de *-er*.
+      cabecera: ["adjetivo", "comparativo"]
+      tabla:
+        - ["alt", "**ä**lter"]
+        - ["groß", "gr**ö**ßer"]
+        - ["jung", "j**ü**nger"]
+        - ["kalt", "k**ä**lter"]
+        - ["kurz", "k**ü**rzer"]
+        - ["lang", "l**ä**nger"]
+        - ["warm", "w**ä**rmer"]
+      check:
+        pregunta: "Mein Bruder ist ___ als ich. (alt)"
+        opciones: ["älter", "alter", "mehr alt"]
+        correcta: 0
+        explicacion: "*alt* → **älter**, con diéresis."
+    - id: t3
+      titulo: "Comparar en frases reales"
+      texto: |
+        Para reforzar: **viel** (mucho más) o **ein bisschen** (un poco más). Después de *als*, los
+        pronombres van en nominativo: *als **ich***.
+      ejemplos:
+        - {de: "Das Auto ist viel bequemer als der Bus.", es: "El coche es mucho más cómodo que el autobús."}
+        - {de: "Heute ist es ein bisschen wärmer als gestern.", es: "Hoy hace un poco más de calor que ayer."}
+        - {de: "Meine Schwester ist größer als ich.", es: "Mi hermana es más alta que yo."}
+        - {de: "Ist der Bus günstiger als der Zug?", es: "¿Es más barato el autobús que el tren?"}
+      check:
+        pregunta: "Hamburg ist ___ größer als Bonn. (mucho)"
+        opciones: ["viel", "sehr", "mehr"]
+        correcta: 0
+        explicacion: "Con comparativo: **viel** größer, no *sehr*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Der Zug ist [schneller; schnell] und [bequemer; bequem] als der Bus."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Die Hose ist teurer ___ das Hemd.", opciones: ["als", "wie", "dass"], correcta: 0, explicacion: "Con comparativo: **als**."}
+    - {id: e3, tipo: huecos, teoria: t2, texto: "Im Sommer sind die Tage [länger; lang] und es ist [wärmer; warm]."}
+    - {id: e4, tipo: ordenar, teoria: t3, fichas: ["Mein Bruder", "ist", "viel", "jünger", "als", "ich"], soluciones: ["Mein Bruder ist viel jünger als ich."]}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Im Januar ist es ___ als im Mai.", opciones: ["kälter", "kalter", "mehr kalt"], correcta: 0, explicacion: "*kalt* → **kälter**."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Berlin ist ___ als Bonn.", opciones: ["größer", "großer", "mehr groß"], correcta: 0, explicacion: "*groß* → **größer**."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Mein Büro ist [moderner; modern] und [sauberer|saubrer; sauber] als dein Büro."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Zug, Bus oder Auto?
+      texto: |
+        Tom: Wir fahren am Freitag nach München. Zug, Bus oder Auto?
+        Sara: Der Zug ist schneller: nur vier Stunden. Mit dem Bus fahren wir sieben Stunden.
+        Tom: Ja, aber der Bus ist viel günstiger. Er kostet nur 20 Euro.
+        Sara: Und das Auto? Das ist bequemer als der Bus.
+        Tom: Aber am Freitag gibt es viel Verkehr. Dann ist die Fahrt länger als mit dem Zug.
+        Sara: Also nehmen wir den Zug. Er ist teurer, aber wir haben mehr Zeit in München!
+      preguntas:
+        - {tipo: vf, enunciado: "Der Bus ist günstiger als der Zug.", correcta: true}
+        - {tipo: elegir, enunciado: "Wie lange fährt der Zug?", opciones: ["vier Stunden", "sieben Stunden", "zwanzig Minuten"], correcta: 0}
+        - {tipo: elegir, enunciado: "Warum nehmen sie nicht das Auto?", opciones: ["Weil es viel Verkehr gibt.", "Weil es zu klein ist.", "Weil es kaputt ist."], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Planeas un viaje con una amiga y tenéis que elegir cómo ir.
+      rol_tutor: >-
+        Du bist Sara, eine Freundin des Lerners. Ihr möchtet zusammen nach Wien reisen. Frag: Zug, Bus, Auto oder
+        Flugzeug? Was ist schneller? Was ist günstiger? Was findest du bequemer? Benutze Komparative
+        und sei nicht immer einverstanden. Entscheidet am Ende zusammen. Duze den Lerner.
+      objetivos:
+        - {id: comparar, texto: "Compara dos medios de transporte (… ist schneller als …)"}
+        - {id: segundo, texto: "Usa otro comparativo (günstiger, bequemer, länger…)"}
+        - {id: decidir, texto: "Di qué eliges y por qué"}

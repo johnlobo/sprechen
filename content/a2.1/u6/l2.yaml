@@ -1,0 +1,98 @@
+id: a2.1-u6-l2
+titulo: "Ich musste den Termin verschieben."
+objetivos:
+  - Usar los modales en pasado (musste, konnte, wollte)
+  - Disculparte y explicar un imprevisto
+vocabulario: [musste, konnte, wollte, verschieben, dringend, fertig, puenktlich, akku, leer, stau]
+
+gramatica:
+  tema: praeteritum-modalverben
+  teoria:
+    - id: t1
+      titulo: "Los modales en pasado"
+      texto: |
+        También con los modales se usa el Präteritum. Pierden la **diéresis** y añaden **-te**. El
+        infinitivo sigue **al final**.
+      cabecera: ["", "müssen", "können", "wollen"]
+      tabla:
+        - ["ich / er / sie", "**musste**", "**konnte**", "**wollte**"]
+        - ["du", "**musstest**", "**konntest**", "**wolltest**"]
+        - ["wir / sie / Sie", "**mussten**", "**konnten**", "**wollten**"]
+        - ["ihr", "**musstet**", "**konntet**", "**wolltet**"]
+      ojo: "**konnte** (pude) sin diéresis. *könnte*, con diéresis, es otra cosa: *podría*."
+      check:
+        pregunta: "Ich ___ gestern lange arbeiten. (müssen)"
+        opciones: ["musste", "müsste", "muss"]
+        correcta: 0
+        explicacion: "Pasado, sin diéresis: **musste**."
+    - id: t2
+      titulo: "En la frase"
+      texto: |
+        El orden es el mismo que en presente: modal en posición 2, infinitivo al final. Con *weil*
+        y *dass*, el modal pasa al final.
+      ejemplos:
+        - {de: "Ich wollte dich anrufen, aber mein Akku war leer.", es: "Quería llamarte, pero no tenía batería."}
+        - {de: "Wir konnten nicht pünktlich kommen.", es: "No pudimos llegar puntuales."}
+        - {de: "Sie musste den Termin verschieben.", es: "Tuvo que aplazar la cita."}
+        - {de: "Ich war müde, weil ich früh aufstehen musste.", es: "Estaba cansado porque tuve que madrugar."}
+      check:
+        pregunta: "Ich bin nicht gekommen, weil ich ___."
+        opciones: ["arbeiten musste", "musste arbeiten", "gearbeitet musste"]
+        correcta: 0
+        explicacion: "Con *weil*: infinitivo + modal al final."
+    - id: t3
+      titulo: "Excusas útiles"
+      texto: |
+        Para disculparte por un retraso: **Tut mir leid** + explicación.
+      ejemplos:
+        - {de: "Tut mir leid, ich war im Stau.", es: "Lo siento, estaba en un atasco."}
+        - {de: "Der Bericht war noch nicht fertig.", es: "El informe todavía no estaba terminado."}
+        - {de: "Es war sehr dringend.", es: "Era muy urgente."}
+      check:
+        pregunta: "Das Handy war aus, weil der Akku ___ war."
+        opciones: ["leer", "fertig", "dringend"]
+        correcta: 0
+        explicacion: "*Der Akku ist leer* = no hay batería."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Gestern [musste; müssen] ich lange arbeiten. Ich [konnte; können] nicht kommen."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Wir ___ ins Kino gehen, aber es gab keine Karten.", opciones: ["wollten", "wollen", "wollte"], correcta: 0, explicacion: "*wir* en pasado → **wollten**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Ich", "musste", "den Termin", "leider", "verschieben"], soluciones: ["Ich musste den Termin leider verschieben.", "Ich musste leider den Termin verschieben."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Warum ___ du gestern nicht kommen?", opciones: ["konntest", "könntest", "konnte"], correcta: 0, explicacion: "*du* en pasado, sin diéresis: **konntest**."}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Er war nicht pünktlich, weil er einen Kunden abholen [musste; müssen]."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "Ich komme zu spät. Ich war eine Stunde im ___!", opciones: ["Stau", "Akku", "Termin"], correcta: 0, explicacion: "*der Stau* = el atasco."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Früher [wollte; wollen] ich Arzt werden, aber ich [konnte; können] kein Blut sehen."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Entschuldigung
+      texto: |
+        Liebe Frau Weber,
+        es tut mir sehr leid, dass ich gestern nicht pünktlich war. Ich wollte um neun Uhr bei Ihnen sein,
+        aber ich war lange im Stau. Ich konnte Sie nicht anrufen, weil mein Akku leer war. Dann musste
+        ich auch noch zurück ins Büro fahren, denn es gab ein dringendes Problem.
+        Können wir den Termin auf Donnerstag verschieben? Der Bericht ist jetzt fertig.
+        Viele Grüße, Martin Roth
+      preguntas:
+        - {tipo: vf, enunciado: "Herr Roth hat Frau Weber gestern angerufen.", correcta: false}
+        - {tipo: elegir, enunciado: "Warum war er nicht pünktlich?", opciones: ["Er war im Stau.", "Er war krank.", "Der Zug hatte Verspätung."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann möchte er den neuen Termin?", opciones: [am Donnerstag, am Freitag, morgen], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Ayer no fuiste a una reunión con una clienta. La llamas para disculparte.
+      rol_tutor: >-
+        Du bist Frau Weber, eine Kundin. Der Lerner war gestern nicht beim Termin und ruft dich an. Du bist ein bisschen
+        böse. Frag: Was ist passiert? Warum konnten Sie nicht kommen? Warum haben Sie nicht angerufen? Wann haben
+        Sie jetzt Zeit? Akzeptiere am Ende einen neuen Termin. Sieze den Lerner.
+      objetivos:
+        - {id: disculpa, texto: "Discúlpate (Es tut mir leid …)"}
+        - {id: motivo, texto: "Explica por qué con musste o konnte"}
+        - {id: nuevo, texto: "Propón otra fecha"}

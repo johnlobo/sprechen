@@ -1,0 +1,105 @@
+id: a2.1-u5-l3
+titulo: "Welche Stadt ist am schönsten?"
+objetivos:
+  - Decir cuál es el más… (am schönsten, der höchste)
+  - Hablar de ciudades y récords
+vocabulario: [am-besten, am-meisten, am-liebsten, hauptstadt, einwohner, welt, fluss, turm, bekannt, beliebt]
+
+gramatica:
+  tema: superlativ
+  teoria:
+    - id: t1
+      titulo: "El más …: am -sten"
+      texto: |
+        Para decir quién gana, detrás de *sein* u otro verbo: **am** + adjetivo + **-sten**. Los que
+        llevan diéresis en el comparativo también la llevan aquí. Tras *-t, -d, -s, -z* se añade
+        una **e**: *am ält**e**sten*.
+      cabecera: ["adjetivo", "comparativo", "superlativo"]
+      tabla:
+        - ["schön", "schöner", "**am schönsten**"]
+        - ["klein", "kleiner", "**am kleinsten**"]
+        - ["alt", "älter", "**am ältesten**"]
+        - ["lang", "länger", "**am längsten**"]
+        - ["groß", "größer", "**am größten**"]
+      check:
+        pregunta: "Im August ist es ___. (warm)"
+        opciones: ["am wärmsten", "am warmsten", "mehr warm"]
+        correcta: 0
+        explicacion: "*wärmer* → **am wärmsten**."
+    - id: t2
+      titulo: "Los irregulares"
+      texto: |
+        Son los mismos que en el comparativo.
+      cabecera: ["base", "comparativo", "superlativo"]
+      tabla:
+        - ["gut", "besser", "**am besten**"]
+        - ["viel", "mehr", "**am meisten**"]
+        - ["gern", "lieber", "**am liebsten**"]
+        - ["hoch", "höher", "**am höchsten**"]
+        - ["nah", "näher", "**am nächsten**"]
+      ejemplos:
+        - {de: "Welches Restaurant gefällt dir am besten?", es: "¿Qué restaurante te gusta más?"}
+        - {de: "Am liebsten esse ich Pizza.", es: "Lo que más me gusta comer es pizza."}
+        - {de: "Anna arbeitet am meisten.", es: "Anna es la que más trabaja."}
+      check:
+        pregunta: "Welche Jacke gefällt dir ___? (gut)"
+        opciones: ["am besten", "am gutesten", "am besser"]
+        correcta: 0
+        explicacion: "*gut – besser – **am besten***."
+    - id: t3
+      titulo: "Delante de un nombre: der / die / das -ste"
+      texto: |
+        Si va delante de un sustantivo, el superlativo lleva artículo y **-ste**: *die **größte** Stadt*.
+        En nominativo vale para *der, die* y *das*.
+      ejemplos:
+        - {de: "Berlin ist die größte Stadt in Deutschland.", es: "Berlín es la ciudad más grande de Alemania."}
+        - {de: "Das ist das beste Café in der Stadt.", es: "Es la mejor cafetería de la ciudad."}
+        - {de: "Der Rhein ist der längste Fluss in Deutschland.", es: "El Rin es el río más largo de Alemania."}
+        - {de: "Paris ist die bekannteste Stadt in Frankreich.", es: "París es la ciudad más conocida de Francia."}
+      check:
+        pregunta: "Das ist ___ Haus in der Straße. (alt)"
+        opciones: ["das älteste", "am ältesten", "das älter"]
+        correcta: 0
+        explicacion: "Delante de *Haus*: artículo + **-ste**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Anna ist jung, Ben ist jünger und Tim ist am [jüngsten; jung]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Kaffee ist gut, Tee ist besser, aber Wasser ist ___.", opciones: ["am besten", "am gutsten", "das beste als"], correcta: 0, explicacion: "Irregular: **am besten**."}
+    - {id: e3, tipo: elegir, teoria: t3, pregunta: "Wien ist ___ Stadt in Österreich.", opciones: ["die größte", "am größten", "die größer"], correcta: 0, explicacion: "Delante de *Stadt*: **die größte**."}
+    - {id: e4, tipo: ordenar, teoria: t2, fichas: ["Welcher Film", "gefällt", "dir", "am besten"], soluciones: ["Welcher Film gefällt dir am besten?"]}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Ich reise gern, aber am [liebsten; gern] bin ich zu Hause."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Das ist der [höchste; hoch] Turm in der Stadt und das [kleinste; klein] Museum."}
+    - {id: e7, tipo: elegir, teoria: t1, pregunta: "Welcher Zug ist ___?", opciones: ["am schnellsten", "am schneller", "der schnell"], correcta: 0, explicacion: "Detrás de *sein*: **am -sten**."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Deutschland-Quiz
+      texto: |
+        Wie gut kennst du Deutschland? Die Hauptstadt Berlin hat fast vier Millionen Einwohner und ist die größte
+        Stadt im Land. Danach kommt Hamburg und dann München. Der höchste Berg ist die Zugspitze:
+        2962 Meter! Den höchsten Kirchturm im Land hat das Münster in Ulm.
+        Und wohin fahren die Deutschen im Urlaub am liebsten? Viele bleiben im eigenen Land, denn
+        die Nordsee und die Berge sind sehr beliebt.
+      preguntas:
+        - {tipo: vf, enunciado: "Hamburg ist größer als München.", correcta: true}
+        - {tipo: elegir, enunciado: "Was ist die Zugspitze?", opciones: ["der höchste Berg", "der längste Fluss", "der höchste Turm"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wie viele Einwohner hat Berlin?", opciones: ["fast vier Millionen", "zwei Millionen", "2962"], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo alemán quiere visitar tu país y te pide recomendaciones.
+      rol_tutor: >-
+        Du bist Felix, ein Freund des Lerners, und möchtest sein Land besuchen. Frag mit Superlativen: Welche Stadt ist am
+        schönsten? Was ist die größte Stadt? Wo ist es im Sommer am wärmsten? Welches Essen schmeckt dir
+        am besten? Frag kurz nach, warum. Duze den Lerner.
+      objetivos:
+        - {id: ciudad, texto: "Di qué ciudad es la más bonita o la más grande (am schönsten / die größte Stadt)"}
+        - {id: comida, texto: "Di qué comida te gusta más (am besten / am liebsten)"}
+        - {id: razon, texto: "Explica por qué"}

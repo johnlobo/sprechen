@@ -1,0 +1,84 @@
+id: a2.1-u5-l4
+titulo: "Repaso: Welche Wohnung nehmen wir?"
+repaso: true
+objetivos:
+  - Comparar dos pisos y decidir
+  - Repasar comparativo, superlativo, als y wie
+vocabulario: [lage, aufzug, heizung, zentral, entscheiden, vergleichen, guenstig, modern, genauso, hoch, miete]
+
+gramatica:
+  tema: repaso-a2-1-u5
+  teoria:
+    - id: t1
+      titulo: "Comparar y decidir: un esquema"
+      texto: |
+        1. **Diferencias**: *Wohnung A ist größer als Wohnung B.*
+        2. **Igualdades**: *Die Küche ist genauso modern.*
+        3. **Lo importante**: *Die Lage ist für mich am wichtigsten.*
+        4. **Decisión**: *Ich nehme Wohnung B, weil sie zentraler liegt.*
+      ejemplos:
+        - {de: "Die Lage ist besser, aber die Miete ist höher.", es: "La ubicación es mejor, pero el alquiler es más alto."}
+        - {de: "Das Haus hat keinen Aufzug.", es: "El edificio no tiene ascensor."}
+        - {de: "Für mich ist der Preis am wichtigsten.", es: "Para mí, lo más importante es el precio."}
+      check:
+        pregunta: "Für mich ist die Lage ___. (wichtig)"
+        opciones: ["am wichtigsten", "die wichtig", "mehr wichtig"]
+        correcta: 0
+        explicacion: "Detrás de *sein*: **am wichtigsten**."
+    - id: t2
+      titulo: "Resumen: los tres grados"
+      texto: |
+        **als** con comparativo; **wie** con *genauso* y *nicht so*.
+      cabecera: ["base", "más … als", "el más"]
+      tabla:
+        - ["günstig", "günstiger", "am günstigsten"]
+        - ["groß", "größer", "am größten"]
+        - ["gut", "besser", "am besten"]
+        - ["hoch", "höher", "am höchsten"]
+        - ["viel", "mehr", "am meisten"]
+      check:
+        pregunta: "Wohnung A ist nicht so teuer ___ Wohnung B."
+        opciones: ["wie", "als", "dass"]
+        correcta: 0
+        explicacion: "*nicht so … **wie***."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t2, texto: "Die Wohnung im Zentrum ist [kleiner; klein] und [teurer; teuer] als die Wohnung auf dem Land."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Das Bad ist genauso modern ___ die Küche.", opciones: ["wie", "als", "so"], correcta: 0, explicacion: "*genauso … **wie***."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Ich", "nehme", "die Wohnung", "weil", "sie", "heller", "ist"], soluciones: ["Ich nehme die Wohnung, weil sie heller ist."]}
+    - {id: e4, tipo: huecos, teoria: t2, texto: "Von allen Zimmern ist das Wohnzimmer am [größten; groß]. Der Balkon gefällt mir am [besten; gut]."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Im fünften Stock ohne ___? Nein, danke!", opciones: ["Aufzug", "Miete", "Lage"], correcta: 0, explicacion: "*der Aufzug* = el ascensor."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Hier wohnen ___ Leute als im Dorf.", opciones: ["mehr", "viel", "vieler"], correcta: 0, explicacion: "*viel* → **mehr**."}
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Zwei Wohnungen
+      texto: |
+        Hallo Nina, wir haben heute zwei Wohnungen gesehen! Die erste liegt sehr zentral, ist aber klein: nur 50
+        Quadratmeter. Die Miete ist höher, 900 Euro. Es gibt einen Aufzug und die Heizung ist neu.
+        Die zweite Wohnung ist größer und günstiger: 70 Quadratmeter für 800 Euro. Aber sie liegt im
+        vierten Stock ohne Aufzug, und der Bus braucht 30 Minuten bis ins Zentrum. Die Küche ist genauso
+        modern. Wir müssen bis morgen entscheiden. Was denkst du? Liebe Grüße, Jan
+      preguntas:
+        - {tipo: vf, enunciado: "Die zweite Wohnung ist teurer als die erste.", correcta: false}
+        - {tipo: elegir, enunciado: "Welchen Vorteil hat die erste Wohnung?", opciones: ["Sie liegt zentral.", "Sie ist größer.", "Sie ist günstiger."], correcta: 0}
+        - {tipo: elegir, enunciado: "Bis wann müssen sie entscheiden?", opciones: ["bis morgen", "bis Montag", "bis heute Abend"], correcta: 0}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Buscas piso con un amigo y tenéis que elegir entre dos.
+      rol_tutor: >-
+        Du bist Jan und suchst mit dem Lerner zusammen eine Wohnung. Wohnung A: zentral, klein, 900 Euro, mit Aufzug.
+        Wohnung B: groß, 800 Euro, weit vom Zentrum, vierter Stock ohne Aufzug. Erzähl davon und frag: Welche
+        Wohnung ist besser? Was ist für dich am wichtigsten? Du findest Wohnung B besser. Duze den Lerner.
+      objetivos:
+        - {id: comparar, texto: "Compara los dos pisos con dos comparativos"}
+        - {id: importante, texto: "Di qué es lo más importante para ti (am wichtigsten)"}
+        - {id: decidir, texto: "Di qué piso prefieres y por qué (weil …)"}

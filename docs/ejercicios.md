@@ -92,6 +92,15 @@ la conversación desaparecen sus errores.
   «Mis errores» (`#/errores`, desde Historial) se ven todos y se pueden recuperar.
 - No se usan correcciones con alternativas («a / b») ni las que quedan iguales salvo mayúsculas o puntuación.
 
+## 2d. Reglas al escribir contenido
+
+- **Opciones:** se barajan al mostrarlas (`optionOrder` en `web/src/lib/plan.js`), así que en el YAML la correcta puede ir
+  siempre la primera. Una explicación no puede decir «la primera opción».
+- **Vocabulario:** la tarjeta `es-de` necesita antes la `de-es`, porque solo se escriben las palabras no sabidas en la tabla
+  (el validador lo exige).
+- **Tutor:** en A1 habla solo con frases principales; desde A2 (`A2_RULES` en `server/prompts.py`) usa Perfekt y, si el
+  `rol_tutor` lo pide, *weil* y *dass*.
+
 ## 3. Primera fase
 
 Seis tipos cubren el 80 % de las lecciones: `tarjeta`, `huecos`, `elegir`, `ordenar`, `texto` y

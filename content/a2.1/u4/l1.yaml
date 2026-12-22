@@ -1,0 +1,97 @@
+id: a2.1-u4-l1
+titulo: "Ich lerne Deutsch, weil …"
+objetivos:
+  - Preguntar por qué y dar una razón
+  - Poner el verbo al final después de weil
+vocabulario: [warum, weil, grund, wichtig, einfach, schwierig, gesund, praktisch, stressig, sparen, geld]
+
+gramatica:
+  tema: nebensatz-weil
+  teoria:
+    - id: t1
+      titulo: "weil manda el verbo al final"
+      texto: |
+        **weil** (porque) abre una **frase subordinada**: el verbo conjugado se va **al final del todo**.
+        Delante de *weil* siempre hay una **coma**.
+      cabecera: ["frase normal", "con weil"]
+      tabla:
+        - ["Ich **habe** keine Zeit.", "…, weil ich keine Zeit **habe**."]
+        - ["Es **ist** gesund.", "…, weil es gesund **ist**."]
+        - ["Ich **wohne** in Berlin.", "…, weil ich in Berlin **wohne**."]
+      ojo: "En español el orden no cambia con *porque*. En alemán, sí: *…, weil ich **habe** keine Zeit* es el error típico."
+      check:
+        pregunta: "Ich komme nicht, weil ich krank ___."
+        opciones: ["bin", "habe", "nicht"]
+        correcta: 0
+        explicacion: "El verbo va **al final**: *weil ich krank **bin***."
+    - id: t2
+      titulo: "Con modales: el modal, el último"
+      texto: |
+        Si hay un modal (*müssen, können, wollen, möchten*), el conjugado es el modal, así que va
+        **después** del infinitivo.
+      ejemplos:
+        - {de: "Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.", es: "Aprendo alemán porque quiero trabajar en Berlín."}
+        - {de: "Ich gehe jetzt, weil ich früh aufstehen muss.", es: "Me voy ya porque tengo que madrugar."}
+        - {de: "Er fährt Rad, weil er Geld sparen will.", es: "Va en bici porque quiere ahorrar dinero."}
+      check:
+        pregunta: "Ich fahre mit dem Bus, weil ich ___."
+        opciones: ["Geld sparen will", "will Geld sparen", "Geld will sparen"]
+        correcta: 0
+        explicacion: "Infinitivo + modal al final: **sparen will**."
+    - id: t3
+      titulo: "Preguntar: Warum?"
+      texto: |
+        **Warum …?** es una pregunta normal, con el verbo en posición 2. Al hablar, se puede
+        contestar empezando directamente por *Weil*.
+      ejemplos:
+        - {de: "Warum lernst du Deutsch?", es: "¿Por qué aprendes alemán?"}
+        - {de: "Weil es wichtig für meine Arbeit ist.", es: "Porque es importante para mi trabajo."}
+        - {de: "Warum fährst du nicht mit dem Auto?", es: "¿Por qué no vas en coche?"}
+        - {de: "Weil der Bus praktisch ist.", es: "Porque el autobús es práctico."}
+      check:
+        pregunta: "Warum kommst du nicht mit? —"
+        opciones: ["Weil ich müde bin.", "Weil ich bin müde.", "Weil bin ich müde."]
+        correcta: 0
+        explicacion: "También en la respuesta corta, el verbo al final."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: ordenar, teoria: t1, fichas: ["Ich", "bleibe", "zu Hause", "weil", "ich", "müde", "bin"], soluciones: ["Ich bleibe zu Hause, weil ich müde bin."]}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich esse viel Salat, weil ___.", opciones: ["es gesund ist", "es ist gesund", "ist es gesund"], correcta: 0, explicacion: "Con *weil*, el verbo al final."}
+    - {id: e3, tipo: huecos, teoria: t3, texto: "[Warum; por qué] lernst du Deutsch? — [Weil; porque] ich in Wien wohne."}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Sie geht zum Arzt, weil sie nicht ___.", opciones: ["schlafen kann", "kann schlafen", "schlafen können"], correcta: 0, explicacion: "El modal conjugado, el último: **schlafen kann**."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Wir nehmen die Wohnung, weil sie hell [ist; sein] und einen Balkon [hat; haben]."}
+    - {id: e6, tipo: ordenar, teoria: t2, fichas: ["Er", "spart", "Geld", "weil", "er", "reisen", "will"], soluciones: ["Er spart Geld, weil er reisen will."]}
+    - {id: e7, tipo: elegir, teoria: t1, pregunta: "Meine Arbeit ist stressig, weil ich viele Termine ___.", opciones: ["habe", "bin", "gibt"], correcta: 0, explicacion: "*Termine haben*, con *habe* al final."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Warum lernen Sie Deutsch?
+      texto: |
+        Ana: Ich lerne Deutsch, weil ich in einem Krankenhaus in Köln arbeiten möchte. Die Sprache ist
+        für mich sehr wichtig.
+        Marek: Meine Freundin kommt aus Österreich. Ich lerne Deutsch, weil ich mit ihrer Familie sprechen will.
+        Yuki: Ich finde Deutsch schwierig, aber schön. Ich lerne es, weil ich deutsche Musik liebe.
+        Und warum lernen Sie Deutsch?
+      preguntas:
+        - {tipo: vf, enunciado: "Yuki findet Deutsch einfach.", correcta: false}
+        - {tipo: elegir, enunciado: "Warum lernt Ana Deutsch?", opciones: ["Weil sie in Köln arbeiten möchte.", "Weil sie Musik liebt.", "Weil ihr Freund Deutsch spricht."], correcta: 0}
+        - {tipo: elegir, enunciado: "Woher kommt Mareks Freundin?", opciones: [aus Österreich, aus Köln, aus der Schweiz], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En una fiesta, alguien te pregunta por qué aprendes alemán y por qué haces lo que haces.
+      rol_tutor: >-
+        Du bist Marek und triffst den Lerner auf einer Party. Stell viele Warum-Fragen: Warum lernst du Deutsch? Warum
+        wohnst du in deiner Stadt? Warum gefällt dir deine Arbeit? Antworte auch selbst mit einfachen Sätzen
+        mit weil. Duze den Lerner.
+      objetivos:
+        - {id: aleman, texto: "Di por qué aprendes alemán (Ich lerne Deutsch, weil …)"}
+        - {id: razon, texto: "Da otra razón con weil y el verbo al final"}
+        - {id: preguntar, texto: "Haz una pregunta con Warum"}

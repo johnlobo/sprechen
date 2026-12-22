@@ -1,0 +1,102 @@
+id: a2.1-u4-l2
+titulo: "Ich glaube, dass du recht hast."
+objetivos:
+  - Dar tu opinión (Ich glaube / finde / denke, dass …)
+  - Decir si estás de acuerdo o no
+vocabulario: [dass, meinung, glauben, denken, hoffen, wissen, recht-haben, einverstanden, vielleicht, das-stimmt]
+
+gramatica:
+  tema: nebensatz-dass
+  teoria:
+    - id: t1
+      titulo: "dass = que, con el verbo al final"
+      texto: |
+        **dass** funciona igual que *weil*: coma delante y verbo **al final**. Se usa después de
+        verbos de opinión y de saber.
+      cabecera: ["principio", "dass + … + verbo"]
+      tabla:
+        - ["Ich glaube,", "dass er heute **kommt**."]
+        - ["Ich denke,", "dass das eine gute Idee **ist**."]
+        - ["Ich finde,", "dass die Wohnung zu teuer **ist**."]
+        - ["Ich hoffe,", "dass du Zeit **hast**."]
+      ojo: "**dass** (que) no es **das** (el, eso). Suenan igual, pero se escriben distinto."
+      check:
+        pregunta: "Ich glaube, dass ___."
+        opciones: ["sie in Bonn wohnt", "sie wohnt in Bonn", "wohnt sie in Bonn"]
+        correcta: 0
+        explicacion: "Después de *dass*, el verbo al final: **wohnt**."
+    - id: t2
+      titulo: "wissen: un verbo especial"
+      texto: |
+        **wissen** (saber algo) es irregular en singular, como un modal. Para personas y lugares
+        se usa *kennen* (conocer), no *wissen*.
+      cabecera: ["", "wissen"]
+      tabla:
+        - ["ich", "**weiß**"]
+        - ["du", "**weißt**"]
+        - ["er / sie", "**weiß**"]
+        - ["wir / sie / Sie", "**wissen**"]
+        - ["ihr", "**wisst**"]
+      check:
+        pregunta: "Ich ___, dass du viel arbeitest."
+        opciones: ["weiß", "wisse", "weißt"]
+        correcta: 0
+        explicacion: "*ich **weiß***, sin terminación."
+    - id: t3
+      titulo: "De acuerdo o no"
+      texto: |
+        Para reaccionar a una opinión:
+      ejemplos:
+        - {de: "Das stimmt.", es: "Es verdad."}
+        - {de: "Du hast recht.", es: "Tienes razón."}
+        - {de: "Ich bin einverstanden.", es: "Estoy de acuerdo."}
+        - {de: "Das finde ich nicht.", es: "A mí no me lo parece."}
+        - {de: "Meiner Meinung nach ist das zu teuer.", es: "En mi opinión, es demasiado caro."}
+      check:
+        pregunta: "«Tienes razón» →"
+        opciones: ["Du hast recht.", "Du bist recht.", "Du hast richtig."]
+        correcta: 0
+        explicacion: "**recht haben**, con *haben*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: ordenar, teoria: t1, fichas: ["Ich", "hoffe", "dass", "du", "morgen", "Zeit", "hast"], soluciones: ["Ich hoffe, dass du morgen Zeit hast."]}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich finde, dass der Film ___.", opciones: ["langweilig ist", "ist langweilig", "langweilig hat"], correcta: 0, explicacion: "*dass* → verbo al final."}
+    - {id: e3, tipo: huecos, teoria: t2, texto: "[Weißt; wissen] du, dass Anna krank ist? — Ja, ich [weiß; wissen] es."}
+    - {id: e4, tipo: huecos, teoria: t1, texto: "Ich glaube, [dass; que] der Zug Verspätung [hat; haben]."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Berlin ist sehr groß. — Ja, das ___.", opciones: ["stimmt", "recht", "glaubt"], correcta: 0, explicacion: "**Das stimmt** = es verdad."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Denkst du, dass er heute noch ___?", opciones: ["kommen kann", "kann kommen", "kommen können"], correcta: 0, explicacion: "Con modal: infinitivo + modal al final."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Ich", "denke", "dass", "das Hotel", "zu teuer", "ist"], soluciones: ["Ich denke, dass das Hotel zu teuer ist."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein Hund für die Familie?
+      texto: |
+        Tochter: Mama, Papa, ich möchte einen Hund! Ich verspreche, dass ich jeden Tag mit ihm spazieren gehe.
+        Vater: Ich finde, dass das eine schöne Idee ist. Ein Hund macht Spaß!
+        Mutter: Ich weiß nicht. Ich glaube, dass unsere Wohnung zu klein ist. Und wer geht im Winter
+        um sechs Uhr mit dem Hund raus?
+        Vater: Hm, du hast recht. Vielleicht eine Katze?
+        Mutter: Einverstanden!
+      preguntas:
+        - {tipo: vf, enunciado: "Die Mutter glaubt, dass die Wohnung groß genug ist.", correcta: false}
+        - {tipo: elegir, enunciado: "Wer möchte einen Hund?", opciones: [die Tochter, die Mutter, der Bruder], correcta: 0}
+        - {tipo: elegir, enunciado: "Was bekommt die Familie vielleicht?", opciones: [eine Katze, einen Hund, eine Wohnung], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu compañera quiere organizar una cena de empresa y te pide tu opinión.
+      rol_tutor: >-
+        Du bist Eva, eine Kollegin. Ihr plant ein Essen für die Firma. Mach Vorschläge und frag nach der Meinung
+        des Lerners: Wie findest du ein italienisches Restaurant? Glaubst du, dass Freitag gut ist? Denkst
+        du, dass vierzig Euro zu teuer sind? Sei manchmal nicht einverstanden. Duze den Lerner.
+      objetivos:
+        - {id: opinion, texto: "Da tu opinión con dass (Ich finde / glaube / denke, dass …)"}
+        - {id: acuerdo, texto: "Di si estás de acuerdo (Das stimmt / Du hast recht / Das finde ich nicht)"}
+        - {id: propuesta, texto: "Haz tú una propuesta"}

@@ -1,0 +1,102 @@
+id: a2.1-u1-l1
+titulo: "Ich bin nach Hamburg gefahren."
+objetivos:
+  - Contar un viaje en pasado
+  - Usar el Perfekt con sein en los verbos de movimiento
+vocabulario: [reise, reisen, fliegen, gefahren, gegangen, gekommen, flughafen, strand, meer, berg, letztes-jahr, zurueck]
+
+gramatica:
+  tema: perfekt-sein-bewegung
+  teoria:
+    - id: t1
+      titulo: "Ir de un sitio a otro: sein + participio"
+      texto: |
+        Ya sabes contar en pasado con **haben**: *Ich habe gearbeitet*. Los verbos que expresan
+        **movimiento de un lugar a otro** usan **sein**. El orden no cambia: *sein* en
+        **posición 2** y el participio **al final**.
+      cabecera: ["", "sein", "participio"]
+      tabla:
+        - ["ich", "**bin** nach Hamburg", "gefahren"]
+        - ["du", "**bist** nach Hamburg", "gefahren"]
+        - ["er / sie", "**ist** nach Hamburg", "gefahren"]
+        - ["wir", "**sind** nach Hamburg", "gefahren"]
+        - ["ihr", "**seid** nach Hamburg", "gefahren"]
+        - ["sie / Sie", "**sind** nach Hamburg", "gefahren"]
+      ojo: "En español siempre es *haber* (*he ido*). En alemán, *Ich **habe** gefahren* es el error típico: di *Ich **bin** gefahren*."
+      check:
+        pregunta: "«Fuimos a Berlín (en coche)» →"
+        opciones: ["Wir sind nach Berlin gefahren.", "Wir haben nach Berlin gefahren.", "Wir sind gefahren nach Berlin."]
+        correcta: 0
+        explicacion: "Movimiento → **sein**, y el participio al final."
+    - id: t2
+      titulo: "Los participios de movimiento"
+      texto: |
+        Casi todos son irregulares y terminan en **-en**. *reisen* es regular: termina en **-t**.
+      cabecera: ["infinitivo", "participio", "ejemplo"]
+      tabla:
+        - ["gehen", "**gegangen**", "Ich bin ins Kino gegangen."]
+        - ["fahren", "**gefahren**", "Er ist mit dem Zug gefahren."]
+        - ["fliegen", "**geflogen**", "Wir sind nach Wien geflogen."]
+        - ["kommen", "**gekommen**", "Sie ist spät gekommen."]
+        - ["reisen", "**gereist**", "Ich bin viel gereist."]
+      check:
+        pregunta: "Wir sind nach Mexiko ___. (fliegen)"
+        opciones: ["geflogen", "gefliegt", "gefliegen"]
+        correcta: 0
+        explicacion: "Irregular: *fliegen* → **geflogen**."
+    - id: t3
+      titulo: "¿Cuándo? ¿Adónde?"
+      texto: |
+        Orden habitual: primero **cuándo**, después **cómo** y al final **adónde**.
+        *letztes Jahr* y *letzte Woche* van sin preposición.
+      ejemplos:
+        - {de: "Ich bin letztes Jahr nach Italien geflogen.", es: "El año pasado fui a Italia en avión."}
+        - {de: "Wir sind am Samstag mit dem Zug nach Köln gefahren.", es: "El sábado fuimos a Colonia en tren."}
+        - {de: "Am Abend sind wir an den Strand gegangen.", es: "Por la tarde fuimos a la playa."}
+        - {de: "Wann bist du zurückgekommen?", es: "¿Cuándo volviste?"}
+      check:
+        pregunta: "Elige el orden correcto:"
+        opciones: ["Ich bin gestern mit dem Bus nach Hause gefahren.", "Ich bin nach Hause mit dem Bus gestern gefahren.", "Ich bin gefahren gestern mit dem Bus nach Hause."]
+        correcta: 0
+        explicacion: "**Cuándo** (gestern) – **cómo** (mit dem Bus) – **adónde** (nach Hause)."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich [bin; sein] nach Berlin geflogen und mein Bruder [ist; sein] mit dem Auto gefahren."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Am Samstag ___ wir ins Museum gegangen.", opciones: ["sind", "haben", "seid"], correcta: 0, explicacion: "*gehen* es movimiento → **sein**; con *wir*: **sind**."}
+    - {id: e3, tipo: huecos, teoria: t2, texto: "Anna ist gestern ins Kino [gegangen; gehen]. Sie ist sehr spät nach Hause [gekommen; kommen]."}
+    - {id: e4, tipo: ordenar, teoria: t3, fichas: ["Wir", "sind", "letztes Jahr", "nach Italien", "geflogen"], soluciones: ["Wir sind letztes Jahr nach Italien geflogen."]}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Was ___ du am Sonntag gemacht?", opciones: ["hast", "bist", "ist"], correcta: 0, explicacion: "*machen* no es movimiento → **haben**."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Wie bist du zum Flughafen ___?", opciones: ["gefahren", "gefahrt", "fahren"], correcta: 0, explicacion: "*fahren* → **gefahren**."}
+    - {id: e7, tipo: huecos, teoria: t2, texto: "Letztes Jahr bin ich viel [gereist; reisen]. Im Mai sind wir nach Wien [geflogen; fliegen]."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein Wochenende am Meer
+      texto: |
+        Hallo Jonas! Letztes Wochenende bin ich mit Lena ans Meer gefahren. Wir sind am Freitag mit
+        dem Zug gekommen. Am Samstag sind wir an den Strand gegangen und haben viel fotografiert.
+        Am Abend haben wir Fisch gegessen. Am Sonntag sind wir spät nach Hause gekommen.
+        Und du? Bist du nach Wien geflogen? Viele Grüße, Marie
+      preguntas:
+        - {tipo: vf, enunciado: "Marie ist mit dem Auto ans Meer gefahren.", correcta: false}
+        - {tipo: elegir, enunciado: "Was haben sie am Samstag gemacht?", opciones: ["Sie sind an den Strand gegangen.", "Sie sind nach Wien geflogen.", "Sie sind nach Hause gekommen."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann sind sie nach Hause gekommen?", opciones: [am Sonntag, am Samstag, am Freitag], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Es lunes y una compañera te pregunta por tu último viaje.
+      rol_tutor: >-
+        Du bist Marie, eine Kollegin des Lerners. Frag nach seiner letzten Reise im Perfekt: Wohin bist du
+        gefahren oder geflogen? Wie bist du gefahren? Was hast du dort gemacht? Wann bist du
+        zurückgekommen? Erzähl auch kurz von deinem Wochenende am Meer. Duze den Lerner.
+      objetivos:
+        - {id: adonde, texto: "Di adónde fuiste (Ich bin nach … gefahren / geflogen)"}
+        - {id: como, texto: "Di cómo fuiste (mit dem Zug, mit dem Auto…)"}
+        - {id: hacer, texto: "Cuenta algo que hiciste allí (Ich habe … / Ich bin …)"}

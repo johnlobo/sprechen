@@ -1,0 +1,97 @@
+id: a2.1-u1-l2
+titulo: "Was ist passiert?"
+objetivos:
+  - Contar cambios y momentos del día en pasado (aufgewacht, eingeschlafen)
+  - Decidir entre haben y sein
+vocabulario: [passieren, bleiben, aufwachen, einschlafen, aufgestanden, ankommen, abfahren, umziehen, gewesen, muede]
+
+gramatica:
+  tema: perfekt-sein-haben
+  teoria:
+    - id: t1
+      titulo: "Cambiar de estado: también con sein"
+      texto: |
+        **sein** se usa también cuando algo o alguien **cambia de estado**: de dormido a despierto,
+        de una casa a otra. Muchos de estos verbos son separables: el **ge-** va **en medio**.
+      cabecera: ["infinitivo", "participio", "ejemplo"]
+      tabla:
+        - ["aufwachen", "auf**ge**wacht", "Ich bin um sechs aufgewacht."]
+        - ["aufstehen", "auf**ge**standen", "Er ist spät aufgestanden."]
+        - ["einschlafen", "ein**ge**schlafen", "Das Kind ist eingeschlafen."]
+        - ["ankommen", "an**ge**kommen", "Wir sind um acht angekommen."]
+        - ["abfahren", "ab**ge**fahren", "Der Zug ist schon abgefahren."]
+        - ["umziehen", "um**ge**zogen", "Sie sind nach Köln umgezogen."]
+      check:
+        pregunta: "«Me he levantado a las siete» →"
+        opciones: ["Ich bin um sieben aufgestanden.", "Ich habe um sieben aufgestanden.", "Ich bin um sieben geaufstanden."]
+        correcta: 0
+        explicacion: "Cambio de estado → **sein**; separable → auf**ge**standen."
+    - id: t2
+      titulo: "Tres excepciones: bleiben, passieren, sein"
+      texto: |
+        Estos tres no son de movimiento, pero también llevan **sein**. *passieren* no lleva ge-,
+        como todos los verbos en **-ieren**.
+      ejemplos:
+        - {de: "Ich bin am Sonntag zu Hause geblieben.", es: "El domingo me quedé en casa."}
+        - {de: "Was ist passiert?", es: "¿Qué ha pasado?"}
+        - {de: "Ich bin noch nie in Wien gewesen.", es: "Nunca he estado en Viena."}
+      check:
+        pregunta: "Wir ___ drei Tage in Rom geblieben."
+        opciones: ["sind", "haben", "seid"]
+        correcta: 0
+        explicacion: "*bleiben* lleva **sein**, aunque nadie se mueva."
+    - id: t3
+      titulo: "¿haben o sein? Una regla práctica"
+      texto: |
+        - ¿Hay **complemento directo** (algo o a alguien)? → **haben**: *Ich habe einen Film gesehen.*
+        - ¿**Vas** de un sitio a otro o **cambias** de estado? → **sein**: *Ich bin aufgewacht.*
+        - Todo lo demás → **haben**, también *schlafen*: *Ich habe gut geschlafen.*
+      ojo: "*schlafen* (dormir) → **haben**; *einschlafen* (quedarse dormido) → **sein**."
+      check:
+        pregunta: "Ich ___ heute sehr gut geschlafen."
+        opciones: ["habe", "bin", "ist"]
+        correcta: 0
+        explicacion: "*schlafen* no es movimiento ni cambio → **haben**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich [bin; sein] um sechs Uhr aufgewacht und [habe; haben] Kaffee getrunken."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Der Zug ist um neun Uhr ___.", opciones: ["abgefahren", "geabfahren", "abfahren"], correcta: 0, explicacion: "Separable: ab + **ge** + fahren."}
+    - {id: e3, tipo: elegir, teoria: t2, pregunta: "Oh nein! Was ___ passiert?", opciones: ["ist", "hat", "bin"], correcta: 0, explicacion: "*passieren* → **sein**: *Was ist passiert?*"}
+    - {id: e4, tipo: ordenar, teoria: t2, fichas: ["Am Sonntag", "bin", "ich", "zu Hause", "geblieben"], soluciones: ["Am Sonntag bin ich zu Hause geblieben."]}
+    - {id: e5, tipo: huecos, teoria: t3, texto: "Wir [haben; haben o sein] einen Film gesehen und dann [sind; haben o sein] wir nach Hause gegangen."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Das Kind ist sehr müde. Es ist im Auto [eingeschlafen; einschlafen]."}
+    - {id: e7, tipo: elegir, teoria: t1, pregunta: "Meine Eltern ___ nach Hamburg umgezogen.", opciones: ["sind", "haben", "ist"], correcta: 0, explicacion: "Cambian de lugar → **sein**."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: So ein Montag!
+      texto: |
+        Ben: Du bist spät, Lena. Was ist passiert?
+        Lena: Ich bin erst um acht aufgewacht! Ich bin schnell aufgestanden und zum Bahnhof gegangen.
+        Aber der Zug ist schon abgefahren. Also habe ich ein Taxi genommen.
+        Ben: Und warum hast du so lange geschlafen?
+        Lena: Gestern bin ich sehr spät eingeschlafen. Ich habe zwei Filme gesehen.
+        Ben: Dann bleib heute Abend zu Hause!
+      preguntas:
+        - {tipo: vf, enunciado: "Lena ist mit dem Zug gefahren.", correcta: false}
+        - {tipo: elegir, enunciado: "Wann ist Lena aufgewacht?", opciones: [um acht, um sieben, um neun], correcta: 0}
+        - {tipo: elegir, enunciado: "Was hat Lena gestern gemacht?", opciones: ["Sie hat Filme gesehen.", "Sie ist umgezogen.", "Sie hat gearbeitet."], correcta: 0}
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llegas tarde a la oficina y tu compañero quiere saber qué te ha pasado.
+      rol_tutor: >-
+        Du bist Ben, ein Kollege des Lerners. Der Lerner kommt heute zu spät. Frag im Perfekt: Was ist
+        passiert? Wann bist du aufgewacht? Wann bist du aufgestanden? Wie bist du gekommen? Bist du gestern
+        spät eingeschlafen? Reagiere mit Humor. Duze den Lerner.
+      objetivos:
+        - {id: despertar, texto: "Di a qué hora te despertaste o te levantaste (Ich bin um … aufgewacht / aufgestanden)"}
+        - {id: problema, texto: "Explica qué pasó (Der Zug ist …, Ich bin …)"}
+        - {id: ayer, texto: "Cuenta qué hiciste ayer por la noche"}

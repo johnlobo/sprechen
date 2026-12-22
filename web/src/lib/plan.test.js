@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interleave, allItems, initialOrder, addRetries, points, rounds, skipWriting, optionOrder } from './plan.js';
+import { interleave, allItems, initialOrder, addRetries, points, rounds, skipWriting, optionOrder, fillBlanks } from './plan.js';
 
 const lesson = {
   gramatica: { teoria: [{ id: 't1' }, { id: 't2' }] },
@@ -69,4 +69,9 @@ test('las opciones se barajan sin perder ninguna; verdadero/falso no', () => {
   }
   assert.equal(first.size, 3);
   assert.deepEqual(optionOrder({ tipo: 'vf' }), [true, false]);
+});
+
+test('fillBlanks rellena uno o dos huecos', () => {
+  assert.equal(fillBlanks('Ich ___ müde.', 'bin'), 'Ich bin müde.');
+  assert.equal(fillBlanks('Ich ___ krank und ___ hier.', 'war … bin'), 'Ich war krank und bin hier.');
 });

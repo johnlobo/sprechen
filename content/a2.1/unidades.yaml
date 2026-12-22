@@ -1,0 +1,14 @@
+# A2.1: unidades del subnivel (ver docs/niveles.md). Las lecciones de cada unidad están en uN/lM.yaml.
+nivel: A2
+subnivel: A2.1
+titulo: Contar y opinar
+puede_hacer: >-
+  Contar viajes y experiencias, explicar qué te duele y pedir ayuda, reservar un hotel y moverte
+  en tren, dar tu opinión y justificarla, comparar cosas y atender una llamada de trabajo.
+unidades:
+  - {id: u1, titulo: Erlebnisse, tema: "Viajes, fin de semana y experiencias: el pasado con sein y haben"}
+  - {id: u2, titulo: Gesundheit, tema: "El cuerpo, el médico y la farmacia: el dativo"}
+  - {id: u3, titulo: Reisen, tema: "Hotel, tren y destinos: dónde está y adónde va"}
+  - {id: u4, titulo: Meinungen, tema: "Opinar y dar razones: weil y dass"}
+  - {id: u5, titulo: Vergleiche, tema: "Comparar ciudades, compras y pisos"}
+  - {id: u6, titulo: "💼 Am Telefon", tema: "Llamadas y recados: war, hatte, musste"}

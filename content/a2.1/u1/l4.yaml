@@ -1,0 +1,85 @@
+id: a2.1-u1-l4
+titulo: "Repaso: Meine letzten Ferien"
+repaso: true
+objetivos:
+  - Contar unas vacaciones de principio a fin
+  - Repasar el Perfekt con haben y sein
+vocabulario: [ferien, wetter, sonne, geregnet, gluecklich, reise, strand, bleiben, besuchen, kennengelernt, zurueck]
+
+gramatica:
+  tema: repaso-a2-1-u1
+  teoria:
+    - id: t1
+      titulo: "Contar un viaje: un esquema"
+      texto: |
+        1. **Cuándo y adónde**: *Im August sind wir nach Italien gefahren.*
+        2. **Cuánto tiempo**: *Wir sind eine Woche geblieben.*
+        3. **Qué hiciste**: *Wir haben Rom besucht und viel gegessen.*
+        4. **El tiempo**: *Das Wetter war toll* o *Es hat geregnet.*
+        5. **La vuelta**: *Am Sonntag sind wir zurückgekommen.*
+      ejemplos:
+        - {de: "Wie war das Wetter? — Super, viel Sonne!", es: "¿Qué tiempo hizo? — ¡Genial, mucho sol!"}
+        - {de: "Es hat leider jeden Tag geregnet.", es: "Por desgracia, llovió todos los días."}
+        - {de: "Wir sind eine Woche geblieben.", es: "Nos quedamos una semana."}
+      ojo: "**war** (fue, estuvo) lo verás a fondo en la unidad 6. De momento, apréndelo como fórmula: *Das Wetter war gut.*"
+      check:
+        pregunta: "«Nos quedamos dos semanas» →"
+        opciones: ["Wir sind zwei Wochen geblieben.", "Wir haben zwei Wochen geblieben.", "Wir sind geblieben zwei Wochen."]
+        correcta: 0
+        explicacion: "*bleiben* lleva **sein**, y el participio va al final."
+    - id: t2
+      titulo: "Resumen: haben o sein"
+      texto: |
+        El participio nunca cambia; solo se conjuga el auxiliar.
+      cabecera: ["", "con sein", "con haben"]
+      tabla:
+        - ["cuándo", "movimiento o cambio; *bleiben, sein, passieren*", "todo lo demás"]
+        - ["-en", "gegangen, geflogen, gekommen", "gesehen, gegessen, verloren"]
+        - ["-t", "gereist, aufgewacht, passiert", "gemacht, besucht, verpasst"]
+      check:
+        pregunta: "Ich ___ meinen Pass verloren und ___ zur Polizei gegangen."
+        opciones: ["habe … bin", "bin … habe", "habe … habe"]
+        correcta: 0
+        explicacion: "*verlieren* → **haben**; *gehen* → **sein**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t2, texto: "Im Juli [sind; haben o sein] wir ans Meer gefahren. Wir [haben; haben o sein] ein Hotel am Strand gefunden."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Das Wetter war schlecht. Es ___ viel geregnet.", opciones: ["hat", "ist", "war"], correcta: 0, explicacion: "*regnen* → **haben**: *Es hat geregnet*."}
+    - {id: e3, tipo: huecos, teoria: t2, texto: "Wir haben Freunde [besucht; besuchen] und sind eine Woche [geblieben; bleiben]."}
+    - {id: e4, tipo: ordenar, teoria: t1, fichas: ["Am Sonntag", "sind", "wir", "nach Hause", "geflogen"], soluciones: ["Am Sonntag sind wir nach Hause geflogen."]}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Was ist in den Ferien ___?", opciones: ["passiert", "gepassiert", "passieren"], correcta: 0, explicacion: "Verbos en -ieren: sin ge-."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Wen ___ du im Urlaub kennengelernt?", opciones: ["hast", "bist", "ist"], correcta: 0, explicacion: "*kennenlernen* → **haben**."}
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Eine Postkarte
+      texto: |
+        Liebe Oma, wir sind seit Montag in Österreich! Wir sind mit dem Auto gefahren, zehn Stunden!
+        Am Dienstag sind wir in die Berge gegangen, aber es hat geregnet und wir sind schnell
+        zurückgekommen. Gestern war das Wetter super: viel Sonne! Wir haben am See gegessen
+        und Papa hat seine Kamera verloren. Heute bleiben wir im Hotel. Wir sind müde, aber glücklich.
+        Viele Grüße, Emma und Paul
+      preguntas:
+        - {tipo: vf, enunciado: "Sie sind nach Österreich geflogen.", correcta: false}
+        - {tipo: elegir, enunciado: "Was ist am Dienstag passiert?", opciones: ["Es hat geregnet.", "Papa hat seine Kamera verloren.", "Sie sind im Hotel geblieben."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wie geht es Emma und Paul?", opciones: ["Sie sind müde und glücklich.", "Sie sind krank.", "Sie sind allein."], correcta: 0}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Una amiga alemana te pregunta por tus últimas vacaciones.
+      rol_tutor: >-
+        Du bist Emma, eine Freundin des Lerners. Frag nach seinen letzten Ferien im Perfekt: Wohin bist du
+        gefahren? Wie lange bist du geblieben? Was hast du gemacht? Wie war das Wetter? Ist etwas
+        passiert? Frag nach Details und reagiere freundlich. Duze den Lerner.
+      objetivos:
+        - {id: viaje, texto: "Di cuándo y adónde fuiste"}
+        - {id: duracion, texto: "Di cuánto tiempo te quedaste (Ich bin … geblieben)"}
+        - {id: actividades, texto: "Cuenta dos cosas que hiciste"}
+        - {id: tiempo, texto: "Di qué tiempo hizo (Das Wetter war … / Es hat geregnet)"}

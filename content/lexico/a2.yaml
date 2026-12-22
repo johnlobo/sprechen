@@ -1,0 +1,224 @@
+# Diccionario A2 (mismo formato que a1.yaml).
+
+# --- Erlebnisse: viajes y experiencias, Perfekt con sein (A2.1 U1)
+- {id: reise, de: "Reise", cat: sust, art: die, pl: "Reisen", es: "viaje", nivel: A2}
+- {id: reisen, de: "reisen", cat: verbo, es: "viajar", nivel: A2, formas: [reist, gereist]}
+- {id: fliegen, de: "fliegen", cat: verbo, es: "volar, ir en avión", nivel: A2, formas: [fliege, fliegst, fliegt, geflogen]}
+- {id: gefahren, de: "gefahren", cat: verbo, es: "ido en un vehículo (participio de fahren)", nivel: A2}
+- {id: gegangen, de: "gegangen", cat: verbo, es: "ido (participio de gehen)", nivel: A2}
+- {id: gekommen, de: "gekommen", cat: verbo, es: "venido (participio de kommen)", nivel: A2}
+- {id: flughafen, de: "Flughafen", cat: sust, art: der, pl: "Flughäfen", es: "aeropuerto", nivel: A2}
+- {id: strand, de: "Strand", cat: sust, art: der, pl: "Strände", es: "playa", nivel: A2}
+- {id: meer, de: "Meer", cat: sust, art: das, pl: "Meere", es: "mar", nivel: A2}
+- {id: berg, de: "Berg", cat: sust, art: der, pl: "Berge", es: "montaña", nivel: A2}
+- {id: letztes-jahr, de: "letztes Jahr", cat: frase, es: "el año pasado", nivel: A2}
+- {id: zurueck, de: "zurück", cat: adv, es: "de vuelta", nivel: A2}
+- {id: passieren, de: "passieren", cat: verbo, es: "pasar, ocurrir", nivel: A2, formas: [passiert]}
+- {id: bleiben, de: "bleiben", cat: verbo, es: "quedarse", nivel: A2, formas: [bleibe, bleibst, bleibt, geblieben]}
+- {id: aufwachen, de: "aufwachen", cat: verbo, es: "despertarse", nivel: A2, formas: [aufgewacht]}
+- {id: einschlafen, de: "einschlafen", cat: verbo, es: "dormirse", nivel: A2, formas: [eingeschlafen]}
+- {id: aufgestanden, de: "aufgestanden", cat: verbo, es: "levantado (participio de aufstehen)", nivel: A2}
+- {id: ankommen, de: "ankommen", cat: verbo, es: "llegar", nivel: A2, formas: [angekommen]}
+- {id: abfahren, de: "abfahren", cat: verbo, es: "salir (tren, autobús)", nivel: A2, formas: [abgefahren]}
+- {id: umziehen, de: "umziehen", cat: verbo, es: "mudarse de casa", nivel: A2, formas: [umgezogen]}
+- {id: gewesen, de: "gewesen", cat: verbo, es: "sido, estado (participio de sein)", nivel: A2}
+- {id: muede, de: "müde", cat: adj, es: "cansado", nivel: A2}
+- {id: erlebnis, de: "Erlebnis", cat: sust, art: das, pl: "Erlebnisse", es: "experiencia, vivencia", nivel: A2}
+- {id: verlieren, de: "verlieren", cat: verbo, es: "perder", nivel: A2, formas: [verliere, verlierst, verliert, verloren]}
+- {id: vergessen, de: "vergessen", cat: verbo, es: "olvidar", nivel: A2, formas: [vergesse, vergisst]}
+- {id: verpassen, de: "verpassen", cat: verbo, es: "perder (un tren, un avión)", nivel: A2, formas: [verpasse, verpasst]}
+- {id: besuchen, de: "besuchen", cat: verbo, es: "visitar", nivel: A2, formas: [besuche, besuchst, besucht]}
+- {id: bekommen, de: "bekommen", cat: verbo, es: "recibir", nivel: A2, formas: [bekomme, bekommst, bekommt]}
+- {id: gesehen, de: "gesehen", cat: verbo, es: "visto (participio de sehen)", nivel: A2}
+- {id: kennengelernt, de: "kennengelernt", cat: verbo, es: "conocido (participio de kennenlernen)", nivel: A2}
+- {id: koffer, de: "Koffer", cat: sust, art: der, pl: "Koffer", es: "maleta", nivel: A2}
+- {id: pass, de: "Pass", cat: sust, art: der, pl: "Pässe", es: "pasaporte", nivel: A2}
+- {id: schon-einmal, de: "schon einmal", cat: adv, es: "alguna vez", nivel: A2}
+- {id: noch-nie, de: "noch nie", cat: adv, es: "nunca (hasta ahora)", nivel: A2}
+- {id: ferien, de: "Ferien", cat: sust, art: die, es: "vacaciones (siempre en plural)", nivel: A2}
+- {id: wetter, de: "Wetter", cat: sust, art: das, es: "tiempo (meteorológico)", nivel: A2}
+- {id: sonne, de: "Sonne", cat: sust, art: die, pl: "Sonnen", es: "sol", nivel: A2}
+- {id: geregnet, de: "geregnet", cat: verbo, es: "llovido (participio de regnen)", nivel: A2, formas: [regnen, regnet]}
+- {id: gluecklich, de: "glücklich", cat: adj, es: "feliz", nivel: A2}
+
+# --- Gesundheit: cuerpo, síntomas, farmacia, dativo (A2.1 U2)
+- {id: kopf, de: "Kopf", cat: sust, art: der, pl: "Köpfe", es: "cabeza", nivel: A2}
+- {id: hals, de: "Hals", cat: sust, art: der, pl: "Hälse", es: "garganta; cuello", nivel: A2}
+- {id: bauch, de: "Bauch", cat: sust, art: der, pl: "Bäuche", es: "barriga, tripa", nivel: A2}
+- {id: ruecken, de: "Rücken", cat: sust, art: der, pl: "Rücken", es: "espalda", nivel: A2}
+- {id: zahn, de: "Zahn", cat: sust, art: der, pl: "Zähne", es: "diente, muela", nivel: A2}
+- {id: bein, de: "Bein", cat: sust, art: das, pl: "Beine", es: "pierna", nivel: A2}
+- {id: fuss, de: "Fuß", cat: sust, art: der, pl: "Füße", es: "pie", nivel: A2}
+- {id: wehtun, de: "wehtun", cat: verbo, es: "doler", nivel: A2, formas: [weh, wehgetan]}
+- {id: schmerzen, de: "Schmerzen", cat: sust, art: die, es: "dolor (en plural)", nivel: A2, formas: [Kopfschmerzen, Halsschmerzen, Bauchschmerzen, Rückenschmerzen, Zahnschmerzen]}
+- {id: fieber, de: "Fieber", cat: sust, art: das, es: "fiebre", nivel: A2}
+- {id: husten, de: "Husten", cat: sust, art: der, es: "tos", nivel: A2}
+- {id: schnupfen, de: "Schnupfen", cat: sust, art: der, es: "resfriado, mocos", nivel: A2}
+- {id: helfen, de: "helfen", cat: verbo, es: "ayudar (+ dativo)", nivel: A2, formas: [helfe, hilfst, hilft, geholfen]}
+- {id: gefallen, de: "gefallen", cat: verbo, es: "gustar (+ dativo)", nivel: A2, formas: [gefällt]}
+- {id: gehoeren, de: "gehören", cat: verbo, es: "pertenecer, ser de (+ dativo)", nivel: A2, formas: [gehört]}
+- {id: schmecken, de: "schmecken", cat: verbo, es: "gustar, saber bien (comida, + dativo)", nivel: A2, formas: [schmeckt, geschmeckt]}
+- {id: danken, de: "danken", cat: verbo, es: "dar las gracias (+ dativo)", nivel: A2, formas: [dankt, gedankt]}
+- {id: mir, de: "mir", cat: pron, es: "a mí, me (dativo)", nivel: A2}
+- {id: dir, de: "dir", cat: pron, es: "a ti, te (dativo)", nivel: A2}
+- {id: ihm, de: "ihm", cat: pron, es: "a él, le (dativo)", nivel: A2}
+- {id: uns, de: "uns", cat: pron, es: "a nosotros, nos", nivel: A2}
+- {id: ihnen-usted, de: "Ihnen", cat: pron, es: "a usted/ustedes, le/les; (en minúscula) a ellos", nivel: A2}
+- {id: gute-besserung, de: "Gute Besserung!", cat: frase, es: "¡Que te mejores!", nivel: A2}
+- {id: geben, de: "geben", cat: verbo, es: "dar", nivel: A2, formas: [gebe, gibst, gibt, gegeben]}
+- {id: zeigen, de: "zeigen", cat: verbo, es: "enseñar, mostrar", nivel: A2, formas: [zeige, zeigst, zeigt, gezeigt]}
+- {id: bringen, de: "bringen", cat: verbo, es: "traer, llevar", nivel: A2, formas: [bringe, bringst, bringt, gebracht]}
+- {id: seit, de: "seit", cat: prep, es: "desde, desde hace (+ dativo)", nivel: A2}
+- {id: patient, de: "Patient", cat: sust, art: der, pl: "Patienten", es: "paciente", nivel: A2}
+- {id: medikament, de: "Medikament", cat: sust, art: das, pl: "Medikamente", es: "medicamento", nivel: A2}
+- {id: tablette, de: "Tablette", cat: sust, art: die, pl: "Tabletten", es: "pastilla", nivel: A2}
+- {id: rezept, de: "Rezept", cat: sust, art: das, pl: "Rezepte", es: "receta", nivel: A2}
+- {id: versicherungskarte, de: "Versicherungskarte", cat: sust, art: die, pl: "Versicherungskarten", es: "tarjeta sanitaria", nivel: A2}
+- {id: dreimal-taeglich, de: "dreimal täglich", cat: frase, es: "tres veces al día", nivel: A2, formas: [täglich, dreimal]}
+- {id: untersuchen, de: "untersuchen", cat: verbo, es: "examinar, reconocer (médico)", nivel: A2, formas: [untersucht]}
+- {id: erkaeltet, de: "erkältet", cat: adj, es: "resfriado", nivel: A2}
+- {id: allergisch, de: "allergisch", cat: adj, es: "alérgico", nivel: A2}
+- {id: empfehlen, de: "empfehlen", cat: verbo, es: "recomendar", nivel: A2, formas: [empfehle, empfiehlst, empfiehlt, empfohlen]}
+- {id: stark, de: "stark", cat: adj, es: "fuerte", nivel: A2}
+- {id: besser, de: "besser", cat: adj, es: "mejor", nivel: A2}
+
+# --- Reisen: hotel, tren, preposiciones de lugar (A2.1 U3)
+- {id: reservieren, de: "reservieren", cat: verbo, es: "reservar", nivel: A2, formas: [reserviere, reserviert]}
+- {id: einzelzimmer, de: "Einzelzimmer", cat: sust, art: das, pl: "Einzelzimmer", es: "habitación individual", nivel: A2}
+- {id: doppelzimmer, de: "Doppelzimmer", cat: sust, art: das, pl: "Doppelzimmer", es: "habitación doble", nivel: A2}
+- {id: nacht, de: "Nacht", cat: sust, art: die, pl: "Nächte", es: "noche", nivel: A2}
+- {id: fruehstueck, de: "Frühstück", cat: sust, art: das, pl: "Frühstücke", es: "desayuno", nivel: A2}
+- {id: inklusive, de: "inklusive", cat: adv, es: "incluido", nivel: A2}
+- {id: gast, de: "Gast", cat: sust, art: der, pl: "Gäste", es: "huésped, invitado", nivel: A2}
+- {id: schwimmbad, de: "Schwimmbad", cat: sust, art: das, pl: "Schwimmbäder", es: "piscina", nivel: A2}
+- {id: fuer, de: "für", cat: prep, es: "para, por (+ acusativo)", nivel: A2}
+- {id: wohin, de: "wohin?", cat: adv, es: "¿adónde?", nivel: A2}
+- {id: person, de: "Person", cat: sust, art: die, pl: "Personen", es: "persona", nivel: A2}
+- {id: stellen, de: "stellen", cat: verbo, es: "poner (de pie)", nivel: A2, formas: [stelle, stellst, stellt, gestellt]}
+- {id: legen, de: "legen", cat: verbo, es: "poner (tumbado)", nivel: A2, formas: [lege, legst, legt, gelegt]}
+- {id: haengen, de: "hängen", cat: verbo, es: "colgar; estar colgado", nivel: A2, formas: [hänge, hängst, hängt, gehängt]}
+- {id: stehen, de: "stehen", cat: verbo, es: "estar (de pie)", nivel: A2, formas: [stehe, stehst, steht, gestanden]}
+- {id: liegen, de: "liegen", cat: verbo, es: "estar (tumbado); estar situado", nivel: A2, formas: [liege, liegst, liegt, gelegen]}
+- {id: unter, de: "unter", cat: prep, es: "debajo de", nivel: A2}
+- {id: ueber, de: "über", cat: prep, es: "encima de, sobre (sin tocar)", nivel: A2}
+- {id: wand, de: "Wand", cat: sust, art: die, pl: "Wände", es: "pared", nivel: A2}
+- {id: boden, de: "Boden", cat: sust, art: der, pl: "Böden", es: "suelo", nivel: A2}
+- {id: tasche, de: "Tasche", cat: sust, art: die, pl: "Taschen", es: "bolso, bolsa", nivel: A2}
+- {id: handtuch, de: "Handtuch", cat: sust, art: das, pl: "Handtücher", es: "toalla", nivel: A2}
+- {id: gleis, de: "Gleis", cat: sust, art: das, pl: "Gleise", es: "vía, andén", nivel: A2}
+- {id: verspaetung, de: "Verspätung", cat: sust, art: die, pl: "Verspätungen", es: "retraso", nivel: A2}
+- {id: abfahrt, de: "Abfahrt", cat: sust, art: die, pl: "Abfahrten", es: "salida (de un tren)", nivel: A2}
+- {id: ankunft, de: "Ankunft", cat: sust, art: die, pl: "Ankünfte", es: "llegada", nivel: A2}
+- {id: hin-und-zurueck, de: "hin und zurück", cat: frase, es: "ida y vuelta", nivel: A2}
+- {id: einfache-fahrt, de: "einfache Fahrt", cat: frase, es: "solo ida", nivel: A2}
+- {id: see-lago, de: "See", cat: sust, art: der, pl: "Seen", es: "lago", nivel: A2}
+- {id: wald, de: "Wald", cat: sust, art: der, pl: "Wälder", es: "bosque", nivel: A2}
+- {id: insel, de: "Insel", cat: sust, art: die, pl: "Inseln", es: "isla", nivel: A2}
+- {id: buchen, de: "buchen", cat: verbo, es: "reservar, contratar (viaje)", nivel: A2, formas: [buche, buchst, bucht, gebucht]}
+- {id: blick, de: "Blick", cat: sust, art: der, pl: "Blicke", es: "vista", nivel: A2}
+- {id: parkplatz, de: "Parkplatz", cat: sust, art: der, pl: "Parkplätze", es: "aparcamiento, plaza", nivel: A2}
+
+# --- Meinungen: opinar y dar razones, weil / dass (A2.1 U4)
+- {id: warum, de: "warum?", cat: adv, es: "¿por qué?", nivel: A2}
+- {id: weil, de: "weil", cat: conj, es: "porque", nivel: A2}
+- {id: wichtig, de: "wichtig", cat: adj, es: "importante", nivel: A2}
+- {id: einfach, de: "einfach", cat: adj, es: "fácil, sencillo", nivel: A2}
+- {id: schwierig, de: "schwierig", cat: adj, es: "difícil", nivel: A2}
+- {id: gesund, de: "gesund", cat: adj, es: "sano", nivel: A2}
+- {id: praktisch, de: "praktisch", cat: adj, es: "práctico", nivel: A2}
+- {id: stressig, de: "stressig", cat: adj, es: "estresante", nivel: A2}
+- {id: sparen, de: "sparen", cat: verbo, es: "ahorrar", nivel: A2, formas: [spare, spart, gespart]}
+- {id: geld, de: "Geld", cat: sust, art: das, es: "dinero", nivel: A2}
+- {id: grund, de: "Grund", cat: sust, art: der, pl: "Gründe", es: "razón, motivo", nivel: A2}
+- {id: dass, de: "dass", cat: conj, es: "que (Ich glaube, dass …)", nivel: A2}
+- {id: meinung, de: "Meinung", cat: sust, art: die, pl: "Meinungen", es: "opinión", nivel: A2}
+- {id: glauben, de: "glauben", cat: verbo, es: "creer", nivel: A2, formas: [glaube, glaubst, glaubt, geglaubt]}
+- {id: denken, de: "denken", cat: verbo, es: "pensar", nivel: A2, formas: [denke, denkst, denkt, gedacht]}
+- {id: hoffen, de: "hoffen", cat: verbo, es: "esperar, tener la esperanza", nivel: A2, formas: [hoffe, hoffst, hofft, gehofft]}
+- {id: wissen, de: "wissen", cat: verbo, es: "saber", nivel: A2, formas: [weiß, weißt, gewusst]}
+- {id: recht-haben, de: "recht haben", cat: verbo, es: "tener razón", nivel: A2, formas: [recht]}
+- {id: einverstanden, de: "einverstanden", cat: adj, es: "de acuerdo", nivel: A2}
+- {id: vielleicht, de: "vielleicht", cat: adv, es: "quizás", nivel: A2}
+- {id: das-stimmt, de: "Das stimmt.", cat: frase, es: "Es verdad.", nivel: A2}
+- {id: vorteil, de: "Vorteil", cat: sust, art: der, pl: "Vorteile", es: "ventaja", nivel: A2}
+- {id: nachteil, de: "Nachteil", cat: sust, art: der, pl: "Nachteile", es: "desventaja", nivel: A2}
+- {id: deshalb, de: "deshalb", cat: adv, es: "por eso", nivel: A2}
+- {id: denn, de: "denn", cat: conj, es: "pues, porque", nivel: A2}
+- {id: leben, de: "leben", cat: verbo, es: "vivir", nivel: A2, formas: [lebe, lebst, lebt, gelebt]}
+- {id: dorf, de: "Dorf", cat: sust, art: das, pl: "Dörfer", es: "pueblo", nivel: A2}
+- {id: natur, de: "Natur", cat: sust, art: die, es: "naturaleza", nivel: A2}
+- {id: verkehr, de: "Verkehr", cat: sust, art: der, es: "tráfico", nivel: A2}
+- {id: luft, de: "Luft", cat: sust, art: die, es: "aire", nivel: A2}
+- {id: allein, de: "allein", cat: adv, es: "solo (sin compañía)", nivel: A2}
+- {id: homeoffice, de: "Homeoffice", cat: sust, art: das, es: "teletrabajo", nivel: A2}
+- {id: arbeitsweg, de: "Arbeitsweg", cat: sust, art: der, pl: "Arbeitswege", es: "trayecto al trabajo", nivel: A2}
+- {id: konzentriert, de: "konzentriert", cat: adj, es: "concentrado", nivel: A2}
+
+# --- Vergleiche: comparativo y superlativo (A2.1 U5)
+- {id: als-comp, de: "als", cat: conj, es: "que (en comparaciones: größer als)", nivel: A2}
+- {id: schnell, de: "schnell", cat: adj, es: "rápido", nivel: A2, formas: [schneller]}
+- {id: guenstig, de: "günstig", cat: adj, es: "económico, bien de precio", nivel: A2, formas: [günstiger]}
+- {id: bequem, de: "bequem", cat: adj, es: "cómodo", nivel: A2, formas: [bequemer]}
+- {id: modern, de: "modern", cat: adj, es: "moderno", nivel: A2, formas: [moderner]}
+- {id: warm, de: "warm", cat: adj, es: "cálido, caliente", nivel: A2, formas: [wärmer]}
+- {id: kalt, de: "kalt", cat: adj, es: "frío", nivel: A2, formas: [kälter]}
+- {id: lang, de: "lang", cat: adj, es: "largo", nivel: A2, formas: [länger, lange]}
+- {id: kurz, de: "kurz", cat: adj, es: "corto", nivel: A2, formas: [kürzer]}
+- {id: sauber, de: "sauber", cat: adj, es: "limpio", nivel: A2, formas: [sauberer]}
+- {id: groesser, de: "größer", cat: adj, es: "más grande", nivel: A2}
+- {id: hoch, de: "hoch", cat: adj, es: "alto", nivel: A2, formas: [höher, hohe]}
+- {id: mehr, de: "mehr", cat: adv, es: "más", nivel: A2}
+- {id: weniger, de: "weniger", cat: adv, es: "menos", nivel: A2, formas: [wenig, wenige]}
+- {id: genauso, de: "genauso", cat: adv, es: "igual de (genauso … wie)", nivel: A2}
+- {id: vergleichen, de: "vergleichen", cat: verbo, es: "comparar", nivel: A2, formas: [vergleiche, vergleicht, verglichen]}
+- {id: unterschied, de: "Unterschied", cat: sust, art: der, pl: "Unterschiede", es: "diferencia", nivel: A2}
+- {id: angebot, de: "Angebot", cat: sust, art: das, pl: "Angebote", es: "oferta", nivel: A2}
+- {id: qualitaet, de: "Qualität", cat: sust, art: die, pl: "Qualitäten", es: "calidad", nivel: A2}
+- {id: preis, de: "Preis", cat: sust, art: der, pl: "Preise", es: "precio", nivel: A2}
+- {id: am-besten, de: "am besten", cat: adv, es: "lo mejor, el que mejor", nivel: A2}
+- {id: am-meisten, de: "am meisten", cat: adv, es: "lo que más, el que más", nivel: A2}
+- {id: hauptstadt, de: "Hauptstadt", cat: sust, art: die, pl: "Hauptstädte", es: "capital", nivel: A2}
+- {id: einwohner, de: "Einwohner", cat: sust, art: der, pl: "Einwohner", es: "habitante", nivel: A2}
+- {id: welt, de: "Welt", cat: sust, art: die, pl: "Welten", es: "mundo", nivel: A2}
+- {id: fluss, de: "Fluss", cat: sust, art: der, pl: "Flüsse", es: "río", nivel: A2}
+- {id: turm, de: "Turm", cat: sust, art: der, pl: "Türme", es: "torre", nivel: A2}
+- {id: bekannt, de: "bekannt", cat: adj, es: "conocido", nivel: A2}
+- {id: beliebt, de: "beliebt", cat: adj, es: "popular, apreciado", nivel: A2}
+- {id: lage, de: "Lage", cat: sust, art: die, pl: "Lagen", es: "ubicación", nivel: A2}
+- {id: aufzug, de: "Aufzug", cat: sust, art: der, pl: "Aufzüge", es: "ascensor", nivel: A2}
+- {id: heizung, de: "Heizung", cat: sust, art: die, pl: "Heizungen", es: "calefacción", nivel: A2}
+- {id: zentral, de: "zentral", cat: adj, es: "céntrico", nivel: A2, formas: [zentraler]}
+- {id: entscheiden, de: "entscheiden", cat: verbo, es: "decidir", nivel: A2, formas: [entscheidet, entschieden]}
+
+# --- Am Telefon: llamadas y recados, Präteritum de sein, haben y modales (A2.1 U6)
+- {id: war, de: "war", cat: verbo, es: "era, estaba, fue (pasado de sein)", nivel: A2, formas: [warst, waren, wart]}
+- {id: hatte, de: "hatte", cat: verbo, es: "tenía, tuvo (pasado de haben)", nivel: A2, formas: [hattest, hatten, hattet]}
+- {id: frueher, de: "früher", cat: adv, es: "antes, en otra época", nivel: A2}
+- {id: vorgestern, de: "vorgestern", cat: adv, es: "anteayer", nivel: A2}
+- {id: dienstreise, de: "Dienstreise", cat: sust, art: die, pl: "Dienstreisen", es: "viaje de trabajo", nivel: A2}
+- {id: stress, de: "Stress", cat: sust, art: der, es: "estrés", nivel: A2}
+- {id: besetzt, de: "besetzt", cat: adj, es: "ocupado, comunicando", nivel: A2}
+- {id: erreichen, de: "erreichen", cat: verbo, es: "localizar (por teléfono)", nivel: A2, formas: [erreiche, erreicht]}
+- {id: nicht-da, de: "nicht da", cat: frase, es: "ausente, no está", nivel: A2, formas: [da]}
+- {id: anruf, de: "Anruf", cat: sust, art: der, pl: "Anrufe", es: "llamada", nivel: A2}
+- {id: musste, de: "musste", cat: verbo, es: "tuve/tuvo que (pasado de müssen)", nivel: A2, formas: [musstest, mussten]}
+- {id: konnte, de: "konnte", cat: verbo, es: "pude, podía (pasado de können)", nivel: A2, formas: [konntest, konnten]}
+- {id: wollte, de: "wollte", cat: verbo, es: "quise, quería (pasado de wollen)", nivel: A2, formas: [wolltest, wollten]}
+- {id: verschieben, de: "verschieben", cat: verbo, es: "aplazar, cambiar de fecha", nivel: A2, formas: [verschoben]}
+- {id: dringend, de: "dringend", cat: adj, es: "urgente", nivel: A2}
+- {id: fertig, de: "fertig", cat: adj, es: "terminado, listo", nivel: A2}
+- {id: puenktlich, de: "pünktlich", cat: adj, es: "puntual", nivel: A2}
+- {id: akku, de: "Akku", cat: sust, art: der, pl: "Akkus", es: "batería", nivel: A2}
+- {id: leer, de: "leer", cat: adj, es: "vacío; sin batería", nivel: A2}
+- {id: stau, de: "Stau", cat: sust, art: der, pl: "Staus", es: "atasco", nivel: A2}
+- {id: am-apparat, de: "am Apparat", cat: frase, es: "al aparato, soy yo", nivel: A2}
+- {id: nachricht, de: "Nachricht", cat: sust, art: die, pl: "Nachrichten", es: "mensaje, recado", nivel: A2}
+- {id: ausrichten, de: "ausrichten", cat: verbo, es: "dar un recado", nivel: A2, formas: [ausgerichtet]}
+- {id: zurueckrufen, de: "zurückrufen", cat: verbo, es: "devolver la llamada", nivel: A2, formas: [zurückgerufen]}
+- {id: verbinden, de: "verbinden", cat: verbo, es: "pasar, comunicar (una llamada)", nivel: A2, formas: [verbinde, verbunden]}
+- {id: sollen, de: "sollen", cat: verbo, es: "deber (encargo de otro)", nivel: A2, formas: [soll, sollst, sollt]}
+- {id: bescheid-sagen, de: "Bescheid sagen", cat: verbo, es: "avisar", nivel: A2, formas: [Bescheid]}
+- {id: auf-wiederhoeren, de: "Auf Wiederhören!", cat: frase, es: "¡Adiós! (por teléfono)", nivel: A2}
+- {id: worum-geht-es, de: "Worum geht es?", cat: frase, es: "¿De qué se trata?", nivel: A2}
+- {id: vertrag, de: "Vertrag", cat: sust, art: der, pl: "Verträge", es: "contrato", nivel: A2}
+- {id: nochmal, de: "nochmal", cat: adv, es: "otra vez", nivel: A2}

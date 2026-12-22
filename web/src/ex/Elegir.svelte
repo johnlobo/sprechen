@@ -3,7 +3,7 @@
   import { md } from '../lib/md.js';
   import Say from './Say.svelte';
   import { autoNext } from './auto.js';
-  import { optionOrder } from '../lib/plan.js';
+  import { optionOrder, fillBlanks } from '../lib/plan.js';
   let { ex, ondone, player, speed, ontheory = null } = $props();
   let picked = $state(null);
   const order = $derived(optionOrder({ opciones: ex.opciones }));
@@ -13,8 +13,8 @@
   // Solo se leen frases en alemán: la pregunta si tiene hueco (___); si no, solo la respuesta.
   const blank = /_{2,}/;
   const hasBlank = $derived(blank.test(ex.pregunta));
-  const question = $derived(ex.pregunta.replace(blank, '…'));
-  const answer = $derived(hasBlank ? ex.pregunta.replace(blank, ex.opciones[ex.correcta]) : ex.opciones[ex.correcta]);
+  const question = $derived(ex.pregunta.replace(/_{2,}/g, '…'));
+  const answer = $derived(hasBlank ? fillBlanks(ex.pregunta, ex.opciones[ex.correcta]) : ex.opciones[ex.correcta]);
 
   function pick(i) {
     picked = i;

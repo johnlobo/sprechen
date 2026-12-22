@@ -1,0 +1,86 @@
+id: a2.1-u2-l4
+titulo: "Repaso: In der Apotheke"
+repaso: true
+objetivos:
+  - Explicar en la farmacia qué te pasa y pedir algo
+  - Repasar el dativo (pronombres, artículos y verbos)
+vocabulario: [erkaeltet, allergisch, empfehlen, stark, besser, schmerzen, husten, medikament, tablette, rezept, seit, gute-besserung]
+
+gramatica:
+  tema: repaso-a2-1-u2
+  teoria:
+    - id: t1
+      titulo: "En la farmacia: paso a paso"
+      texto: |
+        En Alemania, muchos medicamentos solo se venden **con receta** (*mit Rezept*). Para lo demás, pide
+        consejo en la **Apotheke**.
+      ejemplos:
+        - {de: "Ich bin erkältet. Haben Sie etwas gegen Husten?", es: "Estoy resfriado. ¿Tiene algo para la tos?"}
+        - {de: "Was können Sie mir empfehlen?", es: "¿Qué me puede recomendar?"}
+        - {de: "Ich bin allergisch gegen Aspirin.", es: "Soy alérgico a la aspirina."}
+        - {de: "Wie oft muss ich die Tabletten nehmen?", es: "¿Cada cuánto tengo que tomar las pastillas?"}
+      ojo: "Un medicamento es **gegen** (contra) algo: *etwas **gegen** Kopfschmerzen*, no *für*."
+      check:
+        pregunta: "Haben Sie etwas ___ Kopfschmerzen?"
+        opciones: ["gegen", "für", "mit"]
+        correcta: 0
+        explicacion: "«Contra» el dolor → **gegen**."
+    - id: t2
+      titulo: "Resumen: el dativo"
+      texto: |
+        - **Verbos**: *helfen, danken, gefallen, gehören, schmecken, wehtun*.
+        - **A quién** das o enseñas algo: *Ich gebe **der Frau** das Rezept*.
+        - **Preposiciones**: *mit, zu, bei, von, nach, aus, seit*.
+      cabecera: ["", "masculino", "femenino", "neutro", "plural"]
+      tabla:
+        - ["artículo", "dem / einem", "der / einer", "dem / einem", "den … -n"]
+        - ["pronombre", "ihm", "ihr", "ihm", "ihnen"]
+      check:
+        pregunta: "Die Tabletten helfen ___ Kindern nicht."
+        opciones: ["den", "die", "dem"]
+        correcta: 0
+        explicacion: "*helfen* + dativo plural → **den** Kinder**n**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Haben Sie etwas [gegen] Schnupfen? — Ja, ich empfehle [Ihnen; Sie] diese Tabletten."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Der Hals tut ___ seit gestern weh. (a ella)", opciones: ["ihr", "sie", "ihm"], correcta: 0, explicacion: "A ella → **ihr**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Was", "können", "Sie", "mir", "empfehlen"], soluciones: ["Was können Sie mir empfehlen?"]}
+    - {id: e4, tipo: huecos, teoria: t2, texto: "Ich gebe [dem] Apotheker (der) mein Rezept. Er hilft [mir; ich]."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Seit ___ Woche habe ich Rückenschmerzen.", opciones: ["einer", "eine", "einem"], correcta: 0, explicacion: "*seit* + dativo, *die Woche* → **einer**."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Geht es ___ heute besser? (a ti)", opciones: ["dir", "dich", "du"], correcta: 0, explicacion: "*Wie geht es **dir**?* → dativo."}
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: In der Apotheke
+      texto: |
+        Apothekerin: Guten Tag! Wie kann ich Ihnen helfen?
+        Kunde: Mein Sohn ist erkältet. Er hat seit zwei Tagen starken Husten.
+        Apothekerin: Hat er auch Fieber?
+        Kunde: Nein, aber der Hals tut ihm weh. Und er ist allergisch gegen Aspirin.
+        Apothekerin: Dann empfehle ich Ihnen diesen Saft. Geben Sie ihm den Saft dreimal täglich.
+        Kunde: Schmeckt er gut? Mein Sohn nimmt nicht gern Medikamente.
+        Apothekerin: Ja, er schmeckt den Kindern sehr gut. Gute Besserung!
+      preguntas:
+        - {tipo: vf, enunciado: "Der Sohn hat Fieber.", correcta: false}
+        - {tipo: elegir, enunciado: "Was empfiehlt die Apothekerin?", opciones: ["einen Saft", "Aspirin", "eine Tablette"], correcta: 0}
+        - {tipo: elegir, enunciado: "Seit wann hat der Sohn Husten?", opciones: ["seit zwei Tagen", "seit gestern", "seit einer Woche"], correcta: 0}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Te encuentras mal y vas a la farmacia a pedir algo.
+      rol_tutor: >-
+        Du bist Apothekerin. Frag: Wie kann ich Ihnen helfen? Was tut Ihnen weh? Seit wann? Sind Sie
+        allergisch gegen etwas? Empfiehl ein Medikament und erkläre, wie oft man es nimmt. Nenne einen
+        Preis. Sag am Ende: Gute Besserung! Sieze den Lerner.
+      objetivos:
+        - {id: problema, texto: "Explica qué te pasa y desde cuándo"}
+        - {id: pedir, texto: "Pide algo (Haben Sie etwas gegen …?)"}
+        - {id: alergia, texto: "Di si eres alérgico a algo"}
+        - {id: uso, texto: "Pregunta cómo o cada cuánto tomarlo (Wie oft …?)"}

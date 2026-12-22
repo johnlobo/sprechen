@@ -1,0 +1,86 @@
+id: a2.1-u3-l4
+titulo: "Repaso: Ein Zimmer reservieren"
+repaso: true
+objetivos:
+  - Reservar una habitación por teléfono
+  - Repasar las preposiciones con dativo y acusativo
+vocabulario: [buchen, blick, parkplatz, reservieren, doppelzimmer, nacht, person, inklusive, fuer, liegen, see-lago]
+
+gramatica:
+  tema: repaso-a2-1-u3
+  teoria:
+    - id: t1
+      titulo: "Reservar por teléfono: paso a paso"
+      texto: |
+        1. **Saluda y pide**: *Ich möchte ein Zimmer reservieren.*
+        2. **Fechas**: *vom zehnten bis zum zwölften Mai*.
+        3. **Detalles**: *für zwei Personen, mit Frühstück*.
+        4. **Nombre**: *Auf den Namen Roth.*
+      ejemplos:
+        - {de: "Haben Sie ein Zimmer mit Blick auf den See?", es: "¿Tienen una habitación con vistas al lago?"}
+        - {de: "Von Freitag bis Sonntag, bitte.", es: "De viernes a domingo, por favor."}
+        - {de: "Gibt es einen Parkplatz?", es: "¿Hay aparcamiento?"}
+        - {de: "Auf welchen Namen, bitte?", es: "¿A nombre de quién, por favor?"}
+      check:
+        pregunta: "«De viernes a domingo» →"
+        opciones: ["Von Freitag bis Sonntag", "Seit Freitag für Sonntag", "Am Freitag zum Sonntag"]
+        correcta: 0
+        explicacion: "**von … bis …** marca el principio y el final."
+    - id: t2
+      titulo: "Resumen: ¿dativo o acusativo?"
+      texto: |
+        - **Siempre dativo**: *mit, zu, bei, von, nach, aus, seit*.
+        - **Siempre acusativo**: *für*.
+        - **Depende**: *in, an, auf, unter, über, vor, hinter, neben, zwischen*.
+      cabecera: ["", "Wo? (dativo)", "Wohin? (acusativo)"]
+      tabla:
+        - ["verbos", "sein, liegen, stehen, wohnen", "gehen, fahren, legen, stellen"]
+        - ["masculino", "im Garten", "in den Garten"]
+        - ["femenino", "in der Stadt", "in die Stadt"]
+        - ["neutro", "am Meer", "ans Meer"]
+      check:
+        pregunta: "Ich stelle das Auto auf ___ Parkplatz."
+        opciones: ["den", "dem", "der"]
+        correcta: 0
+        explicacion: "*stellen* → *Wohin?* → acusativo: **den**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich möchte ein Zimmer [für] zwei Personen reservieren, [von] Montag bis Mittwoch."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Das Hotel liegt direkt ___ Strand.", opciones: ["am", "an den", "ans"], correcta: 0, explicacion: "¿Dónde está? → dativo: *an dem* → **am**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Haben", "Sie", "ein Zimmer", "mit Balkon"], soluciones: ["Haben Sie ein Zimmer mit Balkon?"]}
+    - {id: e4, tipo: huecos, teoria: t2, texto: "Wir gehen in [die] Stadt (die). Das Auto steht hinter [dem] Hotel (das)."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Leg den Schlüssel bitte auf ___ Tisch.", opciones: ["den", "dem", "das"], correcta: 0, explicacion: "*legen* → *Wohin?* → **den**."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Fährst du mit ___ Auto oder mit dem Zug?", opciones: ["dem", "das", "den"], correcta: 0, explicacion: "*mit* → siempre dativo: **dem**."}
+
+  lectura:
+    - id: e7
+      tipo: texto
+      titulo: Hotel Seeblick
+      texto: |
+        Guten Tag, Frau Roth! Sie haben ein Doppelzimmer für drei Nächte gebucht, von Freitag bis Montag.
+        Das Zimmer hat einen Balkon mit Blick auf den See. Das Frühstück ist inklusive.
+        Unser Hotel liegt am See, zehn Minuten zu Fuß vom Bahnhof. Kommen Sie mit dem Auto? Der Parkplatz
+        ist hinter dem Hotel und kostet acht Euro pro Tag. Wir freuen uns auf Sie! Ihr Hotel Seeblick
+      preguntas:
+        - {tipo: vf, enunciado: "Der Parkplatz ist kostenlos.", correcta: false}
+        - {tipo: elegir, enunciado: "Wie lange bleibt Frau Roth?", opciones: ["drei Nächte", "zwei Nächte", "acht Tage"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wo ist der Parkplatz?", opciones: ["hinter dem Hotel", "am See", "am Bahnhof"], correcta: 0}
+
+  conversacion:
+    - id: e8
+      tipo: conversacion
+      escenario: Llamas por teléfono a un hotel junto a un lago para reservar una habitación.
+      rol_tutor: >-
+        Du arbeitest an der Rezeption vom Hotel Seeblick und bist am Telefon. Melde dich mit dem
+        Hotelnamen. Frag: Von wann bis wann? Für wie viele Personen? Mit Balkon? Kommen Sie mit dem Auto?
+        Auf welchen Namen? Nenne den Preis und wiederhole am Ende die Reservierung. Sieze den Lerner.
+      objetivos:
+        - {id: pedir, texto: "Di que quieres reservar una habitación"}
+        - {id: fechas, texto: "Di desde cuándo hasta cuándo (von … bis …)"}
+        - {id: detalles, texto: "Pregunta algo del hotel (Frühstück, Parkplatz, Balkon…)"}
+        - {id: nombre, texto: "Da tu nombre"}

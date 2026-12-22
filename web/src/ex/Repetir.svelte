@@ -51,7 +51,7 @@
 <div class="ex">
   <span class="mut small">Escucha y repite la frase en voz alta.</span>
   <p class="q sent">
-    {#if res}{#each res.diff.words as w}<span class:good={w.ok} class:miss={!w.ok}>{w.w}</span> {/each}
+    {#if res}{#each res.diff.words as w}<span class:good={w.ok} class:miss={!w.ok}>{w.w}</span>{' '}{/each}
     {:else}{s.de}{/if}
   </p>
   {#if s.es}<p class="mut small es">{s.es}</p>{/if}

@@ -46,7 +46,7 @@
   {:else}
     <div class="fb pop-in" class:ok={res.ok} class:ko={!res.ok}>
       {#if res.ok}<b class="good">¡Bien!</b>{:else}<b class="bad">No del todo.</b>{/if}
-      <p class="q sent">{#each res.diff.words as w}<span class:bad={!res.ok && !w.ok}>{w.w}</span> {/each}</p>
+      <p class="q sent">{#each res.diff.words as w}<span class:bad={!res.ok && !w.ok}>{w.w}</span>{' '}{/each}</p>
       {#if res.ok && !res.exact}<div class="small">Fíjate en cómo se escribe (mayúsculas y diéresis).</div>{/if}
       {#if s.es}<div class="mut small">{s.es}</div>{/if}
     </div>

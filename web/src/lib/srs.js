@@ -2,9 +2,11 @@
 // y aquí se decide qué toca hoy y cómo se pregunta.
 import { fsrs, createEmptyCard, Rating } from 'ts-fsrs';
 import { matches, normalize } from './check.js';
+import { canSpeak } from './errors.js';
 
 export const SESSION = 20;   // palabras por sesión
 export const MAX_NEW = 10;   // palabras nuevas al día
+export const MAX_NEW_ERRORS = 5;   // errores nuevos al día
 const WRITE_AFTER = 2;       // aciertos seguidos para pasar de reconocer a escribir
 const MAX_SEEN_DAYS = 7;     // mientras solo se reconoce, no se espera más que esto
 
@@ -35,8 +37,13 @@ export function grade(state, ok, now = new Date()) {
 const clean = (de) => de.replace(/\s*\([^)]*\)/g, '').trim();
 export const spoken = (w) => (w.art ? `${w.art} ` : '') + clean(w.de);
 
-// 'ver' (alemán -> ¿la sabías?) o 'escribir' (español -> alemán). Las frases con «…» no se pueden escribir.
-export const modeFor = (state, w) => ((state?.racha ?? 0) >= WRITE_AFTER && !w.de.includes('…') ? 'escribir' : 'ver');
+// Los errores del tutor (tienen `corrected`) se corrigen por escrito y, con dos aciertos seguidos, se dicen.
+// Palabras: 'ver' (alemán -> ¿la sabías?) o 'escribir' (español -> alemán). Las frases con «…» no se pueden escribir.
+export function modeFor(state, w) {
+  const known = (state?.racha ?? 0) >= WRITE_AFTER;
+  if (w.corrected) return known && canSpeak(w) ? 'decir' : 'corregir';
+  return known && !w.de.includes('…') ? 'escribir' : 'ver';
+}
 
 export function checkWord(w, input) {
   const r = matches(input, [spoken(w)]);
@@ -59,16 +66,19 @@ export function learnedWords(subs, progress) {
   return [...new Set([...unknown, ...all])];
 }
 
-// Lo que toca hoy: primero lo pendiente (lo más atrasado antes) y luego nuevas, hasta el tope diario.
+// Lo que toca hoy: primero lo pendiente (lo más atrasado antes), luego errores nuevos y palabras nuevas,
+// cada uno hasta su tope diario. words: Map con todo lo repasable (palabras y errores); errors: ids de errores.
 // rows: filas de reviews; freshToday: nuevas ya vistas hoy. Devuelve {due, fresh} con todos los ids.
-export function dueToday(rows, learned, words, freshToday = 0, now = new Date()) {
+export function dueToday(rows, learned, words, freshToday = 0, now = new Date(), errors = []) {
   const end = new Date(now);
   end.setHours(23, 59, 59, 999);
   const seen = new Set(rows.map((r) => r.word));
-  const due = rows.filter((r) => words.has(r.word) && toDate(r.due) <= end)
+  const due = rows.filter((r) => words.has(r.word) && !r.state?.off && toDate(r.due) <= end)
     .sort((a, b) => toDate(a.due) - toDate(b.due)).map((r) => r.word);
   const fresh = learned.filter((id) => words.has(id) && !seen.has(id)).slice(0, Math.max(0, MAX_NEW - freshToday));
-  return { due, fresh };
+  const errToday = rows.filter((r) => r.word.startsWith('err:') && !r.state?.off && r.created && localDay(toDate(r.created)) === localDay(now)).length;
+  const freshErr = errors.filter((id) => words.has(id) && !seen.has(id)).slice(0, Math.max(0, MAX_NEW_ERRORS - errToday));
+  return { due, fresh: [...freshErr, ...fresh] };
 }
 
 export const session = ({ due, fresh }) => [...due, ...fresh].slice(0, SESSION);

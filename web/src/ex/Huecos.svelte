@@ -54,6 +54,7 @@
         {:else if !r.exact}<div class="small">Hueco {i + 1}: se escribe <b>{r.expected}</b></div>{/if}
       {/each}
       {#if !allOk}{#if ontheory}<button class="tlink" onclick={ontheory}>📖 Repasar la teoría</button>{/if}{/if}
+      {#if ex.explicacion}<div class="mut small">{ex.explicacion}</div>{/if}
     </div>
     {#if !(allOk && res.every((r) => r.exact))}
       <button class="primary next" onclick={() => ondone(allOk)}>Continuar</button>

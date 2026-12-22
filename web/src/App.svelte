@@ -13,6 +13,7 @@
   import Hablar from './views/Hablar.svelte';
   import Historial from './views/Historial.svelte';
   import Repaso from './views/Repaso.svelte';
+  import Errores from './views/Errores.svelte';
   import Icon from './ui/Icon.svelte';
 
   const DEFAULTS = { speech_speed: 1.4, correction_mode: 'end' };
@@ -25,7 +26,7 @@
   let settings = $state({ ...DEFAULTS });
 
   // Rutas en el # (la app es una sola página): #/talk/<escenario>, #/conv/<id>, #/settings, #/curso, #/leccion/<id>,
-  // #/test/<id>, #/nivelacion, #/hablar, #/historial, #/repaso
+  // #/test/<id>, #/nivelacion, #/hablar, #/historial, #/repaso, #/errores
   let route = $derived.by(() => {
     const [, name = '', arg = ''] = hash.split('/');
     return { name, arg };
@@ -33,7 +34,7 @@
   // Pantallas de trabajo (lección, test, conversación): sin pestañas en el móvil y columna más estrecha.
   const FOCUS = ['leccion', 'test', 'talk', 'nivelacion', 'repaso'];
   const SECTION = { '': 'inicio', repaso: 'inicio', curso: 'curso', leccion: 'curso', test: 'curso', nivelacion: 'curso',
-    hablar: 'hablar', talk: 'hablar', historial: 'historial', conv: 'historial', settings: 'settings' };
+    hablar: 'hablar', talk: 'hablar', historial: 'historial', conv: 'historial', errores: 'historial', settings: 'settings' };
   const NAV = [
     { id: 'inicio', href: '#/', icon: 'home', label: 'Inicio' },
     { id: 'curso', href: '#/curso', icon: 'book', label: 'Curso' },
@@ -130,6 +131,8 @@
     <Nivelacion {settings} {user} />
   {:else if route.name === 'repaso'}
     <Repaso {settings} {user} />
+  {:else if route.name === 'errores'}
+    <Errores {user} />
   {:else if route.name === 'settings'}
     <Settings {settings} {user} onsave={saveSettings} onlogout={doLogout} />
   {:else if route.name === 'hablar'}

@@ -66,7 +66,7 @@
 <div class="ex">
   <p class="mut small row" style="justify-content: space-between">
     <span>Empareja cada palabra con su traducción · ronda {r + 1} / {groups.length}</span>
-    <span>⏱ {secs} s{#if mistakes} · ✗ {mistakes}{/if}</span>
+    <span>⏱ {secs} s{#if mistakes}{' · '}✗ {mistakes}{/if}</span>
   </p>
   {#if finished}
     <div class="card pop-in" style="text-align: center">

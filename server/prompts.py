@@ -88,7 +88,9 @@ CORRECT_SYSTEM = (
     "mayúsculas ni a veces diéresis (buro = Büro), y eso NO son errores. Busca los errores reales de "
     "gramática, orden de palabras y vocabulario. Responde SOLO con JSON en este formato:\n"
     '{"items": [{"original": "...", "corrected": "...", "explanation": "..."}], "summary": "..."}\n'
-    "- original: la frase del alumno tal cual; corrected: la frase correcta en alemán.\n"
+    "- original: SOLO la frase con el error, tal cual (no toda la intervención); corrected: esa misma frase "
+    "bien dicha en alemán, UNA sola versión, sin alternativas ni aclaraciones, cambiando solo lo necesario.\n"
+    "- Si una palabra suelta no encaja y parece que el reconocimiento de voz entendió mal, no la cuentes como error.\n"
     "- explanation: SIEMPRE EN ESPAÑOL, una frase corta y clara para un principiante.\n"
     "- summary: SIEMPRE EN ESPAÑOL, 1-2 frases con buena gramática, hablando al alumno de tú: "
     "qué hizo bien y qué debe practicar.\n"

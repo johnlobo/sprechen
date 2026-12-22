@@ -39,6 +39,7 @@
 <header class="pagehead">
   <h1>Historial</h1>
   <p class="mut">Tus conversaciones con el tutor y sus correcciones.</p>
+  <a class="pill acc errs" href="#/errores"><Icon name="target" size={16} /> Mis errores</a>
 </header>
 {#if error}<p class="err">{error}</p>{/if}
 {#if loaded && !items.length && !error}
@@ -53,7 +54,7 @@
         <span class="icon-tile"><Icon name={SCENARIO_ICONS[c.scenario] ?? (c.scenario.includes('-test/') ? 'test' : 'book')} /></span>
         <div class="grow">
           <b>{convTitle(c.scenario, scenarios)}</b>
-          <span class="mut small">{hora(c.created)}{#if c.summary} · {c.summary}{/if}</span>
+          <span class="mut small">{hora(c.created)}{#if c.summary}{' · '}{c.summary}{/if}</span>
         </div>
         {#if !c.ended}
           <span class="pill">sin terminar</span>
@@ -66,6 +67,7 @@
 {/each}
 
 <style>
+  .pagehead .errs { display: inline-flex; margin-top: 10px; padding: 7px 14px; text-decoration: none; }
   .day { text-transform: capitalize; font-size: 15px; color: var(--mut); }
   .list { display: grid; gap: 10px; }
   .item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }

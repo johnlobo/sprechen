@@ -41,6 +41,7 @@
     <div class="fb pop-in" class:ok={res.ok} class:ko={!res.ok}>
       {#if res.ok}<b class="good">¡Bien!</b> {ex.soluciones[0]}{:else}<b class="bad">No.</b> Se dice: <b>{ex.soluciones[0]}</b>
         {#if ontheory}<button class="tlink" onclick={ontheory}>📖 Repasar la teoría</button>{/if}{/if}
+      {#if ex.explicacion}<div class="mut small">{ex.explicacion}</div>{/if}
     </div>
     {#if !res.ok}<button class="primary next" onclick={() => ondone(false)}>Continuar</button>{/if}
   {/if}

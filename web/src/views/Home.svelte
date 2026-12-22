@@ -6,7 +6,7 @@
   import { attempts, summary } from '../lib/tests.js';
   import { LEVELS, placedIndex } from '../lib/exam.js';
   import { courseState, streakDays } from '../lib/course.js';
-  import { allReviews, allDays } from '../lib/reviews.js';
+  import { allReviews, allDays, allErrors } from '../lib/reviews.js';
   import { learnedWords, dueToday, localDay } from '../lib/srs.js';
   import { convTitle, fecha } from '../lib/format.js';
   import Icon from '../ui/Icon.svelte';
@@ -21,17 +21,18 @@
   let reviews = $state([]);
   let reviewDays = $state([]);
   let words = $state.raw(new Map());
+  let errors = $state.raw([]);
   let loaded = $state(false);
   let error = $state('');
 
   onMount(async () => {
     try {
-      const [c, p, a, conv, rev, days, lex] = await Promise.all([
+      const [c, p, a, conv, rev, days, lex, errs] = await Promise.all([
         api.curso(), allProgress().catch(() => []), attempts(user).catch(() => []),
         pb.collection('conversations').getList(1, 50, { sort: '-created', fields: 'id,scenario,created,ended,corrections,summary' }).catch(() => ({ items: [] })),
-        allReviews().catch(() => []), allDays().catch(() => []), api.lexico().catch(() => []),
+        allReviews().catch(() => []), allDays().catch(() => []), api.lexico().catch(() => []), allErrors().catch(() => []),
       ]);
-      reviews = rev; reviewDays = days; words = new Map(lex.map((w) => [w.id, w]));
+      reviews = rev; reviewDays = days; errors = errs; words = new Map([...lex, ...errs].map((w) => [w.id, w]));
       subs = c;
       progress = new Map(p.map((r) => [r.lesson, r]));
       tests = summary(a);
@@ -50,7 +51,8 @@
   const current = $derived(next?.sub ?? subs.at(-1));
   const curStats = $derived(current ? cs.subStats(current) : { done: 0, total: 0 });
   const completed = $derived([...progress.values()].filter((r) => r.completed));
-  const today = $derived(dueToday(reviews, learnedWords(subs, progress), words, reviewDays.find((d) => d.day === localDay())?.fresh ?? 0));
+  const today = $derived(dueToday(reviews, learnedWords(subs, progress), words, reviewDays.find((d) => d.day === localDay())?.fresh ?? 0, new Date(), errors.map((e) => e.id)));
+  const nErr = $derived([...today.due, ...today.fresh].filter((id) => id.startsWith('err:')).length);
   const nToday = $derived(today.due.length + today.fresh.length);
   const weekAgo = Date.now() - 7 * 864e5;
   const thisWeek = $derived(completed.filter((r) => new Date(r.updated) >= weekAgo).length);
@@ -95,7 +97,7 @@
       <div class="big">{current.subnivel}</div>
       <p class="mut small sub">{current.titulo}</p>
       <div class="progress"><div style="width: {curStats.total ? (100 * curStats.done) / curStats.total : 0}%"></div></div>
-      <p class="small mut">{curStats.done} de {curStats.total} lecciones{#if placed >= 0} · test de nivel: {LEVELS[placed].toUpperCase()}{/if}</p>
+      <p class="small mut">{curStats.done} de {curStats.total} lecciones{#if placed >= 0}{' · '}test de nivel: {LEVELS[placed].toUpperCase()}{/if}</p>
       {#if current.test}
         {@const t = tests.get(current.test.id)}
         <a class="small" href={'#/test/' + current.test.id}>{t?.passed ? `✅ ${current.test.titulo} aprobado` : `📝 ${current.test.titulo}`}</a>
@@ -107,7 +109,7 @@
     <span class="icon-tile"><Icon name="calendar" /></span>
     <div class="grow">
       <h3>Repaso de hoy</h3>
-      <p class="mut small">{#if !loaded}Cargando…{:else if nToday}{today.due.length} por repasar · {today.fresh.length} nuevas{:else if completed.length}Hoy no te toca nada más. ¡Bien!{:else}Aparecerán las palabras de las lecciones que termines.{/if}</p>
+      <p class="mut small">{#if !loaded}Cargando…{:else if nToday}{nToday - nErr} {nToday - nErr === 1 ? 'palabra' : 'palabras'}{#if nErr}{' · '}{nErr} {nErr === 1 ? 'error tuyo' : 'errores tuyos'}{/if}{:else if completed.length}Hoy no te toca nada más. ¡Bien!{:else}Aparecerán las palabras de las lecciones que termines y tus errores al hablar.{/if}</p>
     </div>
     {#if nToday}<button class="primary" onclick={() => go('#/repaso')}>Repasar</button>{/if}
   </section>

@@ -70,7 +70,21 @@ Sesión diaria en `#/repaso`, con acceso desde Inicio (`web/src/lib/srs.js`, `vi
   7 días como mucho; después se escribe (español → alemán, con artículo). Un fallo vuelve a reconocer.
 - **Datos:** `reviews` (una fila por usuario y palabra: `due` y `state` = {card, racha}) y `review_days` (una por
   día: `done`, `correct`, `fresh`), que también cuenta para la racha.
-- Pendiente: repaso de gramática y banco de errores con el mismo calendario.
+- Pendiente: repaso de gramática con el mismo calendario.
+
+### Banco de errores
+
+Las correcciones del tutor (`conversations.corrections`) entran en ese mismo repaso, 5 nuevas al día como mucho
+(`web/src/lib/errors.js`). No se copian: en `reviews` la clave es `err:<conversación>:<posición>`, y si se borra
+la conversación desaparecen sus errores.
+
+- **Corregir:** se ve la frase como la dijo el alumno y se rellena lo que estaba mal (`huecos`), o se ordena
+  (`ordenar`) si fallaba el orden, sobraba algo o cambia casi todo. Lo genera el código, sin IA.
+- **Decir:** tras 2 aciertos seguidos, se dice bien en voz alta sin ver la solución (frases de hasta 12 palabras).
+  Vale como en `repetir`, pero además se tiene que oír bien justo lo que estaba mal.
+- **No era un error:** se descarta (`state.off`), porque a menudo el fallo es del reconocimiento de voz. En
+  «Mis errores» (`#/errores`, desde Historial) se ven todos y se pueden recuperar.
+- No se usan correcciones con alternativas («a / b») ni las que quedan iguales salvo mayúsculas o puntuación.
 
 ## 3. Primera fase
 

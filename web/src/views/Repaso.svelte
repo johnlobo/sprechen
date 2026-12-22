@@ -1,23 +1,30 @@
 <script>
-  // Repaso diario de palabras. Las recientes se reconocen (alemán -> ¿la sabías?); las que ya suenan se
+  // Repaso diario de palabras y de errores propios (errors.js: se corrigen por escrito y luego se dicen).
+  // Palabras: Las recientes se reconocen (alemán -> ¿la sabías?); las que ya suenan se
   // escriben (español -> alemán). Cada respuesta se guarda al momento; las falladas salen otra vez al
   // final de la sesión, solo para practicar (no vuelven a contar).
   import { onMount, onDestroy } from 'svelte';
   import * as api from '../lib/api.js';
   import { Player } from '../lib/player.js';
   import { allProgress } from '../lib/progress.js';
-  import { allReviews, allDays, saveReview, saveDay } from '../lib/reviews.js';
+  import { allReviews, allDays, allErrors, saveReview, saveDay } from '../lib/reviews.js';
   import { grade, modeFor, checkWord, learnedWords, dueToday, session, localDay, spoken } from '../lib/srs.js';
   import { label } from '../lib/lexicon.js';
   import { autoNext } from '../ex/auto.js';
   import Umlaut from '../ex/Umlaut.svelte';
   import Say from '../ex/Say.svelte';
+  import Huecos from '../ex/Huecos.svelte';
+  import Ordenar from '../ex/Ordenar.svelte';
+  import ErrorHablado from '../ex/ErrorHablado.svelte';
+  import { errorExercise } from '../lib/errors.js';
+  import { wordMatch } from '../lib/audio.js';
 
   let { settings, user } = $props();
   const player = new Player();
   let words = new Map();
   let rows = new Map();     // palabra -> fila de reviews
   let learned = [];
+  let errors = [];          // ids de errores
   let day = null;           // fila de review_days de hoy
 
   let phase = $state('loading');   // loading | empty | intro | run | end
@@ -37,12 +44,15 @@
   const item = $derived(queue[i]);
   const w = $derived(item && words.get(item.id));
   const mode = $derived(item?.mode);
+  const ex = $derived(mode === 'corregir' ? errorExercise(w) : null);
+  const nErr = $derived([...left.due, ...left.fresh].filter((id) => id.startsWith('err:')).length);
   const speed = $derived(settings.speech_speed);
 
   onMount(async () => {
     try {
-      const [subs, lex, prog, revs, days] = await Promise.all([api.curso(), api.lexico(), allProgress(), allReviews(), allDays()]);
-      words = new Map(lex.map((x) => [x.id, x]));
+      const [subs, lex, prog, revs, days, errs] = await Promise.all([api.curso(), api.lexico(), allProgress(), allReviews(), allDays(), allErrors()]);
+      words = new Map([...lex, ...errs].map((x) => [x.id, x]));
+      errors = errs.map((x) => x.id);
       rows = new Map(revs.map((r) => [r.word, r]));
       learned = learnedWords(subs, new Map(prog.map((r) => [r.lesson, r])));
       day = days.find((d) => d.day === localDay()) ?? { day: localDay(), done: 0, correct: 0, fresh: 0 };
@@ -54,7 +64,7 @@
   });
 
   function refresh() {
-    left = dueToday([...rows.values()], learned, words, day.fresh);
+    left = dueToday([...rows.values()], learned, words, day.fresh, new Date(), errors);
   }
 
   async function start() {
@@ -88,12 +98,27 @@
       const old = rows.get(id);
       const next = grade(old?.state, ok);
       rows.set(id, { ...old, word: id, ...next });
-      day = { ...day, done: day.done + 1, correct: day.correct + (ok ? 1 : 0), fresh: day.fresh + (old ? 0 : 1) };
+      day = { ...day, done: day.done + 1, correct: day.correct + (ok ? 1 : 0), fresh: day.fresh + (old || id.startsWith('err:') ? 0 : 1) };
       stats = { done: stats.done + 1, correct: stats.correct + (ok ? 1 : 0) };
-      if (!ok) { missed.push(words.get(id)); queue.push({ ...item, again: true }); }
+      if (!ok) { missed.push(words.get(id)); queue.push({ ...item, again: true, mode: item.mode === 'decir' ? 'corregir' : item.mode }); }
       store(id, next, { ...day });
     }
+    advance();
+  }
+
+  function advance() {
     if (i + 1 < queue.length) { i++; show(); } else finish();
+  }
+
+  // «No era un error»: no vuelve a salir (se puede recuperar en Mis errores) ni cuenta en la sesión.
+  function discard() {
+    player.stop();
+    const { id } = item;
+    const old = rows.get(id);
+    const next = { state: { ...(old?.state ?? {}), off: true }, due: old?.due || new Date().toISOString() };
+    rows.set(id, { ...old, word: id, ...next });
+    store(id, next, null);
+    advance();
   }
 
   // Se guarda en orden y sin parar el repaso; si falla, se avisa (la palabra volverá a salir).
@@ -101,7 +126,8 @@
     saving = saving.then(async () => {
       try {
         const r = await saveReview(user, id, next, rows.get(id).id);
-        rows.set(id, { ...rows.get(id), id: r.id });
+        rows.set(id, { ...rows.get(id), id: r.id, created: r.created });
+        if (!today) return;
         const d = await saveDay(user, today.day, today, day.id);
         day = { ...day, id: d.id };
       } catch (e) {
@@ -122,7 +148,7 @@
   <a href="#/">← Inicio</a>
   {#if phase === 'run'}<span class="small mut">{i + 1} / {queue.length}</span>{/if}
 </div>
-<h1>Repaso de palabras</h1>
+<h1>Repaso de hoy</h1>
 {#if error}<p class="err">{error}</p>{/if}
 
 {#if phase === 'loading' && !error || phase === 'saving'}
@@ -133,23 +159,38 @@
       <p class="q">✅ Hoy no te toca repasar nada más</p>
       <p class="mut small">Vuelve mañana, o sigue con una lección para añadir palabras nuevas.</p>
     {:else}
-      <p class="q">Todavía no hay palabras que repasar</p>
-      <p class="mut small">Aquí aparecerán las palabras de las lecciones que termines.</p>
+      <p class="q">Todavía no hay nada que repasar</p>
+      <p class="mut small">Aquí aparecerán las palabras de las lecciones que termines y tus errores al hablar con el tutor.</p>
     {/if}
     <button class="primary next" onclick={() => (location.hash = '#/curso')}>Ir al curso</button>
   </div>
 {:else if phase === 'intro'}
   <div class="card center">
-    <p class="q"><b>{Math.min(left.due.length + left.fresh.length, 20)}</b> palabras para esta sesión</p>
-    <p class="mut small">Hoy: {left.due.length} por repasar y {left.fresh.length} nuevas.</p>
-    <p class="mut small">Las recientes solo tienes que reconocerlas; las que ya te suenan, escribirlas en alemán.</p>
+    <p class="q"><b>{Math.min(left.due.length + left.fresh.length, 20)}</b> para esta sesión</p>
+    <p class="mut small">Hoy: {left.due.length} por repasar y {left.fresh.length} nuevas{#if nErr}, con {nErr} {nErr === 1 ? 'error tuyo' : 'errores tuyos'} al hablar{/if}.</p>
+    <p class="mut small">Las palabras recientes solo tienes que reconocerlas; las que ya te suenan, escribirlas. Tus errores, corregirlos y luego decirlos bien.</p>
     <button class="primary next" onclick={start}>Empezar</button>
   </div>
 {:else if phase === 'run'}
   <div class="progress"><div style="width: {(100 * i) / queue.length}%"></div></div>
   {#key i}
+    {#if w.corrected}
+      <p class="mut small">{mode === 'decir' ? 'Dilo bien en voz alta' : 'Corrige tu frase'}{#if item.again}{' · '}<b>otra vez</b>{/if}</p>
+      <div class="card said">
+        <span class="mut small">Dijiste:</span>
+        <p class="q">{#each wordMatch(w.original, w.corrected).words as x}<span class:bad={!x.ok}>{x.w}</span>{' '}{/each}</p>
+      </div>
+      {#if mode === 'decir'}
+        <ErrorHablado e={w} ondone={answer} onwrite={() => (queue[i].mode = 'corregir')} {player} {speed} />
+      {:else if ex.tipo === 'huecos'}
+        <Huecos {ex} ondone={answer} {player} {speed} />
+      {:else}
+        <Ordenar {ex} ondone={answer} {player} {speed} />
+      {/if}
+      {#if !item.again}<button class="tlink dunno" onclick={discard}>No era un error: no lo repases</button>{/if}
+    {:else}
     <div class="ex">
-      <p class="mut small">{mode === 'ver' ? '¿Sabes qué significa?' : 'Escríbelo en alemán'}{#if item.again} · <b>otra vez</b>{/if}</p>
+      <p class="mut small">{mode === 'ver' ? '¿Sabes qué significa?' : 'Escríbelo en alemán'}{#if item.again}{' · '}<b>otra vez</b>{/if}</p>
       <div class="card center face">
         {#if mode === 'ver'}
           <div class="q"><b>{label(w)}</b></div>
@@ -190,6 +231,7 @@
         {/if}
       {/if}
     </div>
+    {/if}
   {/key}
 {:else if phase === 'end'}
   <div class="card center pop-in">
@@ -197,7 +239,7 @@
     <p><b>{stats.correct} de {stats.done}</b> a la primera</p>
     {#if missed.length}
       <p class="mut small">Mañana vuelven:</p>
-      <ul class="missed">{#each missed as m}<li><b>{label(m)}</b> <span class="mut">{m.es}</span></li>{/each}</ul>
+      <ul class="missed">{#each missed as m}<li><b>{m.corrected ?? label(m)}</b> <span class="mut">{m.es ?? ''}</span></li>{/each}</ul>
     {/if}
     {#if left.due.length + left.fresh.length}
       <p class="mut small">Aún te quedan {left.due.length + left.fresh.length} para hoy.</p>
@@ -213,6 +255,8 @@
   .face { min-height: 150px; align-content: center; margin: 8px 0 14px; }
   .face input { width: 85%; text-align: center; }
   .face .q { overflow-wrap: anywhere; }
+  .said { padding: 12px 16px; margin: 8px 0 14px; } .said p { margin: 2px 0 0; overflow-wrap: anywhere; }
+  .said .bad { text-decoration: underline wavy; }
   .es { color: var(--ok); }
   .two { flex-wrap: nowrap; }
   .dunno { display: block; margin: 12px auto 0; }

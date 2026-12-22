@@ -9,11 +9,13 @@
   let mic = $state(null);
   let partial = $state('');
   let starting = $state(false);
+  let checking = $state(false);
+  let gone = false;
   let res = $state(null);     // último intento: {heard, diff, ok}
   let anyOk = $state(false);
   let error = $state('');
   let busy = $state(false);
-  onDestroy(() => { mic?.cancel(); player.stop(); });
+  onDestroy(() => { gone = true; mic?.cancel(); player.stop(); });
 
   async function play(slow = false) {
     await player.unlock();
@@ -29,7 +31,8 @@
     error = ''; partial = ''; starting = true;
     player.stop();
     try {
-      mic = await startMic({ onPartial: (t) => (partial = t), phrases: [s.de] });
+      const m = await startMic({ onPartial: (t) => (partial = t), phrases: [s.de] });
+      if (gone) m.cancel(); else mic = m;
     } catch (e) {
       error = 'No se pudo usar el micrófono: ' + e.message;
     }
@@ -38,9 +41,9 @@
 
   async function stop() {
     const m = mic;
-    mic = null;
+    mic = null; checking = true;
     let heard = '';
-    try { heard = ((await m.stop()).text || '').trim(); } catch (e) { error = e.message; return; }
+    try { heard = ((await m.stop()).text || '').trim(); } catch (e) { error = e.message; return; } finally { checking = false; }
     partial = '';
     const diff = wordMatch(s.de, heard);
     res = { heard, diff, ok: speechOk(diff) };
@@ -61,8 +64,10 @@
   </div>
 
   {#if mic}
-    <div class="live">{partial || 'Te escucho…'}</div>
+    <div class="live">{partial || '🟢 ¡Habla ahora!'}</div>
     <button class="primary next rec" onclick={stop}>⏹ He terminado</button>
+  {:else if checking}
+    <div class="live">{partial || 'Un momento…'}</div>
   {:else}
     {#if res}
       <div class="fb pop-in" class:ok={res.ok} class:ko={!res.ok}>
@@ -72,7 +77,7 @@
     {/if}
     {#if error}<p class="err">{error}</p>{/if}
     <button class="next" class:primary={!res || !res.ok} onclick={record} disabled={starting}>
-      🎤 {res ? 'Otra vez' : 'Pulsa y habla'}</button>
+      {starting ? '⏳ Espera, abriendo el micrófono…' : res ? '🎤 Otra vez' : '🎤 Hablar'}</button>
     {#if res}<button class="next" class:primary={res.ok} onclick={() => ondone(anyOk)}>Continuar</button>{/if}
     {#if !res}<button class="tlink skip" onclick={onskip}>Ahora no puedo hablar</button>{/if}
   {/if}

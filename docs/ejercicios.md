@@ -60,6 +60,8 @@ tiene menos de 6, se reutilizan entre dictado y repetir.
   más `[unk]` para lo que no encaja (se ve como «…»). Medido con voces españolas sintéticas leyendo alemán: 30 % de
   palabras acertadas sin pista y 98 % con ella, sin aceptar otras frases. En el banco de errores van la frase correcta
   y la errónea, para que elija la que de verdad se ha dicho.
+- **Micrófono** (`web/src/lib/mic.js`, también en la conversación): «¡Habla ahora!» solo sale cuando ya llega sonido
+  (el micrófono tarda en abrirse y antes se perdían las primeras palabras), y tras «He terminado» se graban 0,35 s más.
 - No entran en el repaso de fallos antes de la conversación.
 
 ## 2c. Repaso espaciado de palabras

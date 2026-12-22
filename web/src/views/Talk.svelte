@@ -14,7 +14,7 @@
   let { scenario, settings, user, lesson = null, player: shared = null } = $props();
   const lessonRef = $derived(lesson ? { leccion: lesson.leccion, ejercicio: lesson.ejercicio } : null);
 
-  // start | thinking | speaking | idle | listening | transcribing | correcting | done
+  // start | thinking | speaking | idle | opening | listening | transcribing | correcting | done
   let status = $state('start');
   let streaming = $state(false);
   let messages = $state([]);       // {role, content}
@@ -89,7 +89,7 @@
       if (!full) messages.pop();
     }
     streaming = false;
-    if (!destroyed && status !== 'listening' && status !== 'correcting' && status !== 'done') status = 'idle';
+    if (!destroyed && !['opening', 'listening'].includes(status) && status !== 'correcting' && status !== 'done') status = 'idle';
   }
 
   async function micButton() {
@@ -97,9 +97,11 @@
     if (status === 'listening') return finishListening();
     if (streaming || !['idle', 'speaking'].includes(status)) return;
     player.stop();   // interrumpe al tutor
-    error = ''; partial = '';
+    error = ''; partial = ''; status = 'opening';
     try {
-      mic = await startMic({ onPartial: (t) => (partial = t) });
+      const m = await startMic({ onPartial: (t) => (partial = t) });
+      if (destroyed) { m.cancel(); return; }
+      mic = m;
       status = 'listening';
     } catch (e) {
       error = 'No hay acceso al micrófono: ' + e.message;
@@ -145,7 +147,7 @@
 
   const LABELS = {
     start: 'Empezar conversación', thinking: 'El tutor está pensando…', speaking: '🎤 Interrumpir y hablar',
-    idle: '🎤 Hablar', listening: '⏹ He terminado', transcribing: 'Un momento…', correcting: 'Preparando correcciones…',
+    idle: '🎤 Hablar', opening: '⏳ Espera, abriendo el micrófono…', listening: '⏹ He terminado', transcribing: 'Un momento…', correcting: 'Preparando correcciones…',
   };
 </script>
 
@@ -168,7 +170,7 @@
     {#if m.content}<div class="bubble {m.role}">{m.content}</div>{/if}
   {/each}
   {#if status === 'listening' || status === 'transcribing'}
-    <div class="bubble user live">{partial || '…'}</div>
+    <div class="bubble user live">{partial || (status === 'listening' ? '🟢 ¡Habla ahora!' : '…')}</div>
   {/if}
 </div>
 
@@ -193,7 +195,7 @@
 {:else}
   <div class="dock">
     <button class="mic {status}" class:primary={status === 'start' || status === 'idle'} onclick={micButton}
-      disabled={status === 'thinking' || status === 'transcribing' || status === 'correcting' || (streaming && status === 'speaking')}>
+      disabled={status === 'thinking' || status === 'opening' || status === 'transcribing' || status === 'correcting' || (streaming && status === 'speaking')}>
       {LABELS[status]}
     </button>
     {#if conv && spoke && status !== 'correcting'}

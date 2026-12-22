@@ -5,10 +5,14 @@ import { pb } from './pb.js';
 
 const WORKLET = "class P extends AudioWorkletProcessor{process(i){const c=i[0][0];if(c)this.port.postMessage(c.slice());return true;}}registerProcessor('cap',P);";
 
+const LIVE_MS = 2500;   // espera máxima a que el micrófono dé sonido
+const TAIL_MS = 350;    // lo que se sigue grabando tras pulsar «He terminado»
+
+// Se resuelve cuando el micrófono ya está oyendo: solo entonces hay que decir «habla».
 // phrases: frases que se espera oír (ejercicios de repetir): Vosk entiende mucho mejor el acento con esa pista.
 export async function startMic({ onPartial, phrases }) {
   const mic = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
   });
   const AC = window.AudioContext || window.webkitAudioContext;
   let ac, src;
@@ -48,6 +52,10 @@ export async function startMic({ onPartial, phrases }) {
   };
 
   const ratio = ac.sampleRate / 16000;
+  // El micrófono tarda en dar sonido de verdad (sobre todo en el móvil o con Bluetooth: al principio llegan
+  // ceros). Hasta entonces no se le dice al alumno que hable, para no perder las primeras palabras.
+  let onLive;
+  const live = new Promise((res) => { onLive = res; });
   let acc = 0, n = 0, phase = 0, out = [];
   const flush = () => {
     if (!out.length) return;
@@ -57,6 +65,7 @@ export async function startMic({ onPartial, phrases }) {
     if (queue) queue.push(pcm.buffer); else if (ws.readyState === 1) ws.send(pcm.buffer);
   };
   node.port.onmessage = (e) => {
+    if (onLive && e.data.some((x) => x !== 0)) { onLive(); onLive = null; }
     for (const x of e.data) {
       acc += x; n++; phase += 1;
       if (phase >= ratio) { out.push(acc / n); acc = 0; n = 0; phase -= ratio; }
@@ -71,9 +80,12 @@ export async function startMic({ onPartial, phrases }) {
     ac.close();
   };
 
+  await Promise.race([live, new Promise((r) => setTimeout(r, LIVE_MS))]);
+
   return {
-    // Termina y devuelve {text, ms}
+    // Termina y devuelve {text, ms}. Sigue escuchando un instante para no cortar la última palabra.
     async stop() {
+      await new Promise((r) => setTimeout(r, TAIL_MS));
       flush();
       release();
       const sendEnd = () => ws.send('end');

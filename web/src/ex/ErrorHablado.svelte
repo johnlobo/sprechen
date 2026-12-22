@@ -9,6 +9,7 @@
   let { e, ondone, onwrite, player, speed } = $props();
   let mic = $state(null);
   let starting = $state(false);
+  let checking = $state(false);
   let partial = $state('');
   let first = $state(null);   // resultado del primer intento
   let res = $state(null);     // último intento: {heard, diff, ok}
@@ -30,9 +31,9 @@
 
   async function stop() {
     const m = mic;
-    mic = null;
+    mic = null; checking = true;
     let heard = '';
-    try { heard = ((await m.stop()).text || '').trim(); } catch (x) { error = x.message; return; }
+    try { heard = ((await m.stop()).text || '').trim(); } catch (x) { error = x.message; return; } finally { checking = false; }
     if (!heard) { error = 'No te he oído. Prueba otra vez.'; return; }
     res = { heard, ...spokenOk(e, heard) };
     first ??= res.ok;
@@ -51,14 +52,16 @@
   {/if}
   {#if error}<p class="err">{error}</p>{/if}
   {#if mic}
-    <div class="live">{partial || 'Te escucho…'}</div>
+    <div class="live">{partial || '🟢 ¡Habla ahora!'}</div>
     <button class="primary next" onclick={stop}>⏹ He terminado</button>
+  {:else if checking}
+    <div class="live">{partial || 'Un momento…'}</div>
   {:else if !res}
-    <button class="primary next" onclick={record} disabled={starting}>🎤 Pulsa y dila bien</button>
+    <button class="primary next" onclick={record} disabled={starting}>{starting ? '⏳ Espera, abriendo el micrófono…' : '🎤 Decirla bien'}</button>
     <button class="tlink mid" onclick={onwrite}>Ahora no puedo hablar</button>
   {:else}
     <button class="primary next" onclick={() => ondone(first)}>Continuar</button>
-    <button class="next" onclick={record} disabled={starting}>🎤 Practicar otra vez</button>
+    <button class="next" onclick={record} disabled={starting}>{starting ? '⏳ Espera, abriendo el micrófono…' : '🎤 Practicar otra vez'}</button>
     {#if !first}<button class="tlink mid" onclick={() => ondone(true)}>Lo he dicho bien: me ha entendido mal</button>{/if}
   {/if}
 </div>

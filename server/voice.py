@@ -1,6 +1,7 @@
 """Voz local: Vosk (STT en streaming) y Piper (TTS). Los modelos se descargan al volumen la primera vez."""
 import io
 import json
+import re
 import urllib.request
 import wave
 import zipfile
@@ -28,12 +29,28 @@ def get_vosk():
     return _vosk
 
 
+def hint_grammar(phrases, known) -> str | None:
+    """Gramática de Vosk con las frases esperadas (más [unk] para lo demás), o None si no hay pistas.
+    Con acento español marcado, saber la frase pasa del 30 % al 98 % de palabras acertadas (docs/ejercicios.md).
+    known(palabra) -> bool: las que no están en el modelo se parten por el guion o se quitan."""
+    out = []
+    for p in (phrases if isinstance(phrases, list) else [])[:4]:
+        words = []
+        for w in re.findall(r"[a-zäöüß]+(?:-[a-zäöüß]+)*", str(p)[:300].lower()):
+            words += [x for x in ([w] if known(w) else w.split("-")) if known(x)]
+        if words and " ".join(words) not in out:
+            out.append(" ".join(words))
+    return json.dumps(out + ["[unk]"], ensure_ascii=False) if out else None
+
+
 class StreamingRecognizer:
     """Acumula los tramos que Vosk cierra en cada pausa y da parciales mientras se habla."""
 
-    def __init__(self):
+    def __init__(self, phrases=None):
         import vosk
-        self.rec = vosk.KaldiRecognizer(get_vosk(), 16000)
+        model = get_vosk()
+        grammar = hint_grammar(phrases, lambda w: model.vosk_model_find_word(w) >= 0) if phrases else None
+        self.rec = vosk.KaldiRecognizer(model, 16000, grammar) if grammar else vosk.KaldiRecognizer(model, 16000)
         self.segs: list[str] = []
 
     def feed(self, pcm: bytes) -> str:
@@ -45,13 +62,18 @@ class StreamingRecognizer:
             partial = ""
         else:
             partial = json.loads(self.rec.PartialResult()).get("partial", "")
-        return " ".join(self.segs + ([partial] if partial else []))
+        return self._clean(self.segs + ([partial] if partial else []))
 
     def finish(self) -> str:
         tail = json.loads(self.rec.FinalResult()).get("text", "")
         if tail:
             self.segs.append(tail)
-        return " ".join(self.segs).strip()
+        return self._clean(self.segs)
+
+    @staticmethod
+    def _clean(parts) -> str:
+        """Une los tramos; lo que no encaja con las frases esperadas ([unk]) se ve como «…»."""
+        return re.sub(r"(…)( …)+", r"\1", " ".join(parts).replace("[unk]", "…")).strip()
 
 
 def _piper_files():

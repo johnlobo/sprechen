@@ -5,7 +5,8 @@ import { pb } from './pb.js';
 
 const WORKLET = "class P extends AudioWorkletProcessor{process(i){const c=i[0][0];if(c)this.port.postMessage(c.slice());return true;}}registerProcessor('cap',P);";
 
-export async function startMic({ onPartial }) {
+// phrases: frases que se espera oír (ejercicios de repetir): Vosk entiende mucho mejor el acento con esa pista.
+export async function startMic({ onPartial, phrases }) {
   const mic = await navigator.mediaDevices.getUserMedia({
     audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
   });
@@ -33,7 +34,7 @@ export async function startMic({ onPartial }) {
   const final = new Promise((res, rej) => { resolve = res; reject = rej; });
   final.catch(() => {});
   ws.onopen = () => {
-    ws.send(JSON.stringify({ token: pb.authStore.token }));
+    ws.send(JSON.stringify({ token: pb.authStore.token, frases: phrases }));
     queue.forEach((b) => ws.send(b));
     queue = null;
   };

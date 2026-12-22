@@ -20,7 +20,7 @@
     error = ''; partial = ''; starting = true;
     player.stop();
     try {
-      const m = await startMic({ onPartial: (t) => (partial = t) });
+      const m = await startMic({ onPartial: (t) => (partial = t), phrases: [e.corrected, e.original] });
       if (gone) m.cancel(); else mic = m;
     } catch (x) {
       error = 'No se pudo usar el micrófono: ' + x.message;

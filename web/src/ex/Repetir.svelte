@@ -29,7 +29,7 @@
     error = ''; partial = ''; starting = true;
     player.stop();
     try {
-      mic = await startMic({ onPartial: (t) => (partial = t) });
+      mic = await startMic({ onPartial: (t) => (partial = t), phrases: [s.de] });
     } catch (e) {
       error = 'No se pudo usar el micrófono: ' + e.message;
     }

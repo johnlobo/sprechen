@@ -4,7 +4,7 @@ Rutas:
   GET  /config.json      URL de PocketBase para el navegador (no es secreto)
   GET  /healthz
   GET  /api/scenarios
-  WS   /ws/stt           Vosk en streaming. 1er mensaje: {"token": ...}; luego PCM 16 kHz; "end" al parar
+  WS   /ws/stt           Vosk en streaming. 1er mensaje: {"token": ..., "frases"?: [las esperadas]}; luego PCM 16 kHz; "end" al parar
   POST /api/tts          {text, speed} -> audio/wav (Piper)
   POST /api/chat         {scenario, correction_mode, messages} -> NDJSON en streaming
   POST /api/correct      {messages, leccion?, ejercicio?} -> {items, summary, engine, objetivos?}
@@ -175,12 +175,13 @@ async def ws_stt(ws: WebSocket):
     await ws.accept()
     try:
         first = await asyncio.wait_for(ws.receive_text(), 10)
-        await verify(json.loads(first).get("token"))
+        hello = json.loads(first)
+        await verify(hello.get("token"))
     except Exception:
         await ws.send_json({"type": "error", "message": "Sesión no válida"})
         await ws.close(code=4401)
         return
-    rec = await asyncio.to_thread(voice.StreamingRecognizer)
+    rec = await asyncio.to_thread(voice.StreamingRecognizer, hello.get("frases"))
     last = ""
     try:
         while True:

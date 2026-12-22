@@ -56,6 +56,10 @@ tiene menos de 6, se reutilizan entre dictado y repetir.
   reconocidas (subsecuencia común más larga). Vale si falla como mucho una palabra o el 30 %; se puede repetir
   y cuenta si algún intento vale. «Ahora no puedo hablar» salta los que queden en la lección sin contar
   para la nota.
+- **Pista para Vosk:** el navegador manda la frase esperada (`frases` en `/ws/stt`) y Vosk la usa como gramática,
+  más `[unk]` para lo que no encaja (se ve como «…»). Medido con voces españolas sintéticas leyendo alemán: 30 % de
+  palabras acertadas sin pista y 98 % con ella, sin aceptar otras frases. En el banco de errores van la frase correcta
+  y la errónea, para que elija la que de verdad se ha dicho.
 - No entran en el repaso de fallos antes de la conversación.
 
 ## 2c. Repaso espaciado de palabras

@@ -1,6 +1,8 @@
 // Plan de una lección: la lista ordenada de pasos que ve el alumno (docs/ejercicios.md).
 // Es puro (sin Svelte ni red) para poder probarlo y para guardarlo/reanudarlo por claves.
 
+import { audioSentences, audioPlan } from './audio.js';
+
 const STEPS = ['vocabulario', 'gramatica', 'lectura', 'conversacion'];
 
 // Mezcla los ejercicios para que no salgan dos del mismo tipo seguidos si se puede (reparto por turnos).
@@ -27,6 +29,9 @@ export function allItems(lesson) {
   for (const step of STEPS) {
     const exs = lesson.pasos[step] ?? [];
     if (step === 'gramatica') for (const t of theory(lesson)) map.set(`teoria:${t.id}`, { step, kind: 'teoria', key: `teoria:${t.id}`, t });
+    if (step === 'conversacion') audioSentences(lesson).forEach((s, i) => {
+      for (const kind of ['oir', 'decir']) map.set(`${kind}:${i}`, { step: 'audio', kind, s, key: `${kind}:${i}` });
+    });
     exs.forEach((ex, i) => {
       const key = ex.id ?? `${step}-${i}`;
       map.set(key, { step, kind: ex.tipo, ex, key });
@@ -37,13 +42,14 @@ export function allItems(lesson) {
   return map;
 }
 
-// Orden inicial (claves): vocabulario, explicación, gramática mezclada, lectura, conversación.
+// Orden inicial (claves): vocabulario, explicación, gramática mezclada, lectura, oír y hablar, conversación.
 export function initialOrder(lesson, rand = Math.random) {
   const keys = [];
   const key = (step, ex, i) => ex.id ?? `${step}-${i}`;
   for (const step of STEPS) {
     const exs = (lesson.pasos[step] ?? []).map((ex, i) => ({ ...ex, _k: key(step, ex, i) }));
     if (step === 'gramatica') for (const t of theory(lesson)) keys.push(`teoria:${t.id}`);
+    if (step === 'conversacion') keys.push(...audioPlan(audioSentences(lesson), 3, rand));
     for (const ex of step === 'gramatica' ? interleave(exs, rand) : exs) {
       keys.push(ex._k);
       if (isTable(ex)) keys.push('parejas');   // tras la tabla de vocabulario, el juego de parejas
@@ -52,12 +58,13 @@ export function initialOrder(lesson, rand = Math.random) {
   return keys;
 }
 
-// Antes de la conversación, repite una vez los ejercicios fallados (las tarjetas no: tienen su propio repaso).
+// Antes de la conversación, repite una vez los ejercicios fallados (las tarjetas no: tienen su propio repaso;
+// el audio tampoco: se puede repetir en el momento).
 export function addRetries(order, pos, results, items) {
   const next = items.get(order[pos]);
   if (next?.kind !== 'conversacion') return order;
   const failed = order.slice(0, pos).filter((k) => results[k] === false && !k.endsWith('#r')
-    && !['tarjeta', 'parejas', 'teoria'].includes(items.get(k)?.kind) && !order.includes(k + '#r'));
+    && !['tarjeta', 'parejas', 'teoria', 'oir', 'decir'].includes(items.get(k)?.kind) && !order.includes(k + '#r'));
   if (!failed.length) return order;
   return [...order.slice(0, pos), ...failed.map((k) => k + '#r'), ...order.slice(pos)];
 }

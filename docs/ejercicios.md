@@ -18,8 +18,8 @@ pequeño de tipos de ejercicio y herramientas comunes, de modo que añadir conte
 | | `tabla` (conjugación o declinación) | Paradigmas | Automática |
 | | `corregir` (encontrar y corregir el error) | Detectar fallos típicos | Respuestas válidas y IA |
 | Lectura y audio | `texto` (palabras tocables + preguntas) | Comprensión lectora | Automática |
-| | `escuchar` (pregunta o dictado, audio de Piper) | Comprensión oral, ortografía | Automática, tolerante con diéresis |
-| Hablar y escribir | `repetir` (escuchar y decir) | Pronunciación, fluidez | Vosk + comparación |
+| | `escuchar` (pregunta o dictado, audio de Piper) | Comprensión oral, ortografía | Automática, tolerante con diéresis. En las lecciones, dictado generado (ver «Oír y hablar») |
+| Hablar y escribir | `repetir` (escuchar y decir) | Pronunciación, fluidez | Vosk + comparación palabra a palabra (generado, ver «Oír y hablar») |
 | | `responder` (respuesta oral corta) | Producción guiada | IA |
 | | `conversacion` (tutor con objetivos) | Hablar usando lo aprendido | El tutor marca objetivos y corrige |
 | | `escribir` (email, mensaje) | Expresión escrita | IA con rúbrica |
@@ -39,6 +39,24 @@ Los tests (inicial, de subnivel y de nivel) son listas de estos mismos ejercicio
 | **Banco de errores** | Las correcciones del tutor se convierten en ejercicios `corregir` o `huecos` con los errores reales del usuario |
 | **Generador con IA + validador** | Genera los ejercicios de una unidad a partir de su ficha; se revisan y se guardan como ficheros (no se generan en directo) |
 | **Caché de audio** | El audio de Piper se genera una vez por frase y se reutiliza |
+
+## 2b. Oír y hablar (generado, sin YAML)
+
+Cada lección tiene un paso «Oír y hablar» entre la lectura y la conversación: 3 dictados y 3 frases para
+repetir, alternados y elegidos al azar en cada intento (`web/src/lib/audio.js`). No se escriben a mano: las
+frases salen de lo que la lección ya enseña (ejemplos de la teoría, huecos y `elegir` con `___` resueltos,
+primera solución de `ordenar` y frases de la lectura). Solo valen frases completas de 3 a 10 palabras,
+sin cifras, barras, paréntesis ni rastro de español (tildes, ñ, ¿¡, «»: así quedan fuera los enunciados en
+español y los nombres como Sofía, que no se pueden adivinar al oído ni los reconoce Vosk). Si una lección
+tiene menos de 6, se reutilizan entre dictado y repetir.
+
+- **Dictado:** se oye con Piper (también 🐢 más despacio, sin límite de veces) y se escribe; vale si coinciden
+  las palabras sin mirar mayúsculas, ä/ae… ni puntuación. Se muestra la frase con las palabras falladas.
+- **Repetir:** se ve la frase, se oye y se dice; Vosk en streaming la transcribe y se marcan las palabras
+  reconocidas (subsecuencia común más larga). Vale si falla como mucho una palabra o el 30 %; se puede repetir
+  y cuenta si algún intento vale. «Ahora no puedo hablar» salta los que queden en la lección sin contar
+  para la nota.
+- No entran en el repaso de fallos antes de la conversación.
 
 ## 3. Primera fase
 

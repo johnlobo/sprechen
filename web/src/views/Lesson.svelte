@@ -14,11 +14,13 @@
   import Elegir from '../ex/Elegir.svelte';
   import Ordenar from '../ex/Ordenar.svelte';
   import Texto from '../ex/Texto.svelte';
+  import Dictado from '../ex/Dictado.svelte';
+  import Repetir from '../ex/Repetir.svelte';
   import Talk from './Talk.svelte';
 
   let { id, settings, user } = $props();
   const STEP_NAMES = { vocabulario: 'Vocabulario', gramatica: 'Gramática', repaso: 'Repasa lo que fallaste',
-    lectura: 'Lectura', conversacion: 'Conversación' };
+    lectura: 'Lectura', audio: 'Oír y hablar', conversacion: 'Conversación' };
   const player = new Player();
 
   let lesson = $state(null);
@@ -31,6 +33,7 @@
   let streak = $state(0);
   let points = $state(0);
   let unknown = $state([]);   // ids de palabras que no sabía en la tabla de vocabulario
+  let noSpeak = false;        // «Ahora no puedo hablar»: se saltan los ejercicios de repetir que queden
   let gained = $state(0);
   let theoryOpen = $state(null);   // null = cerrada; {focus} = abierta en esa pantalla     // para la animación «+10»
   let progressRec = null;     // fila de lesson_progress
@@ -83,13 +86,13 @@
 
   function done(ok, extra) {
     if (extra?.unknown) unknown = extra.unknown;
-    // la teoría sin pregunta no cuenta para la nota
-    if (item.key && !(item.kind === 'teoria' && !item.t.check)) {
+    // la teoría sin pregunta y los ejercicios saltados (ok === null) no cuentan para la nota
+    if (ok !== null && item.key && !(item.kind === 'teoria' && !item.t.check)) {
       results[item.key] = ok;
       if (ok) { streak++; gained = pointsFor(streak); points += gained; } else streak = 0;
     }
     pos++;
-    while (skipWriting(items.get(order[pos]), unknown)) pos++;
+    while (skipWriting(items.get(order[pos]), unknown) || (noSpeak && items.get(order[pos])?.kind === 'decir')) pos++;
     order = addRetries(order, pos, results, items);
     window.scrollTo(0, 0);
     // se guarda tras cada ejercicio, para poder dejar la lección y seguir otro día
@@ -153,6 +156,10 @@
           <Ordenar ex={item.ex} ondone={done} {player} speed={settings.speech_speed} ontheory={theoryFor(item)} />
         {:else if item.kind === 'texto'}
           <Texto ex={item.ex} {index} speed={settings.speech_speed} {player} ondone={done} />
+        {:else if item.kind === 'oir'}
+          <Dictado s={item.s} ondone={done} {player} speed={settings.speech_speed} />
+        {:else if item.kind === 'decir'}
+          <Repetir s={item.s} ondone={done} onskip={() => { noSpeak = true; done(null); }} {player} speed={settings.speech_speed} />
         {:else if item.kind === 'conversacion'}
           <Talk {settings} {user} {player}
             scenario={{ key: `${lesson.id}/${item.ex.id}`, title: lesson.titulo, description: item.ex.escenario }}

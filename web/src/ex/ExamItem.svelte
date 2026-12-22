@@ -4,6 +4,7 @@
   import * as api from '../lib/api.js';
   import { parseGaps } from '../lib/check.js';
   import { scoreAuto } from '../lib/exam.js';
+  import { optionOrder } from '../lib/plan.js';
   import Umlaut from './Umlaut.svelte';
   let { item, testId, player, speed, ondone } = $props();
 
@@ -11,6 +12,7 @@
   // svelte-ignore state_referenced_locally
   const it = item;
   const qs = it.tipo === 'elegir' ? [{ tipo: 'elegir', enunciado: it.pregunta, opciones: it.opciones }] : (it.preguntas ?? []);
+  const orders = qs.map((q) => optionOrder(q));
   const parts = it.tipo === 'huecos' ? parseGaps(it.texto) : [];
   const nGaps = parts.filter((p) => 'gap' in p).length;
   let answers = $state(it.tipo === 'huecos' ? Array(nGaps).fill('') : qs.map(() => null));
@@ -72,7 +74,7 @@
       <div>
         <p style="margin: 10px 0 6px">{qs.length > 1 ? `${qi + 1}. ` : ''}{q.enunciado}</p>
         <div class="opts" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr))">
-          {#each q.tipo === 'vf' ? [true, false] : q.opciones.map((_, i) => i) as v}
+          {#each orders[qi] as v}
             <button class:sel={answers[qi] === v} onclick={() => (answers[qi] = v)}>
               {q.tipo === 'vf' ? (v ? 'Verdadero' : 'Falso') : q.opciones[v]}</button>
           {/each}

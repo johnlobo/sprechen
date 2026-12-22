@@ -5,6 +5,7 @@
   import { onDestroy } from 'svelte';
   import Say from './Say.svelte';
   import { autoNext } from './auto.js';
+  import { optionOrder } from '../lib/plan.js';
   let { ex, index, speed, player, ondone } = $props();
   let cancel = () => {};
   onDestroy(() => cancel());
@@ -17,6 +18,8 @@
   // Cada ejercicio se monta de nuevo ({#key}), así que basta con el valor inicial de ex.
   // svelte-ignore state_referenced_locally
   const lines = ex.texto.trim().split('\n').map((l) => tokenize(l, index));
+  // svelte-ignore state_referenced_locally
+  const orders = ex.preguntas.map((q) => optionOrder(q));
   let word = $state(null);
   // svelte-ignore state_referenced_locally
   let answers = $state(ex.preguntas.map(() => null));
@@ -57,7 +60,7 @@
         <Say text={answers[qi] === null ? q.enunciado : answerText(q)} {player} {speed} />
       </div>
       <div class="opts" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr))">
-        {#each q.tipo === 'vf' ? [true, false] : q.opciones.map((_, i) => i) as v}
+        {#each orders[qi] as v}
           <button disabled={answers[qi] !== null} onclick={() => answer(qi, v)}
             class:good={answers[qi] !== null && v === q.correcta} class:bad={answers[qi] === v && v !== q.correcta}>
             {q.tipo === 'vf' ? (v ? 'Verdadero' : 'Falso') : q.opciones[v]}

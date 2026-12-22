@@ -47,7 +47,17 @@ OPENER = "(Beginne das Gespräch jetzt mit einer kurzen Begrüßung und einer ei
 A1_RULES = (
     " Dein Gesprächspartner ist Anfänger (Niveau {sub}). Sprich immer Deutsch, sehr einfach und "
     "langsam: höchstens zwei sehr kurze Sätze pro Antwort (drei bis acht Wörter), nur Hauptsätze, nur "
-    "Präsens, nur einfache Wörter. Benutze vor allem diese Wörter aus der Lektion: {vocab}. "
+    "Präsens (Vergangenheit nur, wenn deine Rolle das verlangt), nur einfache Wörter. Benutze vor allem diese Wörter aus der Lektion: {vocab}. "
+    "Stelle am Ende eine einfache Frage. Wenn der Lerner nichts versteht, sag es noch einfacher. "
+    "Merke dir, was der Lerner schon gesagt hat, und frag nie zweimal dasselbe. "
+    "Keine Aufzählungen, kein Markdown, keine Emojis: deine Antwort wird vorgelesen."
+)
+
+A2_RULES = (
+    " Dein Gesprächspartner lernt Deutsch (Niveau {sub}). Sprich immer Deutsch, einfach und langsam: "
+    "höchstens zwei kurze Sätze pro Antwort (bis zu zwölf Wörter), häufige Wörter, Präsens und Perfekt. "
+    "Einfache Nebensätze mit weil oder dass nur, wenn deine Rolle das verlangt. "
+    "Benutze vor allem diese Wörter aus der Lektion: {vocab}. "
     "Stelle am Ende eine einfache Frage. Wenn der Lerner nichts versteht, sag es noch einfacher. "
     "Merke dir, was der Lerner schon gesagt hat, und frag nie zweimal dasselbe. "
     "Keine Aufzählungen, kein Markdown, keine Emojis: deine Antwort wird vorgelesen."
@@ -63,8 +73,9 @@ def system_prompt(scenario: str, correction_mode: str, lesson: dict | None = Non
     inline = INLINE if correction_mode == "inline" else ""
     if lesson:
         objs = "; ".join(o["texto"] for o in lesson["objetivos"])
-        return (lesson["rol_tutor"].strip() + A1_RULES.format(sub=lesson["subnivel"],
-                                                                   vocab=", ".join(lesson["vocabulario"]) or "einfache Wörter dieses Niveaus")
+        rules = A1_RULES if lesson["subnivel"].startswith("A1") else A2_RULES
+        return (lesson["rol_tutor"].strip() + rules.format(sub=lesson["subnivel"],
+                                                           vocab=", ".join(lesson["vocabulario"]) or "einfache Wörter dieses Niveaus")
                 + OBJECTIVES.format(objs=objs) + inline)
     s = SCENARIOS.get(scenario) or SCENARIOS["smalltalk"]
     return s["system"] + RULES + inline

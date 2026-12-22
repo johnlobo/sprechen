@@ -26,7 +26,7 @@ bloques:
         items:
           - {id: n21, tipo: elegir, pregunta: "¿Cuál es correcta?", opciones: ["Ich stehe um sieben Uhr auf.", "Ich aufstehe um sieben Uhr.", "Ich stehe auf um sieben Uhr."], correcta: 0}
           - {id: n22, tipo: elegir, pregunta: "Ich ___ heute nicht kommen. Ich bin krank.", opciones: [kann, könnt, können], correcta: 0}
-          - {id: n23, tipo: elegir, pregunta: "Das Buch liegt auf ___ Tisch.", opciones: [der, den, dem], correcta: 2}
+          - {id: n23, tipo: elegir, pregunta: "Das Buch ist auf ___ Tisch.", opciones: [der, den, dem], correcta: 2}
           - {id: n24, tipo: elegir, pregunta: "___ bitte langsam! (du, sprechen)", opciones: [Sprichst, Sprich, Sprechen], correcta: 1}
           - {id: n25, tipo: elegir, pregunta: "Gestern ___ ich eine Pizza ___.", opciones: ["habe … gegessen", "bin … gegessen", "habe … essen"], correcta: 0}
           - {id: n26, tipo: elegir, pregunta: "Ich trinke gern Tee, aber ___ trinke ich Kaffee.", opciones: [gern, lieber, mehr], correcta: 1}

@@ -47,6 +47,7 @@ gramatica:
 
 pasos:
   vocabulario:
+    - {tipo: tarjeta, modo: de-es}
     - {tipo: tarjeta, modo: es-de}
 
   gramatica:

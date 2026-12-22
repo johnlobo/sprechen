@@ -3,8 +3,10 @@
   import { md } from '../lib/md.js';
   import Say from './Say.svelte';
   import { autoNext } from './auto.js';
+  import { optionOrder } from '../lib/plan.js';
   let { ex, ondone, player, speed, ontheory = null } = $props();
   let picked = $state(null);
+  const order = $derived(optionOrder({ opciones: ex.opciones }));
   let cancel = () => {};
   onDestroy(() => cancel());
   const ok = $derived(picked === ex.correcta);
@@ -29,9 +31,9 @@
   </div>
   <p class="q">{ex.pregunta}</p>
   <div class="opts">
-    {#each ex.opciones as o, i}
+    {#each order as i (i)}
       <button disabled={picked !== null} onclick={() => pick(i)}
-        class:good={picked !== null && i === ex.correcta} class:bad={picked === i && !ok}>{o}</button>
+        class:good={picked !== null && i === ex.correcta} class:bad={picked === i && !ok}>{ex.opciones[i]}</button>
     {/each}
   </div>
   {#if picked !== null}

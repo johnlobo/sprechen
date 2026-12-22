@@ -94,5 +94,9 @@ export function rounds(list, n) {
 
 export const shuffle = (a, rand = Math.random) => a.map((v) => [rand(), v]).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
 
+// Orden en que se muestran las opciones de una pregunta: índices barajados (en el YAML la correcta suele ir la
+// primera). Las de verdadero/falso no se barajan.
+export const optionOrder = (q, rand = Math.random) => (q.tipo === 'vf' ? [true, false] : shuffle((q.opciones ?? []).map((_, i) => i), rand));
+
 // La ronda de escribir solo lleva las palabras que no sabía en la tabla; si no hay ninguna, se salta.
 export const skipWriting = (item, unknown) => item?.kind === 'tarjeta' && item.ex.modo === 'es-de' && !unknown.length;

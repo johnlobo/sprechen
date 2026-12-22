@@ -68,6 +68,7 @@
     streak = st?.streak ?? 0;
     points = st?.points ?? 0;
     unknown = st?.unknown ?? [];
+    while (skipWriting(items.get(order[pos]), unknown)) pos++;   // sin palabras que escribir
     resume = null;
     started = true;
   }

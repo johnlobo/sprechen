@@ -168,6 +168,9 @@ def load_lesson(path: Path, lex: dict) -> dict:
                 if ex["id"] in ids:
                     _fail(where, f"id de ejercicio repetido {ex['id']!r}")
                 ids.add(ex["id"])
+    modes = [e.get("modo") for e in pasos.get("vocabulario") or [] if e.get("tipo") == "tarjeta"]
+    if "es-de" in modes and "de-es" not in modes[:modes.index("es-de")]:
+        _fail(where, "la tarjeta es-de necesita antes la de-es (solo se escriben las palabras no sabidas en la tabla)")
     if not pasos.get("conversacion"):
         _fail(where, "cada lección termina con una conversación")
     data["subnivel"] = sub.upper()

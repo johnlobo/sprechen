@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interleave, allItems, initialOrder, addRetries, points, rounds, skipWriting } from './plan.js';
+import { interleave, allItems, initialOrder, addRetries, points, rounds, skipWriting, optionOrder } from './plan.js';
 
 const lesson = {
   gramatica: { teoria: [{ id: 't1' }, { id: 't2' }] },
@@ -57,4 +57,16 @@ test('skipWriting salta la ronda de escribir si sabía todas', () => {
   assert.equal(skipWriting(it, []), true);
   assert.equal(skipWriting(it, ['a']), false);
   assert.equal(skipWriting({ kind: 'huecos', ex: {} }, []), false);
+});
+
+test('las opciones se barajan sin perder ninguna; verdadero/falso no', () => {
+  const q = { opciones: ['a', 'b', 'c'] };
+  const first = new Set();
+  for (let i = 0; i < 100; i++) {
+    const o = optionOrder(q);
+    assert.deepEqual([...o].sort(), [0, 1, 2]);
+    first.add(o[0]);
+  }
+  assert.equal(first.size, 3);
+  assert.deepEqual(optionOrder({ tipo: 'vf' }), [true, false]);
 });

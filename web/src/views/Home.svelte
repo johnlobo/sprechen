@@ -29,7 +29,8 @@
     try {
       const [c, p, a, conv, rev, days, lex, errs] = await Promise.all([
         api.curso(), allProgress().catch(() => []), attempts(user).catch(() => []),
-        pb.collection('conversations').getList(1, 50, { sort: '-created', fields: 'id,scenario,created,ended,corrections,summary' }).catch(() => ({ items: [] })),
+        // requestKey null: allErrors() pide la misma colección a la vez y el SDK cancelaría esta petición
+        pb.collection('conversations').getList(1, 50, { requestKey: null, sort: '-created', fields: 'id,scenario,title,created,ended,corrections,summary' }).catch(() => ({ items: [] })),
         allReviews().catch(() => []), allDays().catch(() => []), api.lexico().catch(() => []), allErrors().catch(() => []),
       ]);
       reviews = rev; reviewDays = days; errors = errs; words = new Map([...lex, ...errs].map((w) => [w.id, w]));
@@ -139,7 +140,7 @@
         <a class="card item" href={'#/conv/' + c.id}>
           <span class="icon-tile"><Icon name="chat" /></span>
           <div class="grow">
-            <b>{convTitle(c.scenario, scenarios)}</b>
+            <b>{convTitle(c.scenario, scenarios, c.title)}</b>
             <span class="mut small">{fecha(c.created)} · {c.ended ? `${(c.corrections ?? []).length} correcciones` : 'sin terminar'}</span>
           </div>
         </a>

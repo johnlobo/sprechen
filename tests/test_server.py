@@ -355,3 +355,65 @@ def test_responder(client, monkeypatch):
 def test_content_responder_incompleto(tmp_path):
     with pytest.raises(content.ContentError, match="responder necesita"):
         content.load(_lesson_dir(tmp_path, BASE % '{id: e1, tipo: responder, pregunta: "Wie?"}'))
+
+
+# ---------------------------------------------------------------- situaciones a medida
+
+FICHA = {"titulo": "Retraso con un cliente", "descripcion": "Hablas con un cliente.", "rol_tutor": "Du bist Herr Krüger, ein direkter Kunde.",
+         "objetivos": ["Decir que hay un retraso", "Explicar el motivo", "Proponer una fecha"],
+         "expresiones": [{"de": f"Satz {i}", "es": f"frase {i}"} for i in range(8)]}
+
+
+def test_escenario(client, monkeypatch):
+    calls = []
+
+    async def fake(messages, **_kw):
+        calls.append(messages)
+        return "sin json" if len(calls) == 1 else json.dumps({**FICHA, "sobra": 1})
+    monkeypatch.setattr(llm, "complete_cloud", fake)
+    r = client.post("/api/escenario", json={"situacion": "x" * 900, "subnivel": "B1.1"})
+    assert r.status_code == 200 and len(calls) == 2          # el primer JSON era malo: se reintenta
+    assert "sobra" not in r.json() and [o["id"] for o in r.json()["objetivos"]] == ["o1", "o2", "o3"]
+    assert "B1.1" in calls[0][0]["content"] and "x" * 601 not in calls[0][1]["content"]
+    assert client.post("/api/escenario", json={"situacion": "hola"}).status_code == 400
+
+    async def malo(messages, **_kw):
+        return json.dumps({**FICHA, "objetivos": []})
+    monkeypatch.setattr(llm, "complete_cloud", malo)
+    assert client.post("/api/escenario", json={"situacion": "una reunión difícil"}).status_code == 502
+
+
+def test_ficha_limites():
+    from server import escenarios
+    f = escenarios.clean({**FICHA, "titulo": "t" * 500, "rol_tutor": "r" * 5000, "objetivos": ["o" * 500] * 9})
+    assert (len(f["titulo"]), len(f["rol_tutor"]), len(f["objetivos"]), len(f["objetivos"][0]["texto"])) == (80, 900, 4, 160)
+    for bad in (None, [], {**FICHA, "rol_tutor": ""}, {**FICHA, "expresiones": ["a", "b", "c"]}, {**FICHA, "titulo": 3}):
+        with pytest.raises(ValueError):
+            escenarios.clean(bad)
+
+
+def test_chat_y_correct_con_ficha(client, monkeypatch):
+    seen = {}
+
+    async def fake_stream(messages, **_kw):
+        seen["chat"] = messages
+        yield {"engine": "openrouter"}
+        yield "Guten Tag!"
+    monkeypatch.setattr(llm, "stream_chat", fake_stream)
+    r = client.post("/api/chat", json={"scenario": "mio:abc", "ficha": FICHA, "subnivel": "B1.2", "messages": []})
+    system = seen["chat"][0]["content"]
+    assert r.status_code == 200 and "Krüger" in system and "Niveau B1.2" in system and "Proponer una fecha" in system
+    assert "nicht du: Satz 0 | Satz 1" in system
+    assert client.post("/api/chat", json={"ficha": {"titulo": "x"}, "messages": []}).status_code == 400
+
+    async def fake_complete(messages, **_kw):
+        seen["correct"] = messages
+        return '{"items": [], "summary": "ok", "objetivos": [{"id": "o2", "cumplido": true}]}', "openrouter"
+    monkeypatch.setattr(llm, "complete", fake_complete)
+    r = client.post("/api/correct", json={"ficha": FICHA, "messages": [{"role": "user", "content": "Wir haben ein Problem"}]})
+    assert [o["cumplido"] for o in r.json()["objetivos"]] == [False, True, False]
+
+
+def test_escenarios_fijos_usan_el_subnivel():
+    assert "Niveau B1.1" in prompts.system_prompt("meeting", "end", sub="B1.1")
+    assert "Niveau A1-A2" in prompts.system_prompt("meeting", "end")

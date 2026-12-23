@@ -10,6 +10,8 @@
   import Lesson from './views/Lesson.svelte';
   import Test from './views/Test.svelte';
   import Nivelacion from './views/Nivelacion.svelte';
+  import TalkMio from './views/TalkMio.svelte';
+  import Situacion from './views/Situacion.svelte';
   import Hablar from './views/Hablar.svelte';
   import Historial from './views/Historial.svelte';
   import Repaso from './views/Repaso.svelte';
@@ -25,16 +27,16 @@
   let scenarios = $state([]);
   let settings = $state({ ...DEFAULTS });
 
-  // Rutas en el # (la app es una sola página): #/talk/<escenario>, #/conv/<id>, #/settings, #/curso, #/leccion/<id>,
+  // Rutas en el # (la app es una sola página): #/talk/<escenario o mio:id>, #/situacion, #/conv/<id>, #/settings, #/curso, #/leccion/<id>,
   // #/test/<id>, #/nivelacion, #/hablar, #/historial, #/repaso, #/errores
   let route = $derived.by(() => {
     const [, name = '', arg = ''] = hash.split('/');
     return { name, arg };
   });
   // Pantallas de trabajo (lección, test, conversación): sin pestañas en el móvil y columna más estrecha.
-  const FOCUS = ['leccion', 'test', 'talk', 'nivelacion', 'repaso'];
+  const FOCUS = ['leccion', 'test', 'talk', 'situacion', 'nivelacion', 'repaso'];
   const SECTION = { '': 'inicio', repaso: 'inicio', curso: 'curso', leccion: 'curso', test: 'curso', nivelacion: 'curso',
-    hablar: 'hablar', talk: 'hablar', historial: 'historial', conv: 'historial', errores: 'historial', settings: 'settings' };
+    hablar: 'hablar', talk: 'hablar', situacion: 'hablar', historial: 'historial', conv: 'historial', errores: 'historial', settings: 'settings' };
   const NAV = [
     { id: 'inicio', href: '#/', icon: 'home', label: 'Inicio' },
     { id: 'curso', href: '#/curso', icon: 'book', label: 'Curso' },
@@ -113,8 +115,14 @@
 <main>
   {#if route.name === 'talk'}
     {#key route.arg}
-      <Talk scenario={scenarios.find((s) => s.key === route.arg) ?? scenarios[0]} {settings} {user} />
+      {#if route.arg.startsWith('mio:')}
+        <TalkMio id={route.arg.slice(4)} {settings} {user} />
+      {:else}
+        <Talk scenario={scenarios.find((s) => s.key === route.arg) ?? scenarios[0]} {settings} {user} />
+      {/if}
     {/key}
+  {:else if route.name === 'situacion'}
+    <Situacion {settings} {user} />
   {:else if route.name === 'conv'}
     <Conversation id={route.arg} {scenarios} />
   {:else if route.name === 'curso'}

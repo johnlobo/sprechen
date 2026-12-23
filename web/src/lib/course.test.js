@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { courseState, streakDays } from './course.js';
+import { courseState, currentLevel, streakDays } from './course.js';
 
 const subs = [
   { id: 'a1.1', test: { id: 'a1.1-test' }, unidades: [{ lecciones: [{ id: 'x1' }, { id: 'x2' }] }] },
@@ -23,4 +23,11 @@ test('streakDays cuenta días seguidos hasta hoy o ayer', () => {
   assert.equal(streakDays([new Date(2026, 11, 21), new Date(2026, 11, 20), new Date(2026, 11, 19)], now), 3);
   assert.equal(streakDays([new Date(2026, 11, 20), new Date(2026, 11, 19)], now), 2);
   assert.equal(streakDays([new Date(2026, 11, 18)], now), 0);
+});
+
+test('currentLevel: el de la siguiente lección o, con todo hecho, el último', () => {
+  const s = subs.map((x) => ({ ...x, subnivel: x.id.toUpperCase() }));
+  assert.equal(currentLevel(s, new Map(), new Map(), -1), 'A1.1');
+  const done = new Map(['x1', 'x2', 'y1'].map((id) => [id, { completed: true }]));
+  assert.equal(currentLevel(s, done, new Map([['a1.1-test', { passed: true }]]), -1), 'A1.2');
 });

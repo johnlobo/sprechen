@@ -15,6 +15,11 @@ export function courseState(subs, progress, tests, placed) {
   return { locked, next, stats, subStats };
 }
 
+// Subnivel del alumno («A2.1»): el de su siguiente lección o, si las ha hecho todas, el último.
+export function currentLevel(subs, progress, tests, placed) {
+  return (courseState(subs, progress, tests, placed).next?.sub ?? subs.at(-1))?.subnivel ?? 'A1.2';
+}
+
 // Días seguidos con actividad (hasta hoy o ayer) a partir de una lista de fechas ISO.
 export function streakDays(dates, now = new Date()) {
   const key = (d) => { const x = new Date(d); return `${x.getFullYear()}-${x.getMonth()}-${x.getDate()}`; };

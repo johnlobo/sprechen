@@ -27,6 +27,12 @@
         "required": true
       },
       {
+        "id": "f_sp_conv_title",
+        "name": "title",
+        "type": "text",
+        "max": 80
+      },
+      {
         "id": "f_sp_conv_mode",
         "name": "correction_mode",
         "type": "select",
@@ -529,6 +535,66 @@
     ],
     "indexes": [
       "CREATE INDEX idx_sp_oe_owner ON oral_errors (owner, created)"
+    ]
+  },
+  {
+    "id": "pbc_sp_scenarios",
+    "name": "scenarios",
+    "type": "base",
+    "listRule": "owner = @request.auth.id",
+    "viewRule": "owner = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": null,
+    "deleteRule": "owner = @request.auth.id",
+    "fields": [
+      {
+        "id": "f_sp_sc_owner",
+        "name": "owner",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_sc_titulo",
+        "name": "titulo",
+        "type": "text",
+        "required": true,
+        "max": 80
+      },
+      {
+        "id": "f_sp_sc_situacion",
+        "name": "situacion",
+        "type": "text",
+        "required": true,
+        "max": 600
+      },
+      {
+        "id": "f_sp_sc_subnivel",
+        "name": "subnivel",
+        "type": "text",
+        "required": true,
+        "max": 10
+      },
+      {
+        "id": "f_sp_sc_ficha",
+        "name": "ficha",
+        "type": "json",
+        "required": true,
+        "maxSize": 10000
+      },
+      {
+        "id": "f_sp_sc_created",
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX idx_sp_sc_owner ON scenarios (owner, created)"
     ]
   }
 ]

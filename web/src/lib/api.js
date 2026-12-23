@@ -27,7 +27,7 @@ export async function tts(text, speed) {
   return (await check(r)).arrayBuffer();
 }
 
-// extra: {leccion, ejercicio} si la conversación es de una lección (devuelve también los objetivos)
+// extra: {leccion, ejercicio} de una lección o {ficha, subnivel} de una situación a medida (devuelve también los objetivos)
 export async function correct(messages, extra = {}) {
   const r = await fetch('api/correct', { method: 'POST', headers: headers(), body: JSON.stringify({ messages, ...extra }) });
   return (await check(r)).json();
@@ -55,6 +55,12 @@ export async function* chat(body) {
 // Respuesta oral corta: {leccion, ejercicio, texto} -> {responde, corregida, explicacion}
 export async function responder(body) {
   const r = await fetch('api/responder', { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+  return (await check(r)).json();
+}
+
+// Situación a medida: {situacion, subnivel} -> ficha {titulo, descripcion, rol_tutor, objetivos, expresiones}
+export async function escenario(body) {
+  const r = await fetch('api/escenario', { method: 'POST', headers: headers(), body: JSON.stringify(body) });
   return (await check(r)).json();
 }
 

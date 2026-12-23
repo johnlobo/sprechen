@@ -51,9 +51,9 @@
   <div class="list">
     {#each g.items as c}
       <a class="card item" href={'#/conv/' + c.id}>
-        <span class="icon-tile"><Icon name={SCENARIO_ICONS[c.scenario] ?? (c.scenario.includes('-test/') ? 'test' : 'book')} /></span>
+        <span class="icon-tile"><Icon name={SCENARIO_ICONS[c.scenario] ?? (c.scenario.startsWith('mio:') ? 'chat' : c.scenario.includes('-test/') ? 'test' : 'book')} /></span>
         <div class="grow">
-          <b>{convTitle(c.scenario, scenarios)}</b>
+          <b>{convTitle(c.scenario, scenarios, c.title)}</b>
           <span class="mut small">{hora(c.created)}{#if c.summary}{' · '}{c.summary}{/if}</span>
         </div>
         {#if !c.ended}

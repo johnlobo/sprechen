@@ -105,6 +105,13 @@ async def complete(messages, max_tokens=600) -> tuple[str, str]:
     return text, engine
 
 
+async def complete_cloud(messages, max_tokens=1500, temperature=0.7, timeout=45) -> str:
+    """Respuesta completa solo con OpenRouter: para tareas que el modelo local no hace bien."""
+    async def run():
+        return "".join([p async for p in stream_openrouter(messages, max_tokens, temperature)])
+    return await asyncio.wait_for(run(), timeout)
+
+
 def parse_json(text: str) -> dict:
     """Extrae el primer objeto JSON del texto (los modelos a veces lo envuelven en ```)."""
     m = re.search(r"\{.*\}", text, re.S)

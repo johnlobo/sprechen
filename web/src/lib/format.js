@@ -2,7 +2,9 @@
 export const fecha = (iso) => new Date(iso).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
 
 // Título de una conversación guardada: el escenario libre, o la lección / test del que viene (clave «<id>/<ejercicio>»).
-export function convTitle(key, scenarios = []) {
+// saved: título guardado en la conversación (situaciones a medida, clave «mio:<id>»).
+export function convTitle(key, scenarios = [], saved = '') {
+  if (key.startsWith('mio:')) return saved || 'Mi situación';
   const s = scenarios.find((x) => x.key === key);
   if (s) return s.title;
   if (!key.includes('/')) return key;

@@ -6,13 +6,22 @@
   import { Player } from '../lib/player.js';
   import { splitSentences } from '../lib/sentences.js';
   import { finalize } from '../lib/finalize.js';
+  import { miNivel } from '../lib/situaciones.js';
   import Corrections from './Corrections.svelte';
+  import Say from '../ex/Say.svelte';
 
   // lesson (opcional): {leccion, ejercicio, objetivos, ondone(result)} cuando la conversación es el paso 4 de una lección
   // player (opcional): en una lección se usa el mismo reproductor que el resto de la lección; algunos
   // navegadores (sobre todo en el móvil) dejan mudo un segundo AudioContext creado más tarde.
   let { scenario, settings, user, lesson = null, player: shared = null } = $props();
-  const lessonRef = $derived(lesson ? { leccion: lesson.leccion, ejercicio: lesson.ejercicio } : null);
+  // scenario.ficha: situación a medida, con sus objetivos y expresiones; va entera en cada petición (el servidor no guarda nada)
+  const ficha = $derived(scenario.ficha ?? null);
+  const objetivos = $derived(lesson?.objetivos ?? ficha?.objetivos ?? null);
+  let level = $state('');
+  let aid = $state(false);         // panel de expresiones abierto
+  // svelte-ignore state_referenced_locally
+  const levelReady = lesson ? null : Promise.resolve(scenario.subnivel || miNivel(user)).then((n) => (level = n));
+  const lessonRef = $derived(lesson ? { leccion: lesson.leccion, ejercicio: lesson.ejercicio } : { subnivel: level, ...(ficha ? { ficha } : {}) });
 
   // start | thinking | speaking | idle | opening | listening | transcribing | correcting | done
   let status = $state('start');
@@ -40,10 +49,12 @@
 
   async function begin() {
     await player.unlock();   // el audio solo puede empezar tras un clic
-    status = 'thinking';
+    status = 'thinking'; aid = false;
+    await levelReady;
     try {
       conv = await pb.collection('conversations').create({
-        owner: user.id, scenario: scenario.key, correction_mode: settings.correction_mode, level: 'A1-A2',
+        owner: user.id, scenario: scenario.key, correction_mode: settings.correction_mode, level: level || 'A1-A2',
+        ...(ficha ? { title: scenario.title } : {}),
       });
     } catch (e) {
       error = 'No se pudo crear la conversación: ' + e.message;
@@ -66,7 +77,7 @@
       .then(() => { if (status === 'thinking') status = 'speaking'; })
       .catch((e) => { error = 'No se pudo leer en voz alta: ' + e.message; });
     try {
-      for await (const ev of api.chat({ scenario: scenario.key, correction_mode: settings.correction_mode, messages: hist, ...(lessonRef ?? {}) })) {
+      for await (const ev of api.chat({ scenario: scenario.key, correction_mode: settings.correction_mode, messages: hist, ...lessonRef })) {
         if (ev.type === 'engine') {
           engine = ev.engine;
           note = ev.engine === 'ollama' ? 'Responde el tutor local de respaldo (el principal no contestó).' : '';
@@ -156,13 +167,26 @@
     <a href="#/hablar">← Hablar</a>
   </div>
   <h1>{scenario.title}</h1>
+  {#if level}<span class="pill">Nivel {level}</span>{/if}
 {/if}
 <p class="mut small">{scenario.description}</p>
-{#if lesson && status === 'start'}
+{#if objetivos && status === 'start'}
   <div class="card small">
     <b>En esta conversación intenta:</b>
-    {#each lesson.objetivos as o}<div>• {o.texto}</div>{/each}
+    {#each objetivos as o}<div>• {o.texto}</div>{/each}
   </div>
+{/if}
+{#if ficha && status !== 'done'}
+  <details class="card small aid" class:live-aid={status !== 'start'} bind:open={aid}>
+    <summary><b>Expresiones útiles{status === 'start' ? '' : ' y objetivos'}</b></summary>
+    {#if status !== 'start'}{#each objetivos as o}<div>• {o.texto}</div>{/each}<hr />{/if}
+    {#each ficha.expresiones as x}
+      <div class="exp">
+        <span><b lang="de">{x.de}</b><br /><span class="mut">{x.es}</span></span>
+        {#if status === 'start' || status === 'idle'}<Say text={x.de} {player} speed={settings.speech_speed} />{/if}
+      </div>
+    {/each}
+  </details>
 {/if}
 
 <div class="chat">
@@ -178,9 +202,9 @@
 {#if error}<p class="err small">{error}</p>{/if}
 
 {#if status === 'done'}
-  {#if lesson}
+  {#if objetivos}
     <h2>Objetivos</h2>
-    {#each lesson.objetivos as o}
+    {#each objetivos as o}
       {@const hit = result?.objetivos?.find((x) => x.id === o.id)?.cumplido}
       <div>{hit ? '✅' : '⬜'} {o.texto}</div>
     {/each}
@@ -210,6 +234,9 @@
 
 <style>
   .chat { min-height: 30vh; padding-bottom: 12px; }
+  .aid { margin-top: 10px; } .aid summary { cursor: pointer; } .aid hr { border: 0; border-top: 1px solid var(--line, #8883); }
+  .live-aid[open] { max-height: 38vh; overflow-y: auto; }
+  .exp { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
   .live { opacity: .75; font-style: italic; }
   .dock { position: sticky; bottom: 0; margin: 0 -4px; padding: 24px 4px calc(12px + env(safe-area-inset-bottom));
     background: linear-gradient(transparent, var(--bg) 30%); text-align: center; z-index: 5; }

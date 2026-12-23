@@ -6,8 +6,9 @@ Rutas:
   GET  /api/scenarios
   WS   /ws/stt           Vosk en streaming. 1er mensaje: {"token": ..., "frases"?: [las esperadas]}; luego PCM 16 kHz; "end" al parar
   POST /api/tts          {text, speed} -> audio/wav (Piper)
-  POST /api/chat         {scenario, correction_mode, messages} -> NDJSON en streaming
-  POST /api/correct      {messages, leccion?, ejercicio?} -> {items, summary, engine, objetivos?}
+  POST /api/escenario    {situacion, subnivel} -> ficha de una situación a medida (docs/escenarios.md)
+  POST /api/chat         {scenario, correction_mode, messages, subnivel?, leccion+ejercicio? | ficha?} -> NDJSON en streaming
+  POST /api/correct      {messages, leccion+ejercicio? | ficha?} -> {items, summary, engine, objetivos?}
   POST /api/responder    {leccion, ejercicio, texto} -> {responde, corregida, explicacion}
   GET  /api/curso        subniveles, unidades y lecciones (sin el contenido de cada lección)
   GET  /api/lexico       diccionario completo
@@ -24,7 +25,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSock
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import config, content, llm, prompts, voice
+from . import config, content, escenarios, llm, prompts, voice
 from .auth import current_user, verify
 
 
@@ -145,7 +146,13 @@ async def leccion(lesson_id: str, _uid: str = Depends(current_user)):
 
 
 def lesson_conversation(body: dict) -> dict | None:
-    """Si la conversación es de una lección, su ejercicio (el prompt sale del contenido, no del navegador)."""
+    """Si la conversación es de una lección, su ejercicio (el prompt sale del contenido, no del navegador).
+    Si es una situación a medida, su ficha validada con la misma forma."""
+    if body.get("ficha") and not body.get("leccion"):
+        try:
+            return escenarios.as_lesson(body["ficha"], body.get("subnivel"))
+        except ValueError as e:
+            raise HTTPException(400, f"Situación no válida: {e}")
     if not body.get("leccion"):
         return None
     ex = content.conversation(CURSO, str(body["leccion"]), str(body.get("ejercicio", "")))
@@ -158,6 +165,22 @@ def lesson_conversation(body: dict) -> dict | None:
 async def scenarios():
     return [{"key": k, "title": v["title"], "description": v["description"]}
             for k, v in prompts.SCENARIOS.items()]
+
+
+@app.post("/api/escenario")
+async def escenario(request: Request, _uid: str = Depends(current_user)):
+    """Convierte la situación que describe el alumno en una ficha para el tutor. No guarda nada."""
+    body = await request.json()
+    situacion = str(body.get("situacion", "")).strip()[:escenarios.MAX_SITUACION]
+    if len(situacion) < 10:
+        raise HTTPException(400, "Describe la situación con un poco más de detalle")
+    sub = escenarios.subnivel(body.get("subnivel")) or "A1.2"
+    for attempt in (1, 2):
+        try:
+            return escenarios.clean(llm.parse_json(await llm.complete_cloud(prompts.scenario_messages(situacion, sub))))
+        except Exception as e:
+            print(f"escenario (intento {attempt}): {type(e).__name__}: {e}", flush=True)
+    raise HTTPException(502, "No se pudo preparar la situación. Inténtalo de nuevo.")
 
 
 def clean_history(raw) -> list[dict]:
@@ -221,7 +244,8 @@ async def chat(request: Request, _uid: str = Depends(current_user)):
     body = await request.json()
     history = clean_history(body.get("messages") or [])
     mode = body.get("correction_mode") if body.get("correction_mode") in ("end", "inline") else "end"
-    messages = prompts.chat_messages(body.get("scenario", "smalltalk"), mode, history, lesson_conversation(body))
+    messages = prompts.chat_messages(body.get("scenario", "smalltalk"), mode, history, lesson_conversation(body),
+                                     escenarios.subnivel(body.get("subnivel")))
 
     async def gen():
         t0 = time.perf_counter()

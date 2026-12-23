@@ -109,6 +109,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was sucht die Chefin?", opciones: [ihren Ordner, ihren Kuli, ihren Kalender], correcta: 0}
         - {tipo: elegir, enunciado: "Wann ist Feierabend?", opciones: [um zwölf, um acht, um fünf], correcta: 2}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist das Problem?"
+      es: "¿Cuál es el problema?"
+      pide: "Di que algo de la oficina no funciona."
+      modelo: "Der Drucker funktioniert nicht."
+    - id: r2
+      tipo: responder
+      pregunta: "Was brauchst du?"
+      es: "¿Qué necesitas?"
+      pide: "Di que falta algo (Es gibt kein …)."
+      modelo: "Es gibt kein Papier mehr."
+    - id: r3
+      tipo: responder
+      pregunta: "Wann hast du Feierabend?"
+      es: "¿A qué hora terminas de trabajar?"
+      pide: "Di a qué hora."
+      modelo: "Ich habe um fünf Uhr Feierabend."
+
   conversacion:
     - id: e9
       tipo: conversacion

@@ -85,6 +85,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie lange bleiben die Gäste?", opciones: ["zwei Nächte", "eine Nacht", "zehn Nächte"], correcta: 0}
         - {tipo: elegir, enunciado: "Wohin gehen sie zuerst?", opciones: ["ins Restaurant", "ins Schwimmbad", "in den Garten"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hotel am Park, guten Tag! Was kann ich für Sie tun?"
+      es: "Hotel am Park, ¡buenos días! ¿Qué puedo hacer por usted?"
+      pide: "Pide una habitación."
+      modelo: "Ich möchte ein Doppelzimmer reservieren."
+    - id: r2
+      tipo: responder
+      pregunta: "Für wie viele Nächte?"
+      es: "¿Para cuántas noches?"
+      pide: "Di las noches y las personas."
+      modelo: "Für zwei Nächte und zwei Personen."
+    - id: r3
+      tipo: responder
+      pregunta: "Wohin gehen Sie heute Abend?"
+      es: "¿Adónde va esta noche?"
+      pide: "Responde con «ins» o «in die»."
+      modelo: "Ich gehe ins Restaurant."
+
   conversacion:
     - id: e9
       tipo: conversacion

@@ -144,6 +144,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie ist die Hausnummer?", opciones: [zweiunddreißig, dreiundzwanzig, dreizehn], correcta: 1}
         - {tipo: elegir, enunciado: "Wie sagt man die E-Mail-Adresse?", opciones: ["sofia Punkt garcia ät web Punkt de", "sofia ät garcia Punkt web ät de", "sofia Strich garcia ät web Punkt de"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wo wohnen Sie?"
+      es: "¿Dónde vive usted?"
+      pide: "Di una calle con su número."
+      modelo: "Ich wohne in der Lindenstraße dreiundzwanzig."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie ist Ihr Nachname?"
+      es: "¿Cuál es su apellido?"
+      pide: "Di tu apellido."
+      modelo: "Mein Nachname ist Weber."
+    - id: r3
+      tipo: responder
+      pregunta: "Mein Name ist Wagner."
+      es: "Me llamo Wagner."
+      pide: "Pregunta cómo se escribe."
+      modelo: "Wie schreibt man das?"
+
   conversacion:
     - id: e9
       tipo: conversacion

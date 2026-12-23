@@ -118,6 +118,26 @@ pasos:
         - {tipo: vf, enunciado: "Emma findet Tennis toll.", correcta: false}
         - {tipo: vf, enunciado: "Lukas und Emma schwimmen gern.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machst du lieber: lesen oder fernsehen?"
+      es: "¿Qué prefieres: leer o ver la tele?"
+      pide: "Di qué prefieres con «lieber»."
+      modelo: "Ich lese lieber."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie findest du Fußball?"
+      es: "¿Qué te parece el fútbol?"
+      pide: "Da tu opinión con «Ich finde …»."
+      modelo: "Ich finde Fußball langweilig."
+    - id: r3
+      tipo: responder
+      pregunta: "Was machst du am liebsten?"
+      es: "¿Qué es lo que más te gusta hacer?"
+      pide: "Responde con «am liebsten»."
+      modelo: "Am liebsten spiele ich Tennis."
+
   conversacion:
     - id: e9
       tipo: conversacion

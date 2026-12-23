@@ -85,6 +85,26 @@ pasos:
         - {tipo: elegir, enunciado: "Warum kann Herr Braun am Dienstag nicht kommen?", opciones: ["Weil er krank ist.", "Weil er auf Dienstreise ist.", "Weil er kocht."], correcta: 0}
         - {tipo: elegir, enunciado: "Wen soll Frau Roth zurückrufen?", opciones: [Herrn Braun, Frau Weber, ihren Mann], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, hier ist Braun. Ist Frau Sommer da?"
+      es: "Buenos días, soy Braun. ¿Está la señora Sommer?"
+      pide: "Di que no está y pregunta de qué se trata."
+      modelo: "Nein, sie ist leider nicht da. Worum geht es, bitte?"
+    - id: r2
+      tipo: responder
+      pregunta: "Es geht um den Vertrag. Es ist dringend."
+      es: "Se trata del contrato. Es urgente."
+      pide: "Di que tomas nota y que ella le devolverá la llamada."
+      modelo: "Gut, ich sage ihr Bescheid. Sie ruft Sie zurück."
+    - id: r3
+      tipo: responder
+      pregunta: "Warum war gestern niemand da?"
+      es: "¿Por qué no había nadie ayer?"
+      pide: "Explícalo con war, hatte o konnte."
+      modelo: "Tut mir leid, wir hatten eine lange Besprechung."
+
   conversacion:
     - id: e9
       tipo: conversacion

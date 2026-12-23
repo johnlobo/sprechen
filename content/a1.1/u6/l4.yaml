@@ -109,6 +109,26 @@ pasos:
         - {tipo: vf, enunciado: "Ana spricht sehr gut Deutsch.", correcta: false}
         - {tipo: vf, enunciado: "Thomas Berger ist der Chef.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Willkommen in der Firma! Wer sind Sie?"
+      es: "¡Bienvenido a la empresa! ¿Quién es usted?"
+      pide: "Di tu nombre y de dónde eres."
+      modelo: "Guten Tag! Ich bin Ana Klein und ich komme aus Spanien."
+    - id: r2
+      tipo: responder
+      pregunta: "Was sind Sie von Beruf und was sprechen Sie?"
+      es: "¿Cuál es su profesión y qué idiomas habla?"
+      pide: "Di tu profesión y tus idiomas."
+      modelo: "Ich bin Ingenieurin. Ich spreche Spanisch, Englisch und ein bisschen Deutsch."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich bin Sara, deine Kollegin."
+      es: "Soy Sara, tu compañera."
+      pide: "Di que encantado o encantada y hazle una pregunta."
+      modelo: "Freut mich, Sara! Wo wohnst du?"
+
   conversacion:
     - id: e8
       tipo: conversacion

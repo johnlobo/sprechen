@@ -96,6 +96,26 @@ pasos:
         - {tipo: vf, enunciado: "Die Schuhe sind auch im Sale.", correcta: false}
         - {tipo: vf, enunciado: "Am Sonntag ist das Modehaus Berger offen.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, was suchen Sie?"
+      es: "Buenos días, ¿qué busca?"
+      pide: "Di qué necesitas comprar."
+      modelo: "Ich will ein Hemd kaufen."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie finden Sie den Pullover?"
+      es: "¿Qué le parece el jersey?"
+      pide: "Di que es bonito, pero que tiene un problema."
+      modelo: "Der Pullover ist schön, aber zu teuer."
+    - id: r3
+      tipo: responder
+      pregunta: "Nehmen Sie die Schuhe?"
+      es: "¿Se lleva los zapatos?"
+      pide: "Decide si te los llevas."
+      modelo: "Ja, ich nehme die Schuhe."
+
   conversacion:
     - id: e8
       tipo: conversacion

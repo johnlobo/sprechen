@@ -118,6 +118,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was ist Pablo von Beruf?", opciones: [Koch, Ingenieur, Student], correcta: 1}
         - {tipo: vf, enunciado: "Sofía ist Studentin.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was sind Sie von Beruf?"
+      es: "¿A qué se dedica usted?"
+      pide: "Di tu profesión."
+      modelo: "Ich bin Informatiker."
+    - id: r2
+      tipo: responder
+      pregunta: "Was macht deine Schwester oder dein Bruder?"
+      es: "¿A qué se dedica tu hermana o tu hermano?"
+      pide: "Di la profesión de alguien de tu familia."
+      modelo: "Meine Schwester ist Lehrerin."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich bin Ärztin. Und Sie?"
+      es: "Soy médica. ¿Y usted?"
+      pide: "Di tu profesión, o que eres estudiante."
+      modelo: "Ich bin Student."
+
   conversacion:
     - id: e9
       tipo: conversacion

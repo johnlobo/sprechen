@@ -125,6 +125,26 @@ pasos:
         - {tipo: vf, enunciado: "Die Jacke in Schwarz ist zu groß.", correcta: false}
         - {tipo: elegir, enunciado: "Welche Farbe hat die Jacke am Ende?", opciones: [schwarz, rot, blau], correcta: 2}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Kann ich Ihnen helfen? Was suchen Sie?"
+      es: "¿Le puedo ayudar? ¿Qué busca?"
+      pide: "Di qué prenda buscas y de qué color."
+      modelo: "Ich suche eine Jacke in Blau."
+    - id: r2
+      tipo: responder
+      pregunta: "Welche Größe haben Sie?"
+      es: "¿Qué talla tiene?"
+      pide: "Di tu talla y pide probártela."
+      modelo: "Größe vierzig. Kann ich die Jacke anprobieren?"
+    - id: r3
+      tipo: responder
+      pregunta: "Wie ist die Hose?"
+      es: "¿Qué tal el pantalón?"
+      pide: "Di qué problema tiene."
+      modelo: "Die Hose ist zu klein."
+
   conversacion:
     - id: e9
       tipo: conversacion

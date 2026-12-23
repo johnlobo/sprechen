@@ -86,6 +86,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was hat Tim?", opciones: [Schnupfen, Zahnschmerzen, Husten], correcta: 0}
         - {tipo: elegir, enunciado: "Was müssen sie heute machen?", opciones: ["die Küche putzen", "zum Arzt gehen", "arbeiten"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was tut dir weh?"
+      es: "¿Qué te duele?"
+      pide: "Di qué te duele."
+      modelo: "Mein Rücken tut weh."
+    - id: r2
+      tipo: responder
+      pregunta: "Was fehlt Ihnen denn?"
+      es: "¿Qué le pasa?"
+      pide: "Di dos síntomas con «Ich habe …»."
+      modelo: "Ich habe Fieber und Husten."
+    - id: r3
+      tipo: responder
+      pregunta: "Kommst du heute zur Arbeit?"
+      es: "¿Vienes hoy a trabajar?"
+      pide: "Di que estás enfermo y qué vas a hacer."
+      modelo: "Nein, ich bin krank. Ich bleibe zu Hause."
+
   conversacion:
     - id: e9
       tipo: conversacion

@@ -120,6 +120,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wann ist Lena im Sommer frei?", opciones: [am Montag, am Freitag, am Donnerstag], correcta: 1}
         - {tipo: vf, enunciado: "Lena hat im Mai Geburtstag.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wann hast du Geburtstag?"
+      es: "¿Cuándo es tu cumpleaños?"
+      pide: "Di en qué mes es."
+      modelo: "Ich habe im Mai Geburtstag."
+    - id: r2
+      tipo: responder
+      pregunta: "Von wann bis wann arbeitest du?"
+      es: "¿De qué hora a qué hora trabajas?"
+      pide: "Di tu horario con von … bis …"
+      modelo: "Ich arbeite von neun bis fünf."
+    - id: r3
+      tipo: responder
+      pregunta: "Wann machst du Urlaub?"
+      es: "¿Cuándo te vas de vacaciones?"
+      pide: "Di en qué mes o estación."
+      modelo: "Ich mache im Sommer Urlaub."
+
   conversacion:
     - id: e10
       tipo: conversacion

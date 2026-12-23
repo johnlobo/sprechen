@@ -89,6 +89,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wer bringt Bücher?", opciones: [ihr Mann, ihre Tochter, ihre Freundin], correcta: 0}
         - {tipo: elegir, enunciado: "Wie findet sie das Zimmer?", opciones: ["Es gefällt ihr.", "Es ist zu klein.", "Es ist dunkel."], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie geht es dir heute?"
+      es: "¿Cómo estás hoy?"
+      pide: "Di cómo estás."
+      modelo: "Mir geht es gut, danke."
+    - id: r2
+      tipo: responder
+      pregunta: "Gefällt dir deine Stadt?"
+      es: "¿Te gusta tu ciudad?"
+      pide: "Responde con «gefällt mir»."
+      modelo: "Ja, meine Stadt gefällt mir sehr gut."
+    - id: r3
+      tipo: responder
+      pregunta: "Kannst du mir helfen?"
+      es: "¿Puedes ayudarme?"
+      pide: "Di que sí, que le ayudas."
+      modelo: "Ja, ich helfe dir gern."
+
   conversacion:
     - id: e9
       tipo: conversacion

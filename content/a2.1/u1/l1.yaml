@@ -88,6 +88,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was haben sie am Samstag gemacht?", opciones: ["Sie sind an den Strand gegangen.", "Sie sind nach Wien geflogen.", "Sie sind nach Hause gekommen."], correcta: 0}
         - {tipo: elegir, enunciado: "Wann sind sie nach Hause gekommen?", opciones: [am Sonntag, am Samstag, am Freitag], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wohin bist du letztes Jahr gefahren?"
+      es: "¿Adónde fuiste el año pasado?"
+      pide: "Di adónde fuiste y en qué transporte."
+      modelo: "Ich bin mit dem Zug nach Köln gefahren."
+    - id: r2
+      tipo: responder
+      pregunta: "Bist du letztes Jahr geflogen?"
+      es: "¿Viajaste en avión el año pasado?"
+      pide: "Di adónde volaste, o que no has volado."
+      modelo: "Ja, ich bin nach Italien geflogen."
+    - id: r3
+      tipo: responder
+      pregunta: "Was hast du dort gemacht?"
+      es: "¿Qué hiciste allí?"
+      pide: "Cuenta algo de tu último viaje."
+      modelo: "Ich bin an den Strand gegangen und habe viel fotografiert."
+
   conversacion:
     - id: e9
       tipo: conversacion

@@ -128,6 +128,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie ist die Hausnummer von Frau Weber?", opciones: [hundertzwölf, hundertzwanzig, zwölf], correcta: 0}
         - {tipo: vf, enunciado: "Marco wohnt in der Bahnhofstraße 70.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist zwanzig und fünf?"
+      es: "¿Cuánto es veinte y cinco?"
+      pide: "Di el resultado."
+      modelo: "Das ist fünfundzwanzig."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie ist die Hausnummer?"
+      es: "¿Cuál es el número de la casa?"
+      pide: "Di que es el treinta y cuatro."
+      modelo: "Die Hausnummer ist vierunddreißig."
+    - id: r3
+      tipo: responder
+      pregunta: "Ist das die Hausnummer zweiundfünfzig?"
+      es: "¿Es el número cincuenta y dos?"
+      pide: "Di que no, que es el veinticinco."
+      modelo: "Nein, das ist die Nummer fünfundzwanzig."
+
   conversacion:
     - id: e9
       tipo: conversacion

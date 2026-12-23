@@ -90,6 +90,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wo ist der Pass?", opciones: ["in der Jacke", "in der Tasche", "unter dem Bett"], correcta: 0}
         - {tipo: elegir, enunciado: "Wo steht die Tasche?", opciones: ["neben der Tür", "auf dem Stuhl", "im Schrank"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wohin stellst du den Koffer?"
+      es: "¿Dónde pones la maleta?"
+      pide: "Di dónde la pones (con den / die / das)."
+      modelo: "Ich stelle den Koffer neben den Schrank."
+    - id: r2
+      tipo: responder
+      pregunta: "Wo liegt dein Handy?"
+      es: "¿Dónde está tu móvil?"
+      pide: "Di dónde está (con dem / der)."
+      modelo: "Mein Handy liegt auf dem Tisch."
+    - id: r3
+      tipo: responder
+      pregunta: "Wohin hängst du das Bild?"
+      es: "¿Dónde cuelgas el cuadro?"
+      pide: "Di dónde lo cuelgas."
+      modelo: "Ich hänge das Bild an die Wand."
+
   conversacion:
     - id: e9
       tipo: conversacion

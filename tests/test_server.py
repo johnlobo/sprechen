@@ -310,3 +310,39 @@ def test_tutor_reglas_por_nivel():
     a2 = prompts.system_prompt("", "end", {**base, "subnivel": "A2.1"})
     assert "nur Hauptsätze" in a1 and "nur Hauptsätze" not in a2
     assert "weil oder dass" in a2
+
+
+# ---------------------------------------------------------------- respuestas orales cortas
+def test_cada_leccion_tiene_tres_preguntas_orales():
+    for l in main.CURSO["lecciones"].values():
+        assert [e["tipo"] for e in l["pasos"]["hablar"]] == ["responder"] * 3, l["id"]
+
+
+def test_responder(client, monkeypatch):
+    answers = []
+
+    async def fake_complete(messages, max_tokens=600):
+        assert "Wie heißt du?" in messages[0]["content"] and "A1.1" in messages[0]["content"]
+        return answers.pop(0), "openrouter"
+    monkeypatch.setattr(llm, "complete", fake_complete)
+    body = {"leccion": "a1.1-u1-l1", "ejercicio": "r1", "texto": "ich heißen ana"}
+    answers.append('{"responde": true, "corregida": "Ich heiße Ana.", "explicacion": "Con «ich», «heiße»."}')
+    assert client.post("/api/responder", json=body).json() == {
+        "responde": True, "corregida": "Ich heiße Ana.", "explicacion": "Con «ich», «heiße»."}
+    # si solo cambian mayúsculas y puntuación, no hay nada que corregir
+    answers.append('{"responde": true, "corregida": "Ich heiße Ana.", "explicacion": "Mayúscula."}')
+    r = client.post("/api/responder", json={**body, "texto": "ich heiße ana"}).json()
+    assert r == {"responde": True, "corregida": "", "explicacion": ""}
+    answers.append('{"responde": true, "corregida": "Ich wohne in Köln.", "explicacion": "Köln va con mayúscula."}')
+    assert client.post("/api/responder", json=body).json()["explicacion"] == ""
+    # JSON incompleto dos veces: error claro, no un fallo del alumno
+    answers.extend(["{}", "nada"])
+    assert client.post("/api/responder", json=body).status_code == 502
+    assert client.post("/api/responder", json={**body, "texto": " "}).status_code == 400
+    assert client.post("/api/responder", json={**body, "ejercicio": "e9"}).status_code == 404
+    assert client.post("/api/responder", json={**body, "leccion": "nada"}).status_code == 404
+
+
+def test_content_responder_incompleto(tmp_path):
+    with pytest.raises(content.ContentError, match="responder necesita"):
+        content.load(_lesson_dir(tmp_path, BASE % '{id: e1, tipo: responder, pregunta: "Wie?"}'))

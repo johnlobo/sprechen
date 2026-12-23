@@ -124,6 +124,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wer wohnt in Hamburg?", opciones: [der Bruder, die Schwester, der Vater], correcta: 0}
         - {tipo: vf, enunciado: "Leo ist der Bruder.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wer ist das auf dem Foto?"
+      es: "¿Quién es esa persona de la foto?"
+      pide: "Presenta a alguien de tu familia."
+      modelo: "Das ist meine Schwester."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie heißt deine Mutter?"
+      es: "¿Cómo se llama tu madre?"
+      pide: "Di cómo se llama."
+      modelo: "Meine Mutter heißt Maria."
+    - id: r3
+      tipo: responder
+      pregunta: "Sind das deine Eltern?"
+      es: "¿Son esos tus padres?"
+      pide: "Di que sí y cómo se llaman."
+      modelo: "Ja, das sind meine Eltern. Sie heißen Peter und Anna."
+
   conversacion:
     - id: e9
       tipo: conversacion

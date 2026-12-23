@@ -127,6 +127,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie heißt der Mann?", opciones: [Lena, Marco, Weber], correcta: 1}
         - {tipo: vf, enunciado: "Marco sagt «Guten Morgen» zu Frau Weber.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hallo! Wie heißt du?"
+      es: "¡Hola! ¿Cómo te llamas?"
+      pide: "Saluda y di tu nombre."
+      modelo: "Hallo! Ich heiße Marco."
+    - id: r2
+      tipo: responder
+      pregunta: "Guten Tag! Ich bin Frau Weber. Wie heißen Sie?"
+      es: "¡Buenos días! Soy la señora Weber. ¿Cómo se llama usted?"
+      pide: "Saluda de forma educada y di tu nombre."
+      modelo: "Guten Tag, Frau Weber! Ich bin Thomas Klein."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich bin Lena. Freut mich!"
+      es: "Soy Lena. ¡Encantada!"
+      pide: "Di que encantado o encantada y quién eres."
+      modelo: "Freut mich, Lena! Ich bin Marco."
+
   conversacion:
     - id: e9
       tipo: conversacion

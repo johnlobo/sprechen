@@ -133,6 +133,26 @@ pasos:
         - {tipo: vf, enunciado: "Die Schwester von Paul hat zwei Kinder.", correcta: true}
         - {tipo: vf, enunciado: "Die Großeltern wohnen in Berlin.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hast du Geschwister?"
+      es: "¿Tienes hermanos?"
+      pide: "Di si tienes y cuántos."
+      modelo: "Ja, ich habe zwei Brüder."
+    - id: r2
+      tipo: responder
+      pregunta: "Haben Sie Kinder?"
+      es: "¿Tiene usted hijos?"
+      pide: "Di si tienes hijos y cuántos."
+      modelo: "Nein, ich habe keine Kinder."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich habe drei Kinder. Und du?"
+      es: "Tengo tres hijos. ¿Y tú?"
+      pide: "Di a quién tienes tú en tu familia."
+      modelo: "Ich habe eine Tochter und einen Sohn."
+
   conversacion:
     - id: e9
       tipo: conversacion

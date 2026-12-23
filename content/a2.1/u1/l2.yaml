@@ -83,6 +83,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wann ist Lena aufgewacht?", opciones: [um acht, um sieben, um neun], correcta: 0}
         - {tipo: elegir, enunciado: "Was hat Lena gestern gemacht?", opciones: ["Sie hat Filme gesehen.", "Sie ist umgezogen.", "Sie hat gearbeitet."], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wann bist du heute aufgestanden?"
+      es: "¿A qué hora te has levantado hoy?"
+      pide: "Di a qué hora."
+      modelo: "Ich bin um sieben Uhr aufgestanden."
+    - id: r2
+      tipo: responder
+      pregunta: "Bist du am Sonntag zu Hause geblieben?"
+      es: "¿Te quedaste en casa el domingo?"
+      pide: "Responde y di qué hiciste."
+      modelo: "Ja, ich bin zu Hause geblieben und habe gelesen."
+    - id: r3
+      tipo: responder
+      pregunta: "Du kommst spät! Was ist passiert?"
+      es: "¡Llegas tarde! ¿Qué ha pasado?"
+      pide: "Explica qué ha pasado."
+      modelo: "Der Zug ist zu spät abgefahren."
+
   conversacion:
     - id: e9
       tipo: conversacion

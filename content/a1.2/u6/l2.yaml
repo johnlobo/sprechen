@@ -118,6 +118,26 @@ pasos:
         - {tipo: vf, enunciado: "Am Donnerstag hat der Drucker funktioniert.", correcta: false}
         - {tipo: elegir, enunciado: "Wann hat Sara den Bericht gedruckt?", opciones: [am Donnerstag, am Freitag, am Samstag], correcta: 1}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was hast du gestern gemacht?"
+      es: "¿Qué hiciste ayer?"
+      pide: "Cuenta una cosa que hiciste."
+      modelo: "Ich habe gestern viel gearbeitet."
+    - id: r2
+      tipo: responder
+      pregunta: "Was hast du am Wochenende gemacht?"
+      es: "¿Qué hiciste el fin de semana?"
+      pide: "Cuenta otra cosa, con ge- … -t."
+      modelo: "Ich habe Musik gehört und gekocht."
+    - id: r3
+      tipo: responder
+      pregunta: "Hast du heute schon telefoniert?"
+      es: "¿Has hablado hoy por teléfono?"
+      pide: "Responde con una frase completa."
+      modelo: "Ja, ich habe mit einem Kunden telefoniert."
+
   conversacion:
     - id: e9
       tipo: conversacion

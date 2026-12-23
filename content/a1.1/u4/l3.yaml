@@ -127,6 +127,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was isst Marco?", opciones: [einen Apfelkuchen, die Tomatensuppe, ein Brötchen], correcta: 1}
         - {tipo: elegir, enunciado: "Was kostet der Apfelkuchen?", opciones: ["3,50 €", "3,90 €", "4,20 €"], correcta: 1}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was nehmen Sie?"
+      es: "¿Qué va a tomar?"
+      pide: "Pide algo de comer y algo de beber."
+      modelo: "Ich nehme einen Salat und ein Wasser, bitte."
+    - id: r2
+      tipo: responder
+      pregunta: "Noch etwas?"
+      es: "¿Algo más?"
+      pide: "Pide una cosa más."
+      modelo: "Ja, einen Kaffee, bitte."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich nehme den Apfelkuchen. Was nimmst du?"
+      es: "Yo tomo la tarta de manzana. ¿Qué tomas tú?"
+      pide: "Di qué tomas tú."
+      modelo: "Ich nehme einen Tee und ein Brötchen."
+
   conversacion:
     - id: e9
       tipo: conversacion

@@ -100,6 +100,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie ist die Telefonnummer?", opciones: ["0152 38649", "0125 38649", "0152 36849"], correcta: 0}
         - {tipo: vf, enunciado: "Herr Costa sagt die Nummer nur einmal.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag! Wie ist Ihr Name?"
+      es: "¡Buenos días! ¿Cómo se llama usted?"
+      pide: "Saluda y di tu nombre y tu apellido."
+      modelo: "Guten Tag! Mein Name ist Ana Klein."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie ist Ihre Adresse?"
+      es: "¿Cuál es su dirección?"
+      pide: "Di una calle, un número y una ciudad."
+      modelo: "Meine Adresse ist Gartenstraße zwölf in Berlin."
+    - id: r3
+      tipo: responder
+      pregunta: "Und Ihre Telefonnummer, bitte?"
+      es: "¿Y su número de teléfono, por favor?"
+      pide: "Pide un momento y di un número inventado."
+      modelo: "Moment, bitte. Die Nummer ist null, eins, fünf, zwei, acht."
+
   conversacion:
     - id: e8
       tipo: conversacion

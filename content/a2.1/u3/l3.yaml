@@ -88,6 +88,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wo muss die Frau umsteigen?", opciones: [in Ulm, in Lindau, am See], correcta: 0}
         - {tipo: elegir, enunciado: "Wohin fährt sie nach dem See?", opciones: ["in die Berge", "ans Meer", "nach Ulm"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag! Wohin möchten Sie fahren?"
+      es: "¡Buenos días! ¿Adónde quiere ir?"
+      pide: "Pide un billete de ida y vuelta."
+      modelo: "Einmal nach Köln, hin und zurück, bitte."
+    - id: r2
+      tipo: responder
+      pregunta: "Wohin fährst du im Sommer?"
+      es: "¿Adónde vas en verano?"
+      pide: "Di si vas al mar, a la montaña o a una isla."
+      modelo: "Ich fahre im Sommer ans Meer."
+    - id: r3
+      tipo: responder
+      pregunta: "Warum kommst du so spät?"
+      es: "¿Por qué llegas tan tarde?"
+      pide: "Di que el tren tiene retraso."
+      modelo: "Der Zug hat Verspätung."
+
   conversacion:
     - id: e9
       tipo: conversacion

@@ -120,6 +120,26 @@ pasos:
         - {tipo: vf, enunciado: "Die Firma hat dreihundert Mitarbeiter.", correcta: false}
         - {tipo: vf, enunciado: "Sara arbeitet manchmal zu Hause.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wo arbeiten Sie?"
+      es: "¿Dónde trabaja usted?"
+      pide: "Di en qué empresa o en qué ciudad."
+      modelo: "Ich arbeite bei Siemens in Berlin."
+    - id: r2
+      tipo: responder
+      pregunta: "Als was arbeitest du?"
+      es: "¿De qué trabajas?"
+      pide: "Di de qué trabajas (als …)."
+      modelo: "Ich arbeite als Koch."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie heißt dein Chef oder deine Chefin?"
+      es: "¿Cómo se llama tu jefe o tu jefa?"
+      pide: "Di cómo se llama."
+      modelo: "Meine Chefin heißt Frau Berger."
+
   conversacion:
     - id: e9
       tipo: conversacion

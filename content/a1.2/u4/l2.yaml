@@ -116,6 +116,26 @@ pasos:
         - {tipo: vf, enunciado: "Jan steigt am Hauptbahnhof um.", correcta: true}
         - {tipo: elegir, enunciado: "Wer fährt mit dem Auto?", opciones: [Jan, die Chefin, die Person], correcta: 1}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie fährst du zur Arbeit?"
+      es: "¿Cómo vas al trabajo?"
+      pide: "Di en qué medio de transporte vas."
+      modelo: "Ich fahre mit dem Bus."
+    - id: r2
+      tipo: responder
+      pregunta: "Fährst du mit dem Auto zum Supermarkt?"
+      es: "¿Vas en coche al supermercado?"
+      pide: "Di que no, que vas a pie."
+      modelo: "Nein, ich gehe zu Fuß zum Supermarkt."
+    - id: r3
+      tipo: responder
+      pregunta: "Wo muss ich aussteigen?"
+      es: "¿Dónde tengo que bajar?"
+      pide: "Di que en la estación."
+      modelo: "Sie steigen am Bahnhof aus."
+
   conversacion:
     - id: e9
       tipo: conversacion

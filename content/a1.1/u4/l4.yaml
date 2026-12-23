@@ -117,6 +117,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was kostet es für Ana?", opciones: ["6,70 €", "7,60 €", "8,30 €"], correcta: 0}
         - {tipo: vf, enunciado: "Ana gibt dreißig Cent Trinkgeld.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Möchten Sie noch etwas?"
+      es: "¿Quiere algo más?"
+      pide: "Di que no y pide la cuenta."
+      modelo: "Nein, danke. Zahlen, bitte!"
+    - id: r2
+      tipo: responder
+      pregunta: "Zusammen oder getrennt?"
+      es: "¿Juntos o por separado?"
+      pide: "Di cómo pagáis."
+      modelo: "Zusammen, bitte."
+    - id: r3
+      tipo: responder
+      pregunta: "Das macht acht Euro fünfzig."
+      es: "Son ocho euros cincuenta."
+      pide: "Paga nueve euros y di que está bien así."
+      modelo: "Neun Euro. Stimmt so."
+
   conversacion:
     - id: e8
       tipo: conversacion

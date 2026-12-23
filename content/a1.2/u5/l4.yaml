@@ -94,6 +94,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie viele Bäder hat das Haus?", opciones: [eins, zwei, vier], correcta: 1}
         - {tipo: elegir, enunciado: "Wie findet die Frau das Haus manchmal?", opciones: [zu laut, zu ruhig, zu klein], correcta: 1}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie wohnst du?"
+      es: "¿Cómo es tu casa?"
+      pide: "Di cuántas habitaciones tiene y cómo es."
+      modelo: "Meine Wohnung hat zwei Zimmer. Sie ist klein, aber ruhig."
+    - id: r2
+      tipo: responder
+      pregunta: "Was gibt es in deinem Wohnzimmer?"
+      es: "¿Qué hay en tu salón?"
+      pide: "Di dos cosas que hay."
+      modelo: "Im Wohnzimmer gibt es ein Sofa und einen Tisch."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie ist deine Küche?"
+      es: "¿Cómo es tu cocina?"
+      pide: "Descríbela."
+      modelo: "Meine Küche ist neu und ziemlich hell."
+
   conversacion:
     - id: e8
       tipo: conversacion

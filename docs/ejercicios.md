@@ -64,6 +64,29 @@ tiene menos de 6, se reutilizan entre dictado y repetir.
   (el micrófono tarda en abrirse y antes se perdían las primeras palabras), y tras «He terminado» se graban 0,35 s más.
 - No entran en el repaso de fallos antes de la conversación.
 
+## 2b bis. Responder: respuestas orales cortas
+
+Paso «Responde en voz alta» (`pasos.hablar`), entre «Oír y hablar» y la conversación: 3 preguntas por lección,
+escritas a mano, que se contestan de viva voz (`web/src/ex/Responder.svelte`).
+
+```yaml
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wo wohnst du?"               # se lee en voz alta y se muestra
+      es: "¿Dónde vives?"                     # tras «¿Qué significa?»
+      pide: "Di en qué ciudad vives."         # siempre visible
+      modelo: "Ich wohne in Madrid."          # tras «Ver un ejemplo»; también orienta a la IA
+```
+
+- **Corrección:** Vosk transcribe sin pista (la respuesta es libre) y `POST /api/responder` pregunta a la IA si la
+  respuesta contesta (`responde`) y cómo se diría bien (`corregida`, `explicacion`). A la IA solo le llega el texto.
+- **Nota:** acierto si algún intento contesta a la pregunta, aunque tenga errores. Si la IA falla, se puede repetir la
+  corrección o seguir sin que cuente. «Ahora no puedo hablar» salta también los ejercicios de repetir que queden.
+- Las diferencias de mayúsculas o puntuación no se corrigen: la respuesta es hablada.
+- No entran en el repaso de fallos ni en el banco de errores.
+- **Al escribirlas:** solo con lo enseñado hasta esa lección, y que se puedan contestar sin deletrear (Vosk no lo entiende).
+
 ## 2c. Repaso espaciado de palabras
 
 Sesión diaria en `#/repaso`, con acceso desde Inicio (`web/src/lib/srs.js`, `views/Repaso.svelte`).

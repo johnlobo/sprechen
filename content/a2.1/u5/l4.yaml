@@ -70,6 +70,26 @@ pasos:
         - {tipo: elegir, enunciado: "Welchen Vorteil hat die erste Wohnung?", opciones: ["Sie liegt zentral.", "Sie ist größer.", "Sie ist günstiger."], correcta: 0}
         - {tipo: elegir, enunciado: "Bis wann müssen sie entscheiden?", opciones: ["bis morgen", "bis Montag", "bis heute Abend"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist für dich bei einer Wohnung am wichtigsten?"
+      es: "¿Qué es lo más importante para ti en un piso?"
+      pide: "Responde con «am wichtigsten»."
+      modelo: "Für mich ist die Lage am wichtigsten."
+    - id: r2
+      tipo: responder
+      pregunta: "Die erste Wohnung ist zentral, die zweite ist günstig. Welche nimmst du?"
+      es: "El primer piso es céntrico, el segundo es barato. ¿Cuál eliges?"
+      pide: "Elige uno y di por qué."
+      modelo: "Ich nehme die zweite Wohnung, weil sie günstiger ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Ist deine Wohnung größer als mein Zimmer? Mein Zimmer hat zwölf Quadratmeter."
+      es: "¿Es tu casa más grande que mi habitación? Mi habitación tiene doce metros cuadrados."
+      pide: "Compara las dos."
+      modelo: "Ja, meine Wohnung ist viel größer als dein Zimmer."
+
   conversacion:
     - id: e8
       tipo: conversacion

@@ -10,8 +10,8 @@ import yaml
 
 from . import config
 
-STEPS = ("vocabulario", "gramatica", "lectura", "conversacion")
-TYPES = {"tarjeta", "huecos", "elegir", "ordenar", "texto", "conversacion"}
+STEPS = ("vocabulario", "gramatica", "lectura", "hablar", "conversacion")
+TYPES = {"tarjeta", "huecos", "elegir", "ordenar", "texto", "responder", "conversacion"}
 GAP = re.compile(r"\[([^\]]+)\]")
 ID = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 
@@ -85,6 +85,9 @@ def _check_exercise(where: str, ex: dict, lex: dict):
                     _fail(w, "elegir necesita enunciado, 2+ opciones y correcta dentro del rango")
             else:
                 _fail(w, "tipo de pregunta desconocido")
+    elif t == "responder":
+        if any(not isinstance(ex.get(k), str) or not ex[k].strip() for k in ("pregunta", "es", "pide", "modelo")):
+            _fail(where, "responder necesita pregunta, es, pide y modelo")
     elif t == "conversacion":
         if not ex.get("escenario") or not ex.get("rol_tutor"):
             _fail(where, "conversacion necesita escenario y rol_tutor")
@@ -292,6 +295,15 @@ def test_item(curso: dict, test_id: str, item_id: str, tipo: str) -> dict | None
         for it in test_items(t, sec):
             if it["id"] == item_id and it["tipo"] == tipo:
                 return {**it, "subnivel": t["subnivel"]}
+    return None
+
+
+def oral_question(curso: dict, lesson_id: str, ex_id: str) -> dict | None:
+    """Un ejercicio `responder` de una lección, con su subnivel."""
+    l = curso["lecciones"].get(lesson_id)
+    for ex in (l["pasos"].get("hablar") or []) if l else []:
+        if ex["id"] == ex_id and ex["tipo"] == "responder":
+            return {**ex, "subnivel": l["subnivel"]}
     return None
 
 

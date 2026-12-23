@@ -123,6 +123,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie hoch sind die Nebenkosten?", opciones: [950 Euro, 180 Euro, 75 Euro], correcta: 1}
         - {tipo: vf, enunciado: "Die Wohnung ist im ersten Stock.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, Sie suchen eine Wohnung?"
+      es: "Buenos días, ¿busca un piso?"
+      pide: "Di que sí y pregunta si el piso sigue libre."
+      modelo: "Ja, ist die Wohnung noch frei?"
+    - id: r2
+      tipo: responder
+      pregunta: "Haben Sie noch Fragen?"
+      es: "¿Tiene más preguntas?"
+      pide: "Pregunta por el alquiler."
+      modelo: "Ja, wie hoch ist die Miete?"
+    - id: r3
+      tipo: responder
+      pregunta: "Wer möchte in der Wohnung wohnen?"
+      es: "¿Quién va a vivir en el piso?"
+      pide: "Di con quién vas a vivir, con un posesivo."
+      modelo: "Meine Frau, unser Kind und ich."
+
   conversacion:
     - id: e9
       tipo: conversacion

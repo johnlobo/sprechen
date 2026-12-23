@@ -117,6 +117,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wer liest viel?", opciones: [Mia, Herr Braun, Frau Lang], correcta: 1}
         - {tipo: vf, enunciado: "Frau Lang wandert am Wochenende.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machst du gern am Wochenende?"
+      es: "¿Qué te gusta hacer el fin de semana?"
+      pide: "Di dos cosas que te gusta hacer."
+      modelo: "Ich wandere gern und ich treffe Freunde."
+    - id: r2
+      tipo: responder
+      pregunta: "Was machst du nicht gern?"
+      es: "¿Qué no te gusta hacer?"
+      pide: "Di una cosa que no te gusta."
+      modelo: "Ich tanze nicht gern."
+    - id: r3
+      tipo: responder
+      pregunta: "Fährst du gern Rad?"
+      es: "¿Te gusta ir en bici?"
+      pide: "Responde y di por qué (macht Spaß / macht keinen Spaß)."
+      modelo: "Ja, Rad fahren macht Spaß!"
+
   conversacion:
     - id: e9
       tipo: conversacion

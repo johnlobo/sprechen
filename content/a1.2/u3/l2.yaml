@@ -122,6 +122,26 @@ pasos:
         - {tipo: vf, enunciado: "Auf der Liste stehen zwei Liter Milch.", correcta: true}
         - {tipo: elegir, enunciado: "Was ist wichtig?", opciones: [Käse, Kaffee, Milch], correcta: 1}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag! Was möchten Sie?"
+      es: "¡Buenos días! ¿Qué desea?"
+      pide: "Pide un producto con su cantidad."
+      modelo: "Ich möchte ein Kilo Tomaten, bitte."
+    - id: r2
+      tipo: responder
+      pregunta: "Noch etwas?"
+      es: "¿Algo más?"
+      pide: "Pide otra cosa con su cantidad."
+      modelo: "Ja, eine Flasche Milch, bitte."
+    - id: r3
+      tipo: responder
+      pregunta: "Ist das alles?"
+      es: "¿Es todo?"
+      pide: "Di que sí y pregunta cuánto cuesta."
+      modelo: "Ja, das ist alles. Was kostet das?"
+
   conversacion:
     - id: e9
       tipo: conversacion

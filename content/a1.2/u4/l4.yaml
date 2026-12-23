@@ -98,6 +98,26 @@ pasos:
         - {tipo: vf, enunciado: "Das Hotel ist neben der Kirche.", correcta: false}
         - {tipo: elegir, enunciado: "Wo gehen die Gäste rechts?", opciones: [an der Ampel, an der Bank, an der Haltestelle], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Kann ich Ihnen helfen?"
+      es: "¿Le puedo ayudar?"
+      pide: "Pregunta cómo llegar a la estación."
+      modelo: "Ja, wie komme ich zum Bahnhof?"
+    - id: r2
+      tipo: responder
+      pregunta: "Gehen Sie geradeaus und an der Ampel links."
+      es: "Siga recto y en el semáforo a la izquierda."
+      pide: "Repítelo para confirmar."
+      modelo: "Also geradeaus und an der Ampel links?"
+    - id: r3
+      tipo: responder
+      pregunta: "Sie fahren mit dem Bus zum Zentrum."
+      es: "Va en autobús al centro."
+      pide: "Pregunta si está lejos o dónde está la parada."
+      modelo: "Ist das weit? Wo ist die Haltestelle?"
+
   conversacion:
     - id: e8
       tipo: conversacion

@@ -121,6 +121,26 @@ pasos:
         - {tipo: vf, enunciado: "Pablo arbeitet manchmal am Samstag.", correcta: false}
         - {tipo: vf, enunciado: "Pablo telefoniert manchmal mit Kunden in Spanien.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machst du im Büro?"
+      es: "¿Qué haces en la oficina?"
+      pide: "Di dos cosas que haces en el trabajo."
+      modelo: "Ich schreibe E-Mails und ich telefoniere mit Kunden."
+    - id: r2
+      tipo: responder
+      pregunta: "Von wann bis wann arbeitest du?"
+      es: "¿De qué hora a qué hora trabajas?"
+      pide: "Di tu horario (von … bis …)."
+      modelo: "Ich arbeite von acht bis fünf."
+    - id: r3
+      tipo: responder
+      pregunta: "Arbeitest du oft am Wochenende?"
+      es: "¿Trabajas a menudo el fin de semana?"
+      pide: "Responde con immer, oft, manchmal o nie."
+      modelo: "Nein, ich arbeite nie am Wochenende."
+
   conversacion:
     - id: e9
       tipo: conversacion

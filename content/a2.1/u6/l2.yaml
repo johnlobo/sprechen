@@ -84,6 +84,26 @@ pasos:
         - {tipo: elegir, enunciado: "Warum war er nicht pünktlich?", opciones: ["Er war im Stau.", "Er war krank.", "Der Zug hatte Verspätung."], correcta: 0}
         - {tipo: elegir, enunciado: "Wann möchte er den neuen Termin?", opciones: [am Donnerstag, am Freitag, morgen], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Warum bist du nicht pünktlich gekommen?"
+      es: "¿Por qué no has llegado puntual?"
+      pide: "Discúlpate y di por qué."
+      modelo: "Tut mir leid, ich war im Stau."
+    - id: r2
+      tipo: responder
+      pregunta: "Warum hast du nicht angerufen?"
+      es: "¿Por qué no llamaste?"
+      pide: "Explícalo con «wollte» o «konnte»."
+      modelo: "Ich wollte anrufen, aber mein Akku war leer."
+    - id: r3
+      tipo: responder
+      pregunta: "Was musstest du gestern machen?"
+      es: "¿Qué tuviste que hacer ayer?"
+      pide: "Responde con «Ich musste …»."
+      modelo: "Ich musste einen Termin verschieben."
+
   conversacion:
     - id: e9
       tipo: conversacion

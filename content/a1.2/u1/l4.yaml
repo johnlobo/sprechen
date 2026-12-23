@@ -99,6 +99,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wann hat Tom einen Termin beim Arzt?", opciones: [am Freitag, am Montag um acht, am Samstag], correcta: 1}
         - {tipo: elegir, enunciado: "Welches Datum hat der Samstag?", opciones: [der 12. Juni, der 20. Juni, der 2. Juni], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Praxis Doktor Klein, guten Tag!"
+      es: "Consulta del doctor Klein, ¡buenos días!"
+      pide: "Saluda y pide una cita."
+      modelo: "Guten Tag! Ich möchte einen Termin machen."
+    - id: r2
+      tipo: responder
+      pregunta: "Geht es morgen um neun Uhr?"
+      es: "¿Puede ser mañana a las nueve?"
+      pide: "Acepta y da las gracias."
+      modelo: "Ja, das passt. Vielen Dank!"
+    - id: r3
+      tipo: responder
+      pregunta: "Was machen Sie am Morgen?"
+      es: "¿Qué hace usted por la mañana?"
+      pide: "Di a qué hora te levantas y a qué hora empiezas a trabajar."
+      modelo: "Ich stehe um sieben auf und fange um neun an."
+
   conversacion:
     - id: e8
       tipo: conversacion

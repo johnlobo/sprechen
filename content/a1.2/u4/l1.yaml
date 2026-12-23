@@ -114,6 +114,26 @@ pasos:
         - {tipo: vf, enunciado: "Der Park ist hinter der Kirche.", correcta: true}
         - {tipo: elegir, enunciado: "Was ist zwischen der Bank und dem Hotel?", opciones: [die Post, der Bahnhof, der Markt], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Entschuldigung, wo ist die Post?"
+      es: "Perdone, ¿dónde está Correos?"
+      pide: "Di que está al lado del banco."
+      modelo: "Die Post ist neben der Bank."
+    - id: r2
+      tipo: responder
+      pregunta: "Gibt es hier einen Park?"
+      es: "¿Hay un parque por aquí?"
+      pide: "Di que sí, y dónde está."
+      modelo: "Ja, der Park ist hinter dem Museum."
+    - id: r3
+      tipo: responder
+      pregunta: "Wo ist dein Büro?"
+      es: "¿Dónde está tu oficina?"
+      pide: "Di cerca de qué está (neben, am, im…)."
+      modelo: "Mein Büro ist im Zentrum, neben dem Hotel."
+
   conversacion:
     - id: e9
       tipo: conversacion

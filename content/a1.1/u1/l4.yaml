@@ -96,6 +96,26 @@ pasos:
         - {tipo: vf, enunciado: "Clara spricht ein bisschen Deutsch.", correcta: false}
         - {tipo: vf, enunciado: "Pablo kommt aus Spanien.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hallo! Wie heißt du und woher kommst du?"
+      es: "¡Hola! ¿Cómo te llamas y de dónde eres?"
+      pide: "Di tu nombre y tu país."
+      modelo: "Hallo! Ich heiße Ana und ich komme aus Spanien."
+    - id: r2
+      tipo: responder
+      pregunta: "Wo wohnst du und was sprichst du?"
+      es: "¿Dónde vives y qué idiomas hablas?"
+      pide: "Di tu ciudad y tus idiomas."
+      modelo: "Ich wohne in Sevilla. Ich spreche Spanisch und ein bisschen Deutsch."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie geht's?"
+      es: "¿Qué tal?"
+      pide: "Di que bien y pregúntale a la otra persona cómo se llama."
+      modelo: "Gut, danke! Wie heißt du?"
+
   conversacion:
     - id: e8
       tipo: conversacion

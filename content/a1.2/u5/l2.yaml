@@ -114,6 +114,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wo ist die Jacke?", opciones: [im Schrank, auf dem Tisch, neben dem Sofa], correcta: 0}
         - {tipo: vf, enunciado: "Der Schlüssel ist im Regal.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wo ist dein Schlüssel?"
+      es: "¿Dónde está tu llave?"
+      pide: "Di en qué mueble o lugar está."
+      modelo: "Mein Schlüssel ist auf dem Tisch."
+    - id: r2
+      tipo: responder
+      pregunta: "Was suchst du?"
+      es: "¿Qué buscas?"
+      pide: "Di que buscas algo tuyo (meinen / meine / mein)."
+      modelo: "Ich suche meinen Schlüssel."
+    - id: r3
+      tipo: responder
+      pregunta: "Was brauchst du für dein Wohnzimmer?"
+      es: "¿Qué necesitas para tu salón?"
+      pide: "Di dos muebles."
+      modelo: "Ich brauche ein Sofa und einen Tisch."
+
   conversacion:
     - id: e9
       tipo: conversacion

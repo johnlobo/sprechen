@@ -126,6 +126,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was macht Lena am Samstag?", opciones: [Sie arbeitet., Sie lernt Spanisch., Sie besucht ihre Eltern.], correcta: 1}
         - {tipo: vf, enunciado: "Am Freitag arbeitet Lena nicht den ganzen Tag.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wann arbeitest du?"
+      es: "¿Cuándo trabajas?"
+      pide: "Di qué días trabajas."
+      modelo: "Ich arbeite am Montag und am Dienstag."
+    - id: r2
+      tipo: responder
+      pregunta: "Hast du am Samstag frei?"
+      es: "¿Tienes libre el sábado?"
+      pide: "Responde sí o no y di qué día tienes libre."
+      modelo: "Ja, am Samstag habe ich frei."
+    - id: r3
+      tipo: responder
+      pregunta: "Arbeitest du heute?"
+      es: "¿Trabajas hoy?"
+      pide: "Responde sí o no y di cuándo trabajas."
+      modelo: "Nein, morgen arbeite ich."
+
   conversacion:
     - id: e9
       tipo: conversacion

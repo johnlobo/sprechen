@@ -85,6 +85,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wann nimmt er die Tabletten?", opciones: ["nach dem Essen", "vor dem Essen", "nur am Abend"], correcta: 0}
         - {tipo: elegir, enunciado: "Was gibt die Ärztin Herrn Roth?", opciones: ["ein Rezept", "einen Tee", "eine Karte"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Seit wann haben Sie Schmerzen?"
+      es: "¿Desde cuándo tiene dolor?"
+      pide: "Responde con «seit»."
+      modelo: "Ich habe seit drei Tagen Schmerzen."
+    - id: r2
+      tipo: responder
+      pregunta: "Nehmen Sie Medikamente?"
+      es: "¿Toma medicamentos?"
+      pide: "Di qué tomas y cuántas veces, o que no tomas nada."
+      modelo: "Ja, ich nehme dreimal täglich eine Tablette."
+    - id: r3
+      tipo: responder
+      pregunta: "Was gibst du deiner Freundin zum Geburtstag?"
+      es: "¿Qué le das a tu amiga por su cumpleaños?"
+      pide: "Di qué le das (Ich gebe meiner Freundin …)."
+      modelo: "Ich gebe meiner Freundin ein Buch."
+
   conversacion:
     - id: e9
       tipo: conversacion

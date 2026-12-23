@@ -4,7 +4,7 @@
   import { formIndex } from '../lib/lexicon.js';
   import { Player } from '../lib/player.js';
   import { getProgress, saveProgress } from '../lib/progress.js';
-  import { allItems, initialOrder, addRetries, points as pointsFor, skipWriting } from '../lib/plan.js';
+  import { allItems, initialOrder, addRetries, points as pointsFor, skipWriting, needsMic } from '../lib/plan.js';
   import Parejas from '../ex/Parejas.svelte';
   import Tarjetas from '../ex/Tarjetas.svelte';
   import TablaVocab from '../ex/TablaVocab.svelte';
@@ -16,11 +16,12 @@
   import Texto from '../ex/Texto.svelte';
   import Dictado from '../ex/Dictado.svelte';
   import Repetir from '../ex/Repetir.svelte';
+  import Responder from '../ex/Responder.svelte';
   import Talk from './Talk.svelte';
 
   let { id, settings, user } = $props();
   const STEP_NAMES = { vocabulario: 'Vocabulario', gramatica: 'Gramática', repaso: 'Repasa lo que fallaste',
-    lectura: 'Lectura', audio: 'Oír y hablar', conversacion: 'Conversación' };
+    lectura: 'Lectura', audio: 'Oír y hablar', hablar: 'Responde en voz alta', conversacion: 'Conversación' };
   const player = new Player();
 
   let lesson = $state(null);
@@ -33,7 +34,7 @@
   let streak = $state(0);
   let points = $state(0);
   let unknown = $state([]);   // ids de palabras que no sabía en la tabla de vocabulario
-  let noSpeak = false;        // «Ahora no puedo hablar»: se saltan los ejercicios de repetir que queden
+  let noSpeak = false;        // «Ahora no puedo hablar»: se saltan los ejercicios de repetir y responder que queden
   let gained = $state(0);
   let theoryOpen = $state(null);   // null = cerrada; {focus} = abierta en esa pantalla     // para la animación «+10»
   let progressRec = null;     // fila de lesson_progress
@@ -93,7 +94,7 @@
       if (ok) { streak++; gained = pointsFor(streak); points += gained; } else streak = 0;
     }
     pos++;
-    while (skipWriting(items.get(order[pos]), unknown) || (noSpeak && items.get(order[pos])?.kind === 'decir')) pos++;
+    while (skipWriting(items.get(order[pos]), unknown) || (noSpeak && needsMic(items.get(order[pos])))) pos++;
     order = addRetries(order, pos, results, items);
     window.scrollTo(0, 0);
     // se guarda tras cada ejercicio, para poder dejar la lección y seguir otro día
@@ -161,6 +162,8 @@
           <Dictado s={item.s} ondone={done} {player} speed={settings.speech_speed} />
         {:else if item.kind === 'decir'}
           <Repetir s={item.s} ondone={done} onskip={() => { noSpeak = true; done(null); }} {player} speed={settings.speech_speed} />
+        {:else if item.kind === 'responder'}
+          <Responder ex={item.ex} leccion={lesson.id} ondone={done} onskip={() => { noSpeak = true; done(null); }} {player} speed={settings.speech_speed} />
         {:else if item.kind === 'conversacion'}
           <Talk {settings} {user} {player}
             scenario={{ key: `${lesson.id}/${item.ex.id}`, title: lesson.titulo, description: item.ex.escenario }}

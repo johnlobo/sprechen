@@ -88,6 +88,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wer möchte einen Hund?", opciones: [die Tochter, die Mutter, der Bruder], correcta: 0}
         - {tipo: elegir, enunciado: "Was bekommt die Familie vielleicht?", opciones: [eine Katze, einen Hund, eine Wohnung], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie findest du deine Stadt?"
+      es: "¿Qué te parece tu ciudad?"
+      pide: "Da tu opinión con «Ich finde, dass …»."
+      modelo: "Ich finde, dass meine Stadt sehr schön ist."
+    - id: r2
+      tipo: responder
+      pregunta: "Ich glaube, dass Deutsch einfach ist. Und du?"
+      es: "Creo que el alemán es fácil. ¿Y tú?"
+      pide: "Di si estás de acuerdo."
+      modelo: "Das finde ich nicht. Ich glaube, dass Deutsch schwierig ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Kommt Anna heute zur Arbeit?"
+      es: "¿Viene Anna hoy a trabajar?"
+      pide: "Responde con «Ich glaube, dass …»."
+      modelo: "Ich glaube, dass sie heute nicht kommt."
+
   conversacion:
     - id: e9
       tipo: conversacion

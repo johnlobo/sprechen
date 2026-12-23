@@ -83,6 +83,26 @@ pasos:
         - {tipo: elegir, enunciado: "Warum lernt Ana Deutsch?", opciones: ["Weil sie in Köln arbeiten möchte.", "Weil sie Musik liebt.", "Weil ihr Freund Deutsch spricht."], correcta: 0}
         - {tipo: elegir, enunciado: "Woher kommt Mareks Freundin?", opciones: [aus Österreich, aus Köln, aus der Schweiz], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Warum lernst du Deutsch?"
+      es: "¿Por qué aprendes alemán?"
+      pide: "Responde con «weil» y el verbo al final."
+      modelo: "Ich lerne Deutsch, weil ich in Berlin arbeiten möchte."
+    - id: r2
+      tipo: responder
+      pregunta: "Warum fährst du mit dem Fahrrad?"
+      es: "¿Por qué vas en bici?"
+      pide: "Da una razón con «weil»."
+      modelo: "Weil es gesund ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Warum bist du heute müde?"
+      es: "¿Por qué estás cansado hoy?"
+      pide: "Da una razón con «weil»."
+      modelo: "Ich bin müde, weil ich früh aufstehen muss."
+
   conversacion:
     - id: e9
       tipo: conversacion

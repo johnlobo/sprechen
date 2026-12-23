@@ -120,6 +120,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wo gehen Sie links?", opciones: [an der Ampel, an der Kreuzung, an der Kirche], correcta: 0}
         - {tipo: elegir, enunciado: "Wo ist das Museum?", opciones: [neben der Kirche, hinter dem Bahnhof, an der Ampel], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Entschuldigung, wo ist der Bahnhof?"
+      es: "Perdone, ¿dónde está la estación?"
+      pide: "Da dos indicaciones con «Gehen Sie …»."
+      modelo: "Gehen Sie geradeaus und dann links."
+    - id: r2
+      tipo: responder
+      pregunta: "Ist das Museum weit?"
+      es: "¿Está lejos el museo?"
+      pide: "Di que está cerca."
+      modelo: "Nein, das Museum ist nah."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie komme ich zu dir?"
+      es: "¿Cómo llego a tu casa?"
+      pide: "Dale una indicación a un amigo (Geh … / Nimm …)."
+      modelo: "Nimm die zweite Straße rechts."
+
   conversacion:
     - id: e9
       tipo: conversacion

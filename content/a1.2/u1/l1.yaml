@@ -128,6 +128,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wann fängt die Person im Büro an?", opciones: [um sieben Uhr, um acht Uhr, um halb sieben], correcta: 1}
         - {tipo: vf, enunciado: "Am Abend sieht die Person fern.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wann stehst du auf?"
+      es: "¿A qué hora te levantas?"
+      pide: "Di a qué hora te levantas."
+      modelo: "Ich stehe um sieben Uhr auf."
+    - id: r2
+      tipo: responder
+      pregunta: "Was machst du am Abend?"
+      es: "¿Qué haces por la noche?"
+      pide: "Cuenta algo con un verbo separable (fernsehen, einkaufen…)."
+      modelo: "Am Abend sehe ich fern."
+    - id: r3
+      tipo: responder
+      pregunta: "Wir gehen ins Café. Kommst du mit?"
+      es: "Vamos a la cafetería. ¿Te vienes?"
+      pide: "Di que sí, o que no puedes ir."
+      modelo: "Ja, ich komme gern mit!"
+
   conversacion:
     - id: e10
       tipo: conversacion

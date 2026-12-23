@@ -52,6 +52,12 @@ export async function* chat(body) {
   }
 }
 
+// Respuesta oral corta: {leccion, ejercicio, texto} -> {responde, corregida, explicacion}
+export async function responder(body) {
+  const r = await fetch('api/responder', { method: 'POST', headers: headers(), body: JSON.stringify(body) });
+  return (await check(r)).json();
+}
+
 // Tests de paso de nivel
 export const test = (id) => get('api/tests/' + encodeURIComponent(id));
 export async function evaluar(body) {

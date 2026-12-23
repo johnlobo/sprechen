@@ -115,6 +115,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie alt ist Herr Klein?", opciones: [fünfundsechzig, sechsundfünfzig, sechzehn], correcta: 1}
         - {tipo: vf, enunciado: "Frau Weber hat eine Tochter.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie alt bist du?"
+      es: "¿Cuántos años tienes?"
+      pide: "Di tu edad."
+      modelo: "Ich bin vierzig Jahre alt."
+    - id: r2
+      tipo: responder
+      pregunta: "Sind Sie verheiratet?"
+      es: "¿Está usted casado o casada?"
+      pide: "Di tu estado civil."
+      modelo: "Nein, ich bin ledig."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie alt ist deine Mutter?"
+      es: "¿Cuántos años tiene tu madre?"
+      pide: "Di la edad de tu madre o de otra persona de tu familia."
+      modelo: "Meine Mutter ist siebzig Jahre alt."
+
   conversacion:
     - id: e9
       tipo: conversacion

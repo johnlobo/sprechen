@@ -108,6 +108,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wer spricht Deutsch?", opciones: [Marco, Lena und Paul, Ana], correcta: 1}
         - {tipo: vf, enunciado: "Ana spricht sehr gut Deutsch.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was sprichst du?"
+      es: "¿Qué idiomas hablas?"
+      pide: "Di qué idiomas hablas."
+      modelo: "Ich spreche Spanisch und Englisch."
+    - id: r2
+      tipo: responder
+      pregunta: "Sprichst du gut Deutsch?"
+      es: "¿Hablas bien alemán?"
+      pide: "Di cuánto alemán hablas (gut, ein bisschen…)."
+      modelo: "Ich spreche ein bisschen Deutsch."
+    - id: r3
+      tipo: responder
+      pregunta: "Marco spricht Italienisch. Sprichst du auch Italienisch?"
+      es: "Marco habla italiano. ¿Tú también hablas italiano?"
+      pide: "Responde sí o no y di qué idioma hablas tú."
+      modelo: "Nein, ich spreche Spanisch."
+
   conversacion:
     - id: e9
       tipo: conversacion

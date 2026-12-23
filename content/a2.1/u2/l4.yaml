@@ -71,6 +71,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was empfiehlt die Apothekerin?", opciones: ["einen Saft", "Aspirin", "eine Tablette"], correcta: 0}
         - {tipo: elegir, enunciado: "Seit wann hat der Sohn Husten?", opciones: ["seit zwei Tagen", "seit gestern", "seit einer Woche"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, was kann ich für Sie tun?"
+      es: "Buenos días, ¿qué puedo hacer por usted?"
+      pide: "Di qué te pasa y pide algo."
+      modelo: "Ich bin erkältet. Haben Sie etwas gegen Husten?"
+    - id: r2
+      tipo: responder
+      pregunta: "Sind Sie allergisch?"
+      es: "¿Es usted alérgico?"
+      pide: "Responde y di a qué, o que no."
+      modelo: "Ja, ich bin allergisch gegen Aspirin."
+    - id: r3
+      tipo: responder
+      pregunta: "Diese Tabletten sind sehr gut."
+      es: "Estas pastillas son muy buenas."
+      pide: "Pregunta cada cuánto tienes que tomarlas."
+      modelo: "Wie oft muss ich die Tabletten nehmen?"
+
   conversacion:
     - id: e8
       tipo: conversacion

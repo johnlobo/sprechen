@@ -124,6 +124,26 @@ pasos:
         - {tipo: elegir, enunciado: "Woher kommt Lena?", opciones: [aus Italien, aus Österreich, aus Mexiko], correcta: 1}
         - {tipo: vf, enunciado: "Ana und Marco wohnen in München.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Woher kommst du?"
+      es: "¿De dónde eres?"
+      pide: "Di de qué país eres."
+      modelo: "Ich komme aus Spanien."
+    - id: r2
+      tipo: responder
+      pregunta: "Wo wohnst du?"
+      es: "¿Dónde vives?"
+      pide: "Di en qué ciudad vives."
+      modelo: "Ich wohne in Madrid."
+    - id: r3
+      tipo: responder
+      pregunta: "Lena kommt aus Österreich und wohnt in Wien. Und du?"
+      es: "Lena es de Austria y vive en Viena. ¿Y tú?"
+      pide: "Di de dónde eres y dónde vives."
+      modelo: "Ich komme aus Mexiko und wohne in Berlin."
+
   conversacion:
     - id: e9
       tipo: conversacion

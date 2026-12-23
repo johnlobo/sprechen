@@ -131,6 +131,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was möchte das Kind?", opciones: [ein Wasser, einen Apfelsaft, eine Milch], correcta: 1}
         - {tipo: vf, enunciado: "Frau Klein möchte einen Tee.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag! Was möchten Sie trinken?"
+      es: "¡Buenos días! ¿Qué quiere beber?"
+      pide: "Pide una bebida con «bitte»."
+      modelo: "Ich möchte einen Kaffee, bitte."
+    - id: r2
+      tipo: responder
+      pregunta: "Möchten Sie den Kaffee mit Milch?"
+      es: "¿Quiere el café con leche?"
+      pide: "Di sí o no con educación."
+      modelo: "Ja, mit Milch, bitte."
+    - id: r3
+      tipo: responder
+      pregunta: "Trinkst du gern Tee?"
+      es: "¿Te gusta el té?"
+      pide: "Di si te gusta y qué bebes tú."
+      modelo: "Nein, ich trinke gern Kaffee."
+
   conversacion:
     - id: e9
       tipo: conversacion

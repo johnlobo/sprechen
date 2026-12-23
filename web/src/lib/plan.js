@@ -3,7 +3,7 @@
 
 import { audioSentences, audioPlan } from './audio.js';
 
-const STEPS = ['vocabulario', 'gramatica', 'lectura', 'conversacion'];
+const STEPS = ['vocabulario', 'gramatica', 'lectura', 'hablar', 'conversacion'];
 
 // Mezcla los ejercicios para que no salgan dos del mismo tipo seguidos si se puede (reparto por turnos).
 export function interleave(exs, rand = Math.random) {
@@ -29,7 +29,7 @@ export function allItems(lesson) {
   for (const step of STEPS) {
     const exs = lesson.pasos[step] ?? [];
     if (step === 'gramatica') for (const t of theory(lesson)) map.set(`teoria:${t.id}`, { step, kind: 'teoria', key: `teoria:${t.id}`, t });
-    if (step === 'conversacion') audioSentences(lesson).forEach((s, i) => {
+    if (step === 'hablar') audioSentences(lesson).forEach((s, i) => {
       for (const kind of ['oir', 'decir']) map.set(`${kind}:${i}`, { step: 'audio', kind, s, key: `${kind}:${i}` });
     });
     exs.forEach((ex, i) => {
@@ -42,14 +42,14 @@ export function allItems(lesson) {
   return map;
 }
 
-// Orden inicial (claves): vocabulario, explicación, gramática mezclada, lectura, oír y hablar, conversación.
+// Orden inicial (claves): vocabulario, explicación, gramática mezclada, lectura, oír y hablar, responder, conversación.
 export function initialOrder(lesson, rand = Math.random) {
   const keys = [];
   const key = (step, ex, i) => ex.id ?? `${step}-${i}`;
   for (const step of STEPS) {
     const exs = (lesson.pasos[step] ?? []).map((ex, i) => ({ ...ex, _k: key(step, ex, i) }));
     if (step === 'gramatica') for (const t of theory(lesson)) keys.push(`teoria:${t.id}`);
-    if (step === 'conversacion') keys.push(...audioPlan(audioSentences(lesson), 3, rand));
+    if (step === 'hablar') keys.push(...audioPlan(audioSentences(lesson), 3, rand));
     for (const ex of step === 'gramatica' ? interleave(exs, rand) : exs) {
       keys.push(ex._k);
       if (isTable(ex)) keys.push('parejas');   // tras la tabla de vocabulario, el juego de parejas
@@ -59,12 +59,12 @@ export function initialOrder(lesson, rand = Math.random) {
 }
 
 // Antes de la conversación, repite una vez los ejercicios fallados (las tarjetas no: tienen su propio repaso;
-// el audio tampoco: se puede repetir en el momento).
+// el audio y las respuestas orales tampoco: se pueden repetir en el momento).
 export function addRetries(order, pos, results, items) {
   const next = items.get(order[pos]);
   if (next?.kind !== 'conversacion') return order;
   const failed = order.slice(0, pos).filter((k) => results[k] === false && !k.endsWith('#r')
-    && !['tarjeta', 'parejas', 'teoria', 'oir', 'decir'].includes(items.get(k)?.kind) && !order.includes(k + '#r'));
+    && !['tarjeta', 'parejas', 'teoria', 'oir', 'decir', 'responder'].includes(items.get(k)?.kind) && !order.includes(k + '#r'));
   if (!failed.length) return order;
   return [...order.slice(0, pos), ...failed.map((k) => k + '#r'), ...order.slice(pos)];
 }
@@ -104,6 +104,9 @@ export function fillBlanks(q, answer) {
   const parts = n > 1 ? answer.split(/\s*…\s*/) : [answer];
   return q.replace(/_{2,}/g, () => parts.shift() ?? '…');
 }
+
+// Ejercicios que necesitan micrófono: «Ahora no puedo hablar» se salta todos los que queden.
+export const needsMic = (item) => ['decir', 'responder'].includes(item?.kind);
 
 // La ronda de escribir solo lleva las palabras que no sabía en la tabla; si no hay ninguna, se salta.
 export const skipWriting = (item, unknown) => item?.kind === 'tarjeta' && item.ex.modo === 'es-de' && !unknown.length;

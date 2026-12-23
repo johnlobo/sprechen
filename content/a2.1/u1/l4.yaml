@@ -70,6 +70,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was ist am Dienstag passiert?", opciones: ["Es hat geregnet.", "Papa hat seine Kamera verloren.", "Sie sind im Hotel geblieben."], correcta: 0}
         - {tipo: elegir, enunciado: "Wie geht es Emma und Paul?", opciones: ["Sie sind müde und glücklich.", "Sie sind krank.", "Sie sind allein."], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wo bist du in den Ferien gewesen?"
+      es: "¿Dónde has estado en las vacaciones?"
+      pide: "Di dónde y cuánto tiempo te quedaste."
+      modelo: "Ich bin in Italien gewesen. Ich bin eine Woche geblieben."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie war das Wetter?"
+      es: "¿Qué tiempo hizo?"
+      pide: "Di qué tiempo hizo."
+      modelo: "Das Wetter war super, viel Sonne!"
+    - id: r3
+      tipo: responder
+      pregunta: "Was hast du in den Ferien gemacht?"
+      es: "¿Qué hiciste en las vacaciones?"
+      pide: "Cuenta dos cosas."
+      modelo: "Ich habe ein Museum besucht und bin an den Strand gegangen."
+
   conversacion:
     - id: e8
       tipo: conversacion

@@ -117,6 +117,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was kauft Anna am Markt?", opciones: [Brötchen, Obst und Käse, Brot], correcta: 1}
         - {tipo: vf, enunciado: "Am Sonntag kann Anna einkaufen.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hast du heute Zeit?"
+      es: "¿Tienes tiempo hoy?"
+      pide: "Di que no puedes y qué tienes que hacer."
+      modelo: "Nein, ich kann heute nicht. Ich muss einkaufen."
+    - id: r2
+      tipo: responder
+      pregunta: "Was musst du morgen machen?"
+      es: "¿Qué tienes que hacer mañana?"
+      pide: "Di una cosa con «Ich muss …»."
+      modelo: "Ich muss morgen arbeiten."
+    - id: r3
+      tipo: responder
+      pregunta: "Ist der Supermarkt am Sonntag offen?"
+      es: "¿Está abierto el supermercado el domingo?"
+      pide: "Di que está cerrado."
+      modelo: "Nein, am Sonntag ist der Supermarkt geschlossen."
+
   conversacion:
     - id: e9
       tipo: conversacion

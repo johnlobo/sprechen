@@ -99,6 +99,26 @@ pasos:
         - {tipo: vf, enunciado: "Javier hat zwei Kinder.", correcta: true}
         - {tipo: vf, enunciado: "Sofía ist verheiratet.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hast du Geschwister und Kinder?"
+      es: "¿Tienes hermanos e hijos?"
+      pide: "Cuenta a quién tienes en tu familia."
+      modelo: "Ich habe eine Schwester und zwei Kinder."
+    - id: r2
+      tipo: responder
+      pregunta: "Wo wohnen deine Eltern?"
+      es: "¿Dónde viven tus padres?"
+      pide: "Di dónde viven ellos u otra persona de tu familia."
+      modelo: "Meine Eltern wohnen in Valencia."
+    - id: r3
+      tipo: responder
+      pregunta: "Das ist mein Bruder Paul."
+      es: "Este es mi hermano Paul."
+      pide: "Pregunta cuántos años tiene o si tiene hijos."
+      modelo: "Wie alt ist dein Bruder?"
+
   conversacion:
     - id: e8
       tipo: conversacion

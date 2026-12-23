@@ -71,6 +71,26 @@ pasos:
         - {tipo: elegir, enunciado: "Warum liebt Sandra Homeoffice?", opciones: ["Weil sie mehr Zeit für ihre Kinder hat.", "Weil es zu Hause laut ist.", "Weil sie allein ist."], correcta: 0}
         - {tipo: elegir, enunciado: "Wie oft arbeitet Mia zu Hause?", opciones: ["zwei Tage", "drei Tage", "nie"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Arbeitest du gern zu Hause?"
+      es: "¿Te gusta trabajar en casa?"
+      pide: "Responde y da una razón con «weil»."
+      modelo: "Ja, weil es zu Hause ruhig ist."
+    - id: r2
+      tipo: responder
+      pregunta: "Was ist ein Nachteil von Homeoffice?"
+      es: "¿Qué desventaja tiene el teletrabajo?"
+      pide: "Di una desventaja."
+      modelo: "Ein Nachteil ist, dass man allein ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie viele Tage möchtest du zu Hause arbeiten?"
+      es: "¿Cuántos días quieres trabajar en casa?"
+      pide: "Di cuántos y por qué."
+      modelo: "Zwei Tage, weil der Kontakt mit den Kollegen wichtig ist."
+
   conversacion:
     - id: e8
       tipo: conversacion

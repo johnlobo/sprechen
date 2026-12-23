@@ -114,6 +114,26 @@ pasos:
         - {tipo: vf, enunciado: "Das Schlafzimmer ist groß.", correcta: false}
         - {tipo: vf, enunciado: "Die Wohnung hat einen Balkon.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie ist deine Wohnung?"
+      es: "¿Cómo es tu casa?"
+      pide: "Descríbela con dos adjetivos."
+      modelo: "Meine Wohnung ist hell und ziemlich groß."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie viele Zimmer hat deine Wohnung?"
+      es: "¿Cuántas habitaciones tiene tu casa?"
+      pide: "Di cuántas habitaciones tiene."
+      modelo: "Meine Wohnung hat drei Zimmer."
+    - id: r3
+      tipo: responder
+      pregunta: "Hast du einen Balkon oder einen Garten?"
+      es: "¿Tienes balcón o jardín?"
+      pide: "Responde y di cómo es."
+      modelo: "Ich habe einen Balkon. Er ist klein."
+
   conversacion:
     - id: e9
       tipo: conversacion

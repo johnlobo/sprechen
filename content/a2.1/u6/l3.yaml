@@ -86,6 +86,26 @@ pasos:
         - {tipo: elegir, enunciado: "Worum geht es?", opciones: ["um einen Termin", "um eine Rechnung", "um eine Reise"], correcta: 0}
         - {tipo: elegir, enunciado: "Was soll Frau Roth machen?", opciones: ["Herrn Braun zurückrufen", "am Dienstag kommen", "eine E-Mail schreiben"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, ich möchte bitte mit Frau Roth sprechen."
+      es: "Buenos días, quisiera hablar con la señora Roth."
+      pide: "Di que no está y ofrécete a tomar un recado."
+      modelo: "Frau Roth ist heute leider nicht da. Kann ich etwas ausrichten?"
+    - id: r2
+      tipo: responder
+      pregunta: "Können Sie mich verbinden?"
+      es: "¿Puede pasarme la llamada?"
+      pide: "Di que sí y pide un momento."
+      modelo: "Ja, einen Moment, ich verbinde Sie."
+    - id: r3
+      tipo: responder
+      pregunta: "Hat jemand für mich angerufen?"
+      es: "¿Me ha llamado alguien?"
+      pide: "Pasa el recado con «Sie sollen …»."
+      modelo: "Ja, Herr Braun. Sie sollen ihn zurückrufen."
+
   conversacion:
     - id: e9
       tipo: conversacion

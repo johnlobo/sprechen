@@ -126,6 +126,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was trinken die Kinder?", opciones: [Bier, Milch oder Saft, Kaffee], correcta: 1}
         - {tipo: vf, enunciado: "Am Sonntag gibt es oft Kuchen.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was isst du gern?"
+      es: "¿Qué te gusta comer?"
+      pide: "Di dos cosas que te gusta comer."
+      modelo: "Ich esse gern Käse und Brot."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie ist die Suppe?"
+      es: "¿Qué tal la sopa?"
+      pide: "Di que está rica."
+      modelo: "Die Suppe ist lecker!"
+    - id: r3
+      tipo: responder
+      pregunta: "Isst du gern Kuchen?"
+      es: "¿Te gusta la tarta?"
+      pide: "Di sí o no y qué comes tú."
+      modelo: "Ja, ich esse gern Apfelkuchen."
+
   conversacion:
     - id: e9
       tipo: conversacion

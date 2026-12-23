@@ -121,6 +121,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was hat Lena noch nicht gemacht?", opciones: [die E-Mails beantwortet, den Bericht gelesen, Herrn Klein angerufen], correcta: 1}
         - {tipo: elegir, enunciado: "Wann kommt Herr Klein?", opciones: [um neun, um zehn, um elf], correcta: 1}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hast du die E-Mail schon geschrieben?"
+      es: "¿Ya has escrito el correo?"
+      pide: "Di que sí, que ya lo has escrito."
+      modelo: "Ja, ich habe die E-Mail schon geschrieben."
+    - id: r2
+      tipo: responder
+      pregunta: "Hast du den Bericht gelesen?"
+      es: "¿Has leído el informe?"
+      pide: "Di que todavía no."
+      modelo: "Nein, ich habe den Bericht noch nicht gelesen."
+    - id: r3
+      tipo: responder
+      pregunta: "Was hast du heute gegessen?"
+      es: "¿Qué has comido hoy?"
+      pide: "Di qué has comido."
+      modelo: "Ich habe einen Salat gegessen."
+
   conversacion:
     - id: e9
       tipo: conversacion

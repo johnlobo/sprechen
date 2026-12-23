@@ -119,6 +119,26 @@ pasos:
         - {tipo: vf, enunciado: "Herr Klein arbeitet acht Stunden.", correcta: true}
         - {tipo: elegir, enunciado: "Wann fährt er zur Arbeit?", opciones: ["7:15", "7:45", "6:45"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie spät ist es?"
+      es: "¿Qué hora es?"
+      pide: "Di la hora que es ahora."
+      modelo: "Es ist halb neun."
+    - id: r2
+      tipo: responder
+      pregunta: "Wann frühstückst du?"
+      es: "¿A qué hora desayunas?"
+      pide: "Di a qué hora."
+      modelo: "Ich frühstücke um sieben Uhr."
+    - id: r3
+      tipo: responder
+      pregunta: "Der Termin ist am Montag um halb drei."
+      es: "La cita es el lunes a las dos y media."
+      pide: "Repite el día y la hora para confirmar."
+      modelo: "Gut, am Montag um halb drei."
+
   conversacion:
     - id: e9
       tipo: conversacion

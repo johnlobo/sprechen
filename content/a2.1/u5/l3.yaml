@@ -91,6 +91,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was ist die Zugspitze?", opciones: ["der höchste Berg", "der längste Fluss", "der höchste Turm"], correcta: 0}
         - {tipo: elegir, enunciado: "Wie viele Einwohner hat Berlin?", opciones: ["fast vier Millionen", "zwei Millionen", "2962"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Welche Stadt ist am schönsten?"
+      es: "¿Qué ciudad es la más bonita?"
+      pide: "Di cuál y por qué."
+      modelo: "Sevilla ist am schönsten, weil das Wetter immer gut ist."
+    - id: r2
+      tipo: responder
+      pregunta: "Was isst du am liebsten?"
+      es: "¿Qué es lo que más te gusta comer?"
+      pide: "Responde con «am liebsten»."
+      modelo: "Am liebsten esse ich Pizza."
+    - id: r3
+      tipo: responder
+      pregunta: "Was ist die größte Stadt in deinem Land?"
+      es: "¿Cuál es la ciudad más grande de tu país?"
+      pide: "Responde con «die größte Stadt»."
+      modelo: "Madrid ist die größte Stadt in Spanien."
+
   conversacion:
     - id: e9
       tipo: conversacion

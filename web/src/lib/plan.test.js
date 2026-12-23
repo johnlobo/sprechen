@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interleave, allItems, initialOrder, addRetries, points, rounds, skipWriting, optionOrder, fillBlanks } from './plan.js';
+import { interleave, allItems, initialOrder, addRetries, points, rounds, skipWriting, optionOrder, fillBlanks, needsMic } from './plan.js';
 
 const lesson = {
   gramatica: { teoria: [{ id: 't1' }, { id: 't2' }] },
@@ -38,6 +38,19 @@ test('addRetries repite los fallos una vez justo antes de la conversación', () 
   assert.deepEqual(out, ['vocabulario-0', 'teoria:t1', 'h1', 'e1', 't1', 'h1#r', 't1#r', 'c1']);
   assert.deepEqual(addRetries(out, 7, results, items), out);   // no se repite dos veces
   assert.deepEqual(addRetries(order, 3, results, items), order); // solo antes de la conversación
+});
+
+test('responder va tras el audio y antes de la conversación, y no se repasa', () => {
+  const l = { ...lesson, pasos: { ...lesson.pasos, hablar: [{ id: 'r1', tipo: 'responder' }],
+    lectura: [{ id: 't1', tipo: 'texto', texto: 'Ich wohne in Berlin. Das ist mein Bruder.' }] } };
+  const items = allItems(l);
+  const order = initialOrder(l);
+  assert.deepEqual(order.slice(-2), ['r1', 'c1']);
+  assert.ok(order.indexOf('oir:0') + order.indexOf('oir:1') > 0);
+  assert.ok(Math.max(...order.map((k, i) => (/^(oir|decir):/.test(k) ? i : -1))) < order.indexOf('r1'));
+  assert.deepEqual(addRetries(order, order.length - 1, { r1: false }, items), order);
+  assert.equal(needsMic(items.get('r1')) && needsMic(items.get('decir:0')), true);
+  assert.equal(needsMic(items.get('oir:0')), false);
 });
 
 test('points premia las rachas', () => {

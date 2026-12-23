@@ -96,6 +96,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was machen Marta und Tim am Samstag?", opciones: [Sie fahren Rad., Sie gehen ins Kino., Sie spielen Fußball.], correcta: 1}
         - {tipo: elegir, enunciado: "Wer kauft die Karten?", opciones: [Marta, Tim, Daniel], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machen wir am Samstag?"
+      es: "¿Qué hacemos el sábado?"
+      pide: "Propón un plan."
+      modelo: "Wir gehen ins Kino. Hast du Lust?"
+    - id: r2
+      tipo: responder
+      pregunta: "Gehen wir ins Konzert?"
+      es: "¿Vamos al concierto?"
+      pide: "Di que prefieres otra cosa."
+      modelo: "Nein, ich gehe lieber ins Kino."
+    - id: r3
+      tipo: responder
+      pregunta: "Um wie viel Uhr gehen wir ins Kino?"
+      es: "¿A qué hora vamos al cine?"
+      pide: "Propón un día y una hora."
+      modelo: "Am Samstag um sieben Uhr. Passt das?"
+
   conversacion:
     - id: e8
       tipo: conversacion

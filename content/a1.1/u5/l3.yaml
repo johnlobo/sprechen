@@ -120,6 +120,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wer macht keinen Sport?", opciones: [Jonas, Sara, Herr Klein], correcta: 1}
         - {tipo: vf, enunciado: "Herr Klein kocht am Sonntag.", correcta: true}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machst du in der Freizeit?"
+      es: "¿Qué haces en tu tiempo libre?"
+      pide: "Di dos cosas que haces."
+      modelo: "Ich höre Musik und ich lese."
+    - id: r2
+      tipo: responder
+      pregunta: "Kochst du gern?"
+      es: "¿Te gusta cocinar?"
+      pide: "Responde sí o no."
+      modelo: "Nein, ich koche nicht gern."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich mache gern Sport. Und du?"
+      es: "Me gusta hacer deporte. ¿Y a ti?"
+      pide: "Di si a ti te gusta y hazle una pregunta de sí o no."
+      modelo: "Ich mache nicht gern Sport. Spielst du Fußball?"
+
   conversacion:
     - id: e9
       tipo: conversacion

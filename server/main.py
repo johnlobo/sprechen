@@ -8,6 +8,7 @@ Rutas:
   POST /api/tts          {text, speed} -> audio/wav (Piper)
   POST /api/chat         {scenario, correction_mode, messages} -> NDJSON en streaming
   POST /api/correct      {messages, leccion?, ejercicio?} -> {items, summary, engine, objetivos?}
+  POST /api/responder    {leccion, ejercicio, texto} -> {responde, corregida, explicacion}
   GET  /api/curso        subniveles, unidades y lecciones (sin el contenido de cada lección)
   GET  /api/lexico       diccionario completo
   GET  /api/lecciones/{id}
@@ -15,6 +16,7 @@ Todas las rutas /api y /ws exigen el token de PocketBase.
 """
 import asyncio
 import json
+import re
 import time
 from contextlib import asynccontextmanager
 
@@ -267,6 +269,43 @@ async def correct(request: Request, _uid: str = Depends(current_user)):
         done = {str(o.get("id")): bool(o.get("cumplido")) for o in data.get("objetivos") or [] if isinstance(o, dict)}
         out["objetivos"] = [{"id": o["id"], "cumplido": done.get(o["id"], False)} for o in objectives]
     return out
+
+
+def same_words(a: str, b: str) -> bool:
+    """Iguales sin mirar mayúsculas ni puntuación (lo que el reconocimiento de voz no da)."""
+    return re.findall(r"\w+", a.lower()) == re.findall(r"\w+", b.lower())
+
+
+@app.post("/api/responder")
+async def responder(request: Request, _uid: str = Depends(current_user)):
+    """Evalúa una respuesta oral corta: si contesta a la pregunta y cómo se diría bien."""
+    body = await request.json()
+    ex = content.oral_question(CURSO, str(body.get("leccion", "")), str(body.get("ejercicio", "")))
+    if not ex:
+        raise HTTPException(404, "Ejercicio no encontrado")
+    text = str(body.get("texto", "")).strip()[:500]
+    if not text:
+        raise HTTPException(400, "Respuesta vacía")
+    data = None
+    for attempt in (1, 2):
+        try:
+            out, _engine = await llm.complete(prompts.answer_messages(ex, text), max_tokens=400)
+            data = llm.parse_json(out)
+            if not isinstance(data.get("responde"), bool):
+                raise llm.LLMError("falta «responde»")
+            break
+        except Exception as e:
+            data = None
+            print(f"responder (intento {attempt}): {type(e).__name__}: {e}", flush=True)
+    if data is None:
+        raise HTTPException(502, "No se pudo corregir tu respuesta")
+    fixed = str(data.get("corregida") or "").strip()[:500]
+    if not data["responde"] or same_words(fixed, text):
+        fixed = ""
+    note = str(data.get("explicacion") or "").strip()[:500]
+    if re.search(r"mayúscula|\bcomas?\b", note, re.I):   # al modelo se le escapa, y en una respuesta hablada no viene a cuento
+        note = ""
+    return {"responde": data["responde"], "corregida": fixed, "explicacion": note if fixed or not data["responde"] else ""}
 
 
 # La web compilada (SPA con rutas en el #, así que no hace falta reescribir rutas)

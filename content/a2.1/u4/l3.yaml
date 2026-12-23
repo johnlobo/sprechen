@@ -85,6 +85,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was ist ein Vorteil?", opciones: ["Es gibt wenig Verkehr.", "Es gibt viele Busse.", "Die Freundinnen leben hier."], correcta: 0}
         - {tipo: elegir, enunciado: "Möchte die Familie zurück in die Stadt?", opciones: ["Nein, sie bleibt auf dem Dorf.", "Ja, nächstes Jahr.", "Ja, der Mann möchte zurück."], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Lebst du lieber in der Stadt oder auf dem Dorf?"
+      es: "¿Prefieres vivir en la ciudad o en un pueblo?"
+      pide: "Di qué prefieres y por qué."
+      modelo: "Ich lebe lieber in der Stadt, denn es gibt viele Kinos."
+    - id: r2
+      tipo: responder
+      pregunta: "Was ist ein Vorteil von einem Dorf?"
+      es: "¿Qué ventaja tiene un pueblo?"
+      pide: "Responde con «Ein Vorteil ist, dass …»."
+      modelo: "Ein Vorteil ist, dass die Luft gut ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Was ist ein Nachteil von der Stadt?"
+      es: "¿Qué desventaja tiene la ciudad?"
+      pide: "Di una desventaja."
+      modelo: "Es gibt viel Verkehr, deshalb ist es laut."
+
   conversacion:
     - id: e9
       tipo: conversacion

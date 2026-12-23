@@ -108,6 +108,26 @@ pasos:
         - {tipo: vf, enunciado: "In der Pause hat die Person viel gegessen.", correcta: false}
         - {tipo: elegir, enunciado: "Wann war Feierabend?", opciones: [um fünf, um sechs, um sieben], correcta: 2}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was hast du gestern im Büro zuerst gemacht?"
+      es: "¿Qué hiciste ayer primero en la oficina?"
+      pide: "Empieza con «Zuerst habe ich …»."
+      modelo: "Zuerst habe ich meine E-Mails gelesen."
+    - id: r2
+      tipo: responder
+      pregunta: "Und was hast du am Nachmittag gemacht?"
+      es: "¿Y qué hiciste por la tarde?"
+      pide: "Empieza con «Am Nachmittag habe ich …»."
+      modelo: "Am Nachmittag habe ich einen Bericht geschrieben."
+    - id: r3
+      tipo: responder
+      pregunta: "Hast du gestern Pause gemacht?"
+      es: "¿Hiciste una pausa ayer?"
+      pide: "Di a qué hora y qué hiciste o qué comiste."
+      modelo: "Ja, um zwölf habe ich Pause gemacht und einen Salat gegessen."
+
   conversacion:
     - id: e8
       tipo: conversacion

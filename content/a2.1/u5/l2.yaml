@@ -89,6 +89,26 @@ pasos:
         - {tipo: elegir, enunciado: "Warum kostet eine Maschine mehr?", opciones: ["Weil die Qualität besser ist.", "Weil sie schneller ist.", "Weil sie größer ist."], correcta: 0}
         - {tipo: elegir, enunciado: "Was kauft die Kundin?", opciones: ["die Maschine für 80 Euro", "die Maschine für 150 Euro", "nichts"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Welches Handy ist besser: das neue oder das alte?"
+      es: "¿Qué móvil es mejor: el nuevo o el viejo?"
+      pide: "Compara los dos: precio y calidad."
+      modelo: "Das neue Handy ist besser, aber der Preis ist höher."
+    - id: r2
+      tipo: responder
+      pregunta: "Ist der Bus so teuer wie der Zug?"
+      es: "¿Es el autobús tan caro como el tren?"
+      pide: "Responde con «genauso … wie» o «nicht so … wie»."
+      modelo: "Nein, der Bus ist nicht so teuer wie der Zug."
+    - id: r3
+      tipo: responder
+      pregunta: "Arbeitest du heute mehr als früher?"
+      es: "¿Trabajas ahora más que antes?"
+      pide: "Responde con «mehr» o «weniger»."
+      modelo: "Nein, ich arbeite weniger als früher."
+
   conversacion:
     - id: e9
       tipo: conversacion

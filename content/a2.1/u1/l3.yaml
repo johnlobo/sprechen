@@ -86,6 +86,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wo hat er Clara kennengelernt?", opciones: [im Geschäft, am Flughafen, im Hotel], correcta: 0}
         - {tipo: elegir, enunciado: "Wann hat er den Koffer bekommen?", opciones: [am Montag, am Freitag, nie], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Bist du schon einmal in Wien gewesen?"
+      es: "¿Has estado alguna vez en Viena?"
+      pide: "Responde con «schon einmal» o «noch nie»."
+      modelo: "Nein, ich bin noch nie in Wien gewesen."
+    - id: r2
+      tipo: responder
+      pregunta: "Hast du schon einmal etwas verloren?"
+      es: "¿Has perdido algo alguna vez?"
+      pide: "Di qué perdiste."
+      modelo: "Ja, ich habe meinen Koffer verloren."
+    - id: r3
+      tipo: responder
+      pregunta: "Wen hast du am Wochenende besucht?"
+      es: "¿A quién visitaste el fin de semana?"
+      pide: "Di a quién visitaste."
+      modelo: "Ich habe meine Eltern besucht."
+
   conversacion:
     - id: e9
       tipo: conversacion

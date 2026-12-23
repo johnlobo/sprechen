@@ -90,6 +90,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie lange fährt der Zug?", opciones: ["vier Stunden", "sieben Stunden", "zwanzig Minuten"], correcta: 0}
         - {tipo: elegir, enunciado: "Warum nehmen sie nicht das Auto?", opciones: ["Weil es viel Verkehr gibt.", "Weil es zu klein ist.", "Weil es kaputt ist."], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist schneller: der Zug oder der Bus?"
+      es: "¿Qué es más rápido: el tren o el autobús?"
+      pide: "Compara los dos con «als»."
+      modelo: "Der Zug ist schneller als der Bus."
+    - id: r2
+      tipo: responder
+      pregunta: "Ist es heute wärmer als gestern?"
+      es: "¿Hace hoy más calor que ayer?"
+      pide: "Responde con una comparación."
+      modelo: "Nein, heute ist es kälter als gestern."
+    - id: r3
+      tipo: responder
+      pregunta: "Fährst du lieber mit dem Auto oder mit dem Bus?"
+      es: "¿Prefieres ir en coche o en autobús?"
+      pide: "Di cuál eliges y por qué, con un comparativo."
+      modelo: "Mit dem Auto, weil es bequemer ist."
+
   conversacion:
     - id: e9
       tipo: conversacion

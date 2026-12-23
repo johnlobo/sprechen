@@ -90,6 +90,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was war vorgestern das Problem?", opciones: ["das Telefon", "die Dienstreise", "der Kunde"], correcta: 0}
         - {tipo: elegir, enunciado: "Wie oft hat der Kunde gestern angerufen?", opciones: [fünfmal, einmal, dreimal], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wo warst du gestern?"
+      es: "¿Dónde estuviste ayer?"
+      pide: "Responde con «Ich war …»."
+      modelo: "Ich war gestern im Büro."
+    - id: r2
+      tipo: responder
+      pregunta: "Ich konnte dich gestern nicht erreichen. Warum?"
+      es: "Ayer no pude localizarte. ¿Por qué?"
+      pide: "Explícalo con «hatte» o «war»."
+      modelo: "Ich hatte keine Zeit, ich war auf Dienstreise."
+    - id: r3
+      tipo: responder
+      pregunta: "Hattest du früher mehr Stress?"
+      es: "¿Tenías antes más estrés?"
+      pide: "Responde con «hatte»."
+      modelo: "Ja, früher hatte ich mehr Stress."
+
   conversacion:
     - id: e9
       tipo: conversacion

@@ -130,6 +130,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wann ist der neue Termin?", opciones: ["am 5. März um neun", "am 7. März um halb elf", "am 7. März um elf"], correcta: 1}
         - {tipo: vf, enunciado: "Dr. Weber ist am Montag in der Praxis.", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Geht es am Montag um zehn Uhr?"
+      es: "¿Puede ser el lunes a las diez?"
+      pide: "Di que no te viene bien y propón otra hora."
+      modelo: "Nein, das passt leider nicht. Geht es am Dienstag um elf?"
+    - id: r2
+      tipo: responder
+      pregunta: "Haben Sie am Mittwoch Zeit?"
+      es: "¿Tiene tiempo el miércoles?"
+      pide: "Di que sí te viene bien."
+      modelo: "Ja, am Mittwoch habe ich Zeit. Das passt."
+    - id: r3
+      tipo: responder
+      pregunta: "Kommst du heute zum Termin?"
+      es: "¿Vienes hoy a la cita?"
+      pide: "Cancela la cita y di por qué."
+      modelo: "Tut mir leid, ich sage den Termin ab. Ich bin krank."
+
   conversacion:
     - id: e10
       tipo: conversacion

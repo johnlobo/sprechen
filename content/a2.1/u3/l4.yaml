@@ -71,6 +71,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie lange bleibt Frau Roth?", opciones: ["drei Nächte", "zwei Nächte", "acht Tage"], correcta: 0}
         - {tipo: elegir, enunciado: "Wo ist der Parkplatz?", opciones: ["hinter dem Hotel", "am See", "am Bahnhof"], correcta: 0}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hotel Seeblick, guten Tag!"
+      es: "Hotel Seeblick, ¡buenos días!"
+      pide: "Di qué habitación quieres y desde cuándo hasta cuándo."
+      modelo: "Ich möchte ein Einzelzimmer von Freitag bis Sonntag buchen."
+    - id: r2
+      tipo: responder
+      pregunta: "Auf welchen Namen, bitte?"
+      es: "¿A nombre de quién, por favor?"
+      pide: "Di tu nombre."
+      modelo: "Auf den Namen Klein."
+    - id: r3
+      tipo: responder
+      pregunta: "Haben Sie noch eine Frage?"
+      es: "¿Tiene alguna pregunta más?"
+      pide: "Pregunta por el desayuno o el aparcamiento."
+      modelo: "Ja, gibt es einen Parkplatz?"
+
   conversacion:
     - id: e8
       tipo: conversacion

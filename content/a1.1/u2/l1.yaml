@@ -132,6 +132,26 @@ pasos:
         - {tipo: elegir, enunciado: "Wie ist die Nummer?", opciones: ["0173 892", "0137 892", "0173 829"], correcta: 0}
         - {tipo: vf, enunciado: "Marco sagt «Noch einmal, bitte».", correcta: false}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie ist deine Telefonnummer?"
+      es: "¿Cuál es tu número de teléfono?"
+      pide: "Di un número inventado, cifra a cifra."
+      modelo: "Meine Nummer ist null, eins, sieben, sechs, vier, zwei."
+    - id: r2
+      tipo: responder
+      pregunta: "Die Nummer ist sechs, sieben, drei, neun, acht."
+      es: "El número es 6, 7, 3, 9, 8."
+      pide: "No lo has entendido: pide que lo repita más despacio."
+      modelo: "Wie bitte? Noch einmal langsam, bitte."
+    - id: r3
+      tipo: responder
+      pregunta: "Was ist drei und vier?"
+      es: "¿Cuánto es tres y cuatro?"
+      pide: "Di el resultado."
+      modelo: "Das ist sieben."
+
   conversacion:
     - id: e9
       tipo: conversacion

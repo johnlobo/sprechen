@@ -117,6 +117,26 @@ pasos:
         - {tipo: elegir, enunciado: "Was hat Ben nicht?", opciones: [Karten, eine Kamera, Zeit], correcta: 1}
         - {tipo: elegir, enunciado: "Was braucht Ben am Samstag?", opciones: [ein Fahrrad, einen Ball, eine Gitarre], correcta: 1}
 
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hast du Lust? Wir gehen ins Kino."
+      es: "¿Te apetece? Vamos al cine."
+      pide: "Acepta, o rechaza con educación."
+      modelo: "Ja, gern! Wann?"
+    - id: r2
+      tipo: responder
+      pregunta: "Hast du ein Fahrrad?"
+      es: "¿Tienes bicicleta?"
+      pide: "Responde con ein o kein."
+      modelo: "Nein, ich habe kein Fahrrad."
+    - id: r3
+      tipo: responder
+      pregunta: "Was brauchst du für dein Hobby?"
+      es: "¿Qué necesitas para tu afición?"
+      pide: "Di una cosa que necesitas."
+      modelo: "Ich brauche einen Ball."
+
   conversacion:
     - id: e9
       tipo: conversacion

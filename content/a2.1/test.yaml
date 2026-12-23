@@ -1,0 +1,296 @@
+# Test de paso de A2.1. En cada intento se eligen al azar `elegir` items de cada grupo.
+# Puntos: 1 por pregunta / hueco; redacción: 1 por punto cumplido + 1 si se entiende; conversación: 1 por objetivo.
+# Solo se pregunta lo enseñado hasta A2.1 (sin Konjunktiv II, sin wenn, sin adjetivos declinados fuera de der/die/das -ste).
+id: a2.1-test
+titulo: "Test de A2.1"
+aprobado: {total: 60, minimo: 40}
+
+secciones:
+  horen:
+    grupos:
+      - elegir: 3
+        items:
+          - id: h1
+            tipo: escuchar
+            tema: u1
+            audio: |
+              Mann: Hallo Lena! Wie waren deine Ferien?
+              Frau: Super! Wir sind nach Italien geflogen und eine Woche geblieben.
+              Mann: Und das Wetter?
+              Frau: Am Montag hat es geregnet, aber dann hatten wir viel Sonne. Wir sind jeden Tag an den Strand gegangen.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie ist Lena nach Italien gekommen?", opciones: [mit dem Zug, mit dem Auto, mit dem Flugzeug], correcta: 2}
+              - {tipo: vf, enunciado: "Es hat jeden Tag geregnet.", correcta: false}
+          - id: h2
+            tipo: escuchar
+            tema: u2
+            audio: |
+              Ärztin: Guten Tag, Herr Wolf. Was fehlt Ihnen denn?
+              Mann: Mein Hals tut weh und ich habe seit drei Tagen Fieber.
+              Ärztin: Ich gebe Ihnen ein Rezept. Nehmen Sie dreimal täglich eine Tablette, immer nach dem Essen.
+              Mann: Danke. Auf Wiedersehen!
+            preguntas:
+              - {tipo: elegir, enunciado: "Seit wann hat Herr Wolf Fieber?", opciones: [seit gestern, seit drei Tagen, seit einer Woche], correcta: 1}
+              - {tipo: vf, enunciado: "Er soll die Tabletten vor dem Essen nehmen.", correcta: false}
+          - id: h3
+            tipo: escuchar
+            tema: u3
+            audio: |
+              Frau: Einmal nach Hamburg, hin und zurück, bitte.
+              Mann: Der Zug fährt um zehn Uhr fünfzehn von Gleis acht. Er hat aber heute zwanzig Minuten Verspätung.
+              Frau: Muss ich umsteigen?
+              Mann: Ja, in Hannover.
+            preguntas:
+              - {tipo: elegir, enunciado: "Von welchem Gleis fährt der Zug?", opciones: [Gleis 8, Gleis 10, Gleis 20], correcta: 0}
+              - {tipo: vf, enunciado: "Die Frau muss umsteigen.", correcta: true}
+          - id: h4
+            tipo: escuchar
+            tema: u3
+            audio: |
+              Mann: Hotel Sonne, guten Tag.
+              Frau: Guten Tag. Ich möchte ein Doppelzimmer für drei Nächte reservieren.
+              Mann: Gern. Das kostet neunzig Euro pro Nacht. Das Frühstück ist inklusive.
+              Frau: Gibt es einen Parkplatz?
+              Mann: Nein, leider nicht. Aber der Bahnhof ist nah.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie viele Nächte bleibt die Frau?", opciones: [zwei, drei, neun], correcta: 1}
+              - {tipo: vf, enunciado: "Das Hotel hat einen Parkplatz.", correcta: false}
+          - id: h5
+            tipo: escuchar
+            tema: u4
+            audio: |
+              Früher habe ich in Berlin gewohnt. Jetzt lebe ich auf dem Dorf, weil die Luft gut ist.
+              Ein Nachteil ist, dass es nur einen Supermarkt gibt.
+              Deshalb fahre ich am Samstag oft in die Stadt.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum lebt die Person auf dem Dorf?", opciones: [Weil die Luft gut ist., Weil es viele Geschäfte gibt., Weil sie dort arbeitet.], correcta: 0}
+              - {tipo: vf, enunciado: "Die Person fährt am Samstag oft in die Stadt.", correcta: true}
+          - id: h6
+            tipo: escuchar
+            tema: u5
+            audio: |
+              Frau: Welche Wohnung gefällt dir besser?
+              Mann: Die Wohnung im Zentrum ist kleiner und teurer, aber die Lage ist am besten.
+              Frau: Ja, aber die Wohnung am Park ist viel ruhiger.
+              Mann: Das stimmt. Und sie hat einen Aufzug. Wir nehmen die Wohnung am Park!
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie ist die Wohnung am Park?", opciones: [teurer, kleiner, ruhiger], correcta: 2}
+              - {tipo: vf, enunciado: "Sie nehmen die Wohnung im Zentrum.", correcta: false}
+          - id: h7
+            tipo: escuchar
+            tema: u6
+            audio: |
+              Frau: Firma Lang, Becker am Apparat, guten Tag.
+              Mann: Guten Tag, hier ist Jan Vogel. Ich möchte bitte mit Herrn Lang sprechen.
+              Frau: Er ist heute leider nicht da. Kann ich ihm etwas ausrichten?
+              Mann: Ja, es geht um den Vertrag. Er soll mich bitte morgen zurückrufen.
+              Frau: Gut, ich sage ihm Bescheid.
+            preguntas:
+              - {tipo: elegir, enunciado: "Worum geht es?", opciones: [um eine Rechnung, um den Vertrag, um einen Termin], correcta: 1}
+              - {tipo: vf, enunciado: "Herr Lang soll morgen zurückrufen.", correcta: true}
+
+  lesen:
+    grupos:
+      - elegir: 2
+        items:
+          - id: l1
+            tipo: texto
+            tema: u1
+            titulo: Eine Postkarte aus Wien
+            texto: |
+              Liebe Oma,
+              wir sind am Freitag in Wien angekommen.
+              Leider haben wir den ersten Zug verpasst, aber jetzt ist alles gut.
+              Gestern haben wir ein Museum besucht und am Abend sind wir ins Konzert gegangen.
+              Heute ist Paul müde, deshalb bleibt er im Hotel.
+              Viele Grüße, Clara
+            preguntas:
+              - {tipo: elegir, enunciado: "Was ist passiert?", opciones: [Sie haben einen Zug verpasst., Sie haben den Koffer verloren., Sie haben den Pass vergessen.], correcta: 0}
+              - {tipo: vf, enunciado: "Clara ist gestern ins Konzert gegangen.", correcta: true}
+              - {tipo: elegir, enunciado: "Warum bleibt Paul im Hotel?", opciones: [Weil er krank ist., Weil er müde ist., Weil es regnet.], correcta: 1}
+          - id: l2
+            tipo: texto
+            tema: u3
+            titulo: Hotel am See
+            texto: |
+              Urlaub in den Bergen? Unser Hotel liegt direkt am See.
+              Einzelzimmer: 65 €, Doppelzimmer: 98 € pro Nacht. Das Frühstück ist inklusive.
+              Wir haben ein Schwimmbad und einen Parkplatz für unsere Gäste.
+              Von Dezember bis Februar ist das Hotel geschlossen.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wo liegt das Hotel?", opciones: [am Meer, am See, im Zentrum], correcta: 1}
+              - {tipo: vf, enunciado: "Das Frühstück ist inklusive.", correcta: true}
+              - {tipo: vf, enunciado: "Im Januar kann man dort Urlaub machen.", correcta: false}
+          - id: l3
+            tipo: texto
+            tema: u4
+            titulo: Homeoffice - ja oder nein?
+            texto: |
+              Tom: Ich arbeite gern zu Hause, weil ich keinen Arbeitsweg habe. Ich spare jeden Tag eine Stunde!
+              Eva: Ich glaube, dass das Büro besser ist. Zu Hause bin ich allein und nicht konzentriert.
+              Ali: Zwei Tage zu Hause, drei Tage im Büro: Das finde ich am besten.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum arbeitet Tom gern zu Hause?", opciones: [Weil er Zeit spart., Weil er gern allein ist., Weil das Büro laut ist.], correcta: 0}
+              - {tipo: vf, enunciado: "Eva arbeitet lieber im Büro.", correcta: true}
+              - {tipo: vf, enunciado: "Ali möchte immer zu Hause arbeiten.", correcta: false}
+          - id: l4
+            tipo: texto
+            tema: u6
+            titulo: Eine Nachricht für Herrn Braun
+            texto: |
+              Hallo Herr Braun,
+              Frau Roth hat um elf Uhr angerufen. Sie konnte Sie nicht erreichen, weil Ihr Handy besetzt war.
+              Sie muss die Besprechung verschieben: Sie ist nicht am Dienstag. Der neue Termin ist am Donnerstag um 14 Uhr.
+              Sie sollen sie bitte heute noch zurückrufen. Es ist dringend!
+              Viele Grüße, M. Keller
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum konnte Frau Roth Herrn Braun nicht erreichen?", opciones: [Er war auf Dienstreise., Sein Akku war leer., Sein Handy war besetzt.], correcta: 2}
+              - {tipo: elegir, enunciado: "Wann ist die Besprechung jetzt?", opciones: [heute, am Dienstag, am Donnerstag], correcta: 2}
+              - {tipo: vf, enunciado: "Herr Braun soll heute zurückrufen.", correcta: true}
+
+  schreiben:
+    grupos:
+      - elegir: 6
+        items:
+          - {id: s1, tipo: huecos, tema: u1, texto: "Letztes Jahr [bin; haben / sein] ich nach Wien [geflogen; fliegen]."}
+          - {id: s2, tipo: huecos, tema: u1, texto: "Anna [ist; haben / sein] heute spät [aufgestanden; aufstehen]."}
+          - {id: s3, tipo: huecos, tema: u1, texto: "Wir [haben; haben / sein] den Zug [verpasst; verpassen]."}
+          - {id: s4, tipo: huecos, tema: u2, texto: "Kannst du [mir; ich] helfen? — Ja, ich helfe [dir; du] gern."}
+          - {id: s5, tipo: huecos, tema: u2, texto: "Paul ist krank. Der Arzt gibt [ihm; er] ein Rezept."}
+          - {id: s6, tipo: huecos, tema: u2, texto: "Ich habe [seit] gestern Fieber und mein Kopf [tut; wehtun] weh."}
+          - {id: s7, tipo: huecos, tema: u3, texto: "Das Buch liegt auf [dem; der Tisch] Tisch. Ich lege den Kuli auf [den; der Tisch] Tisch."}
+          - {id: s8, tipo: huecos, tema: u3, texto: "Wohin fahrt ihr? — In [die; die Stadt] Stadt. Wir essen heute in [der; die Stadt] Stadt."}
+          - {id: s9, tipo: huecos, tema: u4, texto: "Ich komme nicht, weil ich krank [bin; sein]. Ich hoffe, dass du Zeit [hast; haben]."}
+          - {id: s10, tipo: huecos, tema: u5, texto: "Der Zug ist [schneller; schnell] [als] der Bus."}
+          - {id: s11, tipo: huecos, tema: u5, texto: "Das Hotel ist gut, aber das Hotel am See ist [besser; gut]. Und meine Wohnung ist am [besten; gut]!"}
+          - {id: s12, tipo: huecos, tema: u6, texto: "Gestern [war; sein] ich krank und [hatte; haben] Fieber."}
+          - {id: s13, tipo: huecos, tema: u6, texto: "Gestern [musste; müssen] ich lange arbeiten. Deshalb [konnte; können] ich nicht kommen."}
+          - id: s14
+            tipo: elegir
+            tema: u4
+            pregunta: "Es gibt viel Verkehr, ___ ist es hier laut."
+            opciones: [weil, deshalb, dass]
+            correcta: 1
+          - id: s15
+            tipo: elegir
+            tema: u4
+            pregunta: "Ich lerne Deutsch, weil ich in Berlin ___."
+            opciones: [arbeiten möchte, möchte arbeiten, arbeiten möchten]
+            correcta: 0
+          - id: s16
+            tipo: elegir
+            tema: u5
+            pregunta: "Der Bus ist genauso teuer ___ der Zug."
+            opciones: [als, wie, dass]
+            correcta: 1
+          - id: s17
+            tipo: elegir
+            tema: u6
+            pregunta: "Der Chef hat angerufen. Du ___ ihn bitte zurückrufen."
+            opciones: [soll, sollst, sollen]
+            correcta: 1
+      - elegir: 1
+        items:
+          - id: r1
+            tipo: redaccion
+            tema: u1
+            consigna: >-
+              Escribe un mensaje (unas 40 palabras) a una amiga alemana: cuéntale un viaje o un fin
+              de semana que hiciste.
+            puntos:
+              - {id: donde, texto: "Dice adónde fue y cuándo"}
+              - {id: sein, texto: "Usa al menos un Perfekt con sein (ich bin … gefahren)"}
+              - {id: hecho, texto: "Cuenta algo más que hizo o que pasó"}
+              - {id: opinion, texto: "Dice qué tal fue (el tiempo, el hotel, la comida…)"}
+          - id: r2
+            tipo: redaccion
+            tema: u4
+            consigna: >-
+              Un compañero te pregunta: «Stadt oder Dorf: wo lebst du lieber?». Contéstale por
+              escrito (unas 40 palabras) y da tus razones.
+            puntos:
+              - {id: opinion, texto: "Dice qué prefiere"}
+              - {id: weil, texto: "Da una razón con weil, denn o deshalb"}
+              - {id: comparar, texto: "Compara las dos cosas o nombra una ventaja y una desventaja"}
+              - {id: pregunta, texto: "Hace una pregunta al compañero"}
+          - id: r3
+            tipo: redaccion
+            tema: u6
+            consigna: >-
+              Ayer no fuiste a una reunión de trabajo. Escribe un email corto (unas 40 palabras) a tu
+              jefa para disculparte.
+            puntos:
+              - {id: disculpa, texto: "Se disculpa"}
+              - {id: motivo, texto: "Explica qué pasó, en pasado (war, hatte, musste, konnte…)"}
+              - {id: nuevo, texto: "Propone otro día o pide otra cita"}
+              - {id: saludo, texto: "Saluda y se despide"}
+
+  sprechen:
+    grupos:
+      - elegir: 1
+        items:
+          - id: k1
+            tipo: conversacion
+            tema: u1
+            escenario: >-
+              Parte oral: un examinador te pregunta por tu último viaje o tus últimas vacaciones.
+              Responde con frases completas.
+            rol_tutor: >-
+              Du bist Prüfer in einer Deutschprüfung A2. Frag den Lerner nacheinander nach seiner
+              letzten Reise: wohin und wann, wie er gefahren ist, was er dort gemacht hat, wie das
+              Wetter oder das Hotel war und was ihm am besten gefallen hat. Benutze Perfekt und
+              war/hatte. Frag immer nur eine Sache und sag nicht, ob die Antwort richtig ist. Nach
+              sechs Fragen bedanke dich. Sieze den Lerner.
+            objetivos:
+              - {id: viaje, texto: "Di adónde fuiste y cómo (ich bin … gefahren / geflogen)"}
+              - {id: hacer, texto: "Cuenta qué hiciste allí (Perfekt)"}
+              - {id: tal, texto: "Di qué tal fue (war, hatte)"}
+              - {id: gustar, texto: "Di qué te gustó más"}
+          - id: k2
+            tipo: conversacion
+            tema: u2
+            escenario: >-
+              Parte oral: estás enfermo y vas al médico. Explica qué te pasa y pregunta por el
+              tratamiento.
+            rol_tutor: >-
+              Du bist Arzt in einer Deutschprüfung A2 (Rollenspiel: In der Praxis). Frag den
+              Patienten, was ihm fehlt, seit wann er Schmerzen hat und ob er gegen etwas allergisch
+              ist. Gib ihm dann ein Rezept für Tabletten, aber sag erst auf Nachfrage, wie oft er sie
+              nehmen soll (dreimal täglich nach dem Essen). Hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: dolor, texto: "Di qué te duele"}
+              - {id: desde, texto: "Di desde cuándo (seit …)"}
+              - {id: alergia, texto: "Di si eres alérgico a algo"}
+              - {id: tomar, texto: "Pregunta cómo o cuántas veces tomar el medicamento"}
+          - id: k3
+            tipo: conversacion
+            tema: u3
+            escenario: >-
+              Parte oral: llamas a un hotel para reservar una habitación. Pregunta lo que necesites
+              saber antes de decidirte.
+            rol_tutor: >-
+              Du arbeitest an der Rezeption vom Hotel Seeblick in einer Deutschprüfung A2 (Rollenspiel
+              am Telefon). Einzelzimmer kosten 70 €, Doppelzimmer 110 € pro Nacht, das Frühstück ist
+              inklusive, es gibt einen Parkplatz, aber kein Schwimmbad. Frag nach Zimmer, Tagen und
+              Namen, aber nenne Preis und Extras nur auf Nachfrage. Hilf nicht zu viel. Sieze den Gast.
+            objetivos:
+              - {id: zimmer, texto: "Di qué habitación quieres y para cuántas personas"}
+              - {id: fechas, texto: "Di para qué días o cuántas noches"}
+              - {id: precio, texto: "Pregunta el precio"}
+              - {id: extra, texto: "Pregunta por algo más (desayuno, aparcamiento…)"}
+          - id: k4
+            tipo: conversacion
+            tema: u6
+            escenario: >-
+              Parte oral: llamas a una empresa para hablar con la señora Roth, pero no está. Deja un
+              recado.
+            rol_tutor: >-
+              Du arbeitest im Büro der Firma Sommer in einer Deutschprüfung A2 (Rollenspiel am
+              Telefon). Melde dich mit Firma und Namen. Frau Roth ist heute auf Dienstreise und erst
+              morgen wieder da. Frag, worum es geht und ob du etwas ausrichten kannst, und frag nach
+              der Telefonnummer. Hilf nicht zu viel. Sieze den Anrufer.
+            objetivos:
+              - {id: presentarse, texto: "Preséntate y di con quién quieres hablar"}
+              - {id: asunto, texto: "Di de qué se trata (Es geht um …)"}
+              - {id: recado, texto: "Deja un recado o pide que te llame"}
+              - {id: despedida, texto: "Da tu número y despídete (Auf Wiederhören!)"}

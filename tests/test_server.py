@@ -268,6 +268,13 @@ def test_test_de_a1_1(client):
     assert client.get("/api/tests/nada").status_code == 404
 
 
+def test_cada_subnivel_publicado_tiene_test(client):
+    for sub in client.get("/api/curso").json():
+        t = client.get(f"/api/tests/{sub['test']['id']}").json()
+        assert t["id"] == f"{sub['id']}-test"
+        assert set(t["secciones"]) == {"horen", "lesen", "schreiben", "sprechen"}
+
+
 def test_conversacion_del_test_usa_el_contenido(client, monkeypatch):
     async def fake_complete(messages, max_tokens=600):
         assert "bebida: Pide una bebida" in messages[0]["content"]

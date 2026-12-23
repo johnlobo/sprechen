@@ -1,0 +1,101 @@
+id: b1.2-u5-l4
+titulo: "Repaso: Eine Lösung für alle"
+repaso: true
+objetivos:
+  - Mediar en un conflicto y encontrar un acuerdo
+  - Repasar participios, je … desto y plazos
+vocabulario: [konflikt, vermitteln, sich-einigen, entgegenkommen, gerecht, sich-beschweren, unzufrieden, erwarten, verlangen, reagieren, kompromiss, schriftlich]
+
+gramatica:
+  tema: repaso-loesungen
+  teoria:
+    - id: t1
+      titulo: "Resumen de la unidad"
+      texto: |
+        Cuatro estructuras para resolver problemas:
+      cabecera: ["estructura", "ejemplo"]
+      tabla:
+        - ["participio + terminación", "die **beschädigte** Tür"]
+        - ["je … desto", "**Je** ruhiger man bleibt, **desto** besser."]
+        - ["bitten + zu", "Ich **bitte** Sie, leiser **zu** sein."]
+        - ["innerhalb von + dativo", "**innerhalb von** drei Tagen"]
+      check:
+        pregunta: "Der ___ Hund stört die Nachbarn."
+        opciones: ["bellende", "gebellte", "bellender"]
+        correcta: 0
+        explicacion: "Está ladrando: *bellen* + **d** + *e*."
+    - id: t2
+      titulo: "Mediar"
+      texto: |
+        *sich einigen* lleva **auf** + acusativo; *jemandem entgegenkommen*, **dativo**.
+      ejemplos:
+        - {de: "Wir haben uns auf eine Lösung geeinigt.", es: "Nos hemos puesto de acuerdo en una solución."}
+        - {de: "Ich komme Ihnen gern entgegen.", es: "Con gusto cedo un poco."}
+        - {de: "Was wäre für Sie eine gerechte Lösung?", es: "¿Qué sería para usted una solución justa?"}
+        - {de: "Können wir uns in der Mitte treffen?", es: "¿Podemos quedarnos en un punto intermedio?"}
+      check:
+        pregunta: "Wir haben uns ___ einen Termin geeinigt."
+        opciones: ["auf", "über", "für"]
+        correcta: 0
+        explicacion: "*sich einigen **auf***."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Je schneller Sie [reagieren; reaccionar], desto [besser; gut] ist es."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Wir haben ___ endlich geeinigt.", opciones: ["uns", "sich", "wir"], correcta: 0, explicacion: "wir → **uns**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Was", "wäre", "für Sie", "eine gerechte Lösung"], soluciones: ["Was wäre für Sie eine gerechte Lösung?"]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Bitte schicken Sie das ___ Formular zurück.", opciones: ["ausgefüllte", "ausfüllende", "ausgefüllt"], correcta: 0, explicacion: "Ya rellenado: ausgefüllt**e**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Der Vermieter muss innerhalb ___ zwei Wochen antworten.", opciones: ["von", "vor", "zu"], correcta: 0, explicacion: "Con números: innerhalb **von**."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Ich habe ihn gebeten, die Musik leiser [zu machen; machen], aber er hat nicht [reagiert; reagieren]."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Wir", "haben", "uns", "auf", "einen Kompromiss", "geeinigt"], soluciones: ["Wir haben uns auf einen Kompromiss geeinigt."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Das Schlagzeug im dritten Stock
+      texto: |
+        Seit Februar spielt Finn, 15, Schlagzeug. Seitdem kann Frau Ahrens aus dem zweiten Stock nachmittags nicht mehr schlafen. Sie ist Krankenschwester und arbeitet oft nachts. Je mehr Finn übte, desto schlechter wurde die Stimmung im Haus. Es gab schon böse Zettel an der Tür.
+        Schließlich baten beide Seiten Herrn Moser um Hilfe. Er ist ein pensionierter Lehrer aus dem Erdgeschoss und vermittelt gern. Zuerst ließ er beide ausreden. Dann stellte er nur eine Frage: «Wissen Sie eigentlich, wann der andere zu Hause ist?»
+        Sie wussten es nicht. Jetzt hängt im Flur ein Kalender mit den Arbeitszeiten von Frau Ahrens. An ihren freien Tagen darf Finn üben, sonst geht er in den Keller. Und zu Finns erstem Konzert kam ein Überraschungsgast: Frau
+        Ahrens, ausgeschlafen.
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum stört die Musik Frau Ahrens?", opciones: ["Sie schläft oft am Tag.", "Sie mag kein Schlagzeug.", "Sie lernt für eine Prüfung."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was hängt jetzt im Flur?", opciones: ["ein Kalender", "ein böser Zettel", "ein Konzertplakat"], correcta: 0}
+        - {tipo: vf, enunciado: "Finn darf überhaupt nicht mehr spielen.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hattest du schon einmal Probleme mit einem Nachbarn?"
+      es: "¿Has tenido problemas con algún vecino?"
+      pide: "Cuenta qué pasó y cómo se resolvió."
+      modelo: "Ja, er hörte nachts laute Musik. Wir haben geredet und uns geeinigt."
+    - id: r2
+      tipo: responder
+      pregunta: "Ihr Hund bellt den ganzen Tag!"
+      es: "¡Su perro ladra todo el día!"
+      pide: "Discúlpate y propón una solución."
+      modelo: "Das tut mir leid. Ich könnte ihn tagsüber zu meiner Schwester bringen."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie bleibt man bei einem Streit ruhig?"
+      es: "¿Cómo se mantiene la calma en una pelea?"
+      pide: "Da un consejo, si puedes con «Je …, desto …»."
+      modelo: "Man sollte zuhören. Je ruhiger man spricht, desto besser."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Dos vecinos están enfadados por el ruido. Tú eres el mediador y hablas con uno de ellos.
+      rol_tutor: >-
+        Du bist Frau Ahrens, Krankenschwester, und bist wütend, weil der Junge über dir jeden Nachmittag Schlagzeug spielt. Der Lerner vermittelt zwischen euch. Beschwere dich zuerst laut, beantworte dann seine Fragen und lehne den ersten Vorschlag ab. Nimm
+        einen Vorschlag an, der für beide gerecht ist. Sieze den Lerner.
+      objetivos:
+        - {id: calmar, texto: "Muestra comprensión y calma la situación"}
+        - {id: preguntar, texto: "Pregunta por el problema y los horarios"}
+        - {id: proponer, texto: "Propón una solución"}
+        - {id: acordar, texto: "Cierra un acuerdo justo para los dos"}

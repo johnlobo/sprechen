@@ -1,0 +1,102 @@
+id: b1.2-u1-l4
+titulo: "Repaso: Ein anderes Leben"
+repaso: true
+objetivos:
+  - Hablar de otra vida posible y de momentos que lo cambiaron todo
+  - Repasar el Konjunktiv II en presente y pasado
+vocabulario: [bedauern, reaktion, gewissen, verhindern, schicksal, bereuen, entscheidung, mutig, an-deiner-stelle, wuenschen, aendern, beinahe]
+
+gramatica:
+  tema: repaso-konjunktiv-2
+  teoria:
+    - id: t1
+      titulo: "Resumen: ¿ahora o antes?"
+      texto: |
+        Primero decide si lo que imaginas es **de ahora** o **del pasado**:
+      cabecera: ["", "ahora / futuro", "pasado"]
+      tabla:
+        - ["sein", "Ich **wäre** glücklich.", "Ich **wäre** glücklich **gewesen**."]
+        - ["haben", "Ich **hätte** Zeit.", "Ich **hätte** Zeit **gehabt**."]
+        - ["otros", "Ich **würde** gehen.", "Ich **wäre gegangen**."]
+        - ["consejo", "Du **solltest** fragen.", "Du **hättest** fragen **sollen**."]
+      check:
+        pregunta: "Gestern ___ ich gern mitgekommen."
+        opciones: ["wäre", "würde", "hätte"]
+        correcta: 0
+        explicacion: "Pasado y *kommen* con *sein*: **wäre** … mitgekommen."
+    - id: t2
+      titulo: "Mezclar los dos tiempos"
+      texto: |
+        A veces la causa está en el pasado y el efecto en el presente. Cada parte lleva su tiempo:
+      ejemplos:
+        - {de: "Wenn ich damals umgezogen wäre, würde ich heute in Wien leben.", es: "Si me hubiera mudado entonces, hoy viviría en Viena."}
+        - {de: "Wenn ich mehr geschlafen hätte, wäre ich jetzt nicht so müde.", es: "Si hubiera dormido más, ahora no estaría tan cansado."}
+        - {de: "Ich habe ein schlechtes Gewissen.", es: "Tengo mala conciencia."}
+      check:
+        pregunta: "Wenn ich Medizin studiert hätte, ___ ich heute Arzt."
+        opciones: ["wäre", "hätte", "wäre … gewesen"]
+        correcta: 0
+        explicacion: "*heute*: presente irreal → **wäre**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Wenn ich gestern Zeit [gehabt; haben] hätte, [wäre; sein] ich ins Kino gegangen."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Wenn wir das Haus gekauft hätten, ___ wir jetzt einen Garten.", opciones: ["hätten", "wären", "würden"], correcta: 0, explicacion: "*jetzt* + *haben* → **hätten**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Du", "hättest", "mir", "die Wahrheit", "sagen", "sollen"], soluciones: ["Du hättest mir die Wahrheit sagen sollen."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Ich ___ morgen gern mitkommen, aber ich muss arbeiten.", opciones: ["würde", "wäre", "hätte"], correcta: 0, explicacion: "Futuro, con infinitivo: **würde** … mitkommen."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich habe ein schlechtes ___, weil ich gelogen habe.", opciones: ["Gewissen", "Schicksal", "Reaktion"], correcta: 0, explicacion: "Mala conciencia: schlechtes **Gewissen**."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Der Unfall [wäre; sein] nicht passiert, wenn er langsamer gefahren [wäre; sein]."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Ohne dich", "wäre", "ich", "heute", "nicht hier"], soluciones: ["Ohne dich wäre ich heute nicht hier."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Der verpasste Zug
+      texto: |
+        «Wenn ich an diesem Morgen den Wecker gehört hätte, gäbe es dich nicht», sagt mein Vater gern. Die Geschichte geht so:
+        Im März 1988 hatte er ein Vorstellungsgespräch in Hannover. Er wachte zu spät auf, rannte zum Bahnhof und verpasste den Zug um zwei Minuten. Er ärgerte sich
+        furchtbar und setzte sich in das Bahnhofscafé. Am Nebentisch saß eine junge Frau, die auch ihren Zug verpasst hatte. Sie war so wütend,
+        dass sie ihren Kaffee über seine Unterlagen goss.
+        Die Stelle in Hannover hat mein Vater nie bekommen. Trotzdem hat er nichts bereut. Die Frau mit dem Kaffee ist meine Mutter. Ob das Schicksal war?
+        «Nein», sagt sie, «nur ein schlechter Wecker.»
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum verpasste der Vater den Zug?", opciones: ["Er hatte den Wecker nicht gehört.", "Er saß im Café.", "Der Zug fuhr zu früh ab."], correcta: 0}
+        - {tipo: vf, enunciado: "Der Vater hat später in Hannover gearbeitet.", correcta: false}
+        - {tipo: elegir, enunciado: "Wer war die Frau im Café?", opciones: ["die Mutter der Person, die erzählt", "eine Kollegin", "die neue Chefin"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was wäre heute anders, wenn du in einem anderen Land geboren wärst?"
+      es: "¿Qué sería distinto hoy si hubieras nacido en otro país?"
+      pide: "Di una o dos cosas."
+      modelo: "Ich würde eine andere Sprache sprechen und vielleicht anders denken."
+    - id: r2
+      tipo: responder
+      pregunta: "Welche Entscheidung in deinem Leben war richtig?"
+      es: "¿Qué decisión de tu vida fue acertada?"
+      pide: "Cuéntala y di qué habría pasado si no."
+      modelo: "Ich bin umgezogen. Sonst hätte ich meine Frau nicht kennengelernt."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich habe meine Schwester angelogen. Was soll ich tun?"
+      es: "He mentido a mi hermana. ¿Qué hago?"
+      pide: "Da un consejo."
+      modelo: "An deiner Stelle würde ich ihr die Wahrheit sagen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo escribe un libro sobre casualidades y te pregunta por un momento que cambió tu vida.
+      rol_tutor: >-
+        Du bist Jakob, ein Freund des Lerners, und schreibst ein Buch über Zufälle und Entscheidungen. Frag: Welcher Moment hat dein Leben verändert? Was wäre passiert, wenn du
+        anders entschieden hättest? Wo wärst du heute? Bereust du etwas? Frag neugierig nach Einzelheiten. Duze den Lerner.
+      objetivos:
+        - {id: momento, texto: "Cuenta un momento o una decisión importante"}
+        - {id: habria, texto: "Di qué habría pasado si no (hätte / wäre …)"}
+        - {id: hoy, texto: "Di cómo sería tu vida hoy"}
+        - {id: arrepentir, texto: "Di si te arrepientes de algo"}

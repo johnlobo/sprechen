@@ -1,0 +1,117 @@
+id: b1.2-u1-l2
+titulo: "Wenn ich doch mehr Zeit hätte!"
+objetivos:
+  - Expresar deseos difíciles o imposibles
+  - Hablar de tus sueños y preocupaciones
+vocabulario: [wuenschen, erfuellen, unmoeglich, realistisch, freiheit, sorge, aendern, mutig, jederzeit, fantasie]
+
+gramatica:
+  tema: wuensche
+  teoria:
+    - id: t1
+      titulo: "¡Ojalá…!: Wenn … doch …!"
+      texto: |
+        Un deseo suelto se forma con la parte de *wenn* sola y las palabras **doch** o **nur**. El verbo va al final.
+      cabecera: ["realidad", "deseo"]
+      tabla:
+        - ["Ich habe keine Zeit.", "Wenn ich **doch** mehr Zeit **hätte**!"]
+        - ["Er ist nicht hier.", "Wenn er **nur** hier **wäre**!"]
+        - ["Ich kann nicht schlafen.", "Wenn ich **doch** schlafen **könnte**!"]
+      check:
+        pregunta: "¡Ojalá fuera verano! → Wenn doch Sommer ___!"
+        opciones: ["wäre", "ist", "würde"]
+        correcta: 0
+        explicacion: "*sein* → **wäre**, al final."
+    - id: t2
+      titulo: "Ich wünsche mir… / Ich wünschte…"
+      texto: |
+        - **Ich wünsche mir** + acusativo: un deseo posible, un regalo.
+        - **Ich wünschte,** + Konjunktiv II: un deseo irreal, sin *dass*.
+      ejemplos:
+        - {de: "Ich wünsche mir ein neues Fahrrad.", es: "Quiero (de regalo) una bici nueva."}
+        - {de: "Ich wünschte, ich hätte mehr Freiheit.", es: "Ojalá tuviera más libertad."}
+        - {de: "Ich wünschte, du wärst hier.", es: "Ojalá estuvieras aquí."}
+        - {de: "Ich wünsche dir viel Glück!", es: "¡Te deseo mucha suerte!"}
+      check:
+        pregunta: "Ich ___, ich könnte jederzeit reisen."
+        opciones: ["wünschte", "wünsche mir", "wollte dass"]
+        correcta: 0
+        explicacion: "Irreal: **ich wünschte**, + Konjunktiv II."
+    - id: t3
+      titulo: "Verbos con forma propia"
+      texto: |
+        Algunos verbos muy usados tienen su propio Konjunktiv II y no necesitan *würde*. Basta con **reconocerlos**:
+      cabecera: ["verbo", "forma propia", "= con würde"]
+      tabla:
+        - ["wissen", "ich **wüsste**", "würde wissen"]
+        - ["geben", "es **gäbe**", "würde geben"]
+        - ["kommen", "ich **käme**", "würde kommen"]
+        - ["gehen", "es **ginge**", "würde gehen"]
+      check:
+        pregunta: "Wenn es keine Handys ___, würden wir mehr sprechen."
+        opciones: ["gäbe", "gibt", "gab"]
+        correcta: 0
+        explicacion: "Irreal: es **gäbe**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Wenn ich doch mutiger [wäre; sein]! Wenn wir nur ein Auto [hätten; haben]!"}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Ich wünsche ___ zum Geburtstag ein Buch.", opciones: ["mir", "mich", "ich"], correcta: 0, explicacion: "*sich etwas wünschen*, con dativo: **mir**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Wenn", "ich", "doch", "jederzeit", "reisen", "könnte"], soluciones: ["Wenn ich doch jederzeit reisen könnte!"]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Ich wünschte, ich ___ weniger Sorgen.", opciones: ["hätte", "habe", "hatte"], correcta: 0, explicacion: "*ich wünschte* + Konjunktiv II: **hätte**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Wenn ich das ___, würde ich es dir sagen.", opciones: ["wüsste", "weiß", "wusste"], correcta: 0, explicacion: "Irreal, con diéresis: **wüsste**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Was wäre, wenn es keine Grenzen [gäbe; geben]? Wir [könnten; können] überall leben."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Ich", "wünschte", "du", "wärst", "hier"], soluciones: ["Ich wünschte, du wärst hier."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Drei Wünsche frei
+      texto: |
+        Stell dir vor, eine Fee kommt und du hast drei Wünsche. Was würdest du sagen? Die Klasse 9b hat dazu Texte geschrieben. Hier ist der von Leonie:
+        «Mein erster Wunsch: Ich hätte gern eine Pause-Taste für die Zeit. Ich könnte jederzeit auf Pause drücken, zum Beispiel vor einer Prüfung!
+        Zweitens wünschte ich, meine Oma wäre wieder gesund. Sie lacht so gern, und wir würden zusammen ans Meer fahren.
+        Und der dritte Wunsch? Alle denken an Geld. Aber ich würde den Wunsch meinem kleinen Bruder schenken. Er hat mehr Fantasie als ich. Allerdings habe ich
+        ein bisschen Angst: Wahrscheinlich hätten wir dann einen Dinosaurier im Garten.»
+      preguntas:
+        - {tipo: elegir, enunciado: "Wozu möchte Leonie die Pause-Taste?", opciones: ["um die Zeit anzuhalten", "um Musik zu hören", "um länger zu schlafen"], correcta: 0}
+        - {tipo: vf, enunciado: "Leonies Oma ist krank.", correcta: true}
+        - {tipo: elegir, enunciado: "Was macht sie mit dem dritten Wunsch?", opciones: ["Sie schenkt ihn ihrem Bruder.", "Sie wünscht sich Geld.", "Sie wünscht sich einen Dinosaurier."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Du hast einen Wunsch frei. Was wünschst du dir?"
+      es: "Puedes pedir un deseo. ¿Qué pides?"
+      pide: "Responde y di por qué."
+      modelo: "Ich wünsche mir mehr Zeit, weil ich immer Stress habe."
+    - id: r2
+      tipo: responder
+      pregunta: "Was würdest du an deinem Leben ändern, wenn du könntest?"
+      es: "¿Qué cambiarías de tu vida si pudieras?"
+      pide: "Responde con «Ich würde …»."
+      modelo: "Ich würde näher am Meer wohnen und weniger arbeiten."
+    - id: r3
+      tipo: responder
+      pregunta: "Welche besondere Fähigkeit hättest du gern?"
+      es: "¿Qué habilidad especial te gustaría tener?"
+      pide: "Di cuál y qué harías con ella."
+      modelo: "Ich würde gern fliegen können. Dann wäre ich in fünf Minuten im Büro."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un genio sale de una lámpara y te concede tres deseos, pero hace muchas preguntas.
+      rol_tutor: >-
+        Du bist ein freundlicher, etwas müder Geist aus der Flasche und gibst dem Lerner drei Wünsche. Frag nach jedem Wunsch genau nach: Warum? Was würdest du dann
+        machen? Was wäre das Problem dabei? Sag bei einem Wunsch, dass er leider unmöglich ist, und bitte um einen anderen. Sei lustig.
+        Duze den Lerner.
+      objetivos:
+        - {id: deseo, texto: "Pide un deseo (Ich hätte gern … / Ich wünsche mir …)"}
+        - {id: razon, texto: "Explica por qué lo quieres"}
+        - {id: harias, texto: "Di qué harías entonces (Dann würde ich …)"}
+        - {id: otro, texto: "Cambia un deseo que no puede ser"}

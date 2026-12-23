@@ -1,0 +1,116 @@
+id: b1.2-u2-l3
+titulo: "Als die Mauer fiel"
+objetivos:
+  - Entender y contar un hecho histórico
+  - Combinar los tiempos del pasado
+vocabulario: [mauer, grenze, wiedervereinigung, fliehen, flucht, demonstrieren, regierung, frieden, zeitzeuge, trennung]
+
+gramatica:
+  tema: vergangenheit-kombinieren
+  teoria:
+    - id: t1
+      titulo: "Tres pasados, tres trabajos"
+      texto: |
+        Al contar historia se combinan así:
+      cabecera: ["tiempo", "para qué", "ejemplo"]
+      tabla:
+        - ["Präteritum", "la línea de la historia", "1989 **fiel** die Mauer."]
+        - ["Plusquamperfekt", "lo que había pasado antes", "Tausende **hatten demonstriert**."]
+        - ["Perfekt", "hablar de ello hoy", "Das **habe** ich selbst **erlebt**."]
+      check:
+        pregunta: "Bevor die Mauer fiel, ___ viele Menschen geflohen."
+        opciones: ["waren", "hatten", "sind"]
+        correcta: 0
+        explicacion: "*fliehen* va con *sein*; antes de otro pasado: **waren** geflohen."
+    - id: t2
+      titulo: "Fechas y años"
+      texto: |
+        Los años van **sin preposición**: *1989 fiel die Mauer* (o *im Jahr 1989*). Con día, **am**.
+      ejemplos:
+        - {de: "Am 13. August 1961 wurde die Grenze geschlossen.", es: "El 13 de agosto de 1961 se cerró la frontera."}
+        - {de: "Am 9. November 1989 fiel die Mauer.", es: "El 9 de noviembre de 1989 cayó el Muro."}
+        - {de: "Seit 1990 ist Deutschland wieder ein Land.", es: "Desde 1990 Alemania vuelve a ser un solo país."}
+        - {de: "Die Trennung dauerte achtundzwanzig Jahre.", es: "La separación duró veintiocho años."}
+      ojo: "No digas *in 1989*: es un calco del español y del inglés."
+      check:
+        pregunta: "___ kam meine Mutter nach Berlin."
+        opciones: ["1985", "In 1985", "Am 1985"]
+        correcta: 0
+        explicacion: "El año, sin preposición."
+    - id: t3
+      titulo: "Contarlo como testigo"
+      texto: |
+        Cuando un testigo cuenta, une hechos y sentimientos. Estas frases ayudan:
+      ejemplos:
+        - {de: "Ich konnte es kaum glauben.", es: "Casi no me lo podía creer."}
+        - {de: "Wir haben vor Freude geweint.", es: "Lloramos de alegría."}
+        - {de: "Niemand hatte damit gerechnet.", es: "Nadie había contado con ello."}
+        - {de: "Das werde ich nie vergessen.", es: "No lo olvidaré nunca."}
+      check:
+        pregunta: "Niemand ___ damit gerechnet, dass alles so schnell geht."
+        opciones: ["hatte", "war", "hätten"]
+        correcta: 0
+        explicacion: "Nadie había contado con ello: **hatte** gerechnet."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "1989 [fiel; fallen] die Mauer. Vorher [hatten; haben] viele Menschen demonstriert."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Die Wiedervereinigung war ___ 3. Oktober 1990.", opciones: ["am", "im", "in"], correcta: 0, explicacion: "Con día: **am**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Viele Menschen", "waren", "in den Westen", "geflohen"], soluciones: ["Viele Menschen waren in den Westen geflohen."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Nachdem die Regierung die Grenze geöffnet ___, liefen alle auf die Straße.", opciones: ["hatte", "war", "hat"], correcta: 0, explicacion: "Antes de *liefen*: geöffnet **hatte**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "___ begann der Zweite Weltkrieg.", opciones: ["1939", "In 1939", "Am 1939"], correcta: 0, explicacion: "Los años, sin preposición."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Als ich nach Hause [kam; kommen], [hatte; haben] mein Vater schon das Radio eingeschaltet."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Niemand", "hatte", "damit", "gerechnet"], soluciones: ["Niemand hatte damit gerechnet."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "Eine Zeitzeugin erzählt: 9. November 1989"
+      texto: |
+        Ich war 24 und lebte in Ost-Berlin. Meine Tante wohnte nur drei Kilometer entfernt, aber im Westen. Seit dem Bau der Mauer 1961 hatte meine Mutter
+        ihre Schwester nur wenige Male gesehen.
+        An diesem Abend hatte ich früh geschlafen, weil ich am nächsten Tag arbeiten musste. Um elf klopfte meine Nachbarin: «Zieh dich an! Die Grenze ist offen!» Ich dachte zuerst, dass
+        sie einen Witz machte.
+        An der Bornholmer Straße standen schon Tausende. Als die Soldaten endlich das Tor öffneten, weinten und lachten wir gleichzeitig. Um zwei Uhr nachts klingelte ich bei
+        meiner Tante. Sie öffnete die Tür im Schlafanzug und sagte nur: «Kind, möchtest du Kaffee?»
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum schlief die Frau an dem Abend schon?", opciones: ["Sie musste am nächsten Tag arbeiten.", "Sie war krank.", "Sie wusste schon alles."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Tante wohnte sehr weit weg.", correcta: false}
+        - {tipo: elegir, enunciado: "Wohin ging die Frau in der Nacht?", opciones: ["zu ihrer Tante", "zu ihrer Mutter", "zur Arbeit"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Welches historische Ereignis ist für dein Land wichtig?"
+      es: "¿Qué hecho histórico es importante para tu país?"
+      pide: "Di cuál, cuándo fue y qué pasó."
+      modelo: "Für Spanien ist das Jahr 1978 wichtig. Damals bekam das Land eine neue Verfassung."
+    - id: r2
+      tipo: responder
+      pregunta: "Was weißt du über die Berliner Mauer?"
+      es: "¿Qué sabes del Muro de Berlín?"
+      pide: "Di dos datos."
+      modelo: "Sie wurde 1961 gebaut und fiel 1989. Viele Menschen waren vorher geflohen."
+    - id: r3
+      tipo: responder
+      pregunta: "An welchen Tag wirst du dich immer erinnern?"
+      es: "¿Qué día recordarás siempre?"
+      pide: "Cuenta qué pasó."
+      modelo: "An den Tag, als meine Tochter geboren wurde. Ich habe vor Freude geweint."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Hablas con una testigo de la caída del Muro y le cuentas un hecho importante de tu país.
+      rol_tutor: >-
+        Du bist Sabine, du warst 1989 in Ost-Berlin 24 Jahre alt. Beantworte Fragen des Lerners über den 9. November kurz und persönlich. Frag dann nach einem wichtigen Ereignis in seinem
+        Land: Was war vorher passiert? Was hat sich danach verändert? Was erzählt seine Familie darüber? Keine politische Diskussion. Sieze den Lerner.
+      objetivos:
+        - {id: preguntar, texto: "Hazle una pregunta sobre aquella noche"}
+        - {id: hecho, texto: "Cuenta un hecho importante de tu país"}
+        - {id: antes, texto: "Di qué había pasado antes (hatte / war …)"}
+        - {id: despues, texto: "Di qué cambió después"}

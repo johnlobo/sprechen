@@ -1,0 +1,117 @@
+id: b1.2-u2-l1
+titulo: "Nachdem man die Fabrik abgerissen hatte, …"
+objetivos:
+  - Contar cómo ha cambiado un lugar
+  - Decir qué pasó antes de otra cosa (Plusquamperfekt)
+vocabulario: [nachdem, veraenderung, entstehen, abreissen, gebaeude, modernisieren, grossstadt, bevoelkerung, wachsen, ehemalig]
+
+gramatica:
+  tema: plusquamperfekt
+  teoria:
+    - id: t1
+      titulo: "Había hecho: hatte / war + participio"
+      texto: |
+        Cuando cuentas en pasado y algo pasó **antes**, usa el **Plusquamperfekt**. Es el Perfekt con *haben* o *sein* en
+        pasado.
+      cabecera: ["Perfekt", "Plusquamperfekt", "español"]
+      tabla:
+        - ["ich **habe** gegessen", "ich **hatte** gegessen", "había comido"]
+        - ["er **ist** gegangen", "er **war** gegangen", "se había ido"]
+        - ["sie **haben** gebaut", "sie **hatten** gebaut", "habían construido"]
+      ojo: "Es lo mismo que en español, con una diferencia: los verbos de *sein* llevan **war**: *ich **war** angekommen*, había llegado."
+      check:
+        pregunta: "Als ich ankam, ___ der Zug schon abgefahren."
+        opciones: ["war", "hatte", "ist"]
+        correcta: 0
+        explicacion: "*abfahren* va con *sein*: **war** abgefahren."
+    - id: t2
+      titulo: "nachdem: después de que"
+      texto: |
+        **nachdem** introduce lo que pasó primero, con el verbo al final. Los tiempos van **escalonados**:
+      cabecera: ["primero: Plusquamperfekt", "después: Präteritum"]
+      tabla:
+        - ["**Nachdem** er **gegessen hatte**,", "**ging** er schlafen."]
+        - ["**Nachdem** sie **angekommen war**,", "**rief** sie uns an."]
+      ojo: "Si hablas del presente: *Nachdem ich **gegessen habe**, **trinke** ich Kaffee.* También un escalón de diferencia."
+      check:
+        pregunta: "Nachdem man das Haus modernisiert ___, stiegen die Mieten."
+        opciones: ["hatte", "war", "hat"]
+        correcta: 0
+        explicacion: "Antes de *stiegen*: modernisiert **hatte**."
+    - id: t3
+      titulo: "nachdem, nach o danach"
+      texto: |
+        Las tres significan *después*, pero no son intercambiables:
+      cabecera: ["palabra", "detrás va…", "ejemplo"]
+      tabla:
+        - ["**nach**", "un nombre", "**Nach** dem Krieg …"]
+        - ["**nachdem**", "una frase", "**Nachdem** der Krieg vorbei war, …"]
+        - ["**danach**", "el verbo", "**Danach** wuchs die Stadt."]
+      check:
+        pregunta: "___ der Arbeit gehe ich einkaufen."
+        opciones: ["Nach", "Nachdem", "Danach"]
+        correcta: 0
+        explicacion: "Delante de un nombre: **nach**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich war müde, weil ich schlecht geschlafen [hatte; haben]. Alle [waren; sein] schon gegangen."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Nachdem wir umgezogen ___, lernten wir viele Nachbarn kennen.", opciones: ["waren", "hatten", "sind"], correcta: 0, explicacion: "*umziehen* va con *sein*: **waren**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Nachdem", "er", "gegessen", "hatte", "ging er", "ins Bett"], soluciones: ["Nachdem er gegessen hatte, ging er ins Bett."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Man riss das alte Gebäude ab. ___ baute man ein Hotel.", opciones: ["Danach", "Nachdem", "Nach"], correcta: 0, explicacion: "Detrás va el verbo: **danach**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Wir hatten Hunger, weil wir nichts ___.", opciones: ["gegessen hatten", "essen hatten", "gegessen waren"], correcta: 0, explicacion: "Participio + **hatten** al final."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "[Nachdem; después de que] die Fabrik geschlossen hatte, [zogen; ziehen] viele Leute weg."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Der Film", "hatte", "schon", "angefangen"], soluciones: ["Der Film hatte schon angefangen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mein Viertel damals und heute
+      texto: |
+        Als ich 1985 in dieses Viertel zog, war es grau und billig. In der ehemaligen Schokoladenfabrik lebten nur noch Tauben. Nachdem die Fabrik geschlossen
+        hatte, waren viele Familien weggezogen.
+        Dann kamen die Künstler. Sie machten aus den leeren Räumen Ateliers und kleine Theater. Nachdem eine Zeitung über das «neue Kreativviertel»
+        geschrieben hatte, wollte plötzlich jeder hier wohnen. Alte Gebäude wurden modernisiert, Cafés entstanden, und die Mieten stiegen.
+        Heute ist das Viertel schön, sauber und teuer. Die Künstler sind schon wieder weg, sie konnten sich die Miete nicht mehr leisten. Manchmal
+        vermisse ich sogar die Tauben.
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum zogen viele Familien weg?", opciones: ["Die Fabrik hatte geschlossen.", "Die Mieten waren zu hoch.", "Es gab zu viele Künstler."], correcta: 0}
+        - {tipo: elegir, enunciado: "Warum sind die Künstler nicht mehr da?", opciones: ["Die Miete ist zu teuer geworden.", "Das Viertel ist zu grau.", "Die Theater sind abgebrannt."], correcta: 0}
+        - {tipo: vf, enunciado: "Nach dem Zeitungsartikel wollten mehr Leute im Viertel wohnen.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie hat sich deine Stadt in den letzten Jahren verändert?"
+      es: "¿Cómo ha cambiado tu ciudad en los últimos años?"
+      pide: "Di dos cambios."
+      modelo: "Man hat viele neue Gebäude gebaut, und die Mieten sind gestiegen."
+    - id: r2
+      tipo: responder
+      pregunta: "Was hast du gemacht, nachdem du gestern nach Hause gekommen warst?"
+      es: "¿Qué hiciste ayer después de llegar a casa?"
+      pide: "Responde con «Nachdem …»."
+      modelo: "Nachdem ich nach Hause gekommen war, habe ich gekocht."
+    - id: r3
+      tipo: responder
+      pregunta: "Was gab es früher in deiner Stadt, was es heute nicht mehr gibt?"
+      es: "¿Qué había antes en tu ciudad que ya no existe?"
+      pide: "Cuenta un ejemplo."
+      modelo: "Früher gab es ein altes Kino im Zentrum. Heute ist dort ein Supermarkt."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una alemana que vivió en tu ciudad hace treinta años te pregunta qué ha cambiado.
+      rol_tutor: >-
+        Du bist Renate, 65, und hast vor dreißig Jahren ein Jahr in der Stadt des Lerners gewohnt. Frag, wie die Stadt heute aussieht: Was wurde gebaut oder abgerissen? Wie sind
+        die Mieten? Was war früher besser, was ist heute besser? Erzähl kurz eine Erinnerung und reagiere überrascht. Duze den Lerner.
+      objetivos:
+        - {id: cambio, texto: "Cuenta un cambio de tu ciudad"}
+        - {id: antes, texto: "Di cómo era antes"}
+        - {id: comparar, texto: "Compara: qué es mejor o peor hoy"}
+        - {id: opinion, texto: "Di qué te parece ese cambio"}

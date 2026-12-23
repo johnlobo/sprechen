@@ -219,3 +219,229 @@
 - {id: eindruck, de: "Eindruck", cat: sust, art: der, pl: "Eindrücke", es: "impresión", nivel: B1}
 - {id: arbeitsvertrag, de: "Arbeitsvertrag", cat: sust, art: der, pl: "Arbeitsverträge", es: "contrato de trabajo", nivel: B1}
 - {id: sich-vorbereiten, de: "sich vorbereiten auf", cat: verbo, es: "prepararse para", nivel: B1, formas: [bereite, bereitest, bereitet]}
+
+# === B1.2 ===
+
+# --- Was wäre, wenn …?: deseos, sueños y arrepentimientos (B1.2 U1)
+- {id: gewinnen, de: "gewinnen", cat: verbo, es: "ganar", nivel: B1, formas: [gewinnt, gewann, gewonnen]}
+- {id: lotterie, de: "Lotterie", cat: sust, art: die, pl: "Lotterien", es: "lotería", nivel: B1}
+- {id: reich, de: "reich", cat: adj, es: "rico", nivel: B1}
+- {id: million, de: "Million", cat: sust, art: die, pl: "Millionen", es: "millón", nivel: B1}
+- {id: weltreise, de: "Weltreise", cat: sust, art: die, pl: "Weltreisen", es: "vuelta al mundo", nivel: B1}
+- {id: spenden, de: "spenden", cat: verbo, es: "donar", nivel: B1}
+- {id: an-deiner-stelle, de: "an deiner Stelle", cat: expr, es: "en tu lugar", nivel: B1}
+- {id: sich-leisten, de: "sich leisten", cat: verbo, es: "permitirse (por dinero)", nivel: B1}
+- {id: verrueckt, de: "verrückt", cat: adj, es: "loco", nivel: B1}
+- {id: stell-dir-vor, de: "Stell dir vor!", cat: expr, es: "¡Imagínate!", nivel: B1}
+- {id: wuenschen, de: "wünschen", cat: verbo, es: "desear", nivel: B1}
+- {id: erfuellen, de: "erfüllen", cat: verbo, es: "cumplir (un deseo, un requisito)", nivel: B1, formas: [erfüllt]}
+- {id: unmoeglich, de: "unmöglich", cat: adj, es: "imposible", nivel: B1}
+- {id: realistisch, de: "realistisch", cat: adj, es: "realista", nivel: B1}
+- {id: freiheit, de: "Freiheit", cat: sust, art: die, pl: "Freiheiten", es: "libertad", nivel: B1}
+- {id: sorge, de: "Sorge", cat: sust, art: die, pl: "Sorgen", es: "preocupación", nivel: B1}
+- {id: aendern, de: "ändern", cat: verbo, es: "cambiar, modificar", nivel: B1, formas: [geändert]}
+- {id: mutig, de: "mutig", cat: adj, es: "valiente", nivel: B1}
+- {id: jederzeit, de: "jederzeit", cat: adv, es: "en cualquier momento", nivel: B1}
+- {id: fantasie, de: "Fantasie", cat: sust, art: die, pl: "Fantasien", es: "imaginación", nivel: B1}
+- {id: bereuen, de: "bereuen", cat: verbo, es: "arrepentirse de", nivel: B1, formas: [bereut]}
+- {id: entscheidung, de: "Entscheidung", cat: sust, art: die, pl: "Entscheidungen", es: "decisión", nivel: B1}
+- {id: verzeihen, de: "verzeihen", cat: verbo, es: "perdonar", nivel: B1, formas: [verziehen]}
+- {id: schuld, de: "Schuld", cat: sust, art: die, es: "culpa", nivel: B1}
+- {id: missverstaendnis, de: "Missverständnis", cat: sust, art: das, pl: "Missverständnisse", es: "malentendido", nivel: B1}
+- {id: peinlich, de: "peinlich", cat: adj, es: "embarazoso, que da vergüenza", nivel: B1}
+- {id: streit, de: "Streit", cat: sust, art: der, es: "pelea, discusión fuerte", nivel: B1}
+- {id: luegen, de: "lügen", cat: verbo, es: "mentir", nivel: B1, formas: [lügt, log, gelogen]}
+- {id: wahrheit, de: "Wahrheit", cat: sust, art: die, pl: "Wahrheiten", es: "verdad", nivel: B1}
+- {id: beinahe, de: "beinahe", cat: adv, es: "casi, por poco", nivel: B1}
+- {id: bedauern, de: "bedauern", cat: verbo, es: "lamentar", nivel: B1, formas: [bedauert]}
+- {id: reaktion, de: "Reaktion", cat: sust, art: die, pl: "Reaktionen", es: "reacción", nivel: B1}
+- {id: gewissen, de: "Gewissen", cat: sust, art: das, es: "conciencia (moral)", nivel: B1}
+- {id: verhindern, de: "verhindern", cat: verbo, es: "impedir, evitar", nivel: B1, formas: [verhindert]}
+- {id: schicksal, de: "Schicksal", cat: sust, art: das, pl: "Schicksale", es: "destino", nivel: B1}
+
+# --- Damals und heute: cambios, historia y sociedad (B1.2 U2)
+- {id: nachdem, de: "nachdem", cat: conj, es: "después de que", nivel: B1}
+- {id: veraenderung, de: "Veränderung", cat: sust, art: die, pl: "Veränderungen", es: "cambio", nivel: B1}
+- {id: entstehen, de: "entstehen", cat: verbo, es: "surgir, formarse", nivel: B1, formas: [entsteht, entstand, entstanden]}
+- {id: abreissen, de: "abreißen", cat: verbo, es: "derribar", nivel: B1, formas: [abgerissen]}
+- {id: gebaeude, de: "Gebäude", cat: sust, art: das, pl: "Gebäude", es: "edificio", nivel: B1}
+- {id: modernisieren, de: "modernisieren", cat: verbo, es: "modernizar", nivel: B1, formas: [modernisiert]}
+- {id: grossstadt, de: "Großstadt", cat: sust, art: die, pl: "Großstädte", es: "gran ciudad", nivel: B1}
+- {id: bevoelkerung, de: "Bevölkerung", cat: sust, art: die, es: "población", nivel: B1}
+- {id: wachsen, de: "wachsen", cat: verbo, es: "crecer", nivel: B1, formas: [wächst, wuchs, gewachsen]}
+- {id: ehemalig, de: "ehemalig", cat: adj, es: "antiguo, ex-", nivel: B1}
+- {id: bevor, de: "bevor", cat: conj, es: "antes de que", nivel: B1}
+- {id: waehrend-conj, de: "während", cat: conj, es: "mientras", nivel: B1}
+- {id: seitdem, de: "seitdem", cat: conj, es: "desde que; desde entonces", nivel: B1}
+- {id: gesellschaft, de: "Gesellschaft", cat: sust, art: die, pl: "Gesellschaften", es: "sociedad", nivel: B1}
+- {id: generation, de: "Generation", cat: sust, art: die, pl: "Generationen", es: "generación", nivel: B1}
+- {id: gleichberechtigung, de: "Gleichberechtigung", cat: sust, art: die, es: "igualdad de derechos", nivel: B1}
+- {id: haushalt, de: "Haushalt", cat: sust, art: der, pl: "Haushalte", es: "hogar, tareas de casa", nivel: B1}
+- {id: erziehen, de: "erziehen", cat: verbo, es: "educar, criar", nivel: B1, formas: [erzieht, erzog, erzogen]}
+- {id: traditionell, de: "traditionell", cat: adj, es: "tradicional", nivel: B1}
+- {id: rolle, de: "Rolle", cat: sust, art: die, pl: "Rollen", es: "papel, rol", nivel: B1}
+- {id: mauer, de: "Mauer", cat: sust, art: die, pl: "Mauern", es: "muro", nivel: B1}
+- {id: grenze, de: "Grenze", cat: sust, art: die, pl: "Grenzen", es: "frontera", nivel: B1}
+- {id: wiedervereinigung, de: "Wiedervereinigung", cat: sust, art: die, es: "reunificación", nivel: B1}
+- {id: fliehen, de: "fliehen", cat: verbo, es: "huir", nivel: B1, formas: [flieht, floh, geflohen]}
+- {id: flucht, de: "Flucht", cat: sust, art: die, es: "huida", nivel: B1}
+- {id: demonstrieren, de: "demonstrieren", cat: verbo, es: "manifestarse", nivel: B1, formas: [demonstriert]}
+- {id: regierung, de: "Regierung", cat: sust, art: die, pl: "Regierungen", es: "gobierno", nivel: B1}
+- {id: frieden, de: "Frieden", cat: sust, art: der, es: "paz", nivel: B1}
+- {id: zeitzeuge, de: "Zeitzeuge", cat: sust, art: der, pl: "Zeitzeugen", es: "testigo de una época", nivel: B1}
+- {id: trennung, de: "Trennung", cat: sust, art: die, pl: "Trennungen", es: "separación", nivel: B1}
+- {id: tradition, de: "Tradition", cat: sust, art: die, pl: "Traditionen", es: "tradición", nivel: B1}
+- {id: erhalten, de: "erhalten", cat: verbo, es: "conservar; recibir", nivel: B1, formas: [erhält, erhielt]}
+- {id: denkmal, de: "Denkmal", cat: sust, art: das, pl: "Denkmäler", es: "monumento", nivel: B1}
+- {id: vermissen, de: "vermissen", cat: verbo, es: "echar de menos", nivel: B1, formas: [vermisst]}
+- {id: inzwischen, de: "inzwischen", cat: adv, es: "entretanto, a estas alturas", nivel: B1}
+
+# --- Nachrichten: sucesos, política y sociedad (B1.2 U3)
+- {id: schlagzeile, de: "Schlagzeile", cat: sust, art: die, pl: "Schlagzeilen", es: "titular", nivel: B1}
+- {id: journalist, de: "Journalist", cat: sust, art: der, pl: "Journalisten", es: "periodista", nivel: B1}
+- {id: veroeffentlichen, de: "veröffentlichen", cat: verbo, es: "publicar", nivel: B1, formas: [veröffentlicht]}
+- {id: melden, de: "melden", cat: verbo, es: "informar, comunicar", nivel: B1, formas: [gemeldet]}
+- {id: festnehmen, de: "festnehmen", cat: verbo, es: "detener", nivel: B1, formas: [festgenommen]}
+- {id: taeter, de: "Täter", cat: sust, art: der, pl: "Täter", es: "autor (de un delito)", nivel: B1}
+- {id: opfer, de: "Opfer", cat: sust, art: das, pl: "Opfer", es: "víctima", nivel: B1}
+- {id: verursachen, de: "verursachen", cat: verbo, es: "causar", nivel: B1, formas: [verursacht]}
+- {id: schaden, de: "Schaden", cat: sust, art: der, pl: "Schäden", es: "daño", nivel: B1}
+- {id: feuerwehr, de: "Feuerwehr", cat: sust, art: die, es: "bomberos", nivel: B1}
+- {id: retten, de: "retten", cat: verbo, es: "salvar, rescatar", nivel: B1, formas: [gerettet]}
+- {id: politiker, de: "Politiker", cat: sust, art: der, pl: "Politiker", es: "político", nivel: B1}
+- {id: praesident, de: "Präsident", cat: sust, art: der, pl: "Präsidenten", es: "presidente", nivel: B1}
+- {id: zeuge, de: "Zeuge", cat: sust, art: der, pl: "Zeugen", es: "testigo", nivel: B1}
+- {id: experte, de: "Experte", cat: sust, art: der, pl: "Experten", es: "experto", nivel: B1}
+- {id: wahl, de: "Wahl", cat: sust, art: die, pl: "Wahlen", es: "elección; elecciones", nivel: B1}
+- {id: waehlen, de: "wählen", cat: verbo, es: "elegir, votar", nivel: B1, formas: [gewählt]}
+- {id: partei, de: "Partei", cat: sust, art: die, pl: "Parteien", es: "partido político", nivel: B1}
+- {id: stimme, de: "Stimme", cat: sust, art: die, pl: "Stimmen", es: "voz; voto", nivel: B1}
+- {id: mehrheit, de: "Mehrheit", cat: sust, art: die, pl: "Mehrheiten", es: "mayoría", nivel: B1}
+- {id: laut-prep, de: "laut (+ Dativ)", cat: prep, es: "según", nivel: B1}
+- {id: artikel, de: "Artikel", cat: sust, art: der, pl: "Artikel", es: "artículo", nivel: B1}
+- {id: zusammenfassen, de: "zusammenfassen", cat: verbo, es: "resumir", nivel: B1, formas: [zusammengefasst]}
+- {id: inhalt, de: "Inhalt", cat: sust, art: der, pl: "Inhalte", es: "contenido", nivel: B1}
+- {id: handeln-von, de: "handeln von", cat: verbo, es: "tratar de", nivel: B1, formas: [handelt]}
+- {id: umfrage, de: "Umfrage", cat: sust, art: die, pl: "Umfragen", es: "encuesta", nivel: B1}
+- {id: prozent, de: "Prozent", cat: sust, art: das, pl: "Prozent", es: "por ciento", nivel: B1}
+- {id: steigen, de: "steigen", cat: verbo, es: "subir, aumentar", nivel: B1, formas: [steigt, stieg, gestiegen]}
+- {id: sinken, de: "sinken", cat: verbo, es: "bajar, disminuir", nivel: B1, formas: [sinkt, sank, gesunken]}
+- {id: behaupten, de: "behaupten", cat: verbo, es: "afirmar (sin pruebas)", nivel: B1, formas: [behauptet]}
+- {id: quelle, de: "Quelle", cat: sust, art: die, pl: "Quellen", es: "fuente", nivel: B1}
+- {id: falschmeldung, de: "Falschmeldung", cat: sust, art: die, pl: "Falschmeldungen", es: "bulo, noticia falsa", nivel: B1}
+- {id: ueberpruefen, de: "überprüfen", cat: verbo, es: "comprobar", nivel: B1, formas: [überprüft]}
+- {id: glaubwuerdig, de: "glaubwürdig", cat: adj, es: "creíble", nivel: B1}
+- {id: verbreiten, de: "verbreiten", cat: verbo, es: "difundir", nivel: B1, formas: [verbreitet]}
+- {id: kritisch, de: "kritisch", cat: adj, es: "crítico", nivel: B1}
+
+# --- Diskutieren: argumentos, acuerdo y desacuerdo (B1.2 U4)
+- {id: sowohl-als-auch, de: "sowohl … als auch", cat: conj, es: "tanto … como", nivel: B1}
+- {id: weder-noch, de: "weder … noch", cat: conj, es: "ni … ni", nivel: B1}
+- {id: entweder-oder, de: "entweder … oder", cat: conj, es: "o … o", nivel: B1}
+- {id: nicht-nur-sondern, de: "nicht nur …, sondern auch", cat: conj, es: "no solo …, sino también", nivel: B1}
+- {id: zwar-aber, de: "zwar …, aber", cat: conj, es: "es verdad que …, pero", nivel: B1}
+- {id: arbeitnehmer, de: "Arbeitnehmer", cat: sust, art: der, pl: "Arbeitnehmer", es: "trabajador, empleado", nivel: B1}
+- {id: produktiv, de: "produktiv", cat: adj, es: "productivo", nivel: B1}
+- {id: kontakt, de: "Kontakt", cat: sust, art: der, pl: "Kontakte", es: "contacto", nivel: B1}
+- {id: pendeln, de: "pendeln", cat: verbo, es: "ir y venir a diario al trabajo", nivel: B1, formas: [pendelt]}
+- {id: ablenken, de: "ablenken", cat: verbo, es: "distraer", nivel: B1, formas: [abgelenkt]}
+- {id: arbeitsplatz, de: "Arbeitsplatz", cat: sust, art: der, pl: "Arbeitsplätze", es: "puesto o lugar de trabajo", nivel: B1}
+- {id: argument, de: "Argument", cat: sust, art: das, pl: "Argumente", es: "argumento", nivel: B1}
+- {id: ueberzeugen, de: "überzeugen", cat: verbo, es: "convencer", nivel: B1, formas: [überzeugt]}
+- {id: standpunkt, de: "Standpunkt", cat: sust, art: der, pl: "Standpunkte", es: "punto de vista", nivel: B1}
+- {id: widersprechen, de: "widersprechen", cat: verbo, es: "contradecir", nivel: B1, formas: [widerspricht]}
+- {id: zweifeln, de: "zweifeln an", cat: verbo, es: "dudar de", nivel: B1}
+- {id: kompromiss, de: "Kompromiss", cat: sust, art: der, pl: "Kompromisse", es: "acuerdo intermedio", nivel: B1}
+- {id: diskussion, de: "Diskussion", cat: sust, art: die, pl: "Diskussionen", es: "debate", nivel: B1}
+- {id: beispiel, de: "Beispiel", cat: sust, art: das, pl: "Beispiele", es: "ejemplo", nivel: B1}
+- {id: nachvollziehen, de: "nachvollziehen", cat: verbo, es: "comprender (un razonamiento)", nivel: B1}
+- {id: unterbrechen, de: "unterbrechen", cat: verbo, es: "interrumpir", nivel: B1, formas: [unterbricht, unterbrochen]}
+- {id: einleitung, de: "Einleitung", cat: sust, art: die, pl: "Einleitungen", es: "introducción", nivel: B1}
+- {id: schluss, de: "Schluss", cat: sust, art: der, pl: "Schlüsse", es: "final, conclusión", nivel: B1}
+- {id: ausserdem, de: "außerdem", cat: adv, es: "además", nivel: B1}
+- {id: dagegen, de: "dagegen", cat: adv, es: "en contra; en cambio", nivel: B1}
+- {id: sinnvoll, de: "sinnvoll", cat: adj, es: "que tiene sentido, útil", nivel: B1}
+- {id: ueberfluessig, de: "überflüssig", cat: adj, es: "innecesario", nivel: B1}
+- {id: bildung, de: "Bildung", cat: sust, art: die, es: "educación, formación", nivel: B1}
+- {id: digital, de: "digital", cat: adj, es: "digital", nivel: B1}
+- {id: abhaengig, de: "abhängig von", cat: adj, es: "dependiente de", nivel: B1}
+- {id: schueler, de: "Schüler", cat: sust, art: der, pl: "Schüler", es: "alumno", nivel: B1}
+- {id: fair, de: "fair", cat: adj, es: "justo, limpio", nivel: B1}
+- {id: respektieren, de: "respektieren", cat: verbo, es: "respetar", nivel: B1, formas: [respektiert]}
+- {id: ausreden-lassen, de: "ausreden lassen", cat: verbo, es: "dejar terminar de hablar", nivel: B1}
+- {id: vorurteil, de: "Vorurteil", cat: sust, art: das, pl: "Vorurteile", es: "prejuicio", nivel: B1}
+- {id: sachlich, de: "sachlich", cat: adj, es: "objetivo, sin acalorarse", nivel: B1}
+
+# --- Probleme lösen: reclamaciones y servicios (B1.2 U5)
+- {id: reklamation, de: "Reklamation", cat: sust, art: die, pl: "Reklamationen", es: "reclamación (de un producto)", nivel: B1}
+- {id: mangel, de: "Mangel", cat: sust, art: der, pl: "Mängel", es: "defecto; falta", nivel: B1}
+- {id: beschaedigt, de: "beschädigt", cat: adj, es: "dañado", nivel: B1}
+- {id: umtauschen, de: "umtauschen", cat: verbo, es: "cambiar (una compra)", nivel: B1, formas: [umgetauscht]}
+- {id: erstatten, de: "erstatten", cat: verbo, es: "reembolsar", nivel: B1, formas: [erstattet]}
+- {id: garantie, de: "Garantie", cat: sust, art: die, pl: "Garantien", es: "garantía", nivel: B1}
+- {id: kassenbon, de: "Kassenbon", cat: sust, art: der, pl: "Kassenbons", es: "tique de compra", nivel: B1}
+- {id: defekt, de: "defekt", cat: adj, es: "averiado", nivel: B1}
+- {id: zurueckschicken, de: "zurückschicken", cat: verbo, es: "devolver por correo", nivel: B1, formas: [zurückgeschickt]}
+- {id: ersetzen, de: "ersetzen", cat: verbo, es: "sustituir", nivel: B1, formas: [ersetzt]}
+- {id: kundendienst, de: "Kundendienst", cat: sust, art: der, es: "servicio de atención al cliente", nivel: B1}
+- {id: hotline, de: "Hotline", cat: sust, art: die, pl: "Hotlines", es: "teléfono de atención", nivel: B1}
+- {id: warteschleife, de: "Warteschleife", cat: sust, art: die, pl: "Warteschleifen", es: "llamada en espera", nivel: B1}
+- {id: sich-beschweren, de: "sich beschweren über", cat: verbo, es: "quejarse de", nivel: B1, formas: [beschwere, beschwert]}
+- {id: beschwerde, de: "Beschwerde", cat: sust, art: die, pl: "Beschwerden", es: "queja", nivel: B1}
+- {id: enttaeuscht, de: "enttäuscht", cat: adj, es: "decepcionado", nivel: B1}
+- {id: verlangen, de: "verlangen", cat: verbo, es: "exigir", nivel: B1, formas: [verlangt]}
+- {id: entschaedigung, de: "Entschädigung", cat: sust, art: die, pl: "Entschädigungen", es: "indemnización", nivel: B1}
+- {id: erwarten, de: "erwarten", cat: verbo, es: "esperar (que algo ocurra)", nivel: B1, formas: [erwartet]}
+- {id: unzufrieden, de: "unzufrieden", cat: adj, es: "descontento", nivel: B1}
+- {id: frist, de: "Frist", cat: sust, art: die, pl: "Fristen", es: "plazo", nivel: B1}
+- {id: schriftlich, de: "schriftlich", cat: adj, es: "por escrito", nivel: B1}
+- {id: innerhalb, de: "innerhalb (+ Genitiv)", cat: prep, es: "dentro de (un plazo)", nivel: B1}
+- {id: auffordern, de: "auffordern", cat: verbo, es: "pedir formalmente, instar", nivel: B1, formas: [aufgefordert]}
+- {id: reagieren, de: "reagieren auf", cat: verbo, es: "reaccionar a", nivel: B1, formas: [reagiert]}
+- {id: lieferung, de: "Lieferung", cat: sust, art: die, pl: "Lieferungen", es: "entrega, envío", nivel: B1}
+- {id: bestellnummer, de: "Bestellnummer", cat: sust, art: die, pl: "Bestellnummern", es: "número de pedido", nivel: B1}
+- {id: beilegen, de: "beilegen", cat: verbo, es: "adjuntar (en papel)", nivel: B1, formas: [beigelegt]}
+- {id: weigern, de: "sich weigern", cat: verbo, es: "negarse a", nivel: B1, formas: [weigert]}
+- {id: rechtsanwalt, de: "Rechtsanwalt", cat: sust, art: der, pl: "Rechtsanwälte", es: "abogado", nivel: B1}
+- {id: konflikt, de: "Konflikt", cat: sust, art: der, pl: "Konflikte", es: "conflicto", nivel: B1}
+- {id: vermitteln, de: "vermitteln", cat: verbo, es: "mediar", nivel: B1, formas: [vermittelt]}
+- {id: sich-einigen, de: "sich einigen auf", cat: verbo, es: "ponerse de acuerdo en", nivel: B1, formas: [einigt, geeinigt]}
+- {id: entgegenkommen, de: "entgegenkommen", cat: verbo, es: "hacer concesiones a", nivel: B1, formas: [entgegengekommen]}
+- {id: gerecht, de: "gerecht", cat: adj, es: "justo", nivel: B1}
+
+# --- Verhandeln und präsentieren: presentaciones, propuestas y condiciones (B1.2 U6)
+- {id: vortrag, de: "Vortrag", cat: sust, art: der, pl: "Vorträge", es: "charla, ponencia", nivel: B1}
+- {id: folie, de: "Folie", cat: sust, art: die, pl: "Folien", es: "diapositiva", nivel: B1}
+- {id: gliederung, de: "Gliederung", cat: sust, art: die, pl: "Gliederungen", es: "estructura, índice", nivel: B1}
+- {id: ueberblick, de: "Überblick", cat: sust, art: der, pl: "Überblicke", es: "visión general", nivel: B1}
+- {id: darstellen, de: "darstellen", cat: verbo, es: "representar, exponer", nivel: B1, formas: [dargestellt]}
+- {id: publikum, de: "Publikum", cat: sust, art: das, es: "público", nivel: B1}
+- {id: zunaechst, de: "zunächst", cat: adv, es: "en primer lugar", nivel: B1}
+- {id: abschliessend, de: "abschließend", cat: adv, es: "para terminar", nivel: B1}
+- {id: zielgruppe, de: "Zielgruppe", cat: sust, art: die, pl: "Zielgruppen", es: "público objetivo", nivel: B1}
+- {id: grafik, de: "Grafik", cat: sust, art: die, pl: "Grafiken", es: "gráfico", nivel: B1}
+- {id: verhandeln, de: "verhandeln", cat: verbo, es: "negociar", nivel: B1, formas: [verhandelt]}
+- {id: verhandlung, de: "Verhandlung", cat: sust, art: die, pl: "Verhandlungen", es: "negociación", nivel: B1}
+- {id: bedingung, de: "Bedingung", cat: sust, art: die, pl: "Bedingungen", es: "condición", nivel: B1}
+- {id: rabatt, de: "Rabatt", cat: sust, art: der, pl: "Rabatte", es: "descuento", nivel: B1}
+- {id: budget, de: "Budget", cat: sust, art: das, pl: "Budgets", es: "presupuesto disponible", nivel: B1}
+- {id: zeitplan, de: "Zeitplan", cat: sust, art: der, pl: "Zeitpläne", es: "calendario de un proyecto", nivel: B1}
+- {id: einhalten, de: "einhalten", cat: verbo, es: "cumplir (un plazo)", nivel: B1, formas: [eingehalten]}
+- {id: vereinbaren, de: "vereinbaren", cat: verbo, es: "acordar", nivel: B1, formas: [vereinbart]}
+- {id: auftrag, de: "Auftrag", cat: sust, art: der, pl: "Aufträge", es: "encargo, pedido", nivel: B1}
+- {id: menge, de: "Menge", cat: sust, art: die, pl: "Mengen", es: "cantidad", nivel: B1}
+- {id: falls, de: "falls", cat: conj, es: "en caso de que", nivel: B1}
+- {id: akzeptieren, de: "akzeptieren", cat: verbo, es: "aceptar", nivel: B1, formas: [akzeptiert]}
+- {id: ablehnen, de: "ablehnen", cat: verbo, es: "rechazar", nivel: B1, formas: [abgelehnt]}
+- {id: angemessen, de: "angemessen", cat: adj, es: "adecuado, razonable", nivel: B1}
+- {id: risiko, de: "Risiko", cat: sust, art: das, pl: "Risiken", es: "riesgo", nivel: B1}
+- {id: aufwand, de: "Aufwand", cat: sust, art: der, es: "esfuerzo, coste (de tiempo o dinero)", nivel: B1}
+- {id: gegenangebot, de: "Gegenangebot", cat: sust, art: das, pl: "Gegenangebote", es: "contraoferta", nivel: B1}
+- {id: nachgeben, de: "nachgeben", cat: verbo, es: "ceder", nivel: B1, formas: [nachgegeben]}
+- {id: gewinn, de: "Gewinn", cat: sust, art: der, pl: "Gewinne", es: "beneficio", nivel: B1}
+- {id: unter-der-bedingung, de: "unter der Bedingung, dass", cat: expr, es: "con la condición de que", nivel: B1}
+- {id: ausblick, de: "Ausblick", cat: sust, art: der, pl: "Ausblicke", es: "perspectiva, próximos pasos", nivel: B1}
+- {id: zusammenarbeit, de: "Zusammenarbeit", cat: sust, art: die, es: "colaboración", nivel: B1}
+- {id: umsetzen, de: "umsetzen", cat: verbo, es: "llevar a la práctica", nivel: B1, formas: [umgesetzt]}
+- {id: stolz, de: "stolz auf", cat: adj, es: "orgulloso de", nivel: B1}
+- {id: aufmerksamkeit, de: "Aufmerksamkeit", cat: sust, art: die, es: "atención", nivel: B1}

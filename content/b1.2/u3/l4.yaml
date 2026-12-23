@@ -1,0 +1,104 @@
+id: b1.2-u3-l4
+titulo: "Repaso: Stimmt das wirklich?"
+repaso: true
+objetivos:
+  - Reconocer una noticia falsa y comentarla
+  - Repasar la pasiva en pasado y la n-Deklination
+vocabulario: [falschmeldung, ueberpruefen, glaubwuerdig, verbreiten, kritisch, quelle, behaupten, veroeffentlichen, schlagzeile, journalist, experte, umfrage]
+
+gramatica:
+  tema: repaso-nachrichten
+  teoria:
+    - id: t1
+      titulo: "Resumen: la pasiva en todos los tiempos"
+      texto: |
+        Solo cambia *werden*:
+      cabecera: ["tiempo", "ejemplo"]
+      tabla:
+        - ["presente", "Der Text **wird** geprüft."]
+        - ["Präteritum", "Der Text **wurde** geprüft."]
+        - ["Perfekt", "Der Text **ist** geprüft **worden**."]
+        - ["con modal", "Der Text **muss / musste** geprüft **werden**."]
+      check:
+        pregunta: "Das Foto ist im Internet verbreitet ___."
+        opciones: ["worden", "wurde", "geworden"]
+        correcta: 0
+        explicacion: "Con *ist*: **worden**."
+    - id: t2
+      titulo: "Tres preguntas ante una noticia"
+      texto: |
+        1. **Wer** hat das geschrieben? *Gibt es einen Autor?*
+        2. **Woher** kommen die Informationen? *Wird eine Quelle genannt?*
+        3. **Wann** wurde es veröffentlicht? *Ist das Foto alt?*
+      ejemplos:
+        - {de: "Die Quelle ist nicht glaubwürdig.", es: "La fuente no es creíble."}
+        - {de: "Das sollte man überprüfen.", es: "Eso habría que comprobarlo."}
+        - {de: "Angeblich wurde das Bild gestern gemacht.", es: "Supuestamente la foto se hizo ayer."}
+      check:
+        pregunta: "Man sollte nicht jedem ___ glauben."
+        opciones: ["Experten", "Experte", "Experter"]
+        correcta: 0
+        explicacion: "*glauben* + dativo: jedem Expert**en**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Die Meldung [wurde; werden] tausendmal geteilt, aber sie war nie überprüft [worden; werden]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Fragen Sie den ___!", opciones: ["Journalisten", "Journalist", "Journalistes"], correcta: 0, explicacion: "Acusativo de *-ist*: den Journalist**en**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Die Quelle", "muss", "immer", "überprüft", "werden"], soluciones: ["Die Quelle muss immer überprüft werden."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Wann ___ der Artikel veröffentlicht?", opciones: ["wurde", "würde", "war geworden"], correcta: 0, explicacion: "Pasiva en pasado: **wurde**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "In der Meldung geht es ___ ein neues Virus.", opciones: ["um", "von", "über"], correcta: 0, explicacion: "*es geht **um*** + acusativo."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Laut [dem; der] Experten [sinken; bajar] die Preise bald."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Viele Falschmeldungen", "werden", "im Internet", "verbreitet"], soluciones: ["Viele Falschmeldungen werden im Internet verbreitet."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Der Hai auf der Autobahn
+      texto: |
+        Nach jedem großen Sturm taucht im Internet dasselbe Foto auf: Ein Hai schwimmt auf einer überschwemmten Autobahn. Millionen Menschen haben es schon geteilt. Das Problem: Das Bild ist falsch.
+        Der Hai wurde aus einem anderen Foto ausgeschnitten.
+        Warum glauben wir so etwas? Laut Experten überprüfen wir Bilder kaum, wenn sie uns überraschen oder Angst machen. Außerdem vertrauen wir Freunden: Wenn ein Bekannter etwas schickt,
+        wirkt es glaubwürdig.
+        Dabei ist die Kontrolle oft einfach. Mit einer Bildersuche findet man schnell heraus, wo ein Foto zum ersten Mal veröffentlicht wurde. Es dauert dreißig Sekunden. So viel Zeit sollte man
+        haben, bevor man auf «Teilen» drückt.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was ist mit dem Foto?", opciones: ["Es ist eine Fälschung.", "Es ist ganz neu.", "Es wurde von der Polizei gemacht."], correcta: 0}
+        - {tipo: vf, enunciado: "Wir glauben Bildern mehr, wenn Freunde sie schicken.", correcta: true}
+        - {tipo: elegir, enunciado: "Was empfiehlt der Text?", opciones: ["Bilder kurz überprüfen, bevor man sie teilt", "nie Fotos ansehen", "das Internet ausschalten"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hast du schon einmal eine Falschmeldung geglaubt?"
+      es: "¿Te has creído alguna vez una noticia falsa?"
+      pide: "Cuenta cuál o di cómo lo evitas."
+      modelo: "Ja, ich habe geglaubt, dass ein Schauspieler gestorben war. Das stimmte nicht."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie überprüfst du eine Nachricht?"
+      es: "¿Cómo compruebas una noticia?"
+      pide: "Di dos pasos."
+      modelo: "Ich suche die Quelle und lese, was andere Zeitungen schreiben."
+    - id: r3
+      tipo: responder
+      pregunta: "Hier steht, dass Schokolade schlank macht!"
+      es: "¡Aquí pone que el chocolate adelgaza!"
+      pide: "Reacciona con espíritu crítico."
+      modelo: "Das glaube ich nicht. Wer hat das geschrieben, und wer hat die Studie bezahlt?"
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu tía te llama muy alarmada por una noticia falsa que ha recibido en el móvil.
+      rol_tutor: >-
+        Du bist Tante Gerda, 70, und hast eine Nachricht bekommen: Ab morgen wird angeblich in ganz Deutschland das Bargeld verboten. Du glaubst das sofort und willst alles Geld von der Bank holen. Frag den
+        Lerner, was du tun sollst, und sei erst misstrauisch: Es stand doch im Internet! Lass dich mit guten Argumenten überzeugen. Duze den Lerner.
+      objetivos:
+        - {id: dudar, texto: "Di que no crees la noticia y por qué"}
+        - {id: fuente, texto: "Pregunta por la fuente"}
+        - {id: comprobar, texto: "Explica cómo comprobarla"}
+        - {id: consejo, texto: "Aconséjale qué hacer (o no hacer)"}

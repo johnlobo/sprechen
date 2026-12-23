@@ -1,0 +1,118 @@
+id: b1.2-u6-l3
+titulo: "Das können wir so leider nicht akzeptieren."
+objetivos:
+  - Rechazar una oferta y hacer una contraoferta
+  - Valorar riesgos, esfuerzo y beneficio
+vocabulario: [akzeptieren, ablehnen, angemessen, risiko, aufwand, gegenangebot, nachgeben, gewinn, unter-der-bedingung, bedingung]
+
+gramatica:
+  tema: ablehnen-gegenangebot
+  teoria:
+    - id: t1
+      titulo: "Decir que no sin cerrar la puerta"
+      texto: |
+        La fórmula es: **agradecer + no + motivo + alternativa**.
+      cabecera: ["paso", "frase"]
+      tabla:
+        - ["agradecer", "Vielen Dank für Ihr Angebot."]
+        - ["no", "Das können wir **so** leider nicht akzeptieren."]
+        - ["motivo", "Der Aufwand wäre für uns zu hoch."]
+        - ["alternativa", "Wir könnten Ihnen aber Folgendes anbieten: …"]
+      ojo: "La palabrita **so** (*de esta manera*) deja claro que se puede seguir hablando."
+      check:
+        pregunta: "¿Qué frase deja la puerta abierta?"
+        opciones: ["So können wir das leider nicht akzeptieren.", "Nein, danke.", "Das lehnen wir ab. Auf Wiederhören."]
+        correcta: 0
+        explicacion: "**So** … nicht: de otra forma, quizá sí."
+    - id: t2
+      titulo: "statt … zu, ohne … zu, um … zu"
+      texto: |
+        **(an)statt … zu** = *en vez de* + infinitivo. Funciona como *um … zu* y *ohne … zu*, que ya conoces.
+      cabecera: ["conector", "ejemplo"]
+      tabla:
+        - ["**statt … zu**", "**Statt** den Preis **zu senken**, geben wir ein Jahr Garantie."]
+        - ["**ohne … zu**", "Wir helfen, **ohne** mehr Geld **zu verlangen**."]
+        - ["**um … zu**", "**Um** das Risiko **zu reduzieren**, testen wir zuerst."]
+      check:
+        pregunta: "Statt ___, sollten wir verhandeln."
+        opciones: ["zu streiten", "streiten", "gestritten"]
+        correcta: 0
+        explicacion: "**statt** … **zu** + infinitivo."
+    - id: t3
+      titulo: "Sopesar"
+      texto: |
+        Con lo que ya sabes puedes valorar una oferta en una frase:
+      ejemplos:
+        - {de: "Der Gewinn ist zwar klein, aber das Risiko auch.", es: "El beneficio es pequeño, pero el riesgo también."}
+        - {de: "Je kürzer die Frist ist, desto höher ist der Aufwand.", es: "Cuanto más corto es el plazo, mayor es el esfuerzo."}
+        - {de: "Ich halte das für einen angemessenen Preis.", es: "Me parece un precio razonable."}
+        - {de: "In diesem Punkt können wir nachgeben.", es: "En este punto podemos ceder."}
+      check:
+        pregunta: "Ich halte das Angebot ___ fair."
+        opciones: ["für", "als", "zu"]
+        correcta: 0
+        explicacion: "*halten **für*** = considerar."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t2, texto: "[Statt|Anstatt; en vez de] lange zu warten, sollten wir ein Gegenangebot [machen; hacer]."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Wir müssen Ihr Angebot leider ___.", opciones: ["ablehnen", "nachgeben", "abgelehnt"], correcta: 0, explicacion: "Rechazar: **ablehnen**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Das", "können", "wir", "so", "leider", "nicht akzeptieren"], soluciones: ["Das können wir so leider nicht akzeptieren.", "Das können wir leider so nicht akzeptieren."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Ich halte 500 Euro für ___.", opciones: ["angemessen", "Aufwand", "akzeptieren"], correcta: 0, explicacion: "*halten für* + adjetivo: **angemessen**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Er hat unterschrieben, ohne den Vertrag ___.", opciones: ["zu lesen", "lesen", "gelesen"], correcta: 0, explicacion: "**ohne** … **zu** + infinitivo."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Je höher das [Risiko; riesgo] ist, [desto|umso; más] vorsichtiger sind wir."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["In diesem Punkt", "können", "wir", "Ihnen", "entgegenkommen"], soluciones: ["In diesem Punkt können wir Ihnen entgegenkommen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "E-Mail: Ihr Angebot vom 4. März"
+      texto: |
+        Sehr geehrter Herr Yildiz,
+        vielen Dank für Ihr Angebot. Ihre Arbeitsproben haben uns sehr gefallen, und wir würden gern mit Ihnen zusammenarbeiten.
+        Den Preis von 9 000 Euro für die neue Webseite können wir so leider nicht akzeptieren, denn unser Budget liegt bei 7 000 Euro. Statt das ganze Projekt abzulehnen, möchten wir Ihnen ein Gegenangebot machen: Wir verzichten zunächst auf
+        die englische Version. Damit wäre der Aufwand für Sie deutlich kleiner. Falls die Seite gut läuft, bekommen Sie im Herbst den zweiten Auftrag.
+        Beim Termin können wir Ihnen entgegenkommen: Ende Mai statt Ende April wäre für uns in Ordnung. Was halten Sie davon? Wir freuen uns auf Ihre Antwort.
+        Mit freundlichen Grüßen
+        Ines Hartwig
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum akzeptiert die Firma den Preis nicht?", opciones: ["Das Budget ist kleiner.", "Die Arbeit gefällt ihr nicht.", "Der Termin ist zu früh."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was schlägt Frau Hartwig vor?", opciones: ["zuerst nur eine deutsche Version", "gar keine Webseite", "eine Webseite in drei Sprachen"], correcta: 0}
+        - {tipo: vf, enunciado: "Herr Yildiz hätte mit dem Gegenangebot mehr Zeit.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wir bieten Ihnen zweitausend Euro. Einverstanden?"
+      es: "Le ofrecemos dos mil euros. ¿De acuerdo?"
+      pide: "Recházalo con educación y haz una contraoferta."
+      modelo: "Vielen Dank, aber so können wir das nicht akzeptieren. Zweitausendfünfhundert wären angemessen."
+    - id: r2
+      tipo: responder
+      pregunta: "Warum ist Ihr Angebot so teuer?"
+      es: "¿Por qué es tan cara su oferta?"
+      pide: "Justifica el precio."
+      modelo: "Der Aufwand ist hoch, und Sie bekommen zwei Jahre Garantie."
+    - id: r3
+      tipo: responder
+      pregunta: "In welchem Punkt könnten Sie nachgeben?"
+      es: "¿En qué punto podría ceder?"
+      pide: "Di en cuál y pide algo a cambio."
+      modelo: "Beim Termin könnten wir nachgeben, wenn Sie den Preis akzeptieren."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Eres autónomo y una empresa quiere tu trabajo, pero por menos dinero del que pides.
+      rol_tutor: >-
+        Du bist Ines Hartwig von einer mittelgroßen Firma. Der Lerner ist selbstständig und bietet eine Leistung an. Frag zuerst, was er anbietet und was es kostet. Sag, dass der Preis über deinem Budget liegt, und mach ein niedrigeres Angebot. Verhandle über Preis, Umfang und
+        Termin und gib in einem Punkt nach. Sieze den Lerner.
+      objetivos:
+        - {id: oferta, texto: "Di qué ofreces y cuánto cuesta"}
+        - {id: justificar, texto: "Justifica el precio"}
+        - {id: contraoferta, texto: "Rechaza la primera oferta y haz una contraoferta"}
+        - {id: acuerdo, texto: "Cerrad un acuerdo con sus condiciones"}

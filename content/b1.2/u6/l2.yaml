@@ -1,0 +1,116 @@
+id: b1.2-u6-l2
+titulo: "Bei dieser Menge erwarten wir einen Rabatt."
+objetivos:
+  - Negociar precio, cantidad y plazo
+  - Poner condiciones con falls y wenn
+vocabulario: [verhandeln, verhandlung, bedingung, rabatt, budget, zeitplan, einhalten, vereinbaren, auftrag, menge, falls]
+
+gramatica:
+  tema: bedingungen
+  teoria:
+    - id: t1
+      titulo: "Poner condiciones"
+      texto: |
+        Negociar es decir *sí, si…* Las tres mandan el verbo al final:
+      cabecera: ["expresión", "español", "ejemplo"]
+      tabla:
+        - ["**wenn**", "si", "**Wenn** Sie mehr bestellen, sinkt der Preis."]
+        - ["**falls**", "en caso de que", "**Falls** es Probleme gibt, rufen Sie an."]
+        - ["**unter der Bedingung, dass**", "con la condición de que", "Ja, **unter der Bedingung, dass** Sie pünktlich liefern."]
+      check:
+        pregunta: "Falls Sie Fragen ___, melden Sie sich."
+        opciones: ["haben", "Sie haben", "hätten Sie"]
+        correcta: 0
+        explicacion: "*falls* → verbo al final."
+    - id: t2
+      titulo: "Más suave con Konjunktiv II"
+      texto: |
+        Una oferta en Konjunktiv II no te compromete: es un globo sonda.
+      cabecera: ["directo", "diplomático"]
+      tabla:
+        - ["Das ist zu teuer.", "Das **wäre** für uns etwas zu teuer."]
+        - ["Geben Sie uns Rabatt!", "**Könnten** Sie uns beim Preis entgegenkommen?"]
+        - ["Wir nehmen 200 Stück.", "Wir **würden** 200 Stück nehmen, **wenn** …"]
+      check:
+        pregunta: "Wenn Sie uns zehn Prozent Rabatt ___, würden wir sofort unterschreiben."
+        opciones: ["geben würden", "geben", "gegeben haben"]
+        correcta: 0
+        explicacion: "Oferta hipotética: las dos partes en Konjunktiv II."
+    - id: t3
+      titulo: "Plazos y acuerdos"
+      texto: |
+        Un plazo se **cumple** (*einhalten*), se **alarga** (*verlängern*) o se **acuerda** (*vereinbaren*).
+      ejemplos:
+        - {de: "Können Sie den Zeitplan einhalten?", es: "¿Pueden cumplir el calendario?"}
+        - {de: "Wir bräuchten zwei Wochen mehr.", es: "Necesitaríamos dos semanas más."}
+        - {de: "Unser Budget liegt bei 20.000 Euro.", es: "Nuestro presupuesto es de unos 20.000 euros."}
+        - {de: "Dann vereinbaren wir also den 15. Juni.", es: "Entonces acordamos el 15 de junio."}
+      check:
+        pregunta: "Wir haben die Frist leider nicht ___."
+        opciones: ["eingehalten", "einhalten", "geeinhaltet"]
+        correcta: 0
+        explicacion: "*einhalten* → ein**ge**halten."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "[Falls|Wenn; en caso de que] Sie mehr als hundert Stück [bestellen; pedir], bekommen Sie Rabatt."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Wir akzeptieren unter der ___, dass Sie bis Mai liefern.", opciones: ["Bedingung", "Verhandlung", "Menge"], correcta: 0, explicacion: "Condición: **Bedingung**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Könnten", "Sie", "uns", "beim Preis", "entgegenkommen"], soluciones: ["Könnten Sie uns beim Preis entgegenkommen?"]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Wir würden den Auftrag annehmen, wenn wir mehr Zeit ___.", opciones: ["hätten", "haben", "hatten"], correcta: 0, explicacion: "Hipótesis: **hätten**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Wir müssen einen Termin ___.", opciones: ["vereinbaren", "einhalten zu", "verhandelt"], correcta: 0, explicacion: "Acordar: **vereinbaren**."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Das [wäre; sein] möglich, wenn Sie uns zwei Wochen mehr geben [würden; werden]."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Wir", "können", "den Zeitplan", "leider", "nicht", "einhalten"], soluciones: ["Wir können den Zeitplan leider nicht einhalten."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: 300 Stühle
+      texto: |
+        Frau Lorenz: Sie brauchen also 300 Stühle für Ihr neues Hotel. Unser Preis liegt bei 90 Euro pro Stück.
+        Herr Nowak: Bei dieser Menge hätten wir mit einem Rabatt gerechnet. Unser Budget ist 24 000 Euro.
+        Frau Lorenz: Das wären 80 Euro pro Stuhl. Das ist leider nicht möglich. Ich könnte Ihnen 85 Euro anbieten, falls Sie heute unterschreiben.
+        Herr Nowak: Und wann könnten Sie liefern? Wir eröffnen am 1. Juni.
+        Frau Lorenz: Bis Ende Mai. Den Zeitplan halten wir ein, das verspreche ich Ihnen.
+        Herr Nowak: Machen wir es so: 85 Euro, unter der Bedingung, dass die Lieferung kostenlos ist und spätestens am 20. Mai ankommt.
+        Frau Lorenz: Sie verhandeln gut! Einverstanden.
+      preguntas:
+        - {tipo: elegir, enunciado: "Auf welchen Preis einigen sie sich?", opciones: ["85 Euro", "80 Euro", "90 Euro"], correcta: 0}
+        - {tipo: elegir, enunciado: "Welche Bedingung stellt Herr Nowak?", opciones: ["Die Lieferung ist kostenlos.", "Die Stühle sind aus Holz.", "Er bezahlt erst im Juni."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Stühle müssen spätestens am 20. Mai ankommen.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Unser Preis liegt bei fünftausend Euro."
+      es: "Nuestro precio es de cinco mil euros."
+      pide: "Di que es demasiado y pide un descuento."
+      modelo: "Das wäre etwas zu teuer. Könnten Sie uns beim Preis entgegenkommen?"
+    - id: r2
+      tipo: responder
+      pregunta: "Können Sie bis Ende des Monats liefern?"
+      es: "¿Pueden entregar antes de fin de mes?"
+      pide: "Acepta con una condición."
+      modelo: "Ja, unter der Bedingung, dass Sie heute bestellen."
+    - id: r3
+      tipo: responder
+      pregunta: "Warum brauchen Sie mehr Zeit?"
+      es: "¿Por qué necesita más tiempo?"
+      pide: "Explica el motivo y propón una fecha."
+      modelo: "Weil zwei Kollegen krank sind. Der 15. Juni wäre realistisch."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tienes que retrasar la entrega de un proyecto y negocias el nuevo plazo con el cliente.
+      rol_tutor: >-
+        Du bist Herr Nowak, ein Kunde. Das Projekt des Lerners sollte am 1. Juni fertig sein, aber er braucht mehr Zeit. Sei nicht begeistert. Frag: Warum? Wie viel Zeit brauchen Sie? Was bekomme ich dafür? Akzeptiere höchstens zwei Wochen mehr und stell eine
+        Bedingung, zum Beispiel einen Rabatt oder ein erstes Ergebnis vor dem Termin. Sieze den Lerner.
+      objetivos:
+        - {id: motivo, texto: "Explica que necesitas más tiempo y por qué"}
+        - {id: fecha, texto: "Propón una fecha nueva"}
+        - {id: condicion, texto: "Ofrece o acepta una condición (wenn, falls …)"}
+        - {id: cierre, texto: "Resume lo acordado"}

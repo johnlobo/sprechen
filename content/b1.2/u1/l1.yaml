@@ -1,0 +1,121 @@
+id: b1.2-u1-l1
+titulo: "Wenn ich reich wäre, würde ich weniger arbeiten."
+objetivos:
+  - Imaginar situaciones que no son reales
+  - Usar wenn con wäre, hätte y würde
+vocabulario: [gewinnen, lotterie, reich, million, weltreise, spenden, an-deiner-stelle, sich-leisten, verrueckt, stell-dir-vor]
+
+gramatica:
+  tema: konjunktiv-2-praesens
+  teoria:
+    - id: t1
+      titulo: "Si tuviera… haría…"
+      texto: |
+        Para lo irreal el alemán usa el **Konjunktiv II** en **las dos** partes. Ya conoces las formas de pedir con
+        cortesía: son las mismas.
+      cabecera: ["condición: verbo al final", "consecuencia: verbo primero"]
+      tabla:
+        - ["Wenn ich reich **wäre**,", "**würde** ich weniger **arbeiten**."]
+        - ["Wenn ich mehr Zeit **hätte**,", "**würde** ich Klavier **lernen**."]
+        - ["Wenn wir fliegen **könnten**,", "**wären** wir schon da."]
+      ojo: "En español se mezclan dos formas (*tuviera / haría*). En alemán, no: *wäre, hätte, würde* valen para las dos partes."
+      check:
+        pregunta: "Wenn ich mehr Geld ___, würde ich eine Weltreise machen."
+        opciones: ["hätte", "habe", "würde"]
+        correcta: 0
+        explicacion: "Irreal: **hätte**."
+    - id: t2
+      titulo: "¿wäre, hätte o würde?"
+      texto: |
+        - *sein* → **wäre**; *haben* → **hätte**
+        - modales → **könnte, müsste, dürfte**
+        - todos los demás → **würde** + infinitivo al final
+      cabecera: ["real", "irreal"]
+      tabla:
+        - ["Ich **bin** gesund.", "Ich **wäre** gern gesund."]
+        - ["Ich **habe** Zeit.", "Ich **hätte** gern Zeit."]
+        - ["Ich **kann** kochen.", "Ich **könnte** kochen."]
+        - ["Ich **kaufe** ein Haus.", "Ich **würde** ein Haus **kaufen**."]
+      ojo: "Es la diéresis la que cambia el sentido: *hatte* (tenía) / *h**ä**tte* (tendría)."
+      check:
+        pregunta: "Mit einer Million ___ ich ein Haus am Meer kaufen."
+        opciones: ["würde", "wäre", "hätte"]
+        correcta: 0
+        explicacion: "*kaufen* → **würde** … kaufen."
+    - id: t3
+      titulo: "An deiner Stelle…"
+      texto: |
+        Para aconsejar, ponte en el lugar del otro. **An deiner Stelle** ocupa la 1.ª posición y después va el verbo.
+      ejemplos:
+        - {de: "An deiner Stelle würde ich nein sagen.", es: "Yo en tu lugar diría que no."}
+        - {de: "Stell dir vor, du hättest eine Million!", es: "¡Imagínate que tuvieras un millón!"}
+        - {de: "Das könnte ich mir nie leisten.", es: "Eso no me lo podría permitir nunca."}
+        - {de: "Das wäre doch verrückt!", es: "¡Eso sería una locura!"}
+      check:
+        pregunta: "An deiner Stelle ___ mit dem Chef sprechen."
+        opciones: ["würde ich", "ich würde", "ich wäre"]
+        correcta: 0
+        explicacion: "1.ª posición ocupada → verbo → sujeto."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Wenn ich in der Lotterie [gewinnen; ganar] würde, [wäre; sein] ich sehr glücklich."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Wenn du hier ___, würden wir zusammen kochen.", opciones: ["wärst", "bist", "würdest"], correcta: 0, explicacion: "*sein* → du **wärst**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Wenn", "ich", "Zeit", "hätte", "würde ich", "mehr lesen"], soluciones: ["Wenn ich Zeit hätte, würde ich mehr lesen."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Wenn ich besser Deutsch ___, wäre alles einfacher.", opciones: ["könnte", "kann", "konnte"], correcta: 0, explicacion: "Irreal, con diéresis: **könnte**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "An ___ Stelle würde ich zum Arzt gehen, Frau Wolf.", opciones: ["Ihrer", "deiner", "Ihnen"], correcta: 0, explicacion: "Formal: an **Ihrer** Stelle."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Was [würdest; werden, du] du machen, wenn du reich [wärst|wärest; sein, du]?"}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["An deiner Stelle", "würde", "ich", "das Geld", "sparen"], soluciones: ["An deiner Stelle würde ich das Geld sparen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Million – und dann?
+      texto: |
+        Wir haben Leute auf der Straße gefragt: Was würden Sie mit einer Million Euro machen?
+        Karin, 48: Ich würde sofort kündigen! Nein, im Ernst: Ich würde nur noch halbtags arbeiten und meinen Kindern eine Wohnung kaufen.
+        Murat, 27: Ich würde eine Weltreise machen, mindestens ein Jahr lang. Wenn ich zurückkäme, hätte ich wahrscheinlich kein Geld mehr. Aber das wäre mir egal!
+        Elfriede, 80: In meinem Alter braucht man nicht viel. Ich würde die Hälfte spenden, für ein Krankenhaus. Und mit dem Rest würde ich jeden Tag essen gehen,
+        denn ich habe sechzig Jahre lang gekocht. Das reicht!
+      preguntas:
+        - {tipo: elegir, enunciado: "Was würde Karin machen?", opciones: ["weniger arbeiten", "eine Weltreise machen", "gar nicht mehr arbeiten"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wofür würde Elfriede Geld spenden?", opciones: ["für ein Krankenhaus", "für ihre Kinder", "für ein Restaurant"], correcta: 0}
+        - {tipo: vf, enunciado: "Murat würde das ganze Geld sparen.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was würdest du mit einer Million Euro machen?"
+      es: "¿Qué harías con un millón de euros?"
+      pide: "Responde con «Ich würde …»."
+      modelo: "Ich würde ein Haus am Meer kaufen und weniger arbeiten."
+    - id: r2
+      tipo: responder
+      pregunta: "Wo würdest du leben, wenn du frei wählen könntest?"
+      es: "¿Dónde vivirías si pudieras elegir?"
+      pide: "Di dónde y por qué."
+      modelo: "Ich würde in Italien leben, weil das Wetter dort schön ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Mein Chef ist immer unfreundlich. Was würdest du machen?"
+      es: "Mi jefe siempre es antipático. ¿Qué harías tú?"
+      pide: "Da un consejo con «An deiner Stelle …»."
+      modelo: "An deiner Stelle würde ich mit ihm sprechen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo ha comprado un décimo de lotería y os ponéis a soñar con el premio.
+      rol_tutor: >-
+        Du bist Murat, ein Freund des Lerners, und hast ein Los gekauft. Träum mit ihm: Was würdest du mit einer Million machen? Würdest du weiterarbeiten?
+        Wem würdest du etwas geben? Erzähl eine verrückte eigene Idee und frag, was er an deiner Stelle machen würde. Benutze oft
+        würde, wäre und hätte. Duze den Lerner.
+      objetivos:
+        - {id: comprar, texto: "Di qué harías con el dinero (Ich würde …)"}
+        - {id: trabajo, texto: "Di si seguirías trabajando y por qué"}
+        - {id: ayudar, texto: "Di a quién ayudarías"}
+        - {id: consejo, texto: "Da un consejo a Murat (An deiner Stelle …)"}

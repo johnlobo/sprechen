@@ -3,7 +3,7 @@
   import { onMount, onDestroy } from 'svelte';
   import * as api from '../lib/api.js';
   import { Player } from '../lib/player.js';
-  import { SECTIONS, SECTION_NAMES, itemsById, sample, verdict, weakTopics } from '../lib/exam.js';
+  import { LEVELS, SECTIONS, SECTION_NAMES, itemsById, sample, verdict, weakTopics } from '../lib/exam.js';
   import { attempts, saveAttempt } from '../lib/tests.js';
   import ExamItem from '../ex/ExamItem.svelte';
   import Talk from './Talk.svelte';
@@ -82,6 +82,7 @@
     done({ earned: objs.filter((o) => o.cumplido).length, total: item.objetivos.length });
   };
   const unitName = (u) => { const i = units.findIndex((x) => x.id === u); return i >= 0 ? `Unidad ${i + 1}: ${units[i].titulo}` : u; };
+  const isLast = $derived(test?.id === `${LEVELS.at(-1)}-test`);
   const sectionCount = (s) => order.filter((k) => byId.get(k)?.section === s).length;
   const sectionPos = $derived(order.slice(0, pos + 1).filter((k) => byId.get(k)?.section === section).length);
 </script>
@@ -96,7 +97,7 @@
     <div class="card">
       <p>El test tiene cuatro partes: <b>oír</b>, <b>leer</b>, <b>escribir</b> y <b>hablar</b>. Dura unos 20–25 minutos.</p>
       <p>Apruebas con un <b>{test.aprobado.total} %</b> de media, sin bajar del <b>{test.aprobado.minimo} %</b> en ninguna parte.
-        Aprobarlo desbloquea el siguiente subnivel. Puedes repetirlo cuando quieras: cada intento tiene preguntas distintas.</p>
+        {isLast ? 'Es el último test del curso.' : 'Aprobarlo desbloquea el siguiente subnivel.'} Puedes repetirlo cuando quieras: cada intento tiene preguntas distintas.</p>
       <p class="mut small">Durante el test no verás si aciertas: los resultados salen al final. Puedes dejarlo a medias y seguir otro día.</p>
     </div>
     {#if history.length}
@@ -137,6 +138,7 @@
   {:else if phase === 'done' && final}
     <div class="card pop-in" style="text-align: center">
       <p class="q">{final.passed ? '🎉 ¡Aprobado!' : 'Todavía no'}</p>
+      {#if final.passed && isLast}<p>¡Has completado el curso hasta el nivel B1!</p>{/if}
       <p>Nota: <b>{final.score} %</b> (hace falta {test.aprobado.total} %)</p>
     </div>
     <div class="card" style="margin-top: 12px">

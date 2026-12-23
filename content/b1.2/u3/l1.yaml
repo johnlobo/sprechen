@@ -1,0 +1,116 @@
+id: b1.2-u3-l1
+titulo: "Der Täter wurde gestern festgenommen."
+objetivos:
+  - Entender noticias de sucesos
+  - Usar la pasiva en pasado (wurde gemacht)
+vocabulario: [schlagzeile, journalist, veroeffentlichen, melden, festnehmen, taeter, opfer, verursachen, schaden, feuerwehr, retten]
+
+gramatica:
+  tema: passiv-vergangenheit
+  teoria:
+    - id: t1
+      titulo: "wurde + participio = fue / se hizo"
+      texto: |
+        Es la pasiva que ya conoces, con *werden* en pasado. Es la forma típica de las noticias.
+      cabecera: ["presente", "pasado"]
+      tabla:
+        - ["Der Täter **wird** gesucht.", "Der Täter **wurde** gesucht."]
+        - ["Die Opfer **werden** gerettet.", "Die Opfer **wurden** gerettet."]
+        - ["Ich **werde** gefragt.", "Ich **wurde** gefragt."]
+      ojo: "**wurde** (fue) no es **würde** (haría): otra vez la diéresis lo cambia todo."
+      check:
+        pregunta: "Gestern ___ drei Personen verletzt."
+        opciones: ["wurden", "wurde", "würden"]
+        correcta: 0
+        explicacion: "Plural en pasado: **wurden**."
+    - id: t2
+      titulo: "ist … worden"
+      texto: |
+        También hay pasiva en Perfekt: *sein* + participio + **worden**. La oirás en la radio y al hablar.
+      cabecera: ["escrito", "hablado"]
+      tabla:
+        - ["Das Auto **wurde gestohlen**.", "Das Auto **ist gestohlen worden**."]
+        - ["Zwei Kinder **wurden gerettet**.", "Zwei Kinder **sind gerettet worden**."]
+      ojo: "En la pasiva es **worden**, sin *ge-*. *geworden* significa «vuelto, puesto»: *Er ist alt **geworden***."
+      check:
+        pregunta: "Der Dieb ist festgenommen ___."
+        opciones: ["worden", "geworden", "wurde"]
+        correcta: 0
+        explicacion: "Pasiva: **worden**."
+    - id: t3
+      titulo: "von o durch"
+      texto: |
+        **von** + dativo para quien lo hace; **durch** + acusativo para la causa o el medio.
+      ejemplos:
+        - {de: "Die Frau wurde von der Feuerwehr gerettet.", es: "La mujer fue rescatada por los bomberos."}
+        - {de: "Das Haus wurde durch ein Feuer zerstört.", es: "La casa quedó destruida por un incendio."}
+        - {de: "Der Schaden wurde durch den Sturm verursacht.", es: "El daño fue causado por la tormenta."}
+        - {de: "Der Artikel wurde gestern veröffentlicht.", es: "El artículo se publicó ayer."}
+      check:
+        pregunta: "Der Täter wurde ___ der Polizei gefunden."
+        opciones: ["von", "durch", "aus"]
+        correcta: 0
+        explicacion: "Quien lo hace: **von** + dativo."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Das Museum [wurde; werden] 1905 gebaut. Die Bilder [wurden; werden] später gekauft."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Der Journalist ___ gestern angerufen.", opciones: ["wurde", "würde", "wurden"], correcta: 0, explicacion: "Pasado singular, sin diéresis: **wurde**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Zum Glück", "wurde", "niemand", "verletzt"], soluciones: ["Zum Glück wurde niemand verletzt."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Mein Fahrrad ist gestohlen ___!", opciones: ["worden", "geworden", "wurde"], correcta: 0, explicacion: "Pasiva en Perfekt: **worden**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Zwei Kinder wurden ___ einem Nachbarn gerettet.", opciones: ["von", "durch", "mit"], correcta: 0, explicacion: "Una persona: **von** + dativo."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Die Täter wurden nach zwei Stunden [festgenommen; festnehmen]. Der Schaden [wurde; werden] bezahlt."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Der Unfall", "wurde", "durch", "ein Handy", "verursacht"], soluciones: ["Der Unfall wurde durch ein Handy verursacht."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Drei kurze Meldungen
+      texto: |
+        KASSEL. In der Nacht zum Dienstag wurde in eine Bäckerei eingebrochen. Gestohlen wurden aber nur zwölf Stück Käsekuchen. Der Täter wurde kurz danach
+        in einem Park festgenommen, wo er gerade das letzte Stück aß.
+        BREMEN. Bei einem Feuer in einem Hochhaus wurden gestern acht Personen von der Feuerwehr gerettet. Verletzt wurde niemand. Der Brand wurde durch ein altes Bügeleisen
+        verursacht. Der Schaden ist noch nicht bekannt.
+        ULM. Eine Rentnerin hat 20 000 Euro gefunden und bei der Polizei abgegeben. Das Geld war von einem jungen Mann verloren worden, der damit ein Auto kaufen wollte. Zum
+        Dank bekam sie eine Rundfahrt.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was wurde in Kassel gestohlen?", opciones: ["Kuchen", "Geld", "ein Auto"], correcta: 0}
+        - {tipo: vf, enunciado: "In Bremen wurden acht Personen verletzt.", correcta: false}
+        - {tipo: elegir, enunciado: "Was machte die Frau in Ulm mit dem Geld?", opciones: ["Sie brachte es zur Polizei.", "Sie kaufte ein Auto.", "Sie verlor es wieder."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was hast du heute in den Nachrichten gehört?"
+      es: "¿Qué has oído hoy en las noticias?"
+      pide: "Cuenta una noticia en una o dos frases."
+      modelo: "In Hamburg gab es ein Feuer. Zum Glück wurde niemand verletzt."
+    - id: r2
+      tipo: responder
+      pregunta: "Wurde dir schon einmal etwas gestohlen?"
+      es: "¿Te han robado algo alguna vez?"
+      pide: "Cuenta qué, dónde y qué pasó."
+      modelo: "Ja, mein Handy wurde in der U-Bahn gestohlen."
+    - id: r3
+      tipo: responder
+      pregunta: "Wann wurde dein Haus gebaut?"
+      es: "¿Cuándo se construyó tu casa?"
+      pide: "Responde con «wurde … gebaut»."
+      modelo: "Mein Haus wurde vor ungefähr dreißig Jahren gebaut."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Eres testigo de un incendio en tu calle y una periodista local te entrevista.
+      rol_tutor: >-
+        Du bist Journalistin bei einer Lokalzeitung. In der Straße des Lerners hat es gestern gebrannt. Frag nacheinander: Was haben Sie gesehen? Wann war das? Wurde jemand verletzt?
+        Wer wurde gerettet? Wie wurde das Feuer verursacht? Bitte ihn am Ende um einen Satz für die Schlagzeile. Sieze den Lerner.
+      objetivos:
+        - {id: suceso, texto: "Cuenta qué viste y cuándo"}
+        - {id: victimas, texto: "Di si hubo heridos o rescatados (wurde / wurden …)"}
+        - {id: causa, texto: "Di cuál pudo ser la causa"}
+        - {id: titular, texto: "Propón un titular o resume el suceso"}

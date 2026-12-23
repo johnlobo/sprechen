@@ -81,6 +81,9 @@ B1_RULES = (
     "Keine Aufzählungen, kein Markdown, keine Emojis: deine Antwort wird vorgelesen."
 )
 
+# En B1.2 se practican además lo irreal (wäre, hätte, würde) y la pasiva en pasado.
+B12_RULES = B1_RULES.replace("Passiv im Präsens und Infinitiv mit zu", "Passiv, Konjunktiv II und Infinitiv mit zu")
+
 OBJECTIVES = (
     " Der Lerner soll in diesem Gespräch Folgendes üben: {objs}. Führe das Gespräch so, dass er "
     "jede dieser Aufgaben machen kann (stell die passenden Fragen), aber sag ihm die Aufgaben nicht."
@@ -92,7 +95,7 @@ def system_prompt(scenario: str, correction_mode: str, lesson: dict | None = Non
     if lesson:
         objs = "; ".join(o["texto"] for o in lesson["objetivos"])
         sub = lesson["subnivel"]
-        rules = A1_RULES if sub.startswith("A1") else B1_RULES if sub.startswith("B1") else A22_RULES if sub == "A2.2" else A2_RULES
+        rules = A1_RULES if sub.startswith("A1") else B12_RULES if sub == "B1.2" else B1_RULES if sub.startswith("B1") else A22_RULES if sub == "A2.2" else A2_RULES
         return (lesson["rol_tutor"].strip() + rules.format(sub=lesson["subnivel"],
                                                            vocab=", ".join(lesson["vocabulario"]) or "einfache Wörter dieses Niveaus")
                 + OBJECTIVES.format(objs=objs) + inline)

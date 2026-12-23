@@ -1,0 +1,115 @@
+id: b1.2-u4-l3
+titulo: "Erstens, zweitens, außerdem"
+objetivos:
+  - Escribir un texto de opinión corto
+  - Ordenar argumentos y sacar una conclusión
+vocabulario: [einleitung, schluss, ausserdem, dagegen, sinnvoll, ueberfluessig, bildung, digital, abhaengig, schueler]
+
+gramatica:
+  tema: stellungnahme
+  teoria:
+    - id: t1
+      titulo: "El esqueleto de un texto de opinión"
+      texto: |
+        1. **Introducción**: *Heute wird viel über … diskutiert.*
+        2. **A favor**: *Ein Vorteil ist, dass … Außerdem …*
+        3. **En contra**: *Dagegen spricht, dass …*
+        4. **Conclusión**: *Zusammenfassend bin ich der Meinung, dass …*
+      ojo: "Pocas frases y claras. Un texto de 80 palabras con esqueleto vale más que uno de 150 sin orden."
+      check:
+        pregunta: "¿Qué frase es una conclusión?"
+        opciones: ["Zusammenfassend finde ich, dass es sinnvoll ist.", "Heute wird viel darüber diskutiert.", "Dagegen spricht, dass es teuer ist."]
+        correcta: 0
+        explicacion: "**Zusammenfassend** = en resumen."
+    - id: t2
+      titulo: "Palabras que ordenan, y el verbo detrás"
+      texto: |
+        Todas ocupan la 1.ª posición, así que después va **el verbo**:
+      cabecera: ["función", "palabra", "ejemplo"]
+      tabla:
+        - ["ordenar", "**erstens, zweitens**", "**Erstens** ist es billig."]
+        - ["añadir", "**außerdem**", "**Außerdem** spart man Zeit."]
+        - ["contrastar", "**allerdings, jedoch**", "**Allerdings** kostet es viel."]
+        - ["concluir", "**also, daher**", "**Daher** bin ich dafür."]
+      check:
+        pregunta: "Außerdem ___ viel Papier."
+        opciones: ["spart man", "man spart", "sparen man"]
+        correcta: 0
+        explicacion: "1.ª posición ocupada → verbo → sujeto."
+    - id: t3
+      titulo: "Dar peso a una opinión"
+      texto: |
+        Evita repetir *Ich finde*. Otras maneras:
+      ejemplos:
+        - {de: "Meiner Erfahrung nach lernen Kinder so schneller.", es: "Según mi experiencia, así los niños aprenden más rápido."}
+        - {de: "Es ist sinnvoll, klare Regeln zu haben.", es: "Tiene sentido tener reglas claras."}
+        - {de: "Es besteht die Gefahr, dass Schüler abhängig werden.", es: "Existe el peligro de que los alumnos se vuelvan dependientes."}
+        - {de: "Ein gutes Beispiel dafür ist Finnland.", es: "Un buen ejemplo de ello es Finlandia."}
+      check:
+        pregunta: "Es ist sinnvoll, Pausen ___."
+        opciones: ["zu machen", "machen", "um zu machen"]
+        correcta: 0
+        explicacion: "*Es ist sinnvoll,* + **zu** + infinitivo."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t2, texto: "Digitale Bücher sind leicht. [Außerdem; además] [kosten; costar] sie weniger."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "___ spricht, dass Tablets teuer sind.", opciones: ["Dagegen", "Dafür dass", "Außerdem"], correcta: 0, explicacion: "En contra: **Dagegen** spricht, dass …"}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Außerdem", "können", "Schüler", "so", "besser lernen"], soluciones: ["Außerdem können Schüler so besser lernen."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Die Idee ist gut. ___ ist sie sehr teuer.", opciones: ["Allerdings", "Daher", "Erstens"], correcta: 0, explicacion: "Contraste: **allerdings**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Viele Schüler sind abhängig vom Handy. ___ bin ich für ein Verbot.", opciones: ["Daher", "Allerdings", "Dagegen"], correcta: 0, explicacion: "Consecuencia: **daher**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Es ist wichtig, die Regeln [zu erklären; erklären]. Ein Vorteil ist, [dass; que] alle mitmachen."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Zusammenfassend", "bin", "ich", "der Meinung", "dass", "es", "sinnvoll", "ist"], soluciones: ["Zusammenfassend bin ich der Meinung, dass es sinnvoll ist."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Handys in der Schule verbieten?
+      texto: |
+        In vielen Ländern wird über ein Handyverbot an Schulen diskutiert. Ist das sinnvoll?
+        Für ein Verbot spricht erstens, dass Handys ablenken. Wer im Unterricht Nachrichten liest, lernt weniger. Zweitens reden Schüler ohne Handy in der Pause wieder mehr miteinander. Das sagen
+        zumindest Lehrer an Schulen, die es ausprobiert haben.
+        Dagegen spricht, dass digitale Bildung heute wichtig ist. Schüler müssen lernen, vernünftig mit dem Handy umzugehen, und das lernt man nicht, wenn es verboten ist. Außerdem möchten viele Eltern ihre Kinder
+        erreichen können.
+        Zusammenfassend bin ich der Meinung, dass ein komplettes Verbot überflüssig ist. Klare Regeln reichen: In der Tasche ja, auf dem Tisch nein, außer wenn der Lehrer es erlaubt.
+      preguntas:
+        - {tipo: elegir, enunciado: "Welche Meinung hat der Autor?", opciones: ["Klare Regeln sind besser als ein Verbot.", "Handys sollen ganz verboten werden.", "Schüler brauchen keine Regeln."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was ist ein Argument für das Verbot?", opciones: ["Die Schüler reden mehr miteinander.", "Die Eltern können anrufen.", "Digitale Bildung ist wichtig."], correcta: 0}
+        - {tipo: vf, enunciado: "Laut Text kann das Handy im Unterricht erlaubt sein, wenn der Lehrer es will.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Sollte man Handys in der Schule verbieten?"
+      es: "¿Habría que prohibir los móviles en la escuela?"
+      pide: "Da tu opinión y un argumento."
+      modelo: "Ja, weil sie ablenken. Außerdem reden die Schüler dann mehr miteinander."
+    - id: r2
+      tipo: responder
+      pregunta: "Welches Schulfach findest du überflüssig?"
+      es: "¿Qué asignatura te parece innecesaria?"
+      pide: "Responde y razónalo."
+      modelo: "Keines. Aber es wäre sinnvoll, auch Kochen zu lernen."
+    - id: r3
+      tipo: responder
+      pregunta: "Was spricht gegen soziale Medien?"
+      es: "¿Qué hay en contra de las redes sociales?"
+      pide: "Da dos argumentos ordenados."
+      modelo: "Erstens verliert man viel Zeit. Zweitens wird man leicht abhängig."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Reunión de padres en el colegio. Se debate si prohibir los móviles.
+      rol_tutor: >-
+        Du leitest als Frau Behrens den Elternabend einer Schule. Thema: Handyverbot. Bitte den Lerner um seine Meinung, frag nach Gründen und nach Beispielen aus seiner Erfahrung. Nenne dann das Gegenargument eines anderen Vaters: Man muss
+        das Kind im Notfall erreichen können. Bitte am Ende um einen konkreten Vorschlag. Sieze den Lerner.
+      objetivos:
+        - {id: opinion, texto: "Di tu opinión"}
+        - {id: orden, texto: "Da dos argumentos ordenados (erstens, zweitens / außerdem)"}
+        - {id: contra, texto: "Responde al argumento contrario"}
+        - {id: propuesta, texto: "Haz una propuesta concreta"}

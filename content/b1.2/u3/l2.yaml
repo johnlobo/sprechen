@@ -1,0 +1,117 @@
+id: b1.2-u3-l2
+titulo: "Laut Umfrage hat der Präsident die Mehrheit."
+objetivos:
+  - Entender noticias de política básica
+  - Usar los nombres que añaden -n (n-Deklination)
+vocabulario: [politiker, praesident, zeuge, experte, wahl, waehlen, partei, stimme, mehrheit, laut-prep]
+
+gramatica:
+  tema: n-deklination
+  teoria:
+    - id: t1
+      titulo: "Nombres que ganan una -n"
+      texto: |
+        Algunos masculinos, casi todos de personas, llevan **-n** o **-en** en todos los casos **menos en el sujeto
+        singular**.
+      cabecera: ["", "singular", "plural"]
+      tabla:
+        - ["sujeto", "der Kolleg**e**", "die Kolleg**en**"]
+        - ["acusativo", "den Kolleg**en**", "die Kolleg**en**"]
+        - ["dativo", "dem Kolleg**en**", "den Kolleg**en**"]
+        - ["genitivo", "des Kolleg**en**", "der Kolleg**en**"]
+      check:
+        pregunta: "Ich habe mit einem ___ gesprochen."
+        opciones: ["Experten", "Experte", "Expertes"]
+        correcta: 0
+        explicacion: "Dativo: mit einem Expert**en**."
+    - id: t2
+      titulo: "¿Cómo los reconozco?"
+      texto: |
+        Son masculinos y suelen terminar así:
+      cabecera: ["terminación", "ejemplos"]
+      tabla:
+        - ["**-e** (personas)", "Kollege, Kunde, Zeuge, Experte, Junge, Neffe"]
+        - ["**-ent, -ant, -ist**", "Präsident, Student, Journalist, Polizist"]
+        - ["sin pista", "Herr, Nachbar, Mensch"]
+      ojo: "**Herr** solo añade *-n* en singular: *mit Herr**n** Braun*. Los terminados en *-er* (*Politiker, Lehrer*) son normales."
+      check:
+        pregunta: "Kennen Sie ___ Müller?"
+        opciones: ["Herrn", "Herr", "Herren"]
+        correcta: 0
+        explicacion: "Acusativo: **Herrn** Müller."
+    - id: t3
+      titulo: "Hablar de política"
+      texto: |
+        **laut** + dativo significa *según* y se usa mucho en las noticias, a menudo sin artículo.
+      ejemplos:
+        - {de: "Laut Umfrage verliert die Partei Stimmen.", es: "Según una encuesta, el partido pierde votos."}
+        - {de: "Der Bundestag wird alle vier Jahre gewählt.", es: "El Parlamento alemán se elige cada cuatro años."}
+        - {de: "Die Mehrheit hat dagegen gestimmt.", es: "La mayoría votó en contra."}
+        - {de: "Wen würdest du wählen?", es: "¿A quién votarías?"}
+      check:
+        pregunta: "___ Polizei gab es keine Verletzten."
+        opciones: ["Laut", "Nach dem", "Über"]
+        correcta: 0
+        explicacion: "Según: **laut**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Die Polizei sucht einen [Zeugen; Zeuge]. Ich helfe meinem [Nachbarn; Nachbar]."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Der ___ hält heute eine Rede.", opciones: ["Präsident", "Präsidenten", "Präsidents"], correcta: 0, explicacion: "Sujeto singular: sin terminación."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Die Journalistin", "fragt", "den Experten", "nach seiner Meinung"], soluciones: ["Die Journalistin fragt den Experten nach seiner Meinung."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Das ist das Büro von ___ Braun.", opciones: ["Herrn", "Herr", "Herren"], correcta: 0, explicacion: "*von* + dativo: **Herrn**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich habe gestern einen berühmten ___ gesehen.", opciones: ["Politiker", "Politikern", "Politikeren"], correcta: 0, explicacion: "Los terminados en *-er* no cambian en singular."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Wir haben einen neuen [Kunden; Kunde]. Der Name des [Kunden; Kunde] ist Weber."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Laut", "dem Experten", "steigen", "die Preise", "weiter"], soluciones: ["Laut dem Experten steigen die Preise weiter."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wahlabend in Grünstadt
+      texto: |
+        Grünstadt hat eine neue Bürgermeisterin. Die 38-jährige Ärztin Selin Arslan bekam gestern 54 Prozent der Stimmen. Damit gewann sie gegen den Politiker Rolf Kühn, der das
+        Amt sechzehn Jahre lang hatte. Laut Stadt haben nur 48 Prozent der Bürger gewählt.
+        «Ich danke allen, die mir vertrauen», sagte Arslan am Abend. Sie möchte vor allem mehr Kitaplätze und bessere Busse. Herr Kühn gratulierte ihr. Einem
+        Journalisten sagte er: «Jetzt habe ich endlich Zeit für meinen Garten.»
+        Nach Meinung eines Experten war das Thema Verkehr entscheidend: Kühn hatte den Bau eines Radweges verhindert. Viele junge Leute hatten das nicht vergessen.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wer hat die Wahl gewonnen?", opciones: ["Selin Arslan", "Rolf Kühn", "ein Journalist"], correcta: 0}
+        - {tipo: vf, enunciado: "Mehr als die Hälfte der Bürger hat gewählt.", correcta: false}
+        - {tipo: elegir, enunciado: "Welches Thema war laut dem Experten besonders wichtig?", opciones: ["der Verkehr", "die Gesundheit", "die Schule"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Interessierst du dich für Politik?"
+      es: "¿Te interesa la política?"
+      pide: "Responde y di por qué o qué temas te interesan."
+      modelo: "Ein bisschen. Mich interessieren vor allem Umwelt und Bildung."
+    - id: r2
+      tipo: responder
+      pregunta: "Was würdest du machen, wenn du Präsident oder Präsidentin wärst?"
+      es: "¿Qué harías si fueras presidente o presidenta?"
+      pide: "Di una medida."
+      modelo: "Ich würde mehr Geld für Schulen und Krankenhäuser ausgeben."
+    - id: r3
+      tipo: responder
+      pregunta: "Warum gehen viele Menschen nicht wählen?"
+      es: "¿Por qué mucha gente no va a votar?"
+      pide: "Da una razón."
+      modelo: "Vielleicht glauben sie, dass ihre Stimme nichts ändert."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Te presentas a la alcaldía de un pueblo imaginario y un periodista te entrevista.
+      rol_tutor: >-
+        Du bist Journalist und interviewst den Lerner, der in der erfundenen Stadt Grünstadt Bürgermeister werden möchte. Frag: Warum sollen die Leute Sie wählen? Was ist das größte
+        Problem der Stadt? Was würden Sie zuerst ändern? Woher kommt das Geld? Bleib neutral, sprich nicht über echte Parteien oder Politiker. Sieze den Lerner.
+      objetivos:
+        - {id: motivo, texto: "Explica por qué te presentas"}
+        - {id: problema, texto: "Di cuál es el mayor problema de la ciudad"}
+        - {id: medida, texto: "Propón una medida (Ich würde …)"}
+        - {id: dinero, texto: "Responde a la pregunta crítica sobre el dinero"}

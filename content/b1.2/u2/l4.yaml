@@ -1,0 +1,104 @@
+id: b1.2-u2-l4
+titulo: "Repaso: Früher war alles besser?"
+repaso: true
+objetivos:
+  - Opinar sobre si antes se vivía mejor
+  - Repasar las frases de tiempo y los pasados
+vocabulario: [tradition, erhalten, denkmal, vermissen, inzwischen, nachdem, bevor, seitdem, gesellschaft, generation, veraenderung, ehemalig]
+
+gramatica:
+  tema: repaso-temporal
+  teoria:
+    - id: t1
+      titulo: "Resumen: ¿cuándo?"
+      texto: |
+        Todas llevan el verbo al final:
+      cabecera: ["conjunción", "cuándo", "ejemplo"]
+      tabla:
+        - ["**als**", "una vez en el pasado", "**Als** ich klein war, …"]
+        - ["**wenn**", "siempre que", "**Wenn** es regnet, …"]
+        - ["**bevor / nachdem**", "antes / después", "**Nachdem** ich gegessen hatte, …"]
+        - ["**während**", "a la vez", "**Während** ich arbeite, …"]
+        - ["**seitdem / bis**", "desde / hasta", "**Seitdem** ich hier bin, …"]
+      check:
+        pregunta: "___ ich 18 wurde, machte ich den Führerschein."
+        opciones: ["Als", "Wenn", "Bis"]
+        correcta: 0
+        explicacion: "Una vez en el pasado: **als**."
+    - id: t2
+      titulo: "Comparar épocas"
+      texto: |
+        *inzwischen* y *heute* abren la parte actual; ocupan la 1.ª posición y después va el verbo.
+      ejemplos:
+        - {de: "Früher schrieb man Briefe, inzwischen schreibt man Nachrichten.", es: "Antes se escribían cartas; ahora se escriben mensajes."}
+        - {de: "Ich vermisse die Ruhe von damals.", es: "Echo de menos la tranquilidad de entonces."}
+        - {de: "Diese Tradition sollte man erhalten.", es: "Habría que conservar esta tradición."}
+        - {de: "Es war nicht alles besser, nur anders.", es: "No todo era mejor, solo distinto."}
+      check:
+        pregunta: "Inzwischen ___ fast jeder ein Handy."
+        opciones: ["hat", "jeder hat", "haben"]
+        correcta: 0
+        explicacion: "1.ª posición ocupada → verbo."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "[Seitdem|Seit; desde que] ich das Internet habe, [lese; leer] ich weniger Zeitung."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Nachdem das Kino geschlossen ___, entstand dort ein Supermarkt.", opciones: ["hatte", "war", "hat"], correcta: 0, explicacion: "Había cerrado: geschlossen **hatte**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Inzwischen", "sind", "die Mieten", "sehr hoch"], soluciones: ["Inzwischen sind die Mieten sehr hoch."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Immer ___ ich meine Oma besuchte, gab es Kuchen.", opciones: ["wenn", "als", "bevor"], correcta: 0, explicacion: "Se repetía: **wenn**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Wir blieben am Strand, ___ die Sonne unterging.", opciones: ["bis", "seitdem", "nachdem"], correcta: 0, explicacion: "Hasta que: **bis**."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Bevor es Autos [gab; geben], [gingen; gehen] die Menschen zu Fuß."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Als", "wir", "ankamen", "waren alle", "schon weg"], soluciones: ["Als wir ankamen, waren alle schon weg."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: War früher wirklich alles besser?
+      texto: |
+        «Früher hatten wir mehr Zeit», sagt mein Großvater. Stimmt das? Vor hundert Jahren arbeiteten viele Menschen in Deutschland noch 48 Stunden pro Woche und hatten kaum Urlaub.
+        Bevor es Waschmaschinen gab, dauerte das Wäschewaschen einen ganzen Tag.
+        Trotzdem verstehe ich, was er meint. Während wir heute beim Essen aufs Handy schauen, erzählte man sich damals Geschichten. Nachdem der Fernseher in die Wohnzimmer gekommen war,
+        wurde es stiller am Tisch, und seitdem jeder sein eigenes Gerät hat, noch mehr.
+        Vielleicht vermissen wir gar nicht die alte Zeit, sondern unsere Kindheit. Letzten Sonntag haben wir es ausprobiert: ein Nachmittag ohne Handys. Nach zehn Minuten
+        fragte jemand: «Und jetzt?» Es war mein Großvater.
+      preguntas:
+        - {tipo: vf, enunciado: "Vor hundert Jahren hatten die Menschen viel Urlaub.", correcta: false}
+        - {tipo: elegir, enunciado: "Was denkt die Person, die schreibt?", opciones: ["Wir vermissen vielleicht unsere Kindheit.", "Früher war alles besser.", "Handys sind verboten."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wer langweilte sich am Sonntag ohne Handy?", opciones: ["der Großvater", "die Kinder", "niemand"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "War früher alles besser?"
+      es: "¿Antes todo era mejor?"
+      pide: "Da tu opinión con un ejemplo."
+      modelo: "Nein, die Medizin ist heute besser. Aber früher hatte man mehr Ruhe."
+    - id: r2
+      tipo: responder
+      pregunta: "Welche Tradition sollte man erhalten?"
+      es: "¿Qué tradición habría que conservar?"
+      pide: "Di cuál y por qué."
+      modelo: "Das gemeinsame Essen am Sonntag, weil die Familie zusammenkommt."
+    - id: r3
+      tipo: responder
+      pregunta: "Was vermisst du aus deiner Kindheit?"
+      es: "¿Qué echas de menos de tu infancia?"
+      pide: "Di una cosa y descríbela."
+      modelo: "Ich vermisse die langen Sommer bei meinen Großeltern."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Comida familiar. El abuelo de tu pareja está seguro de que antes todo era mejor.
+      rol_tutor: >-
+        Du bist Opa Werner, 84, ein bisschen stur, aber lustig. Du findest, dass früher alles besser war: mehr Zeit, mehr Respekt, bessere Musik. Diskutiere mit dem Lerner beim Essen, frag
+        nach seinen Argumenten und nach seiner eigenen Kindheit. Gib in einem Punkt zu, dass heute etwas besser ist. Duze den Lerner.
+      objetivos:
+        - {id: opinion, texto: "Di si estás de acuerdo y por qué"}
+        - {id: ejemplo, texto: "Da un ejemplo de algo que hoy es mejor"}
+        - {id: infancia, texto: "Cuenta algo de tu infancia"}
+        - {id: echar, texto: "Di qué echas de menos o qué habría que conservar"}

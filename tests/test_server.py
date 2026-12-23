@@ -314,6 +314,8 @@ def test_tutor_reglas_por_nivel():
     assert "weil oder dass" in a2
     b1 = prompts.system_prompt("", "end", {**base, "subnivel": "B1.1"})
     assert "Relativsätze" in b1 and "Relativsätze" not in a22
+    b12 = prompts.system_prompt("", "end", {**base, "subnivel": "B1.2"})
+    assert "Konjunktiv II" in b12 and "Konjunktiv II" not in b1
 
 
 # ---------------------------------------------------------------- respuestas orales cortas

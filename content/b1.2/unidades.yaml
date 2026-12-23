@@ -1,0 +1,14 @@
+# B1.2: unidades del subnivel (ver docs/niveles.md). Las lecciones de cada unidad están en uN/lM.yaml.
+nivel: B1
+subnivel: B1.2
+titulo: Debatir y convencer
+puede_hacer: >-
+  Hablar de situaciones imaginarias y de lo que habrías hecho, contar cómo ha cambiado la sociedad,
+  resumir y comentar una noticia, debatir con argumentos, reclamar y negociar, y presentar un proyecto.
+unidades:
+  - {id: u1, titulo: "Was wäre, wenn …?", tema: "Deseos, sueños y arrepentimientos: Konjunktiv II"}
+  - {id: u2, titulo: Damals und heute, tema: "Cambios, historia y sociedad: Plusquamperfekt, nachdem y bevor"}
+  - {id: u3, titulo: Nachrichten, tema: "Sucesos, política y noticias falsas: pasiva en pasado y n-Deklination"}
+  - {id: u4, titulo: Diskutieren, tema: "Argumentar y contradecir con educación: conectores dobles"}
+  - {id: u5, titulo: Probleme lösen, tema: "Reclamar, quejarte y mediar: participios y je … desto"}
+  - {id: u6, titulo: "💼 Verhandeln und präsentieren", tema: "Presentar un proyecto, negociar y poner condiciones"}

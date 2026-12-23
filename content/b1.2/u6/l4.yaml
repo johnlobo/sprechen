@@ -1,0 +1,119 @@
+id: b1.2-u6-l4
+titulo: "Repaso: Ich habe es geschafft!"
+repaso: true
+objetivos:
+  - Presentar un balance y tus próximos pasos
+  - Repasar lo más importante de B1
+vocabulario: [ausblick, zusammenarbeit, umsetzen, stolz, aufmerksamkeit, ueberblick, abschliessend, vereinbaren, bedingung, zeitplan, ueberzeugen, gewinn]
+
+gramatica:
+  tema: repaso-b1
+  teoria:
+    - id: t1
+      titulo: "B1 en una tabla: formas"
+      texto: |
+        Todo esto ya lo sabes. Si dudas en una fila, vuelve a su lección:
+      cabecera: ["para…", "ejemplo"]
+      tabla:
+        - ["narrar", "Als ich ankam, **war** der Zug schon **abgefahren**."]
+        - ["imaginar", "Wenn ich Zeit **hätte**, **würde** ich reisen."]
+        - ["lamentar", "Ich **hätte** fragen **sollen**."]
+        - ["informar", "Der Plan **wurde** 2020 **umgesetzt**."]
+        - ["describir", "die Idee, **von der** ich erzählt habe"]
+      check:
+        pregunta: "Das ist das Projekt, ___ dem ich drei Jahre gearbeitet habe."
+        opciones: ["an", "das", "was"]
+        correcta: 0
+        explicacion: "*arbeiten **an*** + relativo en dativo: **an dem**."
+    - id: t2
+      titulo: "B1 en una tabla: conectores"
+      texto: |
+        Para que tus frases suenen a B1 y no a una lista:
+      cabecera: ["quieres…", "usa"]
+      tabla:
+        - ["dar un motivo", "weil, denn, deshalb, wegen"]
+        - ["poner un pero", "obwohl, trotzdem, zwar … aber"]
+        - ["sumar", "außerdem, sowohl … als auch, nicht nur … sondern auch"]
+        - ["situar en el tiempo", "bevor, nachdem, während, seitdem"]
+        - ["poner condiciones", "wenn, falls, je … desto"]
+      check:
+        pregunta: "___ ich viele Fehler mache, spreche ich jeden Tag Deutsch."
+        opciones: ["Obwohl", "Trotzdem", "Wegen"]
+        correcta: 0
+        explicacion: "Obstáculo + verbo al final: **obwohl**."
+    - id: t3
+      titulo: "Cerrar con estilo"
+      texto: |
+        *stolz* lleva **auf** + acusativo:
+      ejemplos:
+        - {de: "Ich bin stolz auf unser Team.", es: "Estoy orgulloso de nuestro equipo."}
+        - {de: "Zum Schluss noch ein kurzer Ausblick.", es: "Para acabar, unas palabras sobre lo que viene."}
+        - {de: "Vielen Dank für Ihre Aufmerksamkeit!", es: "¡Muchas gracias por su atención!"}
+        - {de: "Ich freue mich auf die weitere Zusammenarbeit.", es: "Espero con ilusión que sigamos colaborando."}
+      check:
+        pregunta: "Du kannst stolz ___ dich sein!"
+        opciones: ["auf", "über", "von"]
+        correcta: 0
+        explicacion: "*stolz **auf***."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Nachdem wir die Idee vorgestellt [hatten; haben], [wurde; werden] sie sofort umgesetzt."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Wenn wir früher angefangen hätten, ___ wir jetzt fertig.", opciones: ["wären", "hätten", "würden"], correcta: 0, explicacion: "*jetzt fertig sein* → **wären**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Wir", "haben", "nicht nur", "Zeit", "sondern auch", "Geld", "gespart"], soluciones: ["Wir haben nicht nur Zeit, sondern auch Geld gespart.", "Wir haben nicht nur Geld, sondern auch Zeit gespart."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Je mehr wir zusammenarbeiten, ___ bessere Ergebnisse haben wir.", opciones: ["desto", "als", "so"], correcta: 0, explicacion: "je … **desto**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Ich habe mit dem ___ schon gesprochen.", opciones: ["Kunden", "Kunde", "Kundem"], correcta: 0, explicacion: "n-Deklination en dativo: dem Kunde**n**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Ich bin stolz [auf; preposición] das Ergebnis und danke Ihnen für Ihre [Aufmerksamkeit; atención]."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Wir", "hätten", "früher", "damit", "anfangen", "sollen"], soluciones: ["Wir hätten früher damit anfangen sollen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die Rede von Frau Okafor
+      texto: |
+        Liebe Kolleginnen und Kollegen, als ich vor sechs Jahren hier anfing, konnte ich auf Deutsch gerade meinen Namen sagen. In meiner ersten Besprechung habe ich eine Stunde lang genickt. Danach fragte mich der Chef, ob ich das Protokoll schon
+        geschrieben hätte. Ich hatte ja gesagt, ohne zu wissen, wozu!
+        Wenn ich damals aufgegeben hätte, stünde ich heute nicht hier. Es war zwar anstrengend, aber ihr habt mir geholfen: Ihr habt langsam gesprochen, mich ausreden lassen und über meine Fehler nur gelacht, wenn ich auch lachen
+        musste.
+        Heute übernehme ich die Leitung dieser Abteilung. Ich bin stolz darauf und auch ein bisschen nervös. Eines kann ich euch versprechen: In meinen Besprechungen darf jeder fragen: «Was bedeutet das?» Je öfter, desto besser. Vielen Dank!
+      preguntas:
+        - {tipo: elegir, enunciado: "Was war in der ersten Besprechung das Problem?", opciones: ["Sie hatte fast nichts verstanden.", "Sie kam zu spät.", "Der Chef war nicht da."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was ändert sich heute für Frau Okafor?", opciones: ["Sie leitet jetzt die Abteilung.", "Sie verlässt die Firma.", "Sie beginnt einen Deutschkurs."], correcta: 0}
+        - {tipo: vf, enunciado: "Frau Okafor findet, dass man nicht zu viel fragen sollte.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Worauf bist du stolz?"
+      es: "¿De qué estás orgulloso u orgullosa?"
+      pide: "Responde con «Ich bin stolz auf … / darauf, dass …»."
+      modelo: "Ich bin stolz darauf, dass ich jeden Tag Deutsch gelernt habe."
+    - id: r2
+      tipo: responder
+      pregunta: "Was war auf dem Weg zu B1 am schwierigsten?"
+      es: "¿Qué ha sido lo más difícil del camino al B1?"
+      pide: "Responde y di cómo lo superaste."
+      modelo: "Das Sprechen. Obwohl ich viele Fehler machte, habe ich weitergemacht."
+    - id: r3
+      tipo: responder
+      pregunta: "Was sind deine nächsten Schritte?"
+      es: "¿Cuáles son tus próximos pasos?"
+      pide: "Di dos planes ordenados."
+      modelo: "Zunächst mache ich die Prüfung. Danach möchte ich öfter mit Deutschen sprechen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Reunión de balance. Presentas un proyecto terminado y negocias el siguiente con tu jefa.
+      rol_tutor: >-
+        Du bist Frau Okafor, Abteilungsleiterin. Der Lerner hat ein Projekt abgeschlossen. Bitte ihn um einen kurzen Überblick: Was wurde erreicht? Was hätte man besser machen können? Worauf ist er stolz? Biete ihm dann ein größeres Projekt an, aber mit wenig Zeit und wenig Geld,
+        und verhandle mit ihm über die Bedingungen. Sieze den Lerner.
+      objetivos:
+        - {id: balance, texto: "Resume qué se ha conseguido"}
+        - {id: mejorar, texto: "Di qué se podría haber hecho mejor (hätte … können / sollen)"}
+        - {id: condiciones, texto: "Pon condiciones para el nuevo proyecto"}
+        - {id: cierre, texto: "Cierra el acuerdo y agradece"}

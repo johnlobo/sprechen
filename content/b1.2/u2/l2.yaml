@@ -1,0 +1,117 @@
+id: b1.2-u2-l2
+titulo: "Bevor es Handys gab, …"
+objetivos:
+  - Comparar la vida de distintas generaciones
+  - Ordenar hechos con bevor, während y seitdem
+vocabulario: [bevor, waehrend-conj, seitdem, gesellschaft, generation, gleichberechtigung, haushalt, erziehen, traditionell, rolle]
+
+gramatica:
+  tema: temporalsaetze
+  teoria:
+    - id: t1
+      titulo: "bevor, während, seitdem, bis"
+      texto: |
+        Todas mandan el verbo **al final**. Si van primero, la otra parte empieza por el verbo.
+      cabecera: ["conjunción", "español", "ejemplo"]
+      tabla:
+        - ["**bevor**", "antes de que", "**Bevor** ich gehe, trinke ich einen Kaffee."]
+        - ["**während**", "mientras", "**Während** ich koche, höre ich Radio."]
+        - ["**seitdem / seit**", "desde que", "**Seitdem** ich hier wohne, fahre ich Rad."]
+        - ["**bis**", "hasta que", "Ich warte, **bis** du fertig bist."]
+      check:
+        pregunta: "___ es Handys gab, hat man sich Briefe geschrieben."
+        opciones: ["Bevor", "Während", "Bis"]
+        correcta: 0
+        explicacion: "Antes de que: **bevor**."
+    - id: t2
+      titulo: "Dos trucos para hispanohablantes"
+      texto: |
+        - *Antes de **comer*** → en alemán, una frase con sujeto: *Bevor **ich esse***. No existe *bevor zu essen*.
+        - *Desde que **vivo** aquí* → **presente**, como en español: *Seitdem ich hier **wohne***.
+      cabecera: ["con frase", "con nombre"]
+      tabla:
+        - ["**bevor** ich esse", "**vor** dem Essen"]
+        - ["**während** ich esse", "**während** des Essens"]
+        - ["**seitdem** ich hier wohne", "**seit** meinem Umzug"]
+      check:
+        pregunta: "Antes de dormir leo. → ___ lese ich."
+        opciones: ["Bevor ich schlafe,", "Bevor schlafen,", "Bevor zu schlafen,"]
+        correcta: 0
+        explicacion: "*bevor* + sujeto + verbo."
+    - id: t3
+      titulo: "während para comparar"
+      texto: |
+        **während** también contrasta dos cosas, como *mientras que*:
+      ejemplos:
+        - {de: "Während meine Oma zu Hause blieb, arbeitet meine Mutter Vollzeit.", es: "Mientras que mi abuela se quedaba en casa, mi madre trabaja a jornada completa."}
+        - {de: "Heute teilen sich viele Paare den Haushalt.", es: "Hoy muchas parejas se reparten las tareas de casa."}
+        - {de: "Die Rollen haben sich verändert.", es: "Los roles han cambiado."}
+        - {de: "Kinder wurden früher strenger erzogen.", es: "Antes se educaba a los niños con más severidad."}
+      check:
+        pregunta: "Während er kocht, ___ sie auf."
+        opciones: ["räumt", "sie räumt", "räumen"]
+        correcta: 0
+        explicacion: "Después de la coma, el verbo: **räumt** sie auf."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "___ ich Kinder habe, schlafe ich weniger.", opciones: ["Seitdem", "Bevor", "Bis"], correcta: 0, explicacion: "Desde que: **seitdem**."}
+    - {id: e2, tipo: huecos, teoria: t1, texto: "[Bevor; antes de que] du gehst, mach bitte das Licht aus. Ich warte, [bis; hasta que] du anrufst."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Bevor", "ich", "schlafe", "lese ich", "ein Buch"], soluciones: ["Bevor ich schlafe, lese ich ein Buch."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Seitdem ich in Köln ___, habe ich viele Freunde gefunden.", opciones: ["wohne", "gewohnt habe", "wohnte"], correcta: 0, explicacion: "Sigue siendo así: presente, **wohne**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "___ dem Essen waschen wir die Hände.", opciones: ["Vor", "Bevor", "Vorher"], correcta: 0, explicacion: "Delante de un nombre: **vor**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "[Während; mientras que] die Großeltern im Dorf blieben, [zogen; ziehen] die Kinder in die Stadt."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Während", "er", "arbeitet", "kümmert sie sich", "um die Kinder"], soluciones: ["Während er arbeitet, kümmert sie sich um die Kinder."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Drei Generationen, drei Leben
+      texto: |
+        Hannelore (82): Bevor ich heiratete, arbeitete ich in einem Büro. Danach blieb ich zu Hause, das war damals normal. Bis 1977 stand sogar
+        im Gesetz, dass eine Ehefrau nur arbeiten darf, wenn der Haushalt nicht darunter leidet!
+        Petra (56): Ich habe immer gearbeitet, aber der Haushalt war trotzdem meine Aufgabe. Während mein Mann Zeitung las, kochte ich. Das würde ich heute nicht
+        mehr akzeptieren.
+        Lina (27): Mein Freund und ich teilen alles. Seitdem unser Sohn da ist, arbeiten wir beide 30 Stunden. Meine Oma findet das toll. Aber es ist nicht perfekt:
+        Im Kindergarten rufen sie immer zuerst mich an, nie ihn.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was machte Hannelore nach der Hochzeit?", opciones: ["Sie blieb zu Hause.", "Sie arbeitete im Büro.", "Sie studierte."], correcta: 0}
+        - {tipo: vf, enunciado: "Petras Mann hat viel im Haushalt geholfen.", correcta: false}
+        - {tipo: elegir, enunciado: "Was findet Lina nicht perfekt?", opciones: ["Der Kindergarten ruft immer sie an.", "Ihr Freund arbeitet zu viel.", "Ihre Oma ist dagegen."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie haben deine Großeltern gelebt?"
+      es: "¿Cómo vivían tus abuelos?"
+      pide: "Di dos cosas."
+      modelo: "Sie lebten auf dem Land und hatten viele Kinder. Sie arbeiteten sehr hart."
+    - id: r2
+      tipo: responder
+      pregunta: "Was machst du, bevor du zur Arbeit gehst?"
+      es: "¿Qué haces antes de ir a trabajar?"
+      pide: "Responde con «Bevor …»."
+      modelo: "Bevor ich zur Arbeit gehe, dusche ich und trinke einen Kaffee."
+    - id: r3
+      tipo: responder
+      pregunta: "Wer macht bei dir zu Hause den Haushalt?"
+      es: "¿Quién hace las tareas en tu casa?"
+      pide: "Explica el reparto."
+      modelo: "Wir teilen alles. Während ich koche, räumt mein Mann auf."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una mujer de 82 años te cuenta cómo era la vida antes y quiere saber cómo es la tuya.
+      rol_tutor: >-
+        Du bist Hannelore, 82, und redest auf einer Bank im Park mit dem Lerner. Erzähl in kurzen Sätzen, wie Familie, Haushalt und Arbeit früher waren. Frag, wie das in seiner
+        Familie war und ist: Wer kocht, wer erzieht die Kinder, was hat sich verändert? Frag auch, was heute schlechter ist. Sieze den Lerner.
+      objetivos:
+        - {id: familia, texto: "Cuenta cómo vivían tus padres o abuelos"}
+        - {id: hoy, texto: "Di cómo es el reparto en tu casa hoy"}
+        - {id: comparar, texto: "Compara las generaciones (während, früher … heute …)"}
+        - {id: critica, texto: "Di algo que hoy sea peor o que debería cambiar"}

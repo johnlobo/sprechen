@@ -116,7 +116,7 @@
         {@const t = tests.get(s.test.id)}
         <a class="card test" href={'#/test/' + s.test.id}>
           <span class="icon-tile"><Icon name="test" /></span>
-          <span class="grow"><b>{s.test.titulo}</b><span class="mut small">Oír, leer, escribir y hablar · aprobarlo desbloquea el siguiente subnivel</span></span>
+          <span class="grow"><b>{s.test.titulo}</b><span class="mut small">Oír, leer, escribir y hablar · {s.id === LEVELS.at(-1) ? 'el último del curso' : 'aprobarlo desbloquea el siguiente subnivel'}</span></span>
           {#if t}<span class="pill {t.passed ? 'ok' : ''}">{t.passed ? `✓ ${t.best} %` : `mejor: ${t.best} %`}</span>{/if}
         </a>
       {/if}

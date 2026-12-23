@@ -1,0 +1,100 @@
+id: b1.2-u4-l4
+titulo: "Repaso: Fair diskutieren"
+repaso: true
+objetivos:
+  - Participar en un debate respetando a los demás
+  - Repasar conectores y frases de discusión
+vocabulario: [fair, respektieren, ausreden-lassen, vorurteil, sachlich, argument, standpunkt, ueberzeugen, widersprechen, kompromiss, weder-noch, zwar-aber]
+
+gramatica:
+  tema: repaso-diskutieren
+  teoria:
+    - id: t1
+      titulo: "Resumen: conectar y colocar el verbo"
+      texto: |
+        Lo difícil no es la palabra, sino dónde va el verbo:
+      cabecera: ["el verbo…", "conectores"]
+      tabla:
+        - ["va detrás del conector", "außerdem, deshalb, trotzdem, allerdings, einerseits"]
+        - ["va al final", "weil, dass, obwohl, damit, während, bevor"]
+        - ["no cambia de sitio", "und, aber, oder, denn, sondern"]
+      check:
+        pregunta: "Ich bin dagegen, denn ___."
+        opciones: ["es ist zu teuer", "zu teuer es ist", "ist es zu teuer"]
+        correcta: 0
+        explicacion: "Con *denn* el orden no cambia."
+    - id: t2
+      titulo: "Criticar la idea, no a la persona"
+      texto: |
+        En alemán se discute de forma directa, pero **sachlich**, sobre el tema:
+      cabecera: ["mejor no", "mejor así"]
+      tabla:
+        - ["Das ist Unsinn!", "Das sehe ich anders."]
+        - ["Sie verstehen das nicht.", "Vielleicht habe ich mich nicht klar ausgedrückt."]
+        - ["Immer sagen Sie das!", "Können Sie das genauer erklären?"]
+      check:
+        pregunta: "Eine faire Diskussion bedeutet, andere ___ zu lassen."
+        opciones: ["ausreden", "auszureden", "geredet"]
+        correcta: 0
+        explicacion: "*lassen* + infinitivo sin *zu*: **ausreden** zu lassen."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Sein Argument ist [zwar; es verdad que] interessant, [aber; pero] es überzeugt mich nicht."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich respektiere Ihre Meinung, trotzdem ___.", opciones: ["bin ich dagegen", "ich bin dagegen", "ich dagegen bin"], correcta: 0, explicacion: "Detrás de *trotzdem*, el verbo."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Lassen", "Sie", "mich", "bitte", "ausreden"], soluciones: ["Lassen Sie mich bitte ausreden."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Das ist weder fair ___ sinnvoll.", opciones: ["noch", "oder", "und nicht"], correcta: 0, explicacion: "weder … **noch**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Das ist kein Argument, ___ ein Vorurteil.", opciones: ["sondern", "aber", "denn"], correcta: 0, explicacion: "Negación + corrección: **sondern**."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Ich bin [dafür; für + da], dass wir einen Kompromiss [finden|suchen; encontrar]."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Ich", "bin", "sowohl", "für", "mehr Busse", "als auch für", "mehr Radwege"], soluciones: ["Ich bin sowohl für mehr Busse als auch für mehr Radwege.", "Ich bin sowohl für mehr Radwege als auch für mehr Busse."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Reden mit Leuten, die anders denken
+      texto: |
+        Jeden Monat treffen sich in einer Leipziger Bibliothek Menschen, die sich nicht kennen und ganz verschiedene Meinungen haben. Immer zwei sitzen an einem Tisch. Sie haben eine Stunde und drei Regeln: ausreden lassen,
+        nachfragen, nicht beleidigen.
+        Heute sitzt Bauer Matthias gegenüber von Ida, die gegen Tierhaltung demonstriert. «Ich hatte Angst, dass sie mich anschreit», sagt er. Ida lacht: «Und ich dachte, er hört mir weder zu noch lässt er mich ausreden.»
+        Haben sie einander überzeugt? Nein. Ida isst weiter kein Fleisch, und Matthias behält seine Kühe. «Aber ich weiß jetzt, wie früh er aufsteht», sagt Ida. Und Matthias hat sie auf seinen Hof eingeladen. Sie kommt nächsten Samstag.
+      preguntas:
+        - {tipo: elegir, enunciado: "Welche Regel gibt es NICHT?", opciones: ["Man muss einer Meinung sein.", "Man lässt andere ausreden.", "Man beleidigt niemanden."], correcta: 0}
+        - {tipo: vf, enunciado: "Matthias hat Ida überzeugt, wieder Fleisch zu essen.", correcta: false}
+        - {tipo: elegir, enunciado: "Was passiert nächsten Samstag?", opciones: ["Ida besucht den Hof.", "Matthias demonstriert.", "Sie treffen sich in der Bibliothek."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist bei einer Diskussion wichtig?"
+      es: "¿Qué es importante en una discusión?"
+      pide: "Di dos reglas."
+      modelo: "Man sollte andere ausreden lassen und sachlich bleiben."
+    - id: r2
+      tipo: responder
+      pregunta: "Mit wem streitest du am häufigsten und worüber?"
+      es: "¿Con quién discutes más y sobre qué?"
+      pide: "Responde y pon un ejemplo."
+      modelo: "Mit meinem Bruder, meistens über Politik oder Fußball."
+    - id: r3
+      tipo: responder
+      pregunta: "Du verstehst überhaupt nichts von diesem Thema!"
+      es: "¡No entiendes nada de este tema!"
+      pide: "Reacciona con calma y de forma objetiva."
+      modelo: "Das sehe ich anders. Kannst du mir dein Argument genauer erklären?"
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Participas en un encuentro para hablar con alguien que piensa lo contrario que tú.
+      rol_tutor: >-
+        Du bist Matthias, Bauer, und triffst den Lerner in einem Gesprächsprojekt. Lass ihn ein Thema wählen: Fleisch essen, Autos in der Stadt oder soziale Medien. Frag zuerst nach seiner Meinung und vertritt dann freundlich die andere Seite.
+        Sag einmal etwas, das ein Vorurteil ist, und warte auf seine Reaktion. Fasst am Ende zusammen, worin ihr euch einig seid. Duze den Lerner.
+      objetivos:
+        - {id: tema, texto: "Elige el tema y di tu opinión"}
+        - {id: argumento, texto: "Da un argumento con un conector doble"}
+        - {id: prejuicio, texto: "Contradice un prejuicio con calma"}
+        - {id: comun, texto: "Di en qué estáis de acuerdo"}

@@ -1,0 +1,294 @@
+# Test de paso de B1.2, el último subnivel. En cada intento se eligen al azar `elegir` items de cada grupo.
+# Puntos: 1 por pregunta / hueco; redacción: 1 por punto cumplido + 1 si se entiende; conversación: 1 por objetivo.
+id: b1.2-test
+titulo: "Test de B1.2"
+aprobado: {total: 60, minimo: 40}
+
+secciones:
+  horen:
+    grupos:
+      - elegir: 3
+        items:
+          - id: h1
+            tipo: escuchar
+            tema: u1
+            audio: |
+              Mann: Bereust du es, dass du nach Kanada gegangen bist?
+              Frau: Nein, gar nicht. Wenn ich hier geblieben wäre, hätte ich meinen Mann nie kennengelernt.
+              Mann: Und was würdest du heute anders machen?
+              Frau: Ich hätte vorher besser Englisch lernen sollen. Der Anfang war sehr schwer.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was hätte die Frau vorher machen sollen?", opciones: ["mehr Geld sparen", "besser Englisch lernen", "ihren Mann fragen"], correcta: 1}
+              - {tipo: vf, enunciado: "Die Frau ist froh, dass sie nach Kanada gegangen ist.", correcta: true}
+          - id: h2
+            tipo: escuchar
+            tema: u2
+            audio: |
+              Bevor der große Supermarkt gebaut wurde, gab es in unserer Straße zwölf kleine Geschäfte.
+              Nachdem er eröffnet hatte, mussten zehn davon schließen.
+              Nur der Bäcker und mein Friseursalon sind noch da.
+              Aber seit letztem Jahr kommen wieder mehr junge Leute ins Viertel, und ein kleiner Buchladen hat aufgemacht.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum schlossen viele Geschäfte?", opciones: ["wegen des Supermarkts", "wegen der hohen Mieten", "wegen der jungen Leute"], correcta: 0}
+              - {tipo: vf, enunciado: "Der Bäcker musste auch schließen.", correcta: false}
+          - id: h3
+            tipo: escuchar
+            tema: u3
+            audio: |
+              Und nun die Nachrichten. Bei einem Unfall auf der Autobahn wurden heute Morgen zwei Personen leicht verletzt.
+              Die Straße musste drei Stunden lang geschlossen werden.
+              Laut Polizei wurde der Unfall durch ein Handy am Steuer verursacht.
+              Das Wetter: Morgen bleibt es trocken, die Temperaturen steigen auf zwanzig Grad.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie wurde der Unfall verursacht?", opciones: ["durch das Wetter", "durch ein Tier", "durch ein Handy"], correcta: 2}
+              - {tipo: vf, enunciado: "Morgen soll es regnen.", correcta: false}
+          - id: h4
+            tipo: escuchar
+            tema: u4
+            audio: |
+              Frau: Ich bin dafür, dass wir alle zwei Tage pro Woche zu Hause arbeiten.
+              Mann: Das kann ich nachvollziehen. Homeoffice ist zwar bequem, aber wir verlieren den Kontakt.
+              Frau: Dann treffen wir uns eben jeden Mittwoch, alle zusammen im Büro.
+              Mann: Gut, das ist ein fairer Kompromiss.
+            preguntas:
+              - {tipo: elegir, enunciado: "Worauf einigen sie sich?", opciones: ["Alle kommen jeden Tag ins Büro.", "Alle kommen am Mittwoch ins Büro.", "Niemand arbeitet zu Hause."], correcta: 1}
+              - {tipo: vf, enunciado: "Der Mann hat Angst, dass der Kontakt verloren geht.", correcta: true}
+          - id: h5
+            tipo: escuchar
+            tema: u5
+            audio: |
+              Mann: Kundendienst, mein Name ist Haas. Was kann ich für Sie tun?
+              Frau: Ich möchte mich beschweren. Ich habe vor drei Wochen einen Kühlschrank bestellt, und er ist immer noch nicht da.
+              Mann: Das tut mir leid. Ich sehe, dass er erst nächste Woche geliefert wird.
+              Frau: Je länger ich warte, desto mehr Lebensmittel muss ich wegwerfen! Ich erwarte eine Entschädigung.
+              Mann: Ich kann Ihnen fünfzig Euro Rabatt anbieten.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was ist das Problem?", opciones: ["Der Kühlschrank ist kaputt.", "Der Kühlschrank ist zu teuer.", "Der Kühlschrank kommt zu spät."], correcta: 2}
+              - {tipo: vf, enunciado: "Die Frau bekommt das ganze Geld zurück.", correcta: false}
+          - id: h6
+            tipo: escuchar
+            tema: u6
+            audio: |
+              Guten Tag und herzlich willkommen. Mein Thema heute ist unsere neue App für ältere Menschen.
+              Zunächst zeige ich Ihnen das Problem, danach unsere Lösung und zum Schluss den Zeitplan.
+              Wie Sie auf der Grafik sehen, nutzen schon sechzig Prozent unserer Kunden über siebzig ein Smartphone.
+              Aber viele finden normale Apps zu kompliziert.
+            preguntas:
+              - {tipo: elegir, enunciado: "Für wen ist die neue App?", opciones: ["für ältere Menschen", "für Kinder", "für Mitarbeiter"], correcta: 0}
+              - {tipo: vf, enunciado: "Am Ende spricht die Person über den Zeitplan.", correcta: true}
+          - id: h7
+            tipo: escuchar
+            tema: u6
+            audio: |
+              Mann: Unser Preis für hundert Lampen liegt bei viertausend Euro.
+              Frau: Das ist leider über unserem Budget. Bei dieser Menge hätten wir gern zehn Prozent Rabatt.
+              Mann: Fünf Prozent wären möglich, falls Sie bis Freitag bestellen.
+              Frau: Einverstanden, unter der Bedingung, dass die Lieferung nichts kostet.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie viel Rabatt bietet der Mann an?", opciones: ["zehn Prozent", "fünf Prozent", "keinen Rabatt"], correcta: 1}
+              - {tipo: vf, enunciado: "Die Frau möchte, dass die Lieferung kostenlos ist.", correcta: true}
+
+  lesen:
+    grupos:
+      - elegir: 2
+        items:
+          - id: l1
+            tipo: texto
+            tema: u1
+            titulo: Ein Jahr Pause
+            texto: |
+              «Wenn ich nur mehr Mut hätte!», sagte Svenja jahrelang. Sie träumte davon, ein Jahr lang nicht zu arbeiten. Mit 45 ging sie endlich zu ihrem Chef. «Ich hatte erwartet, dass er nein sagt», erzählt sie. «Aber er sagte: An Ihrer
+              Stelle würde ich dasselbe tun.»
+              Svenja reiste nicht um die Welt, sondern blieb zu Hause. Sie lernte Gitarre, half ihrem Vater im Garten und schlief viel. «Ich hätte das schon früher machen sollen», meint sie. Heute arbeitet sie wieder, aber nur noch vier Tage.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie reagierte der Chef?", opciones: ["Er war dagegen.", "Er verstand sie gut.", "Er kündigte ihr."], correcta: 1}
+              - {tipo: vf, enunciado: "Svenja machte eine Weltreise.", correcta: false}
+              - {tipo: elegir, enunciado: "Was bedauert sie?", opciones: ["dass sie es nicht früher gemacht hat", "dass sie wieder arbeitet", "dass sie Gitarre gelernt hat"], correcta: 0}
+          - id: l2
+            tipo: texto
+            tema: u3
+            titulo: Hund rettet Familie
+            texto: |
+              In Rostock wurde in der Nacht zum Sonntag eine vierköpfige Familie von ihrem Hund gerettet. Nachdem in der Küche ein Feuer ausgebrochen war, bellte Bruno so lange, bis alle wach waren. Die Eltern und die zwei Kinder konnten das Haus rechtzeitig
+              verlassen. Verletzt wurde niemand.
+              Laut Feuerwehr wurde der Brand durch einen defekten Kühlschrank verursacht. Der Schaden liegt bei ungefähr 30 000 Euro. «Eigentlich wollten wir gar keinen Hund», sagte die Mutter einem Journalisten. «Jetzt bekommt er jeden Tag eine Wurst.»
+            preguntas:
+              - {tipo: elegir, enunciado: "Was machte der Hund?", opciones: ["Er rief die Feuerwehr.", "Er weckte die Familie.", "Er lief weg."], correcta: 1}
+              - {tipo: elegir, enunciado: "Was war die Ursache des Feuers?", opciones: ["eine Zigarette", "der Hund", "ein kaputter Kühlschrank"], correcta: 2}
+              - {tipo: vf, enunciado: "Zwei Kinder wurden verletzt.", correcta: false}
+          - id: l3
+            tipo: texto
+            tema: u4
+            titulo: "Leserbriefe: Soll der Zoo schließen?"
+            texto: |
+              Greta H.: Ein Zoo ist weder für die Tiere noch für die Kinder gut. Wer Löwen verstehen will, kann einen Film sehen. Ich bin dafür, dass er geschlossen wird.
+              Paul S.: Ich kann das Argument zwar nachvollziehen, aber moderne Zoos schützen auch Tiere, die es in der Natur kaum noch gibt. Außerdem lernen Kinder dort viel.
+              Nadia K.: Es hängt davon ab, wie die Tiere leben. Statt den Zoo zu schließen, sollte man die Gehege vergrößern, auch wenn es dann weniger Tierarten gibt.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wer möchte, dass der Zoo schließt?", opciones: [Greta, Paul, Nadia], correcta: 0}
+              - {tipo: vf, enunciado: "Paul findet, dass Kinder im Zoo nichts lernen.", correcta: false}
+              - {tipo: elegir, enunciado: "Was schlägt Nadia vor?", opciones: ["mehr Tiere kaufen", "Filme zeigen", "mehr Platz für die Tiere"], correcta: 2}
+          - id: l4
+            tipo: texto
+            tema: u5
+            titulo: "Betreff: Ihre Reklamation vom 2. Juni"
+            texto: |
+              Sehr geehrter Herr Santos,
+              vielen Dank für Ihr Schreiben. Wir bedauern sehr, dass der gelieferte Schreibtisch beschädigt war.
+              Gern ersetzen wir die beschädigte Platte. Sie wird Ihnen innerhalb von zehn Tagen kostenlos geschickt. Falls Sie den Tisch lieber zurückgeben möchten, erstatten wir Ihnen den vollen Preis. Bitte teilen Sie uns bis zum 15. Juni mit, welche
+              Lösung Sie möchten.
+              Für den Ärger legen wir einen Gutschein über 20 Euro bei.
+              Mit freundlichen Grüßen
+              Möbel Falter, Kundendienst
+            preguntas:
+              - {tipo: elegir, enunciado: "Was muss Herr Santos bis zum 15. Juni machen?", opciones: ["den Tisch bezahlen", "sich für eine Lösung entscheiden", "die Platte abholen"], correcta: 1}
+              - {tipo: vf, enunciado: "Herr Santos kann sein Geld zurückbekommen.", correcta: true}
+              - {tipo: elegir, enunciado: "Was liegt dem Brief bei?", opciones: ["ein Gutschein", "eine Rechnung", "eine neue Platte"], correcta: 0}
+
+  schreiben:
+    grupos:
+      - elegir: 6
+        items:
+          - {id: s1, tipo: huecos, tema: u1, texto: "Wenn ich mehr Zeit [hätte; haben], [würde; werden] ich Klavier lernen."}
+          - {id: s2, tipo: huecos, tema: u1, texto: "Wenn ich das gewusst [hätte; haben], [wäre; sein] ich gekommen."}
+          - {id: s3, tipo: huecos, tema: u1, texto: "An [deiner; dein] Stelle [würde; werden] ich mit ihr sprechen."}
+          - {id: s4, tipo: huecos, tema: u2, texto: "Nachdem er gegessen [hatte; haben], [ging; gehen] er ins Bett."}
+          - {id: s5, tipo: huecos, tema: u2, texto: "[Bevor; antes de que] ich schlafe, lese ich. Ich warte, [bis; hasta que] du kommst."}
+          - {id: s6, tipo: huecos, tema: u3, texto: "Der Dieb [wurde; werden] gestern von der Polizei [festgenommen; festnehmen]."}
+          - {id: s7, tipo: huecos, tema: u3, texto: "Ich habe mit einem [Journalisten; Journalist] und mit [Herrn; Herr] Weber gesprochen."}
+          - {id: s8, tipo: huecos, tema: u4, texto: "Ich habe [weder; ni] Zeit [noch; ni] Lust."}
+          - {id: s9, tipo: huecos, tema: u4, texto: "Die Idee ist [zwar; es verdad que] teuer, [aber; pero] sinnvoll."}
+          - {id: s10, tipo: huecos, tema: u5, texto: "Das [beschädigte; beschädigt] Gerät (das) möchte ich innerhalb [von; preposición] zehn Tagen umtauschen."}
+          - {id: s11, tipo: huecos, tema: u5, texto: "[Je; cuanto] mehr man übt, [desto|umso; más] besser spricht man."}
+          - id: s12
+            tipo: elegir
+            tema: u1
+            pregunta: "Ich hätte dich ___."
+            opciones: [sollen anrufen, anrufen sollen, angerufen sollen]
+            correcta: 1
+          - id: s13
+            tipo: elegir
+            tema: u2
+            pregunta: "Als wir ankamen, ___ der Zug schon abgefahren."
+            opciones: [hatte, ist, war]
+            correcta: 2
+          - id: s14
+            tipo: elegir
+            tema: u3
+            pregunta: "Das Auto ist gestern gestohlen ___."
+            opciones: [worden, geworden, wurde]
+            correcta: 0
+          - id: s15
+            tipo: elegir
+            tema: u4
+            pregunta: "Ich bin ___, dass wir abstimmen."
+            opciones: [für, dafür, damit]
+            correcta: 1
+          - id: s16
+            tipo: elegir
+            tema: u6
+            pregunta: "___ lange zu warten, sollten wir ein Gegenangebot machen."
+            opciones: [Statt, Falls, Weil]
+            correcta: 0
+          - id: s17
+            tipo: elegir
+            tema: u6
+            pregunta: "Abschließend ___ mich bei Ihnen bedanken."
+            opciones: [ich möchte, möchte, möchte ich]
+            correcta: 2
+      - elegir: 1
+        items:
+          - id: r1
+            tipo: redaccion
+            tema: u4
+            consigna: >-
+              En una web se debate si habría que prohibir los móviles en las escuelas. Escribe tu
+              opinión (unas 80 palabras).
+            puntos:
+              - {id: opinion, texto: "Dice claramente qué opina"}
+              - {id: razones, texto: "Da al menos dos argumentos ordenados o unidos con conectores"}
+              - {id: contra, texto: "Menciona un argumento contrario"}
+              - {id: conclusion, texto: "Termina con una conclusión o una propuesta"}
+          - id: r2
+            tipo: redaccion
+            tema: u5
+            consigna: >-
+              Compraste por internet una cafetera y ha llegado dañada. Escribe una reclamación formal a
+              la tienda (unas 80 palabras).
+            puntos:
+              - {id: saludo, texto: "Usa un saludo y una despedida formales"}
+              - {id: compra, texto: "Dice qué compró y cuándo"}
+              - {id: problema, texto: "Explica qué está mal"}
+              - {id: solucion, texto: "Pide una solución y pone un plazo"}
+          - id: r3
+            tipo: redaccion
+            tema: u2
+            consigna: >-
+              Escribe para un periódico escolar cómo ha cambiado tu ciudad o tu barrio desde tu
+              infancia (unas 80 palabras).
+            puntos:
+              - {id: antes, texto: "Describe cómo era antes"}
+              - {id: cambio, texto: "Cuenta qué cambió y cuándo o por qué"}
+              - {id: hoy, texto: "Describe cómo es hoy"}
+              - {id: opinion, texto: "Da su opinión sobre el cambio"}
+
+  sprechen:
+    grupos:
+      - elegir: 1
+        items:
+          - id: k1
+            tipo: conversacion
+            tema: u4
+            escenario: >-
+              Parte oral: debates con otra persona si todos deberían trabajar solo cuatro días por
+              semana.
+            rol_tutor: >-
+              Du bist der Gesprächspartner in einer Deutschprüfung B1. Thema: Sollten alle nur vier Tage pro Woche arbeiten? Du bist skeptisch, weil es für
+              Krankenhäuser und Geschäfte schwierig ist. Frag den Lerner nach Meinung, Gründen und einem Beispiel, widersprich ihm einmal höflich und such am Ende einen Kompromiss. Hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: opinion, texto: "Da tu opinión y un argumento"}
+              - {id: ejemplo, texto: "Pon un ejemplo"}
+              - {id: reaccion, texto: "Reacciona a un argumento contrario"}
+              - {id: compromiso, texto: "Propón o acepta un compromiso"}
+          - id: k2
+            tipo: conversacion
+            tema: u5
+            escenario: >-
+              Parte oral: llamas al servicio de atención al cliente porque el portátil que compraste no
+              funciona.
+            rol_tutor: >-
+              Du arbeitest beim Kundendienst eines Elektrogeschäfts, in einer Deutschprüfung B1 (Rollenspiel am Telefon). Der Lerner hat ein defektes Notebook gekauft. Frag nach dem Problem und
+              dem Kaufdatum. Biete zuerst nur eine Reparatur an, die vier Wochen dauert; nur wenn er das ablehnt, einen Umtausch. Hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: problema, texto: "Explica qué compraste, cuándo y qué falla"}
+              - {id: queja, texto: "Quéjate con educación"}
+              - {id: rechazar, texto: "Rechaza la primera oferta y di por qué"}
+              - {id: solucion, texto: "Pide otra solución y confírmala"}
+          - id: k3
+            tipo: conversacion
+            tema: u6
+            escenario: >-
+              Parte oral: presenta una idea para mejorar tu empresa, tu barrio o tu escuela y responde a
+              las preguntas.
+            rol_tutor: >-
+              Du bist Prüferin in einer Deutschprüfung B1. Bitte den Lerner, eine Idee für seine Firma, sein Viertel oder seine Schule kurz zu präsentieren. Lass ihn anfangen. Frag danach einzeln: Was sind die Vorteile? Was kostet das? Was wären
+              die ersten Schritte? Sag nicht, ob die Antwort richtig ist, und hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: abrir, texto: "Presenta el tema"}
+              - {id: explicar, texto: "Explica la idea con orden"}
+              - {id: ventajas, texto: "Di al menos una ventaja y un problema"}
+              - {id: preguntas, texto: "Responde a las preguntas"}
+          - id: k4
+            tipo: conversacion
+            tema: u1
+            escenario: >-
+              Parte oral: un examinador te pregunta por una decisión importante de tu vida y por tus
+              sueños.
+            rol_tutor: >-
+              Du bist Prüfer in einer Deutschprüfung B1. Frag den Lerner nacheinander: Welche Entscheidung war in Ihrem Leben wichtig? Was wäre passiert, wenn Sie anders entschieden hätten? Was hätten Sie besser machen
+              können? Was würden Sie tun, wenn Sie ein Jahr frei hätten? Sag nicht, ob die Antwort richtig ist. Nach sechs Fragen bedanke dich. Sieze den Lerner.
+            objetivos:
+              - {id: decision, texto: "Cuenta una decisión importante"}
+              - {id: habria, texto: "Di qué habría pasado si hubieras decidido otra cosa"}
+              - {id: mejor, texto: "Di qué habrías hecho de otra manera"}
+              - {id: sueno, texto: "Di qué harías con un año libre (Ich würde …)"}

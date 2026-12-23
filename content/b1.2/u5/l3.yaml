@@ -1,0 +1,116 @@
+id: b1.2-u5-l3
+titulo: "Innerhalb von 14 Tagen"
+objetivos:
+  - Escribir una carta de reclamación
+  - Poner un plazo y pedir una solución
+vocabulario: [frist, schriftlich, innerhalb, auffordern, reagieren, lieferung, bestellnummer, beilegen, weigern, rechtsanwalt]
+
+gramatica:
+  tema: beschwerdebrief
+  teoria:
+    - id: t1
+      titulo: "La carta en cinco pasos"
+      texto: |
+        1. **Asunto**: *Reklamation, Bestellnummer 4471*
+        2. **Qué compraste**: *Am 3. Mai habe ich bei Ihnen … bestellt.*
+        3. **Qué falla**: *Leider ist das gelieferte Gerät beschädigt.*
+        4. **Qué pides y para cuándo**: *Ich bitte Sie, das Gerät **innerhalb von 14 Tagen** zu ersetzen.*
+        5. **Cierre**: *Mit freundlichen Grüßen*
+      ojo: "Firme, pero siempre educado. Un tono agresivo suele retrasar la solución."
+      check:
+        pregunta: "¿Dónde va «Bestellnummer 4471»?"
+        opciones: ["im Betreff", "im Schluss", "nach dem Gruß"]
+        correcta: 0
+        explicacion: "En el asunto: **Betreff**."
+    - id: t2
+      titulo: "Plazos"
+      texto: |
+        **innerhalb** lleva genitivo (*innerhalb **einer** Woche*) o **von** + dativo con números.
+      cabecera: ["expresión", "español"]
+      tabla:
+        - ["**innerhalb von** 14 Tagen", "en un plazo de 14 días"]
+        - ["**innerhalb einer** Woche", "en el plazo de una semana"]
+        - ["**bis (spätestens) zum** 15. Mai", "hasta el 15 de mayo como tarde"]
+      check:
+        pregunta: "Bitte antworten Sie bis ___ 1. März."
+        opciones: ["zum", "am", "im"]
+        correcta: 0
+        explicacion: "Límite con fecha: **bis zum**."
+    - id: t3
+      titulo: "Pedir algo por escrito"
+      texto: |
+        *bitten, auffordern, sich weigern* piden **zu** + infinitivo:
+      ejemplos:
+        - {de: "Ich bitte Sie, mir den Betrag zu erstatten.", es: "Le ruego que me reembolse el importe."}
+        - {de: "Ich fordere Sie auf, die Ware zu ersetzen.", es: "Le insto a sustituir la mercancía."}
+        - {de: "Die Firma weigert sich, das Geld zurückzuzahlen.", es: "La empresa se niega a devolver el dinero."}
+        - {de: "Eine Kopie der Rechnung lege ich bei.", es: "Adjunto una copia de la factura."}
+      check:
+        pregunta: "Ich bitte Sie, mir schriftlich ___."
+        opciones: ["zu antworten", "antworten", "dass Sie antworten"]
+        correcta: 0
+        explicacion: "*bitten* + **zu** + infinitivo."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t2, texto: "Bitte reagieren Sie [innerhalb; dentro de] von zehn Tagen, spätestens bis [zum; zu + dem] 20. Juni."}
+    - {id: e2, tipo: elegir, teoria: t3, pregunta: "Ich fordere Sie auf, das Gerät ___.", opciones: ["zu reparieren", "reparieren", "repariert"], correcta: 0, explicacion: "*auffordern* + **zu** + infinitivo."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Leider", "ist", "die gelieferte Ware", "beschädigt"], soluciones: ["Leider ist die gelieferte Ware beschädigt."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Sie bekommen Ihr Geld innerhalb ___ Woche.", opciones: ["einer", "eine", "einem"], correcta: 0, explicacion: "Genitivo femenino: **einer**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Der Verkäufer ___ sich, das Handy umzutauschen.", opciones: ["weigert", "reagiert", "fordert"], correcta: 0, explicacion: "Negarse a: *sich **weigern***."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Ich bitte [Sie; usted], mir das Geld [zurückzuzahlen; zurückzahlen]."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Im Mai", "habe", "ich", "bei Ihnen", "einen Tisch", "bestellt"], soluciones: ["Im Mai habe ich bei Ihnen einen Tisch bestellt."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "Betreff: Reklamation, Bestellnummer 4471"
+      texto: |
+        Sehr geehrte Damen und Herren,
+        am 3. Mai habe ich in Ihrem Online-Shop einen Esstisch mit sechs Stühlen bestellt. Die Lieferung kam gestern an, drei Wochen später als versprochen.
+        Leider musste ich feststellen, dass zwei Stühle beschädigt sind. Außerdem fehlen die Schrauben für den Tisch. Fotos der beschädigten Teile lege ich bei. Ihr Kundendienst hat auf meine beiden Anrufe nicht reagiert.
+        Ich bitte Sie, mir innerhalb von 14 Tagen zwei neue Stühle und die fehlenden Schrauben zu schicken. Für die verspätete Lieferung erwarte ich einen Preisnachlass von zehn Prozent. Andernfalls werde ich
+        die Ware zurückschicken und den vollen Preis zurückverlangen.
+        Mit freundlichen Grüßen
+        Olga Brandt
+      preguntas:
+        - {tipo: elegir, enunciado: "Was fehlt bei der Lieferung?", opciones: ["die Schrauben", "der Tisch", "vier Stühle"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was möchte Frau Brandt zuerst?", opciones: ["neue Stühle, Schrauben und weniger bezahlen", "das ganze Geld zurück", "einen anderen Tisch"], correcta: 0}
+        - {tipo: vf, enunciado: "Frau Brandt hat schon versucht, die Firma anzurufen.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was war mit Ihrer Lieferung nicht in Ordnung?"
+      es: "¿Qué problema hubo con su entrega?"
+      pide: "Di dos problemas."
+      modelo: "Sie kam zu spät, und ein Stuhl war beschädigt."
+    - id: r2
+      tipo: responder
+      pregunta: "Bis wann erwarten Sie eine Lösung?"
+      es: "¿Para cuándo espera una solución?"
+      pide: "Pon un plazo."
+      modelo: "Ich erwarte eine Lösung innerhalb von zehn Tagen."
+    - id: r3
+      tipo: responder
+      pregunta: "Und wenn die Firma nicht reagiert?"
+      es: "¿Y si la empresa no reacciona?"
+      pide: "Di qué harás."
+      modelo: "Dann schicke ich die Ware zurück und spreche mit einem Rechtsanwalt."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: La empresa de muebles te llama por la carta de reclamación que enviaste.
+      rol_tutor: >-
+        Du bist Herr Pfeiffer von einem Möbelgeschäft und rufst den Lerner wegen seiner schriftlichen Reklamation an: Ein Tisch kam zu spät und beschädigt. Entschuldige dich, frag nach den Einzelheiten und biete zuerst nur fünf Prozent Rabatt an. Frag, was er
+        genau möchte und bis wann. Bestätige am Ende die Vereinbarung. Sieze den Lerner.
+      objetivos:
+        - {id: resumen, texto: "Resume qué pediste y qué pasó"}
+        - {id: peticion, texto: "Di qué solución quieres"}
+        - {id: plazo, texto: "Pon un plazo (innerhalb von … / bis zum …)"}
+        - {id: respuesta, texto: "Reacciona a su oferta"}

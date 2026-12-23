@@ -1,0 +1,112 @@
+id: b1.2-u3-l3
+titulo: "In dem Artikel geht es um …"
+objetivos:
+  - Resumir una noticia o un artículo
+  - Describir subidas y bajadas
+vocabulario: [artikel, zusammenfassen, inhalt, handeln-von, umfrage, prozent, steigen, sinken, behaupten, quelle]
+
+gramatica:
+  tema: zusammenfassen
+  teoria:
+    - id: t1
+      titulo: "Resumir en cuatro frases"
+      texto: |
+        1. **Tema**: *In dem Artikel geht es **um** Müll.* (acusativo) / *Der Artikel handelt **von** …* (dativo)
+        2. **Lo principal**: *Der Autor schreibt, dass …*
+        3. **Un dato**: *Laut einer Umfrage …*
+        4. **Tu opinión**: *Ich finde das …, weil …*
+      ojo: "*Es geht um…* es fijo: el sujeto es siempre **es**. No digas *Der Artikel geht um…*"
+      check:
+        pregunta: "In dem Text ___ um die Umwelt."
+        opciones: ["geht es", "es geht", "geht er"]
+        correcta: 0
+        explicacion: "1.ª posición ocupada: **geht es** um."
+    - id: t2
+      titulo: "La pasiva con modal, en pasado"
+      texto: |
+        En las noticias aparece mucho *tuvo que ser cerrado, pudo ser rescatado*. Solo cambia el modal:
+      cabecera: ["presente", "pasado"]
+      tabla:
+        - ["Die Straße **muss** gesperrt werden.", "Die Straße **musste** gesperrt werden."]
+        - ["Alle **können** gerettet werden.", "Alle **konnten** gerettet werden."]
+      check:
+        pregunta: "Der Flughafen musste gestern ___."
+        opciones: ["geschlossen werden", "geschlossen worden", "schließen werden"]
+        correcta: 0
+        explicacion: "Participio + **werden**."
+    - id: t3
+      titulo: "Subir y bajar: um y auf"
+      texto: |
+        **um** dice cuánto cambia; **auf**, hasta dónde llega.
+      ejemplos:
+        - {de: "Die Preise sind um drei Prozent gestiegen.", es: "Los precios han subido un tres por ciento."}
+        - {de: "Die Zahl ist auf zwei Millionen gesunken.", es: "La cifra ha bajado a dos millones."}
+        - {de: "Die Hälfte der Befragten ist dafür.", es: "La mitad de los encuestados está a favor."}
+        - {de: "Der Minister behauptet, dass alles gut läuft.", es: "El ministro afirma que todo va bien."}
+      check:
+        pregunta: "Von 10 auf 15 Euro: Der Preis ist ___ 5 Euro gestiegen."
+        opciones: ["um", "auf", "von"]
+        correcta: 0
+        explicacion: "La diferencia: **um**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "In dem Artikel [geht; gehen] es [um; preposición] die Wahl."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Der Film handelt ___ einer Familie in Bonn.", opciones: ["von", "um", "über"], correcta: 0, explicacion: "*handeln **von*** + dativo."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Die Schule", "musste", "wegen des Schnees", "geschlossen", "werden"], soluciones: ["Die Schule musste wegen des Schnees geschlossen werden."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Die Mieten sind von 800 ___ 900 Euro gestiegen.", opciones: ["auf", "um", "bis zu den"], correcta: 0, explicacion: "Hasta dónde llega: **auf**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Zum Glück ___ alle Personen gerettet werden.", opciones: ["konnten", "könnten", "können worden"], correcta: 0, explicacion: "Pasado real, sin diéresis: **konnten**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Der Verbrauch ist [um; preposición] zehn Prozent [gesunken; sinken]."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Der Autor", "behauptet", "dass", "die Zahlen", "falsch", "sind"], soluciones: ["Der Autor behauptet, dass die Zahlen falsch sind."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Weniger Fleisch auf dem Teller
+      texto: |
+        Die Menschen in Deutschland essen weniger Fleisch als früher. Vor zehn Jahren waren es noch rund 60 Kilo pro Person und Jahr, inzwischen ist die Menge auf etwas über 50 Kilo gesunken.
+        Was sind die Gründe? Viele Menschen nennen in Umfragen ihre Gesundheit, andere das Klima oder den Schutz der Tiere. Aber auch der Preis spielt eine Rolle: Fleisch ist
+        deutlich teurer geworden.
+        Metzger Alfons Huber aus Augsburg sieht das gelassen. «Meine Kunden kaufen weniger, aber besser», sagt er. Seit letztem Jahr verkauft er auch vegetarische Würste. Am Anfang wurde er von
+        seinen Kollegen ausgelacht. Heute macht er damit ein Fünftel seines Umsatzes.
+      preguntas:
+        - {tipo: elegir, enunciado: "Worum geht es in dem Artikel?", opciones: ["Die Deutschen essen weniger Fleisch.", "Fleisch wird verboten.", "Metzger verdienen immer mehr."], correcta: 0}
+        - {tipo: elegir, enunciado: "Welcher Grund wird NICHT genannt?", opciones: ["die Religion", "die Gesundheit", "der Preis"], correcta: 0}
+        - {tipo: vf, enunciado: "Herr Huber verkauft auch Würste ohne Fleisch.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Fass einen Artikel oder eine Nachricht kurz zusammen!"
+      es: "¡Resume brevemente un artículo o una noticia!"
+      pide: "Empieza con «Es geht um …»."
+      modelo: "Es geht um die Mieten. Sie sind in einem Jahr um fünf Prozent gestiegen."
+    - id: r2
+      tipo: responder
+      pregunta: "Woher bekommst du deine Informationen?"
+      es: "¿De dónde sacas la información?"
+      pide: "Di qué medios usas y si te fías."
+      modelo: "Ich lese Zeitungen im Internet. Den sozialen Medien vertraue ich nicht."
+    - id: r3
+      tipo: responder
+      pregunta: "Was ist in deinem Land teurer geworden?"
+      es: "¿Qué se ha encarecido en tu país?"
+      pide: "Di dos cosas."
+      modelo: "Die Mieten und die Lebensmittel sind stark gestiegen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En clase cada uno resume una noticia. El profesor te hace preguntas sobre la tuya.
+      rol_tutor: >-
+        Du bist Herr Vogt, Deutschlehrer. Der Lerner soll eine Nachricht zusammenfassen, die er gelesen oder gehört hat. Frag: Worum geht es? Was ist passiert? Welche Zahlen oder Quellen werden
+        genannt? Was denken Sie darüber? Wenn er keine Idee hat, schlag das Thema «Die Deutschen essen weniger Fleisch» vor. Sieze den Lerner.
+      objetivos:
+        - {id: tema, texto: "Di de qué trata la noticia (Es geht um …)"}
+        - {id: principal, texto: "Cuenta lo más importante"}
+        - {id: dato, texto: "Da un dato, una cifra o una fuente"}
+        - {id: opinion, texto: "Comenta la noticia"}

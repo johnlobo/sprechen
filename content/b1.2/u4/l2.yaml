@@ -1,0 +1,118 @@
+id: b1.2-u4-l2
+titulo: "Da muss ich Ihnen widersprechen."
+objetivos:
+  - Defender tu punto de vista con educación
+  - Pedir la palabra, interrumpir y contradecir
+vocabulario: [argument, ueberzeugen, standpunkt, widersprechen, zweifeln, kompromiss, diskussion, beispiel, nachvollziehen, unterbrechen]
+
+gramatica:
+  tema: diskussion-redemittel
+  teoria:
+    - id: t1
+      titulo: "Reaccionar: de más a menos acuerdo"
+      texto: |
+        Aprende dos frases de cada nivel y te servirán en cualquier reunión:
+      cabecera: ["nivel", "frase"]
+      tabla:
+        - ["✓✓", "Da haben Sie vollkommen recht."]
+        - ["✓", "Das kann ich gut nachvollziehen, aber …"]
+        - ["?", "Da bin ich mir nicht so sicher."]
+        - ["✗", "Da muss ich Ihnen leider widersprechen."]
+      ojo: "*widersprechen* y *zustimmen* llevan **dativo**: *Ich widerspreche **Ihnen***."
+      check:
+        pregunta: "Ich muss ___ widersprechen, Tom."
+        opciones: ["dir", "dich", "du"]
+        correcta: 0
+        explicacion: "*widersprechen* + dativo: **dir**."
+    - id: t2
+      titulo: "Verbos con preposición y da(r)-"
+      texto: |
+        Si detrás viene una frase entera, la preposición se pega a **da-** (o **dar-** ante vocal) y anuncia lo que sigue.
+      cabecera: ["con nombre", "con frase"]
+      tabla:
+        - ["Ich zweifle **an** dem Plan.", "Ich zweifle **daran, dass** der Plan klappt."]
+        - ["Es hängt **vom** Preis ab.", "Es hängt **davon** ab, **ob** es billig ist."]
+        - ["Ich bin **für** mehr Busse.", "Ich bin **dafür, dass** mehr Busse fahren."]
+      check:
+        pregunta: "Ich bin ___, dass wir abstimmen."
+        opciones: ["dafür", "für", "damit"]
+        correcta: 0
+        explicacion: "*für* + frase → **dafür, dass**."
+    - id: t3
+      titulo: "Gestionar los turnos"
+      texto: |
+        Frases hechas para no quedarte callado:
+      ejemplos:
+        - {de: "Darf ich kurz etwas dazu sagen?", es: "¿Puedo decir algo al respecto?"}
+        - {de: "Entschuldigung, dass ich Sie unterbreche.", es: "Perdone que le interrumpa."}
+        - {de: "Lassen Sie mich bitte ausreden.", es: "Déjeme terminar, por favor."}
+        - {de: "Können Sie ein Beispiel nennen?", es: "¿Puede poner un ejemplo?"}
+      check:
+        pregunta: "¿Qué dices si te interrumpen?"
+        opciones: ["Lassen Sie mich bitte ausreden.", "Darf ich Sie unterbrechen?", "Da haben Sie recht."]
+        correcta: 0
+        explicacion: "*ausreden* = terminar de hablar."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Ihr Argument hat ___ überzeugt.", opciones: ["mich", "mir", "ich"], correcta: 0, explicacion: "*überzeugen* + acusativo: **mich**."}
+    - {id: e2, tipo: huecos, teoria: t2, texto: "Ich zweifle [daran; an + da], dass das funktioniert. Es hängt [davon; von + da] ab, ob alle mitmachen."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Da", "muss", "ich", "Ihnen", "leider", "widersprechen"], soluciones: ["Da muss ich Ihnen leider widersprechen."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Ich bin ___, dass man Handys in der Schule verbietet.", opciones: ["dagegen", "gegen", "davon"], correcta: 0, explicacion: "*gegen* + frase → **dagegen, dass**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Ihren Standpunkt kann ich gut ___.", opciones: ["nachvollziehen", "unterbrechen", "zweifeln"], correcta: 0, explicacion: "Entender un razonamiento: **nachvollziehen**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Entschuldigung, [darf|dürfte; dürfen] ich Sie kurz [unterbrechen; interrumpir]?"}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Es", "hängt", "davon", "ab", "ob", "wir", "genug Geld", "haben"], soluciones: ["Es hängt davon ab, ob wir genug Geld haben."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "Radio-Diskussion: Vier Tage arbeiten, fünf Tage Lohn?"
+      texto: |
+        Moderatorin: Frau Lenz, Sie sind für die Vier-Tage-Woche. Warum?
+        Lenz: Weil sie funktioniert! In meiner Firma sind die Mitarbeiter gesünder und genauso produktiv wie vorher.
+        Moderatorin: Herr Otto, überzeugt Sie das?
+        Otto: Für ein Büro kann ich das nachvollziehen. Aber ich leite eine Bäckerei. Wer verkauft am fünften Tag das Brot? Ich müsste neue Leute einstellen, und die finde ich nicht.
+        Lenz: Vielleicht finden Sie gerade deshalb niemanden! Mit vier Tagen wäre die Stelle viel attraktiver.
+        Otto: Da bin ich mir nicht so sicher. Aber gut, man könnte es einmal testen. Sagen wir, drei Monate lang.
+        Moderatorin: Ein Kompromiss! Das hatten wir in dieser Sendung noch nie.
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum zweifelt Herr Otto?", opciones: ["Er bräuchte mehr Personal.", "Seine Mitarbeiter sind faul.", "Er arbeitet lieber im Büro."], correcta: 0}
+        - {tipo: vf, enunciado: "In der Firma von Frau Lenz wird jetzt weniger geschafft.", correcta: false}
+        - {tipo: elegir, enunciado: "Wie endet die Diskussion?", opciones: ["Herr Otto würde es drei Monate testen.", "Frau Lenz ändert ihre Meinung.", "Sie streiten weiter."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Ich finde, alle sollten nur vier Tage arbeiten. Und du?"
+      es: "Creo que todos deberían trabajar solo cuatro días. ¿Y tú?"
+      pide: "Reacciona y da un argumento."
+      modelo: "Das kann ich nachvollziehen, aber in Krankenhäusern wäre es schwierig."
+    - id: r2
+      tipo: responder
+      pregunta: "Handys machen Kinder dumm!"
+      es: "¡Los móviles atontan a los niños!"
+      pide: "Contradice con educación."
+      modelo: "Da muss ich dir widersprechen. Es hängt davon ab, wie man sie nutzt."
+    - id: r3
+      tipo: responder
+      pregunta: "Bist du dafür, dass man mit sechzehn wählen darf?"
+      es: "¿Estás a favor de votar a los dieciséis?"
+      pide: "Responde con «Ich bin dafür / dagegen, dass …»."
+      modelo: "Ich bin dafür, weil junge Leute auch eine Meinung haben."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Programa de radio. Debates con un empresario sobre la semana laboral de cuatro días.
+      rol_tutor: >-
+        Du bist Herr Otto, Chef einer Bäckerei, in einer Radio-Diskussion über die Vier-Tage-Woche. Du bist dagegen: zu teuer, zu wenig Personal. Reagiere auf die Argumente des Lerners, verlange Beispiele, unterbrich ihn einmal höflich und lass dich
+        langsam zu einem Kompromiss bewegen. Sieze den Lerner.
+      objetivos:
+        - {id: postura, texto: "Expón tu punto de vista"}
+        - {id: ejemplo, texto: "Pon un ejemplo"}
+        - {id: contradecir, texto: "Contradice con educación"}
+        - {id: compromiso, texto: "Propón o acepta un compromiso"}

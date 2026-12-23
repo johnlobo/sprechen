@@ -1,0 +1,115 @@
+id: b1.2-u6-l1
+titulo: "Ich möchte Ihnen unser Projekt vorstellen."
+objetivos:
+  - Empezar, estructurar y terminar una presentación
+  - Comentar un gráfico
+vocabulario: [vortrag, folie, gliederung, ueberblick, darstellen, publikum, zunaechst, abschliessend, zielgruppe, grafik]
+
+gramatica:
+  tema: praesentieren
+  teoria:
+    - id: t1
+      titulo: "Las señales de una presentación"
+      texto: |
+        El público se pierde si no le dices por dónde vas. Estas frases hacen de señales de tráfico:
+      cabecera: ["momento", "frase"]
+      tabla:
+        - ["empezar", "Herzlich willkommen! Mein Thema heute ist …"]
+        - ["estructura", "**Zunächst** gebe ich Ihnen einen Überblick, **danach** …"]
+        - ["pasar de tema", "Damit komme ich zum nächsten Punkt."]
+        - ["terminar", "**Abschließend** möchte ich sagen, dass …"]
+        - ["preguntas", "Vielen Dank! Haben Sie Fragen?"]
+      check:
+        pregunta: "Abschließend ___ noch einmal das Wichtigste zusammenfassen."
+        opciones: ["möchte ich", "ich möchte", "möchten ich"]
+        correcta: 0
+        explicacion: "1.ª posición ocupada → verbo → sujeto."
+    - id: t2
+      titulo: "Hablar de una diapositiva"
+      texto: |
+        Señala, di el dato y explica qué significa:
+      ejemplos:
+        - {de: "Auf dieser Folie sehen Sie unsere Zielgruppe.", es: "En esta diapositiva ven nuestro público objetivo."}
+        - {de: "Die Grafik zeigt, wie der Umsatz gestiegen ist.", es: "El gráfico muestra cómo han subido las ventas."}
+        - {de: "Das bedeutet, dass wir mehr Personal brauchen.", es: "Eso significa que necesitamos más personal."}
+        - {de: "Wie Sie sehen, ist die Zahl um zehn Prozent gesunken.", es: "Como ven, la cifra ha bajado un diez por ciento."}
+      check:
+        pregunta: "Die Grafik zeigt, wie viele Kunden wir ___."
+        opciones: ["haben", "wir haben", "zu haben"]
+        correcta: 0
+        explicacion: "Pregunta indirecta: verbo al final."
+    - id: t3
+      titulo: "Salir de un apuro"
+      texto: |
+        Nadie espera un alemán perfecto; sí que sepas ganar tiempo:
+      ejemplos:
+        - {de: "Einen Moment bitte, ich suche das richtige Wort.", es: "Un momento, busco la palabra."}
+        - {de: "Könnten Sie die Frage bitte wiederholen?", es: "¿Podría repetir la pregunta?"}
+        - {de: "Das ist eine gute Frage. Darauf komme ich später zurück.", es: "Buena pregunta. Volveré a ello más tarde."}
+        - {de: "Das weiß ich leider nicht genau, aber ich informiere mich.", es: "No lo sé con exactitud, pero me informaré."}
+      check:
+        pregunta: "No has entendido la pregunta. ¿Qué dices?"
+        opciones: ["Könnten Sie die Frage bitte wiederholen?", "Damit komme ich zum nächsten Punkt.", "Wie Sie sehen …"]
+        correcta: 0
+        explicacion: "*wiederholen* = repetir."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "[Zunächst; en primer lugar] [gebe; geben] ich Ihnen einen Überblick."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Damit komme ich ___ nächsten Punkt.", opciones: ["zum", "beim", "am"], correcta: 0, explicacion: "*kommen **zu*** + dem: **zum**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Auf dieser Folie", "sehen", "Sie", "unsere Zielgruppe"], soluciones: ["Auf dieser Folie sehen Sie unsere Zielgruppe."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Die Kosten sind ___ zwanzig Prozent gestiegen.", opciones: ["um", "auf den", "von"], correcta: 0, explicacion: "Cuánto cambia: **um**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Auf Ihre Frage komme ich später ___.", opciones: ["zurück", "zusammen", "entgegen"], correcta: 0, explicacion: "*zurückkommen auf* = volver a algo."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Mein [Vortrag; charla] dauert zehn Minuten. [Danach; después] haben Sie Zeit für Fragen."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Abschließend", "möchte", "ich", "mich", "bei Ihnen", "bedanken"], soluciones: ["Abschließend möchte ich mich bei Ihnen bedanken."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "Projekt «Grüne Mittagspause»"
+      texto: |
+        Guten Morgen und herzlich willkommen! Mein Name ist Ivo Marek, und ich möchte Ihnen heute das Projekt «Grüne Mittagspause» vorstellen. Zunächst zeige ich Ihnen das Problem, danach unsere Idee und zum Schluss die Kosten.
+        Auf der ersten Folie sehen Sie, wie viel Müll in unserer Kantine entsteht: 60 Kilo pro Tag! Fast die Hälfte davon sind Einwegverpackungen. Damit komme ich zu unserer Idee: Jeder Mitarbeiter bekommt eine eigene Box, die in der Kantine gewaschen wird.
+        Die Grafik zeigt, was das kostet: einmalig 4000 Euro. Nach acht Monaten hätten wir das Geld gespart, weil wir weniger Müllgebühren zahlen. Abschließend möchte ich sagen: Es ist zwar nur ein kleiner Schritt, aber einer, den man jeden Tag sieht.
+        Vielen Dank! Haben Sie Fragen?
+      preguntas:
+        - {tipo: elegir, enunciado: "Was ist die Idee?", opciones: ["Jeder bekommt eine eigene Box.", "Die Kantine wird geschlossen.", "Es gibt weniger Pausen."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann hat die Firma die Kosten wieder gespart?", opciones: ["nach acht Monaten", "nach vier Jahren", "sofort"], correcta: 0}
+        - {tipo: vf, enunciado: "Fast die Hälfte des Mülls sind Verpackungen.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Bitte beginnen Sie mit Ihrer Präsentation!"
+      es: "¡Empiece su presentación, por favor!"
+      pide: "Saluda, preséntate y di el tema."
+      modelo: "Guten Tag! Mein Name ist Ana Gil. Mein Thema heute ist unser neues Projekt."
+    - id: r2
+      tipo: responder
+      pregunta: "Was zeigt Ihre Grafik?"
+      es: "¿Qué muestra su gráfico?"
+      pide: "Inventa un dato y explícalo."
+      modelo: "Die Grafik zeigt, dass die Zahl der Kunden um zehn Prozent gestiegen ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Und wie viel kostet das genau in fünf Jahren?"
+      es: "¿Y cuánto costará exactamente en cinco años?"
+      pide: "No lo sabes: sal del apuro con elegancia."
+      modelo: "Das ist eine gute Frage. Ich weiß es nicht genau, aber ich informiere mich."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Presentas un proyecto de tu trabajo o de tu barrio ante una directiva que hace preguntas.
+      rol_tutor: >-
+        Du bist Frau Dr. Heller, Direktorin, und hörst die Präsentation des Lerners. Bitte ihn anzufangen und lass ihn reden. Frag danach einzeln: Wer ist Ihre Zielgruppe? Was kostet das? Was ist der größte Vorteil? Stell eine schwierige Frage, auf die er vielleicht keine
+        Antwort hat. Sei interessiert und höflich. Sieze den Lerner.
+      objetivos:
+        - {id: abrir, texto: "Saluda y presenta el tema"}
+        - {id: estructura, texto: "Explica el proyecto con orden (zunächst, danach …)"}
+        - {id: dato, texto: "Da un dato, un coste o una ventaja"}
+        - {id: pregunta, texto: "Responde a las preguntas o gana tiempo con elegancia"}

@@ -1,0 +1,120 @@
+id: b1.2-u5-l1
+titulo: "Ich möchte das beschädigte Gerät umtauschen."
+objetivos:
+  - Reclamar por un producto defectuoso en una tienda
+  - Usar participios como adjetivos
+vocabulario: [reklamation, mangel, beschaedigt, umtauschen, erstatten, garantie, kassenbon, defekt, zurueckschicken, ersetzen]
+
+gramatica:
+  tema: partizip-adjektiv
+  teoria:
+    - id: t1
+      titulo: "El participio como adjetivo"
+      texto: |
+        Delante del nombre, el participio lleva las mismas terminaciones que cualquier adjetivo.
+      cabecera: ["frase", "delante del nombre"]
+      tabla:
+        - ["Das Gerät ist **beschädigt**.", "das **beschädigte** Gerät"]
+        - ["Der Stuhl ist **zerbrochen**.", "ein **zerbrochener** Stuhl"]
+        - ["Die Ware wurde **bestellt**.", "die **bestellte** Ware"]
+        - ["Ich habe es online **gekauft**.", "mit dem online **gekauften** Handy"]
+      check:
+        pregunta: "Ich möchte die ___ Lampe zurückgeben."
+        opciones: ["gekaufte", "gekauft", "gekaufter"]
+        correcta: 0
+        explicacion: "die + femenino: gekauft**e**."
+    - id: t2
+      titulo: "El otro participio: -d"
+      texto: |
+        Infinitivo + **-d** describe algo que **está ocurriendo**: *kochendes Wasser*, agua hirviendo. Compara:
+      cabecera: ["ya terminado (participio II)", "en marcha (infinitivo + d)"]
+      tabla:
+        - ["das **gekochte** Ei", "das **kochende** Wasser"]
+        - ["die **geschlossene** Tür", "der **lachende** Verkäufer"]
+        - ["der **bezahlte** Preis", "der **fehlende** Stecker"]
+      ojo: "En español se traduce con *que*: *der **fehlende** Stecker*, el enchufe **que falta**."
+      check:
+        pregunta: "Ein ___ Kind = ein Kind, das weint."
+        opciones: ["weinendes", "geweintes", "weintes"]
+        correcta: 0
+        explicacion: "En marcha: *weinen* + **d** + terminación."
+    - id: t3
+      titulo: "En el mostrador"
+      texto: |
+        Explica el problema, di qué quieres y ten a mano el tique:
+      ejemplos:
+        - {de: "Ich habe diesen Mixer letzte Woche gekauft, aber er ist defekt.", es: "Compré esta batidora la semana pasada, pero está averiada."}
+        - {de: "Ich hätte gern mein Geld zurück.", es: "Querría que me devolvieran el dinero."}
+        - {de: "Darauf haben Sie zwei Jahre Garantie.", es: "Tiene dos años de garantía."}
+        - {de: "Haben Sie den Kassenbon dabei?", es: "¿Trae el tique?"}
+      check:
+        pregunta: "Können Sie das Gerät ___? Ich möchte ein neues."
+        opciones: ["umtauschen", "erstatten", "verkaufen"]
+        correcta: 0
+        explicacion: "Cambiar por otro: **umtauschen**; *erstatten* es devolver el dinero."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Das ist ein [zerbrochenes; zerbrochen] Glas (das) und eine [beschädigte; beschädigt] Tasche (die)."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Der ___ Schrank ist noch nicht da.", opciones: ["bestellte", "bestellt", "bestellter"], correcta: 0, explicacion: "der + masculino: bestellt**e**."}
+    - {id: e3, tipo: ordenar, teoria: t3, fichas: ["Ich", "möchte", "das defekte Gerät", "gern", "umtauschen"], soluciones: ["Ich möchte das defekte Gerät gern umtauschen.", "Ich möchte gern das defekte Gerät umtauschen."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Vorsicht, ___ Wasser!", opciones: ["kochendes", "gekochtes", "kochtes"], correcta: 0, explicacion: "Está hirviendo: **kochendes**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Ohne ___ können wir die Ware leider nicht umtauschen.", opciones: ["Kassenbon", "Mangel", "Reklamation"], correcta: 0, explicacion: "El tique: **Kassenbon**."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Bitte schicken Sie mir die [fehlenden; fehlend] Teile (Plural) und die [korrigierte; korrigiert] Rechnung (die)."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Die", "gelieferte", "Ware", "ist", "beschädigt"], soluciones: ["Die gelieferte Ware ist beschädigt."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die Kaffeemaschine, die Tee machte
+      texto: |
+        Verkäufer: Guten Tag, was kann ich für Sie tun?
+        Kundin: Ich möchte diese Kaffeemaschine reklamieren. Der Kaffee schmeckt wie Tee. Außerdem war das gelieferte Kabel zu kurz.
+        Verkäufer: Haben Sie den Kassenbon dabei?
+        Kundin: Leider nicht. Aber ich habe mit Karte bezahlt, hier ist der Kontoauszug.
+        Verkäufer: Das reicht auch. Haben Sie die Maschine schon einmal entkalkt?
+        Kundin: Ent-was? Ich habe sie doch erst seit drei Wochen!
+        Verkäufer: Moment … Hier steckt ja noch ein Stück Plastik im Filter! Das muss man vor dem ersten Kaffee herausnehmen.
+        Kundin: Oh. Das ist mir jetzt sehr peinlich.
+        Verkäufer: Kein Problem, das passiert jeden Tag. Und ein längeres Kabel bekommen Sie natürlich kostenlos.
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum funktionierte die Maschine nicht richtig?", opciones: ["Es war noch Plastik im Filter.", "Sie war sehr alt.", "Das Kabel war kaputt."], correcta: 0}
+        - {tipo: vf, enunciado: "Ohne Kassenbon hilft der Verkäufer der Kundin nicht.", correcta: false}
+        - {tipo: elegir, enunciado: "Was bekommt die Kundin?", opciones: ["ein längeres Kabel", "eine neue Maschine", "ihr Geld zurück"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, was kann ich für Sie tun?"
+      es: "Buenos días, ¿en qué puedo ayudarle?"
+      pide: "Reclama por un aparato que no funciona."
+      modelo: "Ich habe diesen Föhn gestern gekauft, aber er ist defekt."
+    - id: r2
+      tipo: responder
+      pregunta: "Möchten Sie ein neues Gerät oder Ihr Geld zurück?"
+      es: "¿Quiere un aparato nuevo o que le devolvamos el dinero?"
+      pide: "Elige y di por qué."
+      modelo: "Ich hätte lieber mein Geld zurück, weil ich dem Produkt nicht mehr vertraue."
+    - id: r3
+      tipo: responder
+      pregunta: "Haben Sie den Kassenbon dabei?"
+      es: "¿Trae el tique?"
+      pide: "Di que no y ofrece otra prueba."
+      modelo: "Leider nicht, aber ich habe mit Karte bezahlt."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Vuelves a la tienda con unos auriculares que dejaron de funcionar a la semana.
+      rol_tutor: >-
+        Du bist Verkäufer in einem Elektrogeschäft. Der Lerner möchte defekte Kopfhörer reklamieren. Frag: Was genau ist das Problem? Seit wann? Haben Sie den Kassenbon? Biete zuerst nur eine Reparatur an, die vier Wochen dauert. Wenn er
+        höflich, aber bestimmt bleibt, biete einen Umtausch oder das Geld an. Sieze den Lerner.
+      objetivos:
+        - {id: problema, texto: "Explica qué producto es y qué le pasa"}
+        - {id: compra, texto: "Di cuándo lo compraste y cómo puedes demostrarlo"}
+        - {id: rechazar, texto: "Rechaza con educación la primera oferta"}
+        - {id: solucion, texto: "Di qué solución quieres y acordadla"}

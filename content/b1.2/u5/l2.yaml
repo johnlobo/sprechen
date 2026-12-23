@@ -1,0 +1,116 @@
+id: b1.2-u5-l2
+titulo: "Je länger ich warte, desto wütender werde ich."
+objetivos:
+  - Quejarte por teléfono de un mal servicio
+  - Usar je … desto
+vocabulario: [kundendienst, hotline, warteschleife, sich-beschweren, beschwerde, enttaeuscht, verlangen, entschaedigung, erwarten, unzufrieden]
+
+gramatica:
+  tema: je-desto
+  teoria:
+    - id: t1
+      titulo: "Cuanto más…, más…: je … desto"
+      texto: |
+        Las dos llevan **comparativo**. En la parte de **je** el verbo va al final; en la de **desto**, justo detrás del
+        comparativo.
+      cabecera: ["je + comparativo … verbo", "desto + comparativo + verbo"]
+      tabla:
+        - ["**Je länger** ich **warte**,", "**desto wütender werde** ich."]
+        - ["**Je mehr** man **übt**,", "**desto besser spricht** man."]
+        - ["**Je früher** Sie **anrufen**,", "**desto schneller hilft** man Ihnen."]
+      ojo: "También oirás **umso** en lugar de *desto*: *je mehr, umso besser*."
+      check:
+        pregunta: "Je mehr ich lese, desto ___."
+        opciones: ["mehr verstehe ich", "mehr ich verstehe", "ich verstehe mehr"]
+        correcta: 0
+        explicacion: "desto + comparativo + **verbo** + sujeto."
+    - id: t2
+      titulo: "Repaso del comparativo"
+      texto: |
+        Siempre **-er**; muchas palabras cortas añaden diéresis. Nada de *mehr teuer*.
+      cabecera: ["normal", "con diéresis", "irregular"]
+      tabla:
+        - ["schnell → schnell**er**", "lang → l**ä**nger", "gut → **besser**"]
+        - ["teuer → teu**rer**", "alt → **ä**lter", "viel → **mehr**"]
+        - ["freundlich → freundlich**er**", "kurz → k**ü**rzer", "gern → **lieber**"]
+      check:
+        pregunta: "Je ___ die Schlange, desto schlechter die Laune."
+        opciones: ["länger", "mehr lang", "langer"]
+        correcta: 0
+        explicacion: "*lang* → **länger**."
+    - id: t3
+      titulo: "Quejarse sin gritar"
+      texto: |
+        *sich beschweren* lleva **bei** (a quién) y **über** + acusativo (de qué).
+      ejemplos:
+        - {de: "Ich möchte mich über den Service beschweren.", es: "Quiero quejarme del servicio."}
+        - {de: "Ich warte seit zwei Wochen auf den Techniker.", es: "Llevo dos semanas esperando al técnico."}
+        - {de: "Ich erwarte, dass Sie das heute lösen.", es: "Espero que lo solucionen hoy."}
+        - {de: "Kann ich bitte mit Ihrer Chefin sprechen?", es: "¿Puedo hablar con su jefa, por favor?"}
+      check:
+        pregunta: "Ich beschwere mich ___ den Lärm."
+        opciones: ["über", "von", "für"]
+        correcta: 0
+        explicacion: "*sich beschweren **über*** + acusativo."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Je älter man [wird; werden], [desto|umso; cuanto más… más] ruhiger wird man."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Je teurer das Hotel ist, desto ___.", opciones: ["mehr erwarte ich", "ich erwarte mehr", "mehr ich erwarte"], correcta: 0, explicacion: "desto + comparativo + verbo."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Je", "länger", "ich", "warte", "desto wütender", "werde", "ich"], soluciones: ["Je länger ich warte, desto wütender werde ich."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Je ___ du kommst, desto besser.", opciones: ["früher", "mehr früh", "früh"], correcta: 0, explicacion: "Comparativo: **früher**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Ich möchte ___ über die Verspätung beschweren.", opciones: ["mich", "mir", "sich"], correcta: 0, explicacion: "ich → **mich** beschweren."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Wir beschweren [uns; nos] beim Kundendienst [über; preposición] die Rechnung."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Je", "mehr", "man", "übt", "desto besser", "spricht", "man"], soluciones: ["Je mehr man übt, desto besser spricht man."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: In der Warteschleife
+      texto: |
+        «Ihr Anruf ist uns wichtig. Der nächste freie Mitarbeiter ist gleich für Sie da.» Diesen Satz habe ich gestern 47-mal gehört. Je länger ich wartete, desto weniger glaubte ich ihn.
+        Mein Internet funktioniert seit Montag nicht. Nach 35 Minuten Musik meldete sich eine Stimme: «Haben Sie das Gerät schon aus- und wieder eingeschaltet?» Natürlich hatte ich das, dreimal. «Dann verbinde ich Sie mit der Technik.» Und wieder die
+        Musik!
+        Nach einer Stunde hatte ich endlich Herrn Demir am Telefon. Er hörte zu, prüfte die Leitung und sagte: «Der Fehler liegt bei uns. Morgen läuft es wieder, und Sie bekommen einen Monat gratis.» Ich war so
+        überrascht, dass ich vergaß, mich zu beschweren.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was ist das Problem?", opciones: ["Das Internet funktioniert nicht.", "Das Telefon ist kaputt.", "Die Musik ist zu laut."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was bekommt der Kunde als Entschädigung?", opciones: ["einen Monat ohne Kosten", "ein neues Gerät", "ein Telefon"], correcta: 0}
+        - {tipo: vf, enunciado: "Herr Demir sagt, dass der Kunde selbst schuld ist.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Worüber hast du dich zuletzt beschwert?"
+      es: "¿De qué te quejaste la última vez?"
+      pide: "Cuéntalo en dos frases."
+      modelo: "Über ein Hotel. Das Zimmer war schmutzig und sehr laut."
+    - id: r2
+      tipo: responder
+      pregunta: "Kundendienst, guten Tag. Was ist passiert?"
+      es: "Atención al cliente, buenos días. ¿Qué ha pasado?"
+      pide: "Quéjate: el internet no funciona desde hace días."
+      modelo: "Mein Internet funktioniert seit drei Tagen nicht. Ich bin sehr unzufrieden."
+    - id: r3
+      tipo: responder
+      pregunta: "Was macht dich glücklicher: mehr Geld oder mehr Zeit?"
+      es: "¿Qué te hace más feliz: más dinero o más tiempo?"
+      pide: "Intenta usar «Je mehr …, desto …»."
+      modelo: "Mehr Zeit. Je mehr Zeit ich habe, desto ruhiger bin ich."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llamas al servicio de atención al cliente porque llevas una semana sin internet.
+      rol_tutor: >-
+        Du bist Frau Jansen vom Kundendienst einer Internetfirma. Der Lerner ist seit einer Woche ohne Internet. Bleib höflich, aber mach es ihm nicht leicht: Frag nach der Kundennummer, frag, ob er das Gerät neu gestartet hat, und biete einen Termin in zehn
+        Tagen an. Wenn er sich klar beschwert, biete einen Termin morgen und eine kleine Entschädigung an. Sieze den Lerner.
+      objetivos:
+        - {id: problema, texto: "Explica el problema y desde cuándo"}
+        - {id: queja, texto: "Quéjate con educación pero con firmeza"}
+        - {id: exigir, texto: "Di qué esperas (Ich erwarte, dass …)"}
+        - {id: compensacion, texto: "Pide una compensación y confirma la solución"}

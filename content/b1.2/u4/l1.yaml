@@ -1,0 +1,114 @@
+id: b1.2-u4-l1
+titulo: "Homeoffice ist sowohl praktisch als auch gefährlich."
+objetivos:
+  - Presentar ventajas e inconvenientes de un tema
+  - Usar conectores dobles
+vocabulario: [sowohl-als-auch, weder-noch, entweder-oder, nicht-nur-sondern, zwar-aber, arbeitnehmer, produktiv, kontakt, pendeln, ablenken, arbeitsplatz]
+
+gramatica:
+  tema: doppelkonnektoren
+  teoria:
+    - id: t1
+      titulo: "Sumar, negar, elegir"
+      texto: |
+        Son parejas: si abres con una, tienes que cerrar con la otra. Van delante de lo que unen.
+      cabecera: ["pareja", "español", "ejemplo"]
+      tabla:
+        - ["**sowohl … als auch**", "tanto … como", "Ich spreche **sowohl** Englisch **als auch** Deutsch."]
+        - ["**weder … noch**", "ni … ni", "Ich habe **weder** Zeit **noch** Lust."]
+        - ["**entweder … oder**", "o … o", "**Entweder** heute **oder** morgen."]
+        - ["**nicht nur … sondern auch**", "no solo … sino también", "Er ist **nicht nur** nett, **sondern auch** klug."]
+      ojo: "**weder … noch** ya es negativo: no añadas *nicht* ni *kein*."
+      check:
+        pregunta: "Ich trinke ___ Kaffee noch Tee."
+        opciones: ["weder", "entweder", "nicht"]
+        correcta: 0
+        explicacion: "**weder** … noch = ni … ni."
+    - id: t2
+      titulo: "zwar …, aber: es verdad que…, pero"
+      texto: |
+        Perfecto para discutir: das la razón y a la vez pones un pero. **zwar** va detrás del verbo.
+      cabecera: ["primero concedes", "después matizas"]
+      tabla:
+        - ["Homeoffice ist **zwar** bequem,", "**aber** ich bin oft allein."]
+        - ["Ich pendle **zwar** lange,", "**aber** im Zug kann ich lesen."]
+      check:
+        pregunta: "Die Wohnung ist zwar klein, ___ sehr gemütlich."
+        opciones: ["aber", "sondern", "noch"]
+        correcta: 0
+        explicacion: "**zwar** …, **aber**."
+    - id: t3
+      titulo: "aber o sondern"
+      texto: |
+        Las dos son *pero / sino*. **sondern** solo va después de una negación, cuando corriges lo dicho.
+      ejemplos:
+        - {de: "Ich arbeite nicht im Büro, sondern zu Hause.", es: "No trabajo en la oficina, sino en casa."}
+        - {de: "Ich arbeite gern, aber nicht am Wochenende.", es: "Me gusta trabajar, pero no el fin de semana."}
+        - {de: "Zu Hause bin ich produktiver.", es: "En casa soy más productivo."}
+        - {de: "Meine Kinder lenken mich ab.", es: "Mis hijos me distraen."}
+      check:
+        pregunta: "Das ist kein Vorteil, ___ ein Problem."
+        opciones: ["sondern", "aber", "oder"]
+        correcta: 0
+        explicacion: "Negación + corrección: **sondern**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Sie spricht sowohl Deutsch [als; como] auch Polnisch. Er hat weder Auto [noch; ni] Fahrrad."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "___ du kommst mit, oder du bleibst hier.", opciones: ["Entweder", "Weder", "Sowohl"], correcta: 0, explicacion: "**Entweder** … oder."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Ich", "habe", "weder", "Zeit", "noch", "Geld"], soluciones: ["Ich habe weder Zeit noch Geld.", "Ich habe weder Geld noch Zeit."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Wir treffen uns nicht heute, ___ morgen.", opciones: ["sondern", "aber", "und"], correcta: 0, explicacion: "Negación + corrección: **sondern**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Homeoffice spart nicht nur Zeit, ___ Geld.", opciones: ["sondern auch", "aber auch nicht", "als auch"], correcta: 0, explicacion: "nicht nur …, **sondern auch**."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Der Weg ist [zwar; es verdad que] lang, [aber; pero] ich kann im Zug schlafen."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Die Arbeit", "ist", "zwar", "anstrengend", "aber", "interessant"], soluciones: ["Die Arbeit ist zwar anstrengend, aber interessant."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Zurück ins Büro?
+      texto: |
+        Die Firma Kessler möchte, dass alle wieder vier Tage pro Woche ins Büro kommen. Die Mitarbeiter sind geteilter Meinung.
+        Yasemin, Programmiererin: Das ist für mich eine Katastrophe. Ich pendle 90 Minuten pro Strecke. Zu Hause bin ich nicht nur produktiver, sondern auch ausgeschlafen!
+        Bernd, Verkauf: Ich freue mich. Zu Hause habe ich weder ein Arbeitszimmer noch Ruhe. Außerdem fehlen mir die Gespräche an der Kaffeemaschine.
+        Carola, Teamleiterin: Homeoffice ist zwar bequem, aber neue Kollegen lernen so wenig von den anderen. Ich wäre für einen Mittelweg: zwei feste Tage für alle, und den Rest entscheidet jeder selbst.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was ist für Yasemin das Hauptproblem?", opciones: ["der lange Weg", "die Kaffeemaschine", "die neuen Kollegen"], correcta: 0}
+        - {tipo: vf, enunciado: "Bernd hat zu Hause ein ruhiges Arbeitszimmer.", correcta: false}
+        - {tipo: elegir, enunciado: "Was schlägt Carola vor?", opciones: ["zwei Tage im Büro für alle", "vier Tage im Büro", "nur noch Homeoffice"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was sind die Vorteile und Nachteile von Homeoffice?"
+      es: "¿Qué ventajas e inconvenientes tiene el teletrabajo?"
+      pide: "Responde con «zwar …, aber …»."
+      modelo: "Homeoffice ist zwar bequem, aber man hat weniger Kontakt mit den Kollegen."
+    - id: r2
+      tipo: responder
+      pregunta: "Was lenkt dich bei der Arbeit ab?"
+      es: "¿Qué te distrae al trabajar?"
+      pide: "Di una o dos cosas."
+      modelo: "Nicht nur das Handy, sondern auch meine Kollegen, die viel reden."
+    - id: r3
+      tipo: responder
+      pregunta: "Möchtest du lieber in der Stadt oder auf dem Land arbeiten?"
+      es: "¿Prefieres trabajar en la ciudad o en el campo?"
+      pide: "Responde y explica por qué."
+      modelo: "Lieber auf dem Land. Dort gibt es weder Lärm noch Stau."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu empresa quiere eliminar el teletrabajo y lo discutes con una compañera que está a favor.
+      rol_tutor: >-
+        Du bist Carola, eine Kollegin des Lerners, und findest es richtig, dass alle wieder ins Büro kommen sollen: mehr Kontakt, schnellere Entscheidungen. Diskutiere freundlich, frag nach seinen Argumenten und Erfahrungen,
+        gib ihm mit «zwar …, aber …» teilweise recht. Sucht am Ende eine Lösung für das Team. Duze den Lerner.
+      objetivos:
+        - {id: postura, texto: "Di qué opinas del plan"}
+        - {id: argumentos, texto: "Da dos argumentos (nicht nur …, sondern auch …)"}
+        - {id: conceder, texto: "Dale la razón en algo y matiza (zwar …, aber …)"}
+        - {id: solucion, texto: "Propón una solución para todos"}

@@ -1,0 +1,116 @@
+id: b1.2-u1-l3
+titulo: "Das hätte ich nicht sagen sollen."
+objetivos:
+  - Hablar de lo que habrías hecho de otra manera
+  - Usar hätte y wäre con participio
+vocabulario: [bereuen, entscheidung, verzeihen, schuld, missverstaendnis, peinlich, streit, luegen, wahrheit, beinahe]
+
+gramatica:
+  tema: konjunktiv-2-vergangenheit
+  teoria:
+    - id: t1
+      titulo: "Habría hecho: hätte / wäre + participio"
+      texto: |
+        Es el Perfekt con diéresis: *habe* → **hätte**, *bin* → **wäre**. El participio no cambia.
+      cabecera: ["pasó", "no pasó"]
+      tabla:
+        - ["Ich **habe** gelogen.", "Ich **hätte** nie **gelogen**."]
+        - ["Ich **bin** gekommen.", "Ich **wäre** gern **gekommen**."]
+        - ["Er **hat** angerufen.", "Er **hätte** **angerufen**."]
+      ojo: "Aquí **no** hace falta *würde*: *ich hätte gemacht* = yo habría hecho."
+      check:
+        pregunta: "Ich ___ gern länger geblieben."
+        opciones: ["wäre", "hätte", "würde"]
+        correcta: 0
+        explicacion: "*bleiben* va con *sein*: **wäre** geblieben."
+    - id: t2
+      titulo: "Si lo hubiera sabido…"
+      texto: |
+        En las dos partes, la misma forma. Todo junto al final: **participio + hätte / wäre**.
+      cabecera: ["wenn …", "…"]
+      tabla:
+        - ["Wenn ich das **gewusst hätte**,", "**wäre** ich nicht **gekommen**."]
+        - ["Wenn du **angerufen hättest**,", "**hätte** ich dir **geholfen**."]
+        - ["Wenn wir früher **losgefahren wären**,", "**hätten** wir den Zug nicht **verpasst**."]
+      check:
+        pregunta: "Wenn ich das gewusst ___, hätte ich nichts gesagt."
+        opciones: ["hätte", "wäre", "habe"]
+        correcta: 0
+        explicacion: "*wissen* va con *haben*: gewusst **hätte**."
+    - id: t3
+      titulo: "Debería haber…: hätte … sollen"
+      texto: |
+        Para reproches y arrepentimientos, aprende esta fórmula tal cual: **hätte** + infinitivo + **sollen**.
+      ejemplos:
+        - {de: "Ich hätte die Wahrheit sagen sollen.", es: "Debería haber dicho la verdad."}
+        - {de: "Du hättest mich fragen sollen!", es: "¡Deberías haberme preguntado!"}
+        - {de: "Ich hätte beinahe den Zug verpasst.", es: "Casi pierdo el tren."}
+        - {de: "Es war ein Missverständnis.", es: "Fue un malentendido."}
+      check:
+        pregunta: "Ich hätte früher ___."
+        opciones: ["aufstehen sollen", "sollen aufstehen", "aufgestanden sollen"]
+        correcta: 0
+        explicacion: "infinitivo + **sollen**, al final."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich [hätte; haben] dir gern geholfen. Ich [wäre; sein] sofort gekommen."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Wenn du die Wahrheit ___, hätte ich dir verziehen.", opciones: ["gesagt hättest", "sagen würdest", "gesagt hast"], correcta: 0, explicacion: "Pasado irreal: participio + **hättest**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Wenn", "ich", "das", "gewusst", "hätte", "wäre ich", "geblieben"], soluciones: ["Wenn ich das gewusst hätte, wäre ich geblieben."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Du hättest nicht ___.", opciones: ["lügen sollen", "sollen lügen", "gelogen sollen"], correcta: 0, explicacion: "infinitivo + **sollen**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Ohne dich ___ ich den Weg nicht gefunden.", opciones: ["hätte", "wäre", "würde"], correcta: 0, explicacion: "*finden* va con *haben*: **hätte** … gefunden."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Wenn wir pünktlich [gewesen; sein, participio] wären, [hätten; haben] wir den Anfang gesehen."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Ich", "hätte", "dich", "anrufen", "sollen"], soluciones: ["Ich hätte dich anrufen sollen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die falsche Nachricht
+      texto: |
+        Letzte Woche ist mir etwas sehr Peinliches passiert. Ich saß in einer langweiligen Besprechung und schrieb meiner Freundin: «Der Chef redet und redet.
+        Ich schlafe gleich ein!» Eine Sekunde später klingelte das Handy vom Chef. Ich hatte die Nachricht an ihn geschickt!
+        Wenn es ein Loch im Boden gegeben hätte, wäre ich hineingesprungen. Ich hätte lügen können: «Mein kleiner Sohn hatte das Handy.» Aber ich habe
+        ihm nach der Besprechung die Wahrheit gesagt und mich entschuldigt.
+        Und er? Er lachte. «Wissen Sie was? Ich wäre auch beinahe eingeschlafen.» Seitdem dauern unsere Besprechungen nur noch zwanzig Minuten.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was war das Problem?", opciones: ["Die Nachricht ging an den Chef.", "Der Mann schlief ein.", "Das Handy war kaputt."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was hat der Mann gemacht?", opciones: ["Er hat die Wahrheit gesagt.", "Er hat gelogen.", "Er hat gekündigt."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Besprechungen sind jetzt kürzer.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Gibt es eine Entscheidung, die du bereust?"
+      es: "¿Hay alguna decisión de la que te arrepientas?"
+      pide: "Cuéntala en una o dos frases."
+      modelo: "Ja, ich hätte nicht so früh mit der Schule aufhören sollen."
+    - id: r2
+      tipo: responder
+      pregunta: "Was hättest du als Jugendlicher gern gelernt?"
+      es: "¿Qué te habría gustado aprender de joven?"
+      pide: "Responde con «Ich hätte gern … gelernt»."
+      modelo: "Ich hätte gern Klavier gelernt, aber wir hatten kein Geld."
+    - id: r3
+      tipo: responder
+      pregunta: "Du bist gestern nicht zu meiner Party gekommen!"
+      es: "¡Ayer no viniste a mi fiesta!"
+      pide: "Discúlpate y di qué habría pasado si…"
+      modelo: "Tut mir leid! Wenn ich Zeit gehabt hätte, wäre ich gekommen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Discutiste con una amiga por un malentendido y hoy quedáis para arreglarlo.
+      rol_tutor: >-
+        Du bist Katrin, eine Freundin des Lerners. Er hat deinen Geburtstag vergessen und du warst enttäuscht. Sag, wie du dich gefühlt hast, und frag, was passiert ist.
+        Mach einen kleinen Vorwurf: Du hättest anrufen können. Frag, was er heute anders machen würde. Verzeih ihm am Ende, wenn er sich
+        entschuldigt. Duze den Lerner.
+      objetivos:
+        - {id: disculpa, texto: "Discúlpate"}
+        - {id: explicar, texto: "Explica qué pasó"}
+        - {id: habria, texto: "Di qué deberías haber hecho (Ich hätte … sollen)"}
+        - {id: arreglo, texto: "Propón algo para compensarlo"}

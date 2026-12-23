@@ -4,7 +4,9 @@
   import { onMount, onDestroy } from 'svelte';
   import * as api from '../lib/api.js';
   import { startMic } from '../lib/mic.js';
-  let { ex, leccion, ondone, onskip, player, speed } = $props();
+  import { errorExercise } from '../lib/errors.js';
+  import { saveOralError, deleteOralError } from '../lib/reviews.js';
+  let { ex, leccion, user, ondone, onskip, player, speed } = $props();
   let mic = $state(null);
   let starting = $state(false);
   let checking = $state(false);
@@ -16,6 +18,7 @@
   let showEs = $state(false);
   let showModel = $state(false);
   let error = $state('');
+  let kept = $state(null);      // error del último intento en el banco: {id} | {removed} | null
   let gone = false;
   onDestroy(() => { gone = true; mic?.cancel(); player.stop(); });
 
@@ -28,7 +31,7 @@
   onMount(() => { play(ex.pregunta).catch(() => {}); });
 
   async function record() {
-    error = ''; partial = ''; heard = ''; res = null; starting = true;
+    error = ''; partial = ''; heard = ''; res = null; kept = null; starting = true;
     player.stop();
     try {
       const m = await startMic({ onPartial: (t) => (partial = t) });
@@ -54,10 +57,28 @@
       if (gone) return;
       res = r; tried = true;
       if (r.responde) anyOk = true;
+      keep(r);
     } catch (e) {
       error = e.message;
     }
     checking = false;
+  }
+
+  // La corrección va al banco de errores (repaso diario). Si no se puede guardar, la lección sigue igual.
+  async function keep(r) {
+    const e = { lesson: leccion, question: ex.pregunta, original: heard, corrected: r.corregida, explanation: r.explicacion };
+    if (!r.responde || !r.corregida || !errorExercise(e)) return;
+    try {
+      const row = await saveOralError(user, e);
+      if (heard === e.original && res) kept = { id: row.id };
+    } catch (x) { console.warn('No se pudo guardar el error', x); }
+  }
+
+  // «No dije eso»: el micrófono entendió mal, así que no es un error suyo.
+  async function drop() {
+    const { id } = kept;
+    kept = { removed: true };
+    try { await deleteOralError(id); } catch (x) { kept = { id }; error = 'No se pudo quitar: ' + x.message; }
   }
 </script>
 
@@ -87,6 +108,8 @@
         {:else}<b class="good">¡Muy bien!</b>{/if}
         {#if res.explicacion}<div class="small">{res.explicacion}</div>{/if}
         <div class="small mut">He entendido: «{heard}»</div>
+        {#if kept?.id}<div class="small mut">Lo practicarás en tu repaso. <button class="tlink" onclick={drop}>No dije eso</button></div>
+        {:else if kept?.removed}<div class="small mut">Quitado: no saldrá en tu repaso.</div>{/if}
       </div>
     {/if}
     {#if error}<p class="err">{error}</p>{/if}

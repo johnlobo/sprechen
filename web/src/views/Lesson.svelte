@@ -163,7 +163,7 @@
         {:else if item.kind === 'decir'}
           <Repetir s={item.s} ondone={done} onskip={() => { noSpeak = true; done(null); }} {player} speed={settings.speech_speed} />
         {:else if item.kind === 'responder'}
-          <Responder ex={item.ex} leccion={lesson.id} ondone={done} onskip={() => { noSpeak = true; done(null); }} {player} speed={settings.speech_speed} />
+          <Responder ex={item.ex} leccion={lesson.id} {user} ondone={done} onskip={() => { noSpeak = true; done(null); }} {player} speed={settings.speech_speed} />
         {:else if item.kind === 'conversacion'}
           <Talk {settings} {user} {player}
             scenario={{ key: `${lesson.id}/${item.ex.id}`, title: lesson.titulo, description: item.ex.escenario }}

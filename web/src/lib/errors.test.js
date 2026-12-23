@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { errorItems, errorExercise, spokenOk } from './errors.js';
+import { errorItems, errorExercise, spokenOk, oralAsConv } from './errors.js';
 import { dueToday, modeFor, MAX_NEW_ERRORS } from './srs.js';
 import { parseGaps } from './check.js';
 
@@ -50,4 +50,11 @@ test('el repaso mezcla errores nuevos con tope y respeta los descartados', () =>
   assert.equal(q.fresh.at(-1), 'a');
   assert.equal(modeFor({ racha: 1 }, errs[0]), 'corregir');
   assert.equal(modeFor({ racha: 2 }, errs[0]), 'decir');
+});
+
+test('los errores de las respuestas orales entran en el banco con su pregunta', () => {
+  const rows = [{ id: 'o1', created: '2026-12-23', question: 'Was trinkst du?', original: 'ich trinke ein kaffee', corrected: 'Ich trinke einen Kaffee.', explanation: 'x' },
+    { id: 'o2', created: '2026-12-24', question: 'Was trinkst du?', original: 'ich trinke eine kaffee', corrected: 'Ich trinke einen Kaffee.', explanation: 'x' }];
+  const items = errorItems([...rows.map(oralAsConv), { id: 'c1', created: '2026-12-22', corrections: [e('ich habe ein hund', 'Ich habe einen Hund.')] }]);
+  assert.deepEqual(items.map((x) => [x.id, x.conv, x.question]), [['err:c1:0', 'c1', ''], ['err:o1:0', null, 'Was trinkst du?']]);
 });

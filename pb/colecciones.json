@@ -463,5 +463,72 @@
     "indexes": [
       "CREATE UNIQUE INDEX idx_sp_rd_owner_day ON review_days (owner, day)"
     ]
+  },
+  {
+    "id": "pbc_sp_oralerrors",
+    "name": "oral_errors",
+    "type": "base",
+    "listRule": "owner = @request.auth.id",
+    "viewRule": "owner = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": null,
+    "deleteRule": "owner = @request.auth.id",
+    "fields": [
+      {
+        "id": "f_sp_oe_owner",
+        "name": "owner",
+        "type": "relation",
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": true,
+        "maxSelect": 1,
+        "minSelect": 0,
+        "required": true
+      },
+      {
+        "id": "f_sp_oe_lesson",
+        "name": "lesson",
+        "type": "text",
+        "required": true,
+        "max": 100
+      },
+      {
+        "id": "f_sp_oe_question",
+        "name": "question",
+        "type": "text",
+        "required": false,
+        "max": 500
+      },
+      {
+        "id": "f_sp_oe_original",
+        "name": "original",
+        "type": "text",
+        "required": true,
+        "max": 500
+      },
+      {
+        "id": "f_sp_oe_corrected",
+        "name": "corrected",
+        "type": "text",
+        "required": true,
+        "max": 500
+      },
+      {
+        "id": "f_sp_oe_explanation",
+        "name": "explanation",
+        "type": "text",
+        "required": false,
+        "max": 500
+      },
+      {
+        "id": "f_sp_oe_created",
+        "name": "created",
+        "type": "autodate",
+        "onCreate": true,
+        "onUpdate": false
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX idx_sp_oe_owner ON oral_errors (owner, created)"
+    ]
   }
 ]

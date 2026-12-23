@@ -84,7 +84,8 @@ escritas a mano, que se contestan de viva voz (`web/src/ex/Responder.svelte`).
 - **Nota:** acierto si algún intento contesta a la pregunta, aunque tenga errores. Si la IA falla, se puede repetir la
   corrección o seguir sin que cuente. «Ahora no puedo hablar» salta también los ejercicios de repetir que queden.
 - Las diferencias de mayúsculas o puntuación no se corrigen: la respuesta es hablada.
-- No entran en el repaso de fallos ni en el banco de errores.
+- Las frases corregidas van al banco de errores (`oral_errors`). «No dije eso» las quita al momento, para cuando el
+  micrófono entendió mal. No entran en el repaso de fallos antes de la conversación.
 - **Al escribirlas:** solo con lo enseñado hasta esa lección, y que se puedan contestar sin deletrear (Vosk no lo entiende).
 
 ## 2c. Repaso espaciado de palabras
@@ -103,9 +104,9 @@ Sesión diaria en `#/repaso`, con acceso desde Inicio (`web/src/lib/srs.js`, `vi
 
 ### Banco de errores
 
-Las correcciones del tutor (`conversations.corrections`) entran en ese mismo repaso, 5 nuevas al día como mucho
-(`web/src/lib/errors.js`). No se copian: en `reviews` la clave es `err:<conversación>:<posición>`, y si se borra
-la conversación desaparecen sus errores.
+Las correcciones del tutor (`conversations.corrections`) y las de «Responde en voz alta» (`oral_errors`, una fila por
+error, con la pregunta) entran en ese mismo repaso, 5 nuevas al día como mucho entre las dos (`web/src/lib/errors.js`).
+En `reviews` la clave es `err:<id de la conversación o de la fila>:<posición>`; si se borra el origen, desaparece el error.
 
 - **Corregir:** se ve la frase como la dijo el alumno y se rellena lo que estaba mal (`huecos`), o se ordena
   (`ordenar`) si fallaba el orden, sobraba algo o cambia casi todo. Lo genera el código, sin IA.

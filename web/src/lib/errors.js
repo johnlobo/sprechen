@@ -1,19 +1,22 @@
 // Banco de errores (docs/ejercicios.md): las correcciones del tutor se convierten en ejercicios.
-// No se copian: se leen de conversations.corrections, y su repaso se guarda en reviews con la clave
-// «err:<conversación>:<posición>». Si se borra la conversación, sus errores desaparecen.
+// Salen de conversations.corrections (sin copiarlas: si se borra la conversación, desaparecen) y de oral_errors,
+// los de «Responde en voz alta». Su repaso se guarda en reviews con la clave «err:<id de la fila>:<posición>».
 import { normalize } from './check.js';
 import { wordMatch, speechOk } from './audio.js';
 
 const MAX_WORDS = 25, MAX_TILES = 12, MAX_SPOKEN = 12;
 const count = (s) => normalize(s).split(' ').filter(Boolean).length;
 
-// convs: conversaciones con corrections. Devuelve [{id, conv, date, original, corrected, explanation}] que
+// Una fila de oral_errors con la forma de una conversación de una sola corrección.
+export const oralAsConv = (r) => ({ id: r.id, created: r.created, oral: true, question: r.question, corrections: [r] });
+
+// convs: conversaciones con corrections. Devuelve [{id, conv, question, date, original, corrected, explanation}] que
 // sirven para practicar, de la más antigua a la más nueva y sin repetir la misma frase corregida.
 export function errorItems(convs) {
   const out = [], seen = new Set();
   for (const c of [...convs].sort((a, b) => String(a.created).localeCompare(String(b.created)))) {
     (Array.isArray(c.corrections) ? c.corrections : []).forEach((x, i) => {
-      const e = { id: `err:${c.id}:${i}`, conv: c.id, date: c.created, original: String(x?.original ?? '').trim(),
+      const e = { id: `err:${c.id}:${i}`, conv: c.oral ? null : c.id, question: c.question || '', date: c.created, original: String(x?.original ?? '').trim(),
         corrected: String(x?.corrected ?? '').trim(), explanation: String(x?.explanation ?? '').trim() };
       const k = normalize(e.corrected);
       if (!k || !e.original || seen.has(k) || !errorExercise(e)) return;

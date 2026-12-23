@@ -160,7 +160,7 @@
       <p class="mut small">Vuelve mañana, o sigue con una lección para añadir palabras nuevas.</p>
     {:else}
       <p class="q">Todavía no hay nada que repasar</p>
-      <p class="mut small">Aquí aparecerán las palabras de las lecciones que termines y tus errores al hablar con el tutor.</p>
+      <p class="mut small">Aquí aparecerán las palabras de las lecciones que termines y tus errores al hablar.</p>
     {/if}
     <button class="primary next" onclick={() => (location.hash = '#/curso')}>Ir al curso</button>
   </div>
@@ -177,6 +177,7 @@
     {#if w.corrected}
       <p class="mut small">{mode === 'decir' ? 'Dilo bien en voz alta' : 'Corrige tu frase'}{#if item.again}{' · '}<b>otra vez</b>{/if}</p>
       <div class="card said">
+        {#if w.question}<span class="mut small">Te preguntaron: {w.question}</span><br />{/if}
         <span class="mut small">Dijiste:</span>
         <p class="q">{#each wordMatch(w.original, w.corrected).words as x}<span class:bad={!x.ok}>{x.w}</span>{' '}{/each}</p>
       </div>

@@ -45,7 +45,7 @@
 <div class="top"><a href="#/historial">← Historial</a></div>
 <header class="pagehead">
   <h1>Mis errores</h1>
-  <p class="mut">Tus fallos al hablar con el tutor. Se practican solos en el repaso de cada día, 5 nuevos como mucho.</p>
+  <p class="mut">Tus fallos al hablar con el tutor y al responder en voz alta. Se practican solos en el repaso de cada día, 5 nuevos como mucho.</p>
 </header>
 {#if error}<p class="err">{error}</p>{/if}
 {#if !loaded}<p class="mut">Cargando…</p>
@@ -58,12 +58,13 @@
   {#each items as e (e.id)}
     {@const r = rows.get(e.id)}
     <div class="card item" class:off={r?.state?.off}>
+      {#if e.question}<div class="mut small">{e.question}</div>{/if}
       <div><s>{e.original}</s></div>
       <div><b class="good">{e.corrected}</b></div>
       {#if e.explanation}<div class="mut small">{e.explanation}</div>{/if}
       <div class="foot">
         <span class="pill">{status(r)}</span>
-        <a class="small" href={'#/conv/' + e.conv}>{fecha(e.date)}</a>
+        {#if e.conv}<a class="small" href={'#/conv/' + e.conv}>{fecha(e.date)}</a>{:else}<span class="mut small">{fecha(e.date)} · respuesta oral</span>{/if}
         <button class="drop" onclick={() => toggle(e)} disabled={busy === e.id}>{r?.state?.off ? 'Recuperar' : 'No era un error'}</button>
       </div>
     </div>

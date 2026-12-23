@@ -22,7 +22,7 @@ infraestructura del servidor.
 | `server/voice.py` | Vosk (streaming) y Piper |
 | `web/src/lib/` | Login por redirección, micrófono → WebSocket, reproducción en orden |
 | `web/src/views/` | Inicio, conversación, historial, ajustes |
-| `pb/colecciones.json` | Esquema de la app (`conversations`, `messages`, `settings`, `lesson_progress`, `test_results`, `reviews`, `review_days`); se aplica con `lobo.py` |
+| `pb/colecciones.json` | Esquema de la app (`conversations`, `messages`, `settings`, `lesson_progress`, `test_results`, `reviews`, `review_days`, `oral_errors`); se aplica con `lobo.py` |
 | `compose.yml` | Despliegue en el servidor |
 
 ## Desarrollo

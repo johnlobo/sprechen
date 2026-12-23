@@ -339,6 +339,9 @@ def test_responder(client, monkeypatch):
     assert r == {"responde": True, "corregida": "", "explicacion": ""}
     answers.append('{"responde": true, "corregida": "Ich wohne in Köln.", "explicacion": "Köln va con mayúscula."}')
     assert client.post("/api/responder", json=body).json()["explicacion"] == ""
+    # de una explicación útil solo se quita la frase sobre mayúsculas
+    answers.append('{"responde": true, "corregida": "Ich heiße Ana.", "explicacion": "Se dice «ich heiße». Y «Ana» va con mayúscula."}')
+    assert client.post("/api/responder", json=body).json()["explicacion"] == "Se dice «ich heiße»."
     # JSON incompleto dos veces: error claro, no un fallo del alumno
     answers.extend(["{}", "nada"])
     assert client.post("/api/responder", json=body).status_code == 502

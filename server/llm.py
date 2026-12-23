@@ -14,14 +14,14 @@ class LLMError(Exception):
     pass
 
 
-async def stream_openrouter(messages, max_tokens=300):
+async def stream_openrouter(messages, max_tokens=300, temperature=0.7):
     key = config.openrouter_key()
     if not key:
         raise LLMError("sin clave de OpenRouter")
     async with _http.stream("POST", "https://openrouter.ai/api/v1/chat/completions",
                             headers={"Authorization": f"Bearer {key}"},
                             json={"model": config.OPENROUTER_MODEL, "messages": messages, "stream": True,
-                                  "max_tokens": max_tokens, "temperature": 0.7,
+                                  "max_tokens": max_tokens, "temperature": temperature,
                                   # Haiku 5.5 razona por defecto y se come max_tokens: respuesta vacía
                                   "reasoning": {"enabled": False}}) as r:
         if r.status_code != 200:
@@ -41,10 +41,10 @@ async def stream_openrouter(messages, max_tokens=300):
                     yield piece
 
 
-async def stream_ollama(messages, max_tokens=200):
+async def stream_ollama(messages, max_tokens=200, temperature=0.7):
     async with _http.stream("POST", f"{config.OLLAMA_URL}/api/chat", timeout=300, json={
         "model": config.OLLAMA_MODEL, "messages": messages, "stream": True, "keep_alive": -1,
-        "options": {"num_predict": max_tokens, "num_ctx": config.OLLAMA_CTX, "temperature": 0.7},
+        "options": {"num_predict": max_tokens, "num_ctx": config.OLLAMA_CTX, "temperature": temperature},
     }) as r:
         if r.status_code != 200:
             raise LLMError(f"Ollama {r.status_code}: {(await r.aread()).decode()[:200]}")
@@ -92,10 +92,12 @@ async def stream_chat(messages, primary=None, fallback=None, timeout=None):
 
 
 async def complete(messages, max_tokens=600) -> tuple[str, str]:
-    """Respuesta completa (sin streaming) con el mismo respaldo. Devuelve (texto, motor)."""
+    """Respuesta completa (sin streaming) con el mismo respaldo. Devuelve (texto, motor).
+
+    Solo la usan los correctores: temperatura baja para que las explicaciones no varíen."""
     text, engine = "", None
-    async for ev in stream_chat(messages, primary=lambda m: stream_openrouter(m, max_tokens),
-                                fallback=lambda m: stream_ollama(m, max_tokens), timeout=15):
+    async for ev in stream_chat(messages, primary=lambda m: stream_openrouter(m, max_tokens, 0.2),
+                                fallback=lambda m: stream_ollama(m, max_tokens, 0.2), timeout=15):
         if isinstance(ev, dict):
             engine = ev["engine"]
         else:

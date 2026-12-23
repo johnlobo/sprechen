@@ -303,8 +303,8 @@ async def responder(request: Request, _uid: str = Depends(current_user)):
     if not data["responde"] or same_words(fixed, text):
         fixed = ""
     note = str(data.get("explicacion") or "").strip()[:500]
-    if re.search(r"mayúscula|\bcomas?\b", note, re.I):   # al modelo se le escapa, y en una respuesta hablada no viene a cuento
-        note = ""
+    # Al modelo se le escapan mayúsculas y comas, que en una respuesta hablada no vienen a cuento: fuera esa frase
+    note = " ".join(p for p in re.split(r"(?<=[.;])\s+", note) if not re.search(r"mayúscula|\bcomas?\b", p, re.I))
     return {"responde": data["responde"], "corregida": fixed, "explicacion": note if fixed or not data["responde"] else ""}
 
 

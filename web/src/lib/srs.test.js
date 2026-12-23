@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { grade, modeFor, checkWord, learnedWords, dueToday, session, localDay, spoken, SESSION, MAX_NEW } from './srs.js';
+import { grade, modeFor, checkWord, learnedWords, dueToday, session, localDay, spoken, SESSION, MAX_NEW, MAX_NEW_GRAMMAR, grammarTopics, learnedGrammar, topicExercise, countKinds } from './srs.js';
 
 const now = new Date(2026, 11, 22, 10);
 const days = (due) => Math.round((new Date(due) - now) / 864e5);
@@ -57,3 +57,24 @@ test('dueToday: atrasadas primero, lo de esta noche cuenta, tope de nuevas y pal
 });
 
 test('localDay usa el día local', () => assert.equal(localDay(new Date(2026, 0, 5, 23, 59)), '2026-01-05'));
+
+test('gramática: temas de lecciones terminadas, los fallados primero y con su tope diario', () => {
+  const lec = (id, n) => ({ id, gramatica: Array.from({ length: n }, (_, i) => ({ id: `t${i + 1}`, titulo: `T${i + 1}`, ejercicios: [`e${i + 1}`] })) });
+  const topics = grammarTopics([{ unidades: [{ lecciones: [lec('l1', 3), lec('l2', 2), { id: 'l4' }, lec('l3', 1)] }] }]);
+  const p = new Map([['l1', { completed: true, results: { e2: false, e1: true } }], ['l2', { completed: true, results: { 'teoria:t2': false } }], ['l3', { completed: false }]]);
+  const ids = learnedGrammar(topics, p);
+  assert.deepEqual(ids, ['gr:l1:t2', 'gr:l2:t2', 'gr:l1:t1', 'gr:l1:t3', 'gr:l2:t1']);
+  const words = new Map(topics.map((t) => [t.id, t]));
+  assert.deepEqual(dueToday([], [], words, 0, now, [], ids).fresh, ids.slice(0, MAX_NEW_GRAMMAR));
+  const rows = [{ word: 'gr:l1:t2', due: new Date(now.getTime() - 1).toISOString(), created: now.toISOString() }];
+  assert.deepEqual(dueToday(rows, [], words, 50, now, [], ids), { due: ['gr:l1:t2'], fresh: ['gr:l2:t2', 'gr:l1:t1'] });
+  assert.deepEqual(countKinds(['gr:l1:t2', 'err:a:0', 'tisch']), { gramatica: 1, errores: 1, palabras: 1 });
+});
+
+test('topicExercise va rotando y la gramática no tiene el tope de 7 días', () => {
+  const t = { ejercicios: ['a', 'b', 'c'] };
+  assert.deepEqual([undefined, 1, 2, 3].map((n) => topicExercise(t, n)), ['a', 'b', 'c', 'a']);
+  let word = null, gram = null, at = now;
+  for (let i = 0; i < 2; i++) { word = grade(word, true, at); gram = grade(gram, true, at, false); at = new Date(gram.due); word = word.state; gram = gram.state; }
+  assert.ok(gram.card.scheduled_days > 7 && word.card.scheduled_days <= 7);
+});

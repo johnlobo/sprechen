@@ -68,7 +68,7 @@
     <p>Unos <b>10 minutos</b> de preguntas de gramática, vocabulario, lectura y comprensión oral.
       Empiezan muy fáciles y suben de nivel mientras aciertes; el test termina cuando un nivel se te resiste.</p>
     <p>Al final te diremos por qué subnivel empezar, y se desbloquea el curso hasta ahí.</p>
-    <p class="mut small">Si no sabes una respuesta, no adivines al azar: elige la que te parezca y sigue. Durante el test no verás si aciertas.</p>
+    <p class="mut small">Si no sabes una respuesta, pulsa «No lo sé» en vez de adivinar: así el resultado será más fiable. Durante el test no verás si aciertas.</p>
   </div>
   <button class="primary next" style="margin-top: 12px" onclick={start}>Empezar</button>
 
@@ -76,7 +76,7 @@
   <div class="bar"><div style="width: {(100 * (bi + pos / items.length)) / total}%"></div></div>
   <p class="mut small">Nivel {name(data.bloques[bi].id)} · pregunta {pos + 1} de {items.length}</p>
   {#key `${bi}-${pos}`}
-    <ExamItem item={items[pos]} testId="nivelacion" {player} speed={settings.speech_speed} ondone={done} />
+    <ExamItem item={items[pos]} testId="nivelacion" {player} speed={settings.speech_speed} skippable ondone={done} />
   {/key}
 
 {:else if phase === 'done' && result}

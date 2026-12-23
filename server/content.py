@@ -207,8 +207,9 @@ LEVELS = ("a1.1", "a1.2", "a2.1", "a2.2", "b1.1", "b1.2")
 PLACEMENT_TYPES = {"escuchar", "texto", "elegir", "huecos"}
 
 
-def load_placement(path: Path, lex: dict) -> dict:
-    """Test inicial adaptativo: un bloque por subnivel, en orden; se sube mientras se aprueba el bloque."""
+def load_placement(path: Path, lex: dict, units: dict | None = None) -> dict:
+    """Test inicial adaptativo: un bloque por subnivel, en orden; se sube mientras se aprueba el bloque.
+    units: {subnivel: ids de sus unidades}; cada pregunta dice en `tema` en cuál se enseña."""
     data = yaml.safe_load(path.read_text())
     where = "nivelacion.yaml"
     blocks = data.get("bloques") or []
@@ -218,7 +219,10 @@ def load_placement(path: Path, lex: dict) -> dict:
         _fail(where, "«umbral» debe estar entre 0 y 1")
     ids = set()
     for b in blocks:
-        _check_groups(f"{where} {b['id']}", b.get("grupos") or [], ids, lex, None, PLACEMENT_TYPES)
+        _check_groups(f"{where} {b['id']}", b.get("grupos") or [], ids, lex, (units or {}).get(b["id"]), PLACEMENT_TYPES)
+        for it in (it for g in b["grupos"] for it in g["items"]):
+            if not it.get("tema"):
+                _fail(f"{where} {it['id']}", "falta «tema» (la unidad donde se enseña)")
     return data
 
 
@@ -267,7 +271,7 @@ def load(root: Path | None = None) -> dict:
             for l in ls:
                 lessons[l["id"]] = l
             units.append({**u, "lecciones": [{"id": l["id"], "titulo": l["titulo"], "objetivos": l["objetivos"],
-                                              "repaso": bool(l.get("repaso")),
+                                              "repaso": bool(l.get("repaso")), "gramatica": grammar_index(l),
                                               "vocabulario": l.get("vocabulario") or []} for l in ls]})
         test = None
         if (sub_dir / "test.yaml").exists():
@@ -277,8 +281,32 @@ def load(root: Path | None = None) -> dict:
         subs.append({"id": sub_dir.name, "nivel": meta.get("nivel"), "subnivel": meta.get("subnivel"),
                      "titulo": meta.get("titulo"), "puede_hacer": meta.get("puede_hacer"), "unidades": units,
                      "test": test})
-    placement = load_placement(root / "nivelacion.yaml", lex) if (root / "nivelacion.yaml").exists() else None
+    placement = load_placement(root / "nivelacion.yaml", lex, {s["id"]: {u["id"] for u in s["unidades"]} for s in subs}) if (root / "nivelacion.yaml").exists() else None
     return {"lexico": lex, "subniveles": subs, "lecciones": lessons, "tests": tests, "nivelacion": placement}
+
+
+def grammar_index(lesson: dict) -> list:
+    """Temas de gramática para el repaso diario: cada pantalla de teoría con los ids de sus ejercicios.
+    Las lecciones de repaso no aportan temas: resumen los de su unidad."""
+    if lesson.get("repaso"):
+        return []
+    return [{"id": t["id"], "titulo": t["titulo"], "ejercicios": [e["id"] for e in _grammar_exercises(lesson, t)]}
+            for t in lesson["gramatica"]["teoria"] if t.get("check") or _grammar_exercises(lesson, t)]
+
+
+def _grammar_exercises(lesson: dict, screen: dict) -> list:
+    return [e for e in lesson["pasos"].get("gramatica") or [] if e.get("teoria") == screen["id"] and e.get("id")]
+
+
+def grammar_topic(curso: dict, key: str) -> dict | None:
+    """Un tema («a2.1-u2-l1:t1») con su pantalla de teoría y sus ejercicios; la pregunta de control es uno más."""
+    lesson_id, _, tid = key.partition(":")
+    l = curso["lecciones"].get(lesson_id)
+    t = next((t for t in l["gramatica"]["teoria"] if t["id"] == tid), None) if l and not l.get("repaso") else None
+    if not t:
+        return None
+    exs = _grammar_exercises(l, t) + ([{**t["check"], "id": f"{tid}-check", "tipo": "elegir"}] if t.get("check") else [])
+    return {"id": key, "titulo": t["titulo"], "leccion": l["titulo"], "subnivel": l["subnivel"], "teoria": t, "ejercicios": exs}
 
 
 def test_items(test: dict, section: str):

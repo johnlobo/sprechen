@@ -1,5 +1,5 @@
 <script>
-  // Repaso diario de palabras y de errores propios (errors.js: se corrigen por escrito y luego se dicen).
+  // Repaso diario de palabras, gramática (un ejercicio distinto del tema cada vez) y errores propios (errors.js: se corrigen por escrito y luego se dicen).
   // Palabras: Las recientes se reconocen (alemán -> ¿la sabías?); las que ya suenan se
   // escriben (español -> alemán). Cada respuesta se guarda al momento; las falladas salen otra vez al
   // final de la sesión, solo para practicar (no vuelven a contar).
@@ -8,13 +8,15 @@
   import { Player } from '../lib/player.js';
   import { allProgress } from '../lib/progress.js';
   import { allReviews, allDays, allErrors, saveReview, saveDay } from '../lib/reviews.js';
-  import { grade, modeFor, checkWord, learnedWords, dueToday, session, localDay, spoken } from '../lib/srs.js';
+  import { grade, modeFor, checkWord, learnedWords, dueToday, session, localDay, spoken, grammarTopics, learnedGrammar, topicExercise, countKinds, isGrammar } from '../lib/srs.js';
   import { label } from '../lib/lexicon.js';
   import { autoNext } from '../ex/auto.js';
   import Umlaut from '../ex/Umlaut.svelte';
   import Say from '../ex/Say.svelte';
   import Huecos from '../ex/Huecos.svelte';
   import Ordenar from '../ex/Ordenar.svelte';
+  import Elegir from '../ex/Elegir.svelte';
+  import TheoryModal from './TheoryModal.svelte';
   import ErrorHablado from '../ex/ErrorHablado.svelte';
   import { errorExercise } from '../lib/errors.js';
   import { wordMatch } from '../lib/audio.js';
@@ -23,8 +25,11 @@
   const player = new Player();
   let words = new Map();
   let rows = new Map();     // palabra -> fila de reviews
-  let learned = [];
+  let learned = $state.raw([]);
   let errors = [];          // ids de errores
+  let grammar = [];         // ids de temas de gramática
+  let topics = new Map();   // tema -> {teoria, ejercicios, ...}, se piden al empezar la sesión
+  let theory = $state.raw(null);   // pantalla de teoría abierta
   let day = null;           // fila de review_days de hoy
 
   let phase = $state('loading');   // loading | empty | intro | run | end
@@ -45,16 +50,18 @@
   const w = $derived(item && words.get(item.id));
   const mode = $derived(item?.mode);
   const ex = $derived(mode === 'corregir' ? errorExercise(w) : null);
-  const nErr = $derived([...left.due, ...left.fresh].filter((id) => id.startsWith('err:')).length);
+  const kinds = $derived(countKinds([...left.due, ...left.fresh]));
   const speed = $derived(settings.speech_speed);
 
   onMount(async () => {
     try {
       const [subs, lex, prog, revs, days, errs] = await Promise.all([api.curso(), api.lexico(), allProgress(), allReviews(), allDays(), allErrors()]);
-      words = new Map([...lex, ...errs].map((x) => [x.id, x]));
+      const grs = grammarTopics(subs), byLesson = new Map(prog.map((r) => [r.lesson, r]));
+      words = new Map([...lex, ...errs, ...grs].map((x) => [x.id, x]));
+      grammar = learnedGrammar(grs, byLesson);
       errors = errs.map((x) => x.id);
       rows = new Map(revs.map((r) => [r.word, r]));
-      learned = learnedWords(subs, new Map(prog.map((r) => [r.lesson, r])));
+      learned = learnedWords(subs, byLesson);
       day = days.find((d) => d.day === localDay()) ?? { day: localDay(), done: 0, correct: 0, fresh: 0 };
       refresh();
       phase = left.due.length + left.fresh.length ? 'intro' : 'empty';
@@ -64,12 +71,23 @@
   });
 
   function refresh() {
-    left = dueToday([...rows.values()], learned, words, day.fresh, new Date(), errors);
+    left = dueToday([...rows.values()], learned, words, day.fresh, new Date(), errors, grammar);
   }
 
   async function start() {
     await player.unlock().catch(() => {});
-    queue = session(left).map((id) => ({ id, again: false, mode: modeFor(rows.get(id)?.state, words.get(id)) }));
+    error = '';
+    const ids = session(left);
+    const need = ids.filter((id) => isGrammar(id) && !topics.has(id));
+    try {
+      if (need.length) for (const t of await api.gramatica(need.map((id) => id.slice(3)))) topics.set('gr:' + t.id, t);
+    } catch (e) {
+      error = 'No se pudo cargar la gramática: ' + e.message + '. Sigues con lo demás.';
+    }
+    queue = ids.filter((id) => !isGrammar(id) || topics.has(id)).map((id) => (isGrammar(id)
+      ? { id, again: false, mode: 'gramatica', ex: topicExercise(topics.get(id), rows.get(id)?.state?.n) }
+      : { id, again: false, mode: modeFor(rows.get(id)?.state, words.get(id)) }));
+    if (!queue.length) return;
     i = 0; stats = { done: 0, correct: 0 }; missed = [];
     phase = 'run';
     show();
@@ -96,9 +114,11 @@
     const { id, again } = item;
     if (!again) {
       const old = rows.get(id);
-      const next = grade(old?.state, ok);
+      const gr = isGrammar(id);
+      const next = grade(old?.state, ok, new Date(), !gr);
+      if (gr) next.state.n = (old?.state?.n ?? 0) + 1;
       rows.set(id, { ...old, word: id, ...next });
-      day = { ...day, done: day.done + 1, correct: day.correct + (ok ? 1 : 0), fresh: day.fresh + (old || id.startsWith('err:') ? 0 : 1) };
+      day = { ...day, done: day.done + 1, correct: day.correct + (ok ? 1 : 0), fresh: day.fresh + (old || gr || id.startsWith('err:') ? 0 : 1) };
       stats = { done: stats.done + 1, correct: stats.correct + (ok ? 1 : 0) };
       if (!ok) { missed.push(words.get(id)); queue.push({ ...item, again: true, mode: item.mode === 'decir' ? 'corregir' : item.mode }); }
       store(id, next, { ...day });
@@ -157,18 +177,19 @@
   <div class="card center">
     {#if learned.length}
       <p class="q">✅ Hoy no te toca repasar nada más</p>
-      <p class="mut small">Vuelve mañana, o sigue con una lección para añadir palabras nuevas.</p>
+      <p class="mut small">Vuelve mañana, o sigue con una lección para añadir cosas nuevas.</p>
     {:else}
       <p class="q">Todavía no hay nada que repasar</p>
-      <p class="mut small">Aquí aparecerán las palabras de las lecciones que termines y tus errores al hablar.</p>
+      <p class="mut small">Aquí aparecerán las palabras y la gramática de las lecciones que termines, y tus errores al hablar.</p>
     {/if}
     <button class="primary next" onclick={() => (location.hash = '#/curso')}>Ir al curso</button>
   </div>
 {:else if phase === 'intro'}
   <div class="card center">
     <p class="q"><b>{Math.min(left.due.length + left.fresh.length, 20)}</b> para esta sesión</p>
-    <p class="mut small">Hoy: {left.due.length} por repasar y {left.fresh.length} nuevas{#if nErr}, con {nErr} {nErr === 1 ? 'error tuyo' : 'errores tuyos'} al hablar{/if}.</p>
-    <p class="mut small">Las palabras recientes solo tienes que reconocerlas; las que ya te suenan, escribirlas. Tus errores, corregirlos y luego decirlos bien.</p>
+    <p class="mut small">Hoy: {left.due.length} por repasar y {left.fresh.length} por estrenar.</p>
+    <p class="small">{kinds.palabras} de vocabulario · {kinds.gramatica} de gramática · {kinds.errores} de tus errores</p>
+    <p class="mut small">Las palabras recientes solo tienes que reconocerlas; las que ya te suenan, escribirlas. La gramática sale con un ejercicio distinto cada vez, si el tema tiene varios. Tus errores, corregirlos y luego decirlos bien.</p>
     <button class="primary next" onclick={start}>Empezar</button>
   </div>
 {:else if phase === 'run'}
@@ -189,6 +210,10 @@
         <Ordenar {ex} ondone={answer} {player} {speed} />
       {/if}
       {#if !item.again}<button class="tlink dunno" onclick={discard}>No era un error: no lo repases</button>{/if}
+    {:else if mode === 'gramatica'}
+      <p class="mut small">Gramática: <b>{w.titulo}</b>{#if item.again}{' · '}<b>otra vez</b>{/if}</p>
+      {@const Ex = { huecos: Huecos, ordenar: Ordenar, elegir: Elegir }[item.ex.tipo]}
+      <Ex ex={item.ex} ondone={answer} {player} {speed} ontheory={() => (theory = topics.get(item.id).teoria)} />
     {:else}
     <div class="ex">
       <p class="mut small">{mode === 'ver' ? '¿Sabes qué significa?' : 'Escríbelo en alemán'}{#if item.again}{' · '}<b>otra vez</b>{/if}</p>
@@ -240,7 +265,7 @@
     <p><b>{stats.correct} de {stats.done}</b> a la primera</p>
     {#if missed.length}
       <p class="mut small">Mañana vuelven:</p>
-      <ul class="missed">{#each missed as m}<li><b>{m.corrected ?? label(m)}</b> <span class="mut">{m.es ?? ''}</span></li>{/each}</ul>
+      <ul class="missed">{#each missed as m}<li><b>{m.corrected ?? (m.gr ? m.titulo : label(m))}</b> <span class="mut">{m.es ?? ''}</span></li>{/each}</ul>
     {/if}
     {#if left.due.length + left.fresh.length}
       <p class="mut small">Aún te quedan {left.due.length + left.fresh.length} para hoy.</p>
@@ -248,6 +273,10 @@
     {/if}
     <button class="primary next" onclick={() => (location.hash = '#/')}>Volver a Inicio</button>
   </div>
+{/if}
+
+{#if theory}
+  <TheoryModal screens={[theory]} focus={theory.id} {player} {speed} onclose={() => (theory = null)} />
 {/if}
 
 <style>

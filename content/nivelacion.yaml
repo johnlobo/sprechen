@@ -1,96 +1,222 @@
-# Test inicial de nivel (adaptativo). Un bloque por subnivel, en orden. De cada bloque se eligen
+# Test inicial de nivel (adaptativo). Un bloque por subnivel, en orden. De cada grupo se eligen
 # `elegir` items al azar; si se consigue al menos `umbral` de los puntos se pasa al bloque siguiente.
 # El resultado es el primer bloque que no se aprueba (ahí se empieza); si se aprueban todos, B1.2.
-umbral: 0.7
+# Cada bloque: 4 de gramática (1 punto; los huecos, 1 por hueco) y 1 texto o audio (2 puntos).
+# `tema` es la unidad de ese subnivel donde se enseña: una pregunta mide lo que enseña su bloque, ni antes ni después.
+# Las opciones incorrectas tienen que ser imposibles, no solo menos naturales.
+umbral: 0.65
 bloques:
   - id: a1.1
     grupos:
       - elegir: 4
         items:
-          - {id: n11, tipo: elegir, pregunta: "Wie ___ du? — Ich heiße Ana.", opciones: [heißt, heiße, heißen], correcta: 0}
-          - {id: n12, tipo: huecos, texto: "Ich [komme] aus Spanien und [wohne] jetzt in Berlin."}
-          - {id: n13, tipo: elegir, pregunta: "Ich habe ___ Bruder und eine Schwester.", opciones: [ein, einen, eine], correcta: 1}
-          - {id: n14, tipo: elegir, pregunta: "8:30 Uhr = ___", opciones: [halb acht, halb neun, Viertel nach acht], correcta: 1}
-          - {id: n15, tipo: elegir, pregunta: "Hast du heute Zeit? — Nein, ich habe ___ Zeit.", opciones: [nicht, kein, keine], correcta: 2}
-          - {id: n16, tipo: huecos, texto: "Was [möchten] Sie trinken? — Einen Tee, bitte."}
+          - {id: n11, tema: u1, tipo: elegir, pregunta: "Wie ___ du? — Ich heiße Ana.", opciones: [heißt, heiße, heißen], correcta: 0}
+          - {id: n12, tema: u1, tipo: huecos, texto: "Ich [komme] aus Spanien und [wohne] jetzt in Berlin."}
+          - {id: n13, tema: u4, tipo: elegir, pregunta: "Ich möchte ___ Kaffee und eine Suppe, bitte.", opciones: [einen, ein, eine], correcta: 0}
+          - {id: n14, tema: u5, tipo: elegir, pregunta: "8:30 Uhr = ___", opciones: [halb neun, halb acht, Viertel nach acht], correcta: 0}
+          - {id: n15, tema: u5, tipo: elegir, pregunta: "Hast du heute Zeit? — Nein, ich habe ___ Zeit.", opciones: [keine, kein, nicht], correcta: 0}
+          - {id: n16, tema: u4, tipo: huecos, texto: "Was [möchten] Sie trinken? — Einen Tee, bitte."}
+          - {id: n18, tema: u5, tipo: elegir, pregunta: "Am Montag ___ bis sechs Uhr.", opciones: [arbeite ich, ich arbeite, ich arbeiten], correcta: 0}
+      - elegir: 1
+        items:
           - id: n17
+            tema: u6
             tipo: escuchar
             audio: |
-              Hallo, ich bin Tom. Ich komme aus England und wohne in Köln. Ich bin Informatiker.
+              Hallo, ich bin Tom. Ich komme aus England und wohne in Köln.
+              Ich arbeite als Informatiker.
             preguntas:
-              - {tipo: elegir, enunciado: "Woher kommt Tom?", opciones: [aus Köln, aus England, aus Irland], correcta: 1}
+              - {tipo: elegir, enunciado: "Woher kommt Tom?", opciones: [aus England, aus Köln, aus Irland], correcta: 0}
+              - {tipo: elegir, enunciado: "Was ist Tom von Beruf?", opciones: [Informatiker, Lehrer, Arzt], correcta: 0}
+          - id: n19
+            tema: u3
+            tipo: texto
+            titulo: Das bin ich
+            texto: |
+              Ich heiße Laura und bin 34 Jahre alt.
+              Ich bin verheiratet und habe zwei Kinder.
+              Ich arbeite als Ärztin in Bonn.
+            preguntas:
+              - {tipo: vf, enunciado: "Laura hat Kinder.", correcta: true}
+              - {tipo: elegir, enunciado: "Wo arbeitet Laura?", opciones: [in Bonn, in Berlin, zu Hause], correcta: 0}
 
   - id: a1.2
     grupos:
       - elegir: 4
         items:
-          - {id: n21, tipo: elegir, pregunta: "¿Cuál es correcta?", opciones: ["Ich stehe um sieben Uhr auf.", "Ich aufstehe um sieben Uhr.", "Ich stehe auf um sieben Uhr."], correcta: 0}
-          - {id: n22, tipo: elegir, pregunta: "Ich ___ heute nicht kommen. Ich bin krank.", opciones: [kann, könnt, können], correcta: 0}
-          - {id: n23, tipo: elegir, pregunta: "Das Buch ist auf ___ Tisch.", opciones: [der, den, dem], correcta: 2}
-          - {id: n24, tipo: elegir, pregunta: "___ bitte langsam! (du, sprechen)", opciones: [Sprichst, Sprich, Sprechen], correcta: 1}
-          - {id: n25, tipo: elegir, pregunta: "Gestern ___ ich eine Pizza ___.", opciones: ["habe … gegessen", "bin … gegessen", "habe … essen"], correcta: 0}
-          - {id: n26, tipo: elegir, pregunta: "Ich trinke gern Tee, aber ___ trinke ich Kaffee.", opciones: [gern, lieber, mehr], correcta: 1}
+          - {id: n21, tema: u1, tipo: elegir, pregunta: "¿Cuál es correcta?", opciones: ["Ich stehe um sieben Uhr auf.", "Ich aufstehe um sieben Uhr.", "Ich um sieben Uhr aufstehe."], correcta: 0}
+          - {id: n22, tema: u3, tipo: elegir, pregunta: "Ich ___ heute nicht kommen. Ich bin krank.", opciones: [kann, könnt, können], correcta: 0}
+          - {id: n23, tema: u4, tipo: elegir, pregunta: "Das Buch ist auf ___ Tisch.", opciones: [dem, den, der], correcta: 0}
+          - {id: n24, tema: u4, tipo: elegir, pregunta: "___ bitte langsam! (du, sprechen)", opciones: [Sprich, Sprichst, Sprechen], correcta: 0}
+          - {id: n25, tema: u6, tipo: elegir, pregunta: "Gestern ___ ich eine Pizza ___.", opciones: ["habe … gegessen", "bin … gegessen", "habe … essen"], correcta: 0}
+          - {id: n26, tema: u2, tipo: elegir, pregunta: "Ich trinke gern Tee, aber noch ___ trinke ich Kaffee.", opciones: [lieber, gern, am liebsten], correcta: 0}
+          - {id: n29, tema: u5, tipo: elegir, pregunta: "Am Samstag treffe ich ___ Bruder.", opciones: [meinen, mein, meine], correcta: 0}
+      - elegir: 1
+        items:
           - id: n27
+            tema: u4
             tipo: escuchar
             audio: |
               Entschuldigung, wo ist der Bahnhof?
-              Gehen Sie geradeaus und dann die zweite Straße links. Der Bahnhof ist neben der Post.
+              Gehen Sie geradeaus und dann die zweite Straße links.
+              Der Bahnhof ist neben der Post.
             preguntas:
               - {tipo: elegir, enunciado: "Wo ist der Bahnhof?", opciones: [neben der Post, hinter der Post, neben der Bank], correcta: 0}
+              - {tipo: elegir, enunciado: "Welche Straße ist richtig?", opciones: [die zweite links, die zweite rechts, die erste links], correcta: 0}
+          - id: n28
+            tema: u3
+            tipo: texto
+            titulo: Eine Nachricht von Jan
+            texto: |
+              Hallo Marta, ich kann am Freitag leider nicht kommen.
+              Ich muss bis acht Uhr arbeiten.
+              Hast du am Samstag Zeit? Wir können zusammen kochen.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was macht Jan am Freitag?", opciones: ["Er arbeitet.", "Er kocht.", "Er kommt zu Marta."], correcta: 0}
+              - {tipo: elegir, enunciado: "Was möchte Jan am Samstag machen?", opciones: [kochen, einkaufen, arbeiten], correcta: 0}
 
   - id: a2.1
     grupos:
       - elegir: 4
         items:
-          - {id: n31, tipo: elegir, pregunta: "Am Wochenende ___ wir nach Hamburg ___.", opciones: ["sind … gefahren", "haben … gefahren", "sind … gefahrt"], correcta: 0}
-          - {id: n32, tipo: elegir, pregunta: "Kannst du ___ bitte helfen? (yo)", opciones: [mich, mir, ich], correcta: 1}
-          - {id: n33, tipo: elegir, pregunta: "Ich lerne Deutsch, weil ich in Berlin ___.", opciones: [arbeiten möchte, möchte arbeiten, arbeite möchte], correcta: 0}
-          - {id: n34, tipo: elegir, pregunta: "Berlin ist ___ als München.", opciones: [groß, größer, am größten], correcta: 1}
-          - {id: n35, tipo: elegir, pregunta: "Gestern ___ ich leider keine Zeit.", opciones: [habe, hatte, hätte], correcta: 1}
-          - {id: n36, tipo: elegir, pregunta: "Ich hänge das Bild an ___ Wand.", opciones: [der, die, dem], correcta: 1}
+          - {id: n31, tema: u1, tipo: elegir, pregunta: "Am Wochenende ___ wir nach Hamburg ___.", opciones: ["sind … gefahren", "haben … gefahren", "sind … gefahrt"], correcta: 0}
+          - {id: n32, tema: u2, tipo: elegir, pregunta: "Kannst du ___ bitte helfen? (yo)", opciones: [mir, mich, ich], correcta: 0}
+          - {id: n33, tema: u4, tipo: elegir, pregunta: "Ich lerne Deutsch, weil ich in Berlin ___.", opciones: [arbeiten möchte, möchte arbeiten, arbeite möchte], correcta: 0}
+          - {id: n34, tema: u5, tipo: elegir, pregunta: "Berlin ist ___ als München.", opciones: [größer, groß, am größten], correcta: 0}
+          - {id: n35, tema: u6, tipo: elegir, pregunta: "Gestern ___ ich leider keine Zeit.", opciones: [hatte, habe, war], correcta: 0}
+          - {id: n36, tema: u3, tipo: elegir, pregunta: "Ich hänge das Bild an ___ Wand.", opciones: [die, der, den], correcta: 0}
+          - {id: n39, tema: u2, tipo: elegir, pregunta: "Ich gebe ___ Mutter das Buch.", opciones: [meiner, meine, meinen], correcta: 0}
+      - elegir: 1
+        items:
           - id: n37
+            tema: u2
             tipo: texto
             titulo: Eine Nachricht
             texto: |
-              Liebe Sara, letzte Woche war ich krank. Ich hatte Fieber und musste zu Hause bleiben.
-              Jetzt geht es mir besser, aber ich bin noch müde. Am Montag arbeite ich wieder.
-              Viele Grüße, Tim
+              Liebe Sara, letzte Woche war ich krank.
+              Ich hatte Fieber und musste zu Hause bleiben.
+              Jetzt geht es mir besser, aber ich bin noch müde.
+              Am Montag muss ich arbeiten.
             preguntas:
-              - {tipo: vf, enunciado: "Tim hat jetzt noch Fieber.", correcta: false}
-              - {tipo: elegir, enunciado: "Wann arbeitet Tim wieder?", opciones: [heute, am Montag, am Freitag], correcta: 1}
+              - {tipo: vf, enunciado: "Die Person ist noch müde.", correcta: true}
+              - {tipo: elegir, enunciado: "Warum ist die Person zu Hause geblieben?", opciones: ["Sie war krank.", "Sie hatte Urlaub.", "Sie hatte keine Zeit."], correcta: 0}
+          - id: n38
+            tema: u3
+            tipo: escuchar
+            audio: |
+              Der Zug nach Hamburg hat heute zwanzig Minuten Verspätung.
+              Er fährt nicht von Gleis vier ab.
+              Er fährt heute von Gleis sieben ab.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie viel Verspätung hat der Zug?", opciones: [zwanzig Minuten, vier Minuten, sieben Minuten], correcta: 0}
+              - {tipo: elegir, enunciado: "Wo fährt der Zug heute ab?", opciones: [Gleis sieben, Gleis vier, Gleis zwanzig], correcta: 0}
 
   - id: a2.2
     grupos:
       - elegir: 4
         items:
-          - {id: n41, tipo: elegir, pregunta: "Wir suchen eine ___ Wohnung.", opciones: [groß, große, großen], correcta: 1}
-          - {id: n42, tipo: elegir, pregunta: "Weißt du, ___ der Zug pünktlich ist?", opciones: [dass, ob, wenn], correcta: 1}
-          - {id: n43, tipo: elegir, pregunta: "___ Sie mir bitte helfen?", opciones: [Könnten, Konnten, Kannten], correcta: 0}
-          - {id: n44, tipo: elegir, pregunta: "Ich interessiere ___ sehr für Politik.", opciones: [mich, mir, sich], correcta: 0}
-          - {id: n45, tipo: elegir, pregunta: "Nächstes Jahr ___ ich nach Wien ziehen.", opciones: [werde, wurde, würde], correcta: 0}
-          - {id: n46, tipo: elegir, pregunta: "Er trägt einen ___ Mantel.", opciones: [schwarz, schwarze, schwarzen], correcta: 2}
-          - {id: n47, tipo: elegir, pregunta: "Können Sie mir sagen, wo ___?", opciones: [der Bahnhof ist, ist der Bahnhof, der Bahnhof sein], correcta: 0}
+          - {id: n41, tema: u1, tipo: elegir, pregunta: "Wir suchen eine ___ Wohnung.", opciones: [große, groß, großen], correcta: 0}
+          - {id: n42, tema: u2, tipo: elegir, pregunta: "Weißt du, ___ der Zug pünktlich ist?", opciones: [ob, wenn, weil], correcta: 0}
+          - {id: n43, tema: u3, tipo: elegir, pregunta: "Ich ___ gern einen Termin für morgen.", opciones: [hätte, hatte, wäre], correcta: 0}
+          - {id: n44, tema: u4, tipo: elegir, pregunta: "Ich interessiere ___ sehr für Politik.", opciones: [mich, mir, sich], correcta: 0}
+          - {id: n45, tema: u5, tipo: elegir, pregunta: "Nächstes Jahr ___ ich nach Wien ziehen.", opciones: [werde, wurde, bin], correcta: 0}
+          - {id: n46, tema: u1, tipo: elegir, pregunta: "Die Wohnung hat einen ___ Balkon.", opciones: [kleinen, kleine, klein], correcta: 0}
+          - {id: n47, tema: u2, tipo: elegir, pregunta: "Können Sie mir sagen, wo ___?", opciones: [der Bahnhof ist, ist der Bahnhof, der Bahnhof sein], correcta: 0}
+          - {id: n40, tema: u6, tipo: elegir, pregunta: "Ich bin müde. ___ gehe ich heute zum Sport.", opciones: [Trotzdem, Weil, Dass], correcta: 0}
+      - elegir: 1
+        items:
+          - id: n48
+            tema: u6
+            tipo: escuchar
+            audio: |
+              Guten Tag, Frau Weber. Hier ist Martin Keller.
+              Leider muss ich unser Meeting am Dienstag absagen, weil ich krank bin.
+              Wäre Donnerstag um zehn Uhr möglich?
+              Wenn das nicht passt, rufen Sie mich bitte an.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum sagt Herr Keller den Termin ab?", opciones: ["Er ist krank.", "Er hat Urlaub.", "Er hat ein anderes Meeting."], correcta: 0}
+              - {tipo: elegir, enunciado: "Welchen neuen Termin schlägt er vor?", opciones: ["Donnerstag, zehn Uhr", "Dienstag, zehn Uhr", "Donnerstag, zwei Uhr"], correcta: 0}
+          - id: n49
+            tema: u1
+            tipo: texto
+            titulo: Wohnung frei
+            texto: |
+              Ab März haben wir eine helle Wohnung mit einem kleinen Balkon frei.
+              Sie liegt in einer ruhigen Straße. Haustiere sind leider nicht erlaubt.
+              Wenn Sie die Wohnung sehen möchten, schreiben Sie uns bitte eine E-Mail.
+            preguntas:
+              - {tipo: vf, enunciado: "Man darf in der Wohnung einen Hund haben.", correcta: false}
+              - {tipo: elegir, enunciado: "Was soll man machen, wenn man die Wohnung sehen möchte?", opciones: [eine E-Mail schreiben, anrufen, im März kommen], correcta: 0}
 
   - id: b1.1
     grupos:
       - elegir: 4
         items:
-          - {id: n51, tipo: elegir, pregunta: "Als Kind ___ ich jeden Sommer bei meiner Oma.", opciones: [war, bin, wäre], correcta: 0}
-          - {id: n52, tipo: elegir, pregunta: "Das ist der Mann, ___ ich gestern gesehen habe.", opciones: [der, den, dem], correcta: 1}
-          - {id: n53, tipo: elegir, pregunta: "Das Auto ___ gerade repariert.", opciones: [wird, ist, hat], correcta: 0}
-          - {id: n54, tipo: elegir, pregunta: "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.", opciones: [damit, um, weil], correcta: 1}
-          - {id: n55, tipo: elegir, pregunta: "___ es regnet, gehen wir spazieren.", opciones: [Obwohl, Trotzdem, Deshalb], correcta: 0}
-          - {id: n56, tipo: elegir, pregunta: "Ich habe keine Lust, heute ___.", opciones: [zu kochen, kochen, zu gekocht], correcta: 0}
-          - {id: n57, tipo: elegir, pregunta: "Das ist das Büro ___ Chefs.", opciones: [der, des, dem], correcta: 1}
+          - {id: n51, tema: u1, tipo: elegir, pregunta: "___ ich zehn Jahre alt war, zogen wir nach Köln.", opciones: [Als, Wenn, Wann], correcta: 0}
+          - {id: n52, tema: u2, tipo: elegir, pregunta: "Das ist der Mann, ___ ich gestern gesehen habe.", opciones: [den, der, dem], correcta: 0}
+          - {id: n53, tema: u3, tipo: elegir, pregunta: "Das Auto muss heute noch repariert ___.", opciones: [werden, wird, haben], correcta: 0}
+          - {id: n54, tema: u4, tipo: elegir, pregunta: "Ich lerne Deutsch, ___ in Deutschland zu arbeiten.", opciones: [um, damit, weil], correcta: 0}
+          - {id: n55, tema: u5, tipo: elegir, pregunta: "___ es regnet, gehen wir spazieren.", opciones: [Obwohl, Trotzdem, Deshalb], correcta: 0}
+          - {id: n56, tema: u4, tipo: elegir, pregunta: "Ich habe keine Lust, heute ___.", opciones: [zu kochen, kochen, zu gekocht], correcta: 0}
+          - {id: n57, tema: u5, tipo: elegir, pregunta: "Das ist das Büro ___ Chefs.", opciones: [des, der, dem], correcta: 0}
+          - {id: n50, tema: u1, tipo: elegir, pregunta: "Früher ___ es hier ein kleines Kino.", opciones: [gab, gegeben, gebte], correcta: 0}
+      - elegir: 1
+        items:
+          - id: n58
+            tema: u1
+            tipo: texto
+            titulo: Vom Dorf in die Stadt
+            texto: |
+              Als Kind wohnte Karim in einem kleinen Dorf, in dem es sehr ruhig war.
+              Mit achtzehn zog er in die Stadt, um eine Ausbildung zu machen.
+              Obwohl er dort viele Freunde hat, fehlt ihm manchmal die Ruhe von früher.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum zog Karim in die Stadt?", opciones: [wegen der Ausbildung, wegen seiner Freunde, wegen der Ruhe], correcta: 0}
+              - {tipo: vf, enunciado: "Karim ist in der Stadt ganz allein.", correcta: false}
+          - id: n59
+            tema: u3
+            tipo: escuchar
+            audio: |
+              Guten Tag, hier ist die Werkstatt.
+              Ihr Drucker wurde noch nicht repariert, weil ein Teil bestellt werden muss.
+              Das dauert ungefähr eine Woche.
+              Wir rufen Sie an, wenn Sie das Gerät abholen können.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum ist der Drucker noch nicht fertig?", opciones: ["Ein Teil fehlt noch.", "Der Kunde hat nicht bezahlt.", "Niemand hat Zeit."], correcta: 0}
+              - {tipo: elegir, enunciado: "Was soll der Kunde machen?", opciones: [auf einen Anruf warten, das Gerät sofort abholen, einen neuen Drucker kaufen], correcta: 0}
 
   - id: b1.2
     grupos:
       - elegir: 4
         items:
-          - {id: n61, tipo: elegir, pregunta: "Wenn ich mehr Zeit ___, würde ich mehr reisen.", opciones: [habe, hätte, hatte], correcta: 1}
-          - {id: n62, tipo: elegir, pregunta: "Nachdem er gegessen ___, ging er schlafen.", opciones: [hat, hatte, ist], correcta: 1}
-          - {id: n63, tipo: elegir, pregunta: "Das Haus ___ 1990 gebaut.", opciones: [wurde, wird, würde], correcta: 0}
-          - {id: n64, tipo: elegir, pregunta: "Ich spreche ___ Englisch ___ Französisch.", opciones: ["sowohl … als auch", "weder … oder", "entweder … noch"], correcta: 0}
-          - {id: n65, tipo: elegir, pregunta: "Je mehr ich übe, ___ besser spreche ich.", opciones: [desto, als, so], correcta: 0}
-          - {id: n66, tipo: elegir, pregunta: "Wenn ich das gewusst hätte, ___ ich gekommen.", opciones: [hätte, wäre, würde], correcta: 1}
-          - {id: n67, tipo: elegir, pregunta: "Wir sprechen morgen mit dem ___. (der Kollege)", opciones: [Kollege, Kollegen, Kollegem], correcta: 1}
+          - {id: n61, tema: u1, tipo: elegir, pregunta: "Wenn ich mehr Zeit ___, würde ich mehr reisen.", opciones: [hätte, habe, wäre], correcta: 0}
+          - {id: n62, tema: u2, tipo: elegir, pregunta: "Nachdem er gegessen ___, ging er schlafen.", opciones: [hatte, hat, war], correcta: 0}
+          - {id: n63, tema: u3, tipo: elegir, pregunta: "Das Haus ___ 1990 gebaut.", opciones: [wurde, würde, hatte], correcta: 0}
+          - {id: n64, tema: u4, tipo: elegir, pregunta: "Ich spreche ___ Englisch ___ Französisch.", opciones: ["sowohl … als auch", "weder … oder", "entweder … noch"], correcta: 0}
+          - {id: n65, tema: u5, tipo: elegir, pregunta: "Je mehr ich übe, ___ besser spreche ich.", opciones: [desto, als, so], correcta: 0}
+          - {id: n66, tema: u1, tipo: elegir, pregunta: "Wenn ich das gewusst hätte, ___ ich gekommen.", opciones: [wäre, hätte, würde], correcta: 0}
+          - {id: n67, tema: u3, tipo: elegir, pregunta: "Wir sprechen morgen mit dem ___. (der Kollege)", opciones: [Kollegen, Kollege, Kolleges], correcta: 0}
+          - {id: n60, tema: u5, tipo: elegir, pregunta: "Ich möchte das ___ Gerät umtauschen.", opciones: [beschädigte, beschädigt, beschädigten], correcta: 0}
+      - elegir: 1
+        items:
+          - id: n68
+            tema: u5
+            tipo: texto
+            titulo: Eine Beschwerde
+            texto: |
+              Vor zwei Wochen habe ich bei Ihnen eine Kaffeemaschine bestellt, die erst gestern geliefert wurde.
+              Leider funktioniert sie nicht. Hätte ich das gewusst, wäre ich in ein Geschäft gegangen.
+              Ich bitte Sie, mir innerhalb von 14 Tagen das Geld zurückzuzahlen.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was ist das Problem?", opciones: ["Die Maschine ist kaputt.", "Die Maschine ist nie angekommen.", "Die Maschine war zu teuer."], correcta: 0}
+              - {tipo: elegir, enunciado: "Was möchte die Person?", opciones: [ihr Geld zurück, eine neue Maschine, eine Reparatur], correcta: 0}
+          - id: n69
+            tema: u4
+            tipo: escuchar
+            audio: |
+              Ich arbeite zwar gern im Homeoffice, aber nicht jeden Tag.
+              Je länger ich allein zu Hause bin, desto mehr fehlen mir die Kollegen.
+              Am besten wäre es, wenn wir das selbst entscheiden könnten.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was fehlt der Person im Homeoffice?", opciones: [die Kollegen, die Ruhe, die Technik], correcta: 0}
+              - {tipo: elegir, enunciado: "Was möchte die Person?", opciones: [selbst entscheiden, immer zu Hause arbeiten, immer im Büro arbeiten], correcta: 0}

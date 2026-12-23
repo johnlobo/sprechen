@@ -88,7 +88,7 @@ escritas a mano, que se contestan de viva voz (`web/src/ex/Responder.svelte`).
   micrófono entendió mal. No entran en el repaso de fallos antes de la conversación.
 - **Al escribirlas:** solo con lo enseñado hasta esa lección, y que se puedan contestar sin deletrear (Vosk no lo entiende).
 
-## 2c. Repaso espaciado de palabras
+## 2c. Repaso espaciado
 
 Sesión diaria en `#/repaso`, con acceso desde Inicio (`web/src/lib/srs.js`, `views/Repaso.svelte`).
 
@@ -100,7 +100,16 @@ Sesión diaria en `#/repaso`, con acceso desde Inicio (`web/src/lib/srs.js`, `vi
   7 días como mucho; después se escribe (español → alemán, con artículo). Un fallo vuelve a reconocer.
 - **Datos:** `reviews` (una fila por usuario y palabra: `due` y `state` = {card, racha}) y `review_days` (una por
   día: `done`, `correct`, `fresh`), que también cuenta para la racha.
-- Pendiente: repaso de gramática con el mismo calendario.
+
+### Gramática
+
+- **Tema:** cada pantalla de teoría de una lección terminada, con los ejercicios que la citan (`teoria: tN`) y su pregunta
+  de control. En `reviews` la clave es `gr:<lección>:<pantalla>`. Las lecciones con `repaso: true` no aportan temas.
+- **Cuántos:** 3 temas nuevos al día como mucho; antes, aquellos en los que se falló algo en la lección.
+- **Cómo:** un ejercicio por repaso, rotando (`state.n`). Al fallar se puede abrir la teoría y el tema vuelve mañana.
+  No tiene la espera máxima de 7 días de las palabras recientes.
+- **Datos:** `/api/curso` lleva la lista de temas; `GET /api/gramatica?ids=…` da la teoría y los ejercicios de la sesión.
+- Si se cambia el id de una pantalla de teoría, su repaso empieza de cero.
 
 ### Banco de errores
 
@@ -270,11 +279,14 @@ Reglas del formato:
 
 ## Test inicial de nivel (`content/nivelacion.yaml`)
 
-- Un bloque por subnivel (`a1.1` … `b1.2`), en orden. De cada bloque se eligen `elegir` items al azar
+- Un bloque por subnivel (`a1.1` … `b1.2`), en orden: 4 preguntas de gramática y 1 texto o audio con dos preguntas, al azar
   (tipos `elegir`, `huecos`, `texto`, `escuchar`; sin redacción ni conversación, para que sea corto y
   sin coste de IA).
-- Se empieza en A1.1 y se sube mientras se consiga al menos `umbral` (70 %) de los puntos del bloque.
+- Se empieza en A1.1 y se sube mientras se consiga al menos `umbral` (65 %: 4 de 6) de los puntos del bloque.
+  «No lo sé» cuenta 0 puntos.
   El resultado es el primer bloque que no se aprueba; si se aprueban todos, B1.2.
+- Cada pregunta lleva `tema: uN`, la unidad de ese subnivel donde se enseña (lo exige el validador). Revisado el 2026-12-23
+  contra el curso completo: solo se pregunta lo que enseña el bloque.
 - Se guarda en `test_results` con `test: nivelacion` y `sections.nivel`. Desbloquea en el curso todos
   los subniveles hasta ese, sin marcar lecciones como hechas.
 - Se ofrece al entrar al curso por primera vez («¿Ya sabes algo de alemán?») y queda siempre un enlace

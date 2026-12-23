@@ -12,6 +12,7 @@ Rutas:
   POST /api/responder    {leccion, ejercicio, texto} -> {responde, corregida, explicacion}
   GET  /api/curso        subniveles, unidades y lecciones (sin el contenido de cada lección)
   GET  /api/lexico       diccionario completo
+  GET  /api/gramatica    ?ids=a,b -> temas de gramática para el repaso, con su teoría y sus ejercicios
   GET  /api/lecciones/{id}
 Todas las rutas /api y /ws exigen el token de PocketBase.
 """
@@ -89,6 +90,12 @@ async def curso(_uid: str = Depends(current_user)):
 @app.get("/api/lexico")
 async def lexico(_uid: str = Depends(current_user)):
     return list(CURSO["lexico"].values())
+
+
+@app.get("/api/gramatica")
+async def gramatica(ids: str = "", _uid: str = Depends(current_user)):
+    topics = (content.grammar_topic(CURSO, k) for k in ids.split(",")[:40])
+    return [t for t in topics if t]
 
 
 @app.get("/api/tests/{test_id}")

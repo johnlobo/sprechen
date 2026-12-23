@@ -7,7 +7,7 @@
   import { LEVELS, placedIndex } from '../lib/exam.js';
   import { courseState, streakDays } from '../lib/course.js';
   import { allReviews, allDays, allErrors } from '../lib/reviews.js';
-  import { learnedWords, dueToday, localDay } from '../lib/srs.js';
+  import { learnedWords, dueToday, localDay, grammarTopics, learnedGrammar, countKinds } from '../lib/srs.js';
   import { convTitle, fecha } from '../lib/format.js';
   import Icon from '../ui/Icon.svelte';
 
@@ -33,7 +33,7 @@
         pb.collection('conversations').getList(1, 50, { requestKey: null, sort: '-created', fields: 'id,scenario,title,created,ended,corrections,summary' }).catch(() => ({ items: [] })),
         allReviews().catch(() => []), allDays().catch(() => []), api.lexico().catch(() => []), allErrors().catch(() => []),
       ]);
-      reviews = rev; reviewDays = days; errors = errs; words = new Map([...lex, ...errs].map((w) => [w.id, w]));
+      reviews = rev; reviewDays = days; errors = errs; words = new Map([...lex, ...errs, ...grammarTopics(c)].map((w) => [w.id, w]));
       subs = c;
       progress = new Map(p.map((r) => [r.lesson, r]));
       tests = summary(a);
@@ -52,8 +52,11 @@
   const current = $derived(next?.sub ?? subs.at(-1));
   const curStats = $derived(current ? cs.subStats(current) : { done: 0, total: 0 });
   const completed = $derived([...progress.values()].filter((r) => r.completed));
-  const today = $derived(dueToday(reviews, learnedWords(subs, progress), words, reviewDays.find((d) => d.day === localDay())?.fresh ?? 0, new Date(), errors.map((e) => e.id)));
-  const nErr = $derived([...today.due, ...today.fresh].filter((id) => id.startsWith('err:')).length);
+  const today = $derived(dueToday(reviews, learnedWords(subs, progress), words, reviewDays.find((d) => d.day === localDay())?.fresh ?? 0, new Date(), errors.map((e) => e.id), learnedGrammar(grammarTopics(subs), progress)));
+  const kinds = $derived(countKinds([...today.due, ...today.fresh]));
+  const plural = (n, one, many) => (n ? [`${n} ${n === 1 ? one : many}`] : []);
+  const todayText = $derived([...plural(kinds.palabras, 'palabra', 'palabras'), ...plural(kinds.gramatica, 'tema de gramática', 'temas de gramática'),
+    ...plural(kinds.errores, 'error tuyo', 'errores tuyos')].join(' · '));
   const nToday = $derived(today.due.length + today.fresh.length);
   const weekAgo = Date.now() - 7 * 864e5;
   const thisWeek = $derived(completed.filter((r) => new Date(r.updated) >= weekAgo).length);
@@ -110,7 +113,7 @@
     <span class="icon-tile"><Icon name="calendar" /></span>
     <div class="grow">
       <h3>Repaso de hoy</h3>
-      <p class="mut small">{#if !loaded}Cargando…{:else if nToday}{nToday - nErr} {nToday - nErr === 1 ? 'palabra' : 'palabras'}{#if nErr}{' · '}{nErr} {nErr === 1 ? 'error tuyo' : 'errores tuyos'}{/if}{:else if completed.length}Hoy no te toca nada más. ¡Bien!{:else}Aparecerán las palabras de las lecciones que termines y tus errores al hablar.{/if}</p>
+      <p class="mut small">{#if !loaded}Cargando…{:else if nToday}{todayText}{:else if completed.length}Hoy no te toca nada más. ¡Bien!{:else}Aparecerán las palabras y la gramática de las lecciones que termines, y tus errores al hablar.{/if}</p>
     </div>
     {#if nToday}<button class="primary" onclick={() => go('#/repaso')}>Repasar</button>{/if}
   </section>

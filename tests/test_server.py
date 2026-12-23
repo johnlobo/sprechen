@@ -302,6 +302,24 @@ def test_nivelacion(client):
     n = client.get("/api/nivelacion").json()
     assert [b["id"] for b in n["bloques"]] == ["a1.1", "a1.2", "a2.1", "a2.2", "b1.1", "b1.2"]
     assert 0 < n["umbral"] <= 1
+    for b in n["bloques"]:   # 4 de gramática y 1 texto o audio de dos preguntas
+        gram, comp = b["grupos"]
+        assert gram["elegir"] == 4 and comp["elegir"] == 1
+        assert {i["tipo"] for i in comp["items"]} == {"escuchar", "texto"} and all(len(i["preguntas"]) == 2 for i in comp["items"])
+        assert len({i["tema"] for i in gram["items"]}) >= 3
+
+
+def test_gramatica_del_repaso(client):
+    subs = client.get("/api/curso").json()
+    ls = [l for s in subs for u in s["unidades"] for l in u["lecciones"]]
+    assert all(bool(l["gramatica"]) != l["repaso"] for l in ls)
+    keys = [f"{l['id']}:{t['id']}" for l in ls for t in l["gramatica"]]
+    got = [t for i in range(0, len(keys), 40) for t in client.get("/api/gramatica", params={"ids": ",".join(keys[i:i + 40])}).json()]
+    assert [t["id"] for t in got] == keys                      # todos los temas existen y tienen algo que practicar
+    for t in got:
+        assert t["teoria"]["titulo"] == t["titulo"] and t["ejercicios"]
+        assert all(e["tipo"] in ("huecos", "elegir", "ordenar") for e in t["ejercicios"])
+    assert client.get("/api/gramatica", params={"ids": "nada:t1,a1.1-u1-l1:t99,,a1.1-u1-l4:t1"}).json() == []
 
 
 def test_tutor_reglas_por_nivel():

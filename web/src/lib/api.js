@@ -17,6 +17,7 @@ export async function scenarios() {
 }
 
 const get = async (path) => (await check(await fetch(path, { headers: headers() }))).json();
+export const gramatica = (ids) => get('api/gramatica?ids=' + ids.map(encodeURIComponent).join(','));
 let lexCache = null;
 export const curso = () => get('api/curso');
 export const leccion = (id) => get('api/lecciones/' + encodeURIComponent(id));

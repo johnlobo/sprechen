@@ -6,7 +6,8 @@
   import { scoreAuto } from '../lib/exam.js';
   import { optionOrder } from '../lib/plan.js';
   import Umlaut from './Umlaut.svelte';
-  let { item, testId, player, speed, ondone } = $props();
+  // skippable: «No lo sé» (0 puntos), para que el test de nivel no dependa de acertar al azar
+  let { item, testId, player, speed, ondone, skippable = false } = $props();
 
   // Cada item se monta de nuevo ({#key}), así que basta con el valor inicial.
   // svelte-ignore state_referenced_locally
@@ -86,9 +87,11 @@
   {#if error}<p class="err">{error}</p>{/if}
   <button class="primary next" style="margin-top: 14px" onclick={next} disabled={!ready || busy}>
     {busy ? 'Evaluando…' : it.tipo === 'redaccion' ? 'Enviar' : 'Siguiente'}</button>
+  {#if skippable}<button class="tlink dunno" onclick={() => ondone(scoreAuto(it, []))}>No lo sé</button>{/if}
 </div>
 
 <style>
+  .dunno { display: block; margin: 12px auto 0; }
   .sel { border-color: var(--acc); background: var(--card2); }
   textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--fg); background: var(--bg);
     border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-top: 10px; }

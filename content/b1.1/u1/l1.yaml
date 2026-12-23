@@ -1,0 +1,125 @@
+id: b1.1-u1-l1
+titulo: "Als Kind wohnte ich auf dem Land."
+objetivos:
+  - Contar cómo era tu infancia
+  - Usar el Präteritum de los verbos regulares
+vocabulario: [kindheit, erinnerung, sich-erinnern, damals, geboren, aufwachsen, schule, traeumen, eines-tages, streng]
+
+gramatica:
+  tema: praeteritum-regelmaessig
+  teoria:
+    - id: t1
+      titulo: "Un pasado para contar historias"
+      texto: |
+        Hasta ahora contabas el pasado con el Perfekt (*ich habe gewohnt*). Para **narrar** (cuentos, biografías,
+        noticias, textos escritos) el alemán usa el **Präteritum**: una sola palabra, sin participio.
+
+        En los verbos regulares se añade **-te** a la raíz:
+      cabecera: ["persona", "wohnen", "arbeiten"]
+      tabla:
+        - ["ich", "wohn**te**", "arbeit**ete**"]
+        - ["du", "wohn**test**", "arbeit**etest**"]
+        - ["er / sie / es", "wohn**te**", "arbeit**ete**"]
+        - ["wir", "wohn**ten**", "arbeit**eten**"]
+        - ["ihr", "wohn**tet**", "arbeit**etet**"]
+        - ["sie / Sie", "wohn**ten**", "arbeit**eten**"]
+      ojo: "*ich* y *er* son **iguales**: ich wohn**te**, er wohn**te** (nunca *er wohntet*)."
+      check:
+        pregunta: "Meine Oma ___ in einem kleinen Dorf."
+        opciones: ["wohnte", "wohntet", "wohntest"]
+        correcta: 0
+        explicacion: "*sie* (singular) → wohn**te**, igual que *ich*."
+    - id: t2
+      titulo: "¿Perfekt o Präteritum?"
+      texto: |
+        Significan **lo mismo**. No es la diferencia del español entre *he vivido* y *viví* o *vivía*: cambia dónde
+        los usas.
+      cabecera: ["", "se usa", "ejemplo"]
+      tabla:
+        - ["Perfekt", "al hablar, en mensajes", "Gestern **habe** ich viel **gearbeitet**."]
+        - ["Präteritum", "al narrar o escribir", "Er **arbeitete** jeden Tag bis acht."]
+        - ["siempre Präteritum", "sein, haben y modales", "Ich **war** klein, ich **hatte** Angst, ich **musste** lernen."]
+      ojo: "Para hablar te basta el Perfekt. El Präteritum lo necesitas sobre todo para **entender** y para contar historias."
+      check:
+        pregunta: "Hablas con un amigo. ¿Qué suena más natural?"
+        opciones: ["Ich habe gestern Pizza gekocht.", "Ich kochte gestern Pizza.", "Ich hatte gestern Pizza gekocht."]
+        correcta: 0
+        explicacion: "Al hablar: **Perfekt**."
+    - id: t3
+      titulo: "Hablar de la infancia"
+      texto: |
+        **als Kind** = de niño. **damals** = entonces. *sich erinnern **an*** + acusativo = acordarse de.
+      ejemplos:
+        - {de: "Ich wurde 1985 in Sevilla geboren.", es: "Nací en 1985 en Sevilla."}
+        - {de: "Ich bin auf dem Land aufgewachsen.", es: "Me crié en el campo."}
+        - {de: "Damals spielten wir jeden Tag draußen.", es: "En aquella época jugábamos fuera todos los días."}
+        - {de: "Ich erinnere mich gern an meine Schule.", es: "Me gusta acordarme de mi colegio."}
+      check:
+        pregunta: "Ich erinnere mich ___ meinen ersten Lehrer."
+        opciones: ["an", "auf", "von"]
+        correcta: 0
+        explicacion: "*sich erinnern **an*** + acusativo."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Als Kind [spielte; spielen] ich oft im Garten. Meine Eltern [arbeiteten; arbeiten] viel."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Mein Bruder ___ von einem eigenen Hund.", opciones: ["träumte", "träumtet", "träumt hat"], correcta: 0, explicacion: "*er* → träum**te**."}
+    - {id: e3, tipo: ordenar, teoria: t3, fichas: ["Damals", "wohnten", "wir", "in einem", "alten Haus"], soluciones: ["Damals wohnten wir in einem alten Haus."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Wir ___ jeden Sommer das Meer.", opciones: ["besuchten", "besuchte", "gebesucht"], correcta: 0, explicacion: "*wir* → besuch**ten**."}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Ich [war; sein] ein ruhiges Kind und [hatte; haben] viele Bücher."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "Erinnerst du dich ___ deine Kindheit?", opciones: ["an", "über", "für"], correcta: 0, explicacion: "*sich erinnern **an***."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Der Lehrer war streng. Er [sagte; sagen] immer nein und [lachte; lachen] nie."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Meine Kindheit
+      texto: |
+        Ich bin in einem kleinen Dorf in Bayern aufgewachsen. Wir wohnten in einem alten Haus mit einem großen Garten. Mein
+        Vater arbeitete bei der Post und meine Mutter kochte jeden Tag für sechs Personen. Damals hatten wir keinen Computer
+        und keinen Fernseher. Wir spielten immer draußen, auch im Winter.
+        Meine Schule war klein und unsere Lehrerin war sehr streng. Trotzdem erinnere ich mich gern an sie, weil sie uns
+        jeden Freitag eine Geschichte erzählte. Ich träumte von einer großen Reise. Eines Tages kaufte mir mein Opa eine alte
+        Weltkarte. Sie hängt noch heute in meinem Büro.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was machten die Kinder damals?", opciones: ["Sie spielten draußen.", "Sie sahen viel fern.", "Sie spielten am Computer."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Person mochte die Lehrerin nicht.", correcta: false}
+        - {tipo: elegir, enunciado: "Was bekam die Person vom Opa?", opciones: ["eine Weltkarte", "eine Reise", "ein Haus"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wo bist du aufgewachsen?"
+      es: "¿Dónde te criaste?"
+      pide: "Di el lugar y cómo era."
+      modelo: "Ich bin in einem kleinen Dorf aufgewachsen. Es war sehr ruhig."
+    - id: r2
+      tipo: responder
+      pregunta: "Was hast du als Kind gern gemacht?"
+      es: "¿Qué te gustaba hacer de niño?"
+      pide: "Cuenta dos cosas."
+      modelo: "Als Kind spielte ich gern Fußball und las viele Bücher."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie war deine Schule?"
+      es: "¿Cómo era tu colegio?"
+      pide: "Descríbelo y di si te gustaba."
+      modelo: "Meine Schule war klein und die Lehrer waren streng, aber nett."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una compañera te pregunta por tu infancia mientras miráis fotos antiguas.
+      rol_tutor: >-
+        Du bist Miriam, eine Kollegin, und zeigst dem Lerner alte Fotos. Frag ihn nach seiner Kindheit: Wo ist er aufgewachsen,
+        wie war das Haus, womit spielte er, wie war die Schule, wovon träumte er? Erzähl kurz, dass du auf einem
+        Bauernhof aufgewachsen bist. Duze den Lerner.
+      objetivos:
+        - {id: lugar, texto: "Di dónde creciste y cómo era"}
+        - {id: hacer, texto: "Cuenta qué hacías de niño"}
+        - {id: colegio, texto: "Describe tu colegio o a un profesor"}
+        - {id: recuerdo, texto: "Cuenta un recuerdo concreto (Ich erinnere mich an …)"}

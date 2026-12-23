@@ -1,0 +1,121 @@
+id: b1.1-u3-l1
+titulo: "Hier wird Schokolade hergestellt."
+objetivos:
+  - Explicar cómo se fabrica un producto
+  - Usar la pasiva en presente (wird gemacht)
+vocabulario: [herstellen, fabrik, maschine, verpacken, liefern, holz, metall, kunststoff, mischen, ware]
+
+gramatica:
+  tema: passiv-praesens
+  teoria:
+    - id: t1
+      titulo: "werden + participio = se hace"
+      texto: |
+        Cuando importa **lo que se hace** y no quién lo hace, el alemán usa la **pasiva**: *werden* + **participio al
+        final**. En español solemos decir *se fabrica, se vende*.
+      cabecera: ["persona", "werden", "participio"]
+      tabla:
+        - ["die Ware", "**wird**", "… **geliefert**"]
+        - ["die Autos", "**werden**", "… **hergestellt**"]
+        - ["ich", "**werde**", "… **gefragt**"]
+        - ["du", "**wirst**", "… **gerufen**"]
+      ojo: "Participio, no infinitivo: *Es wird **gemacht*** (se hace); *Er wird es **machen*** (lo hará)."
+      check:
+        pregunta: "Hier ___ Brot gebacken."
+        opciones: ["wird", "werden", "ist"]
+        correcta: 0
+        explicacion: "Singular: **wird** … gebacken."
+    - id: t2
+      titulo: "De la activa a la pasiva"
+      texto: |
+        El **acusativo** de la activa pasa a ser el **sujeto** (nominativo) de la pasiva. Quien lo hace suele
+        desaparecer.
+      cabecera: ["activa", "pasiva"]
+      tabla:
+        - ["Man baut **den Tisch**.", "**Der Tisch** wird gebaut."]
+        - ["Man verpackt **die Ware**.", "**Die Ware** wird verpackt."]
+        - ["Man liefert **die Möbel**.", "**Die Möbel** werden geliefert."]
+      ojo: "Con **man** + activa dices lo mismo y es más fácil al hablar: *Man verpackt die Ware.*"
+      check:
+        pregunta: "Man repariert den Computer. → ___ wird repariert."
+        opciones: ["Der Computer", "Den Computer", "Dem Computer"]
+        correcta: 0
+        explicacion: "En pasiva es sujeto: nominativo."
+    - id: t3
+      titulo: "De qué está hecho"
+      texto: |
+        **aus** + material, sin artículo: *aus Holz, aus Metall, aus Kunststoff*.
+      ejemplos:
+        - {de: "Der Stuhl ist aus Holz.", es: "La silla es de madera."}
+        - {de: "Papier wird aus Holz hergestellt.", es: "El papel se fabrica con madera."}
+        - {de: "Zuerst werden Milch und Zucker gemischt.", es: "Primero se mezclan la leche y el azúcar."}
+        - {de: "Danach wird alles in der Fabrik verpackt.", es: "Después se envasa todo en la fábrica."}
+      check:
+        pregunta: "Die Flasche ist ___ Kunststoff."
+        opciones: ["aus", "von", "mit"]
+        correcta: 0
+        explicacion: "Material: **aus**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Der Käse [wird; werden] hier hergestellt. Die Flaschen [werden; werden] morgen geliefert."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "In dieser Fabrik werden Möbel ___.", opciones: ["gebaut", "bauen", "baut"], correcta: 0, explicacion: "Pasiva: *werden* + **participio**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Danach", "werden", "die Kartoffeln", "gewaschen"], soluciones: ["Danach werden die Kartoffeln gewaschen."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Man öffnet den Brief. → ___ wird geöffnet.", opciones: ["Der Brief", "Den Brief", "Dem Brief"], correcta: 0, explicacion: "Sujeto de la pasiva: **der** Brief."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Alles wird [gemischt; mischen] und dann in Papier [verpackt; verpacken]."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "Der Tisch ist aus ___, nicht aus Kunststoff.", opciones: ["Holz", "Ware", "Fabrik"], correcta: 0, explicacion: "**Holz** = madera."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Hier", "wird", "nicht", "geraucht"], soluciones: ["Hier wird nicht geraucht."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wie Schokolade gemacht wird
+      texto: |
+        Jeder Deutsche isst im Jahr ungefähr neun Kilo Schokolade. Aber wie wird sie eigentlich hergestellt?
+        Zuerst werden die Kakaobohnen mit dem Schiff nach Europa gebracht. In der Fabrik werden sie gereinigt und bei 130 Grad
+        geröstet. Dann werden die Bohnen von einer Maschine sehr klein gemacht. Zu dieser Masse kommen Zucker und Milch, und alles wird
+        viele Stunden gemischt. Das ist wichtig, denn so wird die Schokolade weich und fein.
+        Schließlich wird sie in Formen gegeben und gekühlt. Am Ende werden die Tafeln in Papier verpackt und an die
+        Supermärkte geliefert. In den meisten Fabriken wird diese Arbeit heute fast ganz von Maschinen gemacht.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was passiert zuerst in der Fabrik?", opciones: ["Die Bohnen werden gereinigt.", "Zucker und Milch werden gemischt.", "Die Tafeln werden verpackt."], correcta: 0}
+        - {tipo: elegir, enunciado: "Warum wird die Schokolade lange gemischt?", opciones: ["Damit sie weich und fein wird.", "Damit sie süß wird.", "Damit sie kalt wird."], correcta: 0}
+        - {tipo: vf, enunciado: "Heute machen Menschen fast alles mit der Hand.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was wird in deiner Region hergestellt?"
+      es: "¿Qué se produce en tu región?"
+      pide: "Responde con la pasiva (wird / werden … hergestellt)."
+      modelo: "In meiner Region werden Wein und Käse hergestellt."
+    - id: r2
+      tipo: responder
+      pregunta: "Woraus ist dein Tisch?"
+      es: "¿De qué es tu mesa?"
+      pide: "Responde con «aus»."
+      modelo: "Mein Tisch ist aus Holz und Metall."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie wird dein Lieblingsessen gemacht?"
+      es: "¿Cómo se hace tu comida preferida?"
+      pide: "Di dos pasos."
+      modelo: "Zuerst werden die Kartoffeln geschnitten, dann werden sie mit Eiern gemischt."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Enseñas a una amiga alemana cómo se hace un plato típico de tu país.
+      rol_tutor: >-
+        Du bist Greta, eine Freundin, und möchtest ein typisches Gericht aus dem Land des Lerners kochen. Frag nach dem Rezept, Schritt
+        für Schritt: Was wird zuerst gemacht? Was wird gemischt? Wie lange wird es gekocht? Was wird dazu getrunken?
+        Benutze das Passiv und verstehe einmal etwas falsch. Duze den Lerner.
+      objetivos:
+        - {id: plato, texto: "Di qué plato es y qué lleva"}
+        - {id: pasos, texto: "Explica los pasos en orden (zuerst wird …, dann …)"}
+        - {id: tiempo, texto: "Di cuánto tiempo hace falta"}
+        - {id: consejo, texto: "Da un truco o un consejo"}

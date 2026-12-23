@@ -1,0 +1,120 @@
+id: b1.1-u4-l1
+titulo: "Ich versuche, jeden Tag zu lernen."
+objetivos:
+  - Hablar de tus intentos, ganas y dificultades
+  - Usar zu + infinitivo
+vocabulario: [verstehen, versuchen, vorhaben, chance, weiterbildung, anstrengend, sich-lohnen, wiederholen, aussprache, fortschritt]
+
+gramatica:
+  tema: infinitiv-zu
+  teoria:
+    - id: t1
+      titulo: "zu + infinitivo, al final"
+      texto: |
+        Cuando un verbo depende de otra expresión, el alemán pone **zu** delante del infinitivo, **al final**. En
+        español a veces hay *de, a, en…* o nada: siempre es **zu**.
+      cabecera: ["principio", "…zu + infinitivo", "español"]
+      tabla:
+        - ["Ich **versuche**,", "jeden Tag **zu lernen**.", "Intento estudiar cada día."]
+        - ["Ich habe **vor**,", "nach Wien **zu fahren**.", "Tengo previsto ir a Viena."]
+        - ["Ich habe **keine Lust**,", "heute **zu kochen**.", "No tengo ganas de cocinar."]
+        - ["Es ist **schwierig**,", "alles **zu verstehen**.", "Es difícil entenderlo todo."]
+      check:
+        pregunta: "Ich habe keine Zeit, dich ___."
+        opciones: ["zu besuchen", "besuchen", "besuchen zu"]
+        correcta: 0
+        explicacion: "**zu** justo delante del infinitivo, al final."
+    - id: t2
+      titulo: "Verbos separables: zu en medio"
+      texto: |
+        En los separables, **zu** se mete **entre** la partícula y el verbo, todo junto.
+      cabecera: ["infinitivo", "con zu", "ejemplo"]
+      tabla:
+        - ["aufstehen", "auf**zu**stehen", "Ich versuche, früher aufzustehen."]
+        - ["anrufen", "an**zu**rufen", "Vergiss nicht, mich anzurufen!"]
+        - ["mitkommen", "mit**zu**kommen", "Hast du Lust, mitzukommen?"]
+      check:
+        pregunta: "Es ist wichtig, das Formular ___."
+        opciones: ["auszufüllen", "zu ausfüllen", "auszu füllen"]
+        correcta: 0
+        explicacion: "*aus**zu**füllen*, en una palabra."
+    - id: t3
+      titulo: "¿Cuándo NO se pone zu?"
+      texto: |
+        Nunca después de los **modales** (*können, müssen, wollen, sollen, dürfen, möchten*), ni de **werden**,
+        **gehen** o **lassen**.
+      ejemplos:
+        - {de: "Ich muss die Aussprache üben.", es: "Tengo que practicar la pronunciación."}
+        - {de: "Ich gehe heute schwimmen.", es: "Hoy voy a nadar."}
+        - {de: "Ich werde die Lektion wiederholen.", es: "Repasaré la lección."}
+        - {de: "Es lohnt sich, jeden Tag ein bisschen zu lernen.", es: "Vale la pena estudiar un poco cada día."}
+      check:
+        pregunta: "Ich möchte besser Deutsch ___."
+        opciones: ["sprechen", "zu sprechen", "gesprochen"]
+        correcta: 0
+        explicacion: "Después de un modal, sin *zu*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich versuche, mehr [zu lesen; lesen] und jeden Tag Vokabeln [zu wiederholen; wiederholen]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Vergiss nicht, das Licht ___!", opciones: ["auszuschalten", "zu ausschalten", "ausschalten"], correcta: 0, explicacion: "Separable: aus**zu**schalten."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Es", "ist", "nicht einfach", "Deutsch", "zu lernen"], soluciones: ["Es ist nicht einfach, Deutsch zu lernen."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Du musst mehr Geduld ___.", opciones: ["haben", "zu haben", "hast"], correcta: 0, explicacion: "Modal: sin *zu*."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Wir haben vor, eine Weiterbildung ___.", opciones: ["zu machen", "machen", "machen werden"], correcta: 0, explicacion: "*vorhaben* + **zu** + infinitivo."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Hast du Lust, heute Abend [mitzukommen; mitkommen]? Wir wollen ins Kino [gehen; ir]."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Es", "lohnt", "sich", "diesen Kurs", "zu machen"], soluciones: ["Es lohnt sich, diesen Kurs zu machen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mit 52 wieder in die Schule
+      texto: |
+        Ivana Petrović arbeitet seit zwanzig Jahren als Verkäuferin. Letztes Jahr hat sie angefangen, abends eine Weiterbildung zur
+        Buchhalterin zu machen. «Meine Kinder sind groß und ich hatte Lust, etwas Neues zu lernen», erzählt sie.
+        Am Anfang war es sehr anstrengend, nach der Arbeit noch drei Stunden im Kurs zu sitzen. «Ich habe oft versucht, zu Hause
+        alles zu wiederholen, aber dann bin ich am Tisch eingeschlafen!» Jetzt lernt sie lieber morgens eine halbe Stunde. Sie macht
+        große Fortschritte und hat nur noch Probleme mit den vielen Fachwörtern.
+        Im Sommer ist die Prüfung. Danach hat sie vor, eine neue Stelle zu suchen. «Es ist nie zu spät. Es lohnt sich, die Chance zu
+        nutzen!»
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum macht Ivana die Weiterbildung?", opciones: ["Sie wollte etwas Neues lernen.", "Ihr Chef wollte es.", "Sie hat keine Arbeit."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann lernt sie jetzt zu Hause?", opciones: ["morgens", "abends", "am Wochenende"], correcta: 0}
+        - {tipo: vf, enunciado: "Nach der Prüfung möchte sie als Verkäuferin weiterarbeiten.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist für dich beim Deutschlernen schwierig?"
+      es: "¿Qué te resulta difícil del alemán?"
+      pide: "Responde con «Es ist schwierig, … zu …»."
+      modelo: "Es ist schwierig, schnelle Gespräche zu verstehen."
+    - id: r2
+      tipo: responder
+      pregunta: "Was hast du am Wochenende vor?"
+      es: "¿Qué tienes previsto para el fin de semana?"
+      pide: "Responde con «Ich habe vor, … zu …»."
+      modelo: "Ich habe vor, meine Eltern zu besuchen."
+    - id: r3
+      tipo: responder
+      pregunta: "Wozu hast du heute keine Lust?"
+      es: "¿Qué no te apetece hacer hoy?"
+      pide: "Responde con «Ich habe keine Lust, … zu …»."
+      modelo: "Ich habe keine Lust, heute zu kochen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Hablas con una orientadora de una academia sobre cómo aprendes y qué te cuesta.
+      rol_tutor: >-
+        Du bist Frau Arndt, Beraterin in einer Sprachschule. Frag den Lerner, seit wann er Deutsch lernt, was ihm leichtfällt und was
+        schwierig ist, wie oft er versucht zu üben und was er als Nächstes vorhat. Gib ihm zwei praktische Tipps mit zu + Infinitiv
+        und frag, ob er das versuchen möchte. Sieze den Lerner.
+      objetivos:
+        - {id: aprender, texto: "Cuenta desde cuándo y cómo aprendes alemán"}
+        - {id: dificil, texto: "Di qué te cuesta (Es ist schwierig, … zu …)"}
+        - {id: intento, texto: "Di qué intentas hacer (Ich versuche, … zu …)"}
+        - {id: plan, texto: "Di qué tienes previsto (Ich habe vor, … zu …)"}

@@ -1,0 +1,128 @@
+id: b1.1-u1-l2
+titulo: "Plötzlich kam ein Mann herein."
+objetivos:
+  - Contar un suceso paso a paso
+  - Usar el Präteritum de los verbos irregulares más frecuentes
+vocabulario: [geschichte, ploetzlich, laufen, fallen, angst, dieb, stehlen, polizei, verschwinden, rufen]
+
+gramatica:
+  tema: praeteritum-unregelmaessig
+  teoria:
+    - id: t1
+      titulo: "Los irregulares: cambia la vocal"
+      texto: |
+        Los irregulares cambian la vocal y **no llevan -te**. *Ich* y *er* van **sin terminación**.
+      cabecera: ["persona", "gehen", "kommen"]
+      tabla:
+        - ["ich", "g**i**ng", "k**a**m"]
+        - ["du", "gingst", "kamst"]
+        - ["er / sie / es", "g**i**ng", "k**a**m"]
+        - ["wir", "gingen", "kamen"]
+        - ["ihr", "gingt", "kamt"]
+        - ["sie / Sie", "gingen", "kamen"]
+      ojo: "Nunca *er gingt* ni *ich gingte*: **er ging, ich ging**."
+      check:
+        pregunta: "Der Mann ___ in das Café."
+        opciones: ["ging", "gingt", "gehte"]
+        correcta: 0
+        explicacion: "Irregular y sin terminación: **ging**."
+    - id: t2
+      titulo: "Los que más vas a leer"
+      texto: |
+        Apréndelos en grupos de tres: infinitivo, Präteritum y participio.
+      cabecera: ["infinitivo", "Präteritum", "español"]
+      tabla:
+        - ["sehen", "**sah**", "vio"]
+        - ["finden", "**fand**", "encontró"]
+        - ["geben", "**gab**", "dio (*es gab*: había)"]
+        - ["nehmen", "**nahm**", "cogió"]
+        - ["sprechen", "**sprach**", "habló"]
+        - ["laufen", "**lief**", "corrió"]
+        - ["rufen", "**rief**", "gritó"]
+        - ["bleiben", "**blieb**", "se quedó"]
+        - ["stehen", "**stand**", "estaba de pie"]
+        - ["fahren", "**fuhr**", "fue (en vehículo)"]
+      check:
+        pregunta: "Sie ___ ihre Tasche nicht mehr."
+        opciones: ["fand", "findete", "gefunden"]
+        correcta: 0
+        explicacion: "*finden* → **fand**."
+    - id: t3
+      titulo: "Mixtos: vocal nueva y además -te"
+      texto: |
+        Unos pocos hacen las dos cosas. Los separables ponen la partícula **al final**, como siempre.
+      cabecera: ["infinitivo", "Präteritum", "ejemplo"]
+      tabla:
+        - ["denken", "d**ach**te", "Ich dachte an dich."]
+        - ["bringen", "br**ach**te", "Er brachte Kaffee."]
+        - ["wissen", "w**u**sste", "Niemand wusste es."]
+        - ["kennen", "k**a**nnte", "Ich kannte ihn nicht."]
+        - ["anrufen", "**rief** … **an**", "Sie rief die Polizei an."]
+      check:
+        pregunta: "Er ___ sofort die Polizei ___."
+        opciones: ["rief … an", "anrief … –", "rufte … an"]
+        correcta: 0
+        explicacion: "Separable: **rief** … **an**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Plötzlich [kam; kommen] ein Mann und [ging; gehen] zum Tisch."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Der Dieb ___ sehr schnell.", opciones: ["lief", "laufte", "lauf"], correcta: 0, explicacion: "*laufen* → **lief**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Dann", "nahm", "er", "die Tasche", "und", "verschwand"], soluciones: ["Dann nahm er die Tasche und verschwand."]}
+    - {id: e4, tipo: huecos, teoria: t2, texto: "Ich [sah; sehen] ihn, aber ich [blieb; bleiben] ruhig."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Niemand ___ den Mann.", opciones: ["kannte", "kennte", "kann"], correcta: 0, explicacion: "Mixto: *kennen* → k**a**nn**te**."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Früher ___ es hier kein Internet.", opciones: ["gab", "gibt", "gegeben"], correcta: 0, explicacion: "*es gibt* → es **gab**."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Die Kellnerin", "rief", "die Polizei", "an"], soluciones: ["Die Kellnerin rief die Polizei an."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Der Dieb im Café
+      texto: |
+        Es war ein ruhiger Montagmorgen. Ich saß in einem Café und las die Zeitung. Am Tisch neben mir trank eine alte Frau
+        einen Tee. Plötzlich kam ein junger Mann herein. Er sah sich kurz um, nahm die Tasche der Frau und lief zur Tür.
+        Die Frau rief laut: «Hilfe!» Alle standen auf, aber niemand wusste, was er tun sollte. Da passierte etwas
+        Komisches: Vor der Tür stand ein großer Hund. Der Dieb hatte Angst und fiel über einen Stuhl. Die Kellnerin gab der Frau
+        die Tasche zurück und rief die Polizei an. Der Hund bekam eine große Wurst.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was wollte der junge Mann?", opciones: ["eine Tasche stehlen", "einen Tee trinken", "die Zeitung lesen"], correcta: 0}
+        - {tipo: elegir, enunciado: "Warum fiel der Dieb?", opciones: ["Er hatte Angst vor dem Hund.", "Die Kellnerin hielt ihn.", "Er war müde."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Frau bekam ihre Tasche zurück.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hat dir schon einmal jemand etwas gestohlen?"
+      es: "¿Te han robado algo alguna vez?"
+      pide: "Responde y cuenta qué pasó."
+      modelo: "Ja, in Rom hat ein Dieb mein Handy gestohlen."
+    - id: r2
+      tipo: responder
+      pregunta: "Wovor hattest du als Kind Angst?"
+      es: "¿De qué tenías miedo de niño?"
+      pide: "Responde con «Ich hatte Angst vor …»."
+      modelo: "Ich hatte Angst vor großen Hunden."
+    - id: r3
+      tipo: responder
+      pregunta: "Was ist gestern passiert?"
+      es: "¿Qué pasó ayer?"
+      pide: "Cuenta algo con «plötzlich»."
+      modelo: "Ich war im Bus. Plötzlich rief jemand meinen Namen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Has visto un robo en un café y un policía te pide que cuentes lo que pasó.
+      rol_tutor: >-
+        Du bist Kommissar Brandt von der Polizei. In einem Café hat jemand eine Tasche gestohlen und der Lerner war dort. Frag
+        nacheinander: Wo waren Sie? Was haben Sie gesehen? Was machte der Mann dann? Wie sah er aus? Was machten die anderen
+        Leute? Frag nach, wenn etwas nicht klar ist. Sieze den Lerner.
+      objetivos:
+        - {id: donde, texto: "Di dónde estabas y qué hacías"}
+        - {id: suceso, texto: "Cuenta qué pasó, en orden"}
+        - {id: persona, texto: "Describe al ladrón"}
+        - {id: final, texto: "Cuenta cómo terminó todo"}

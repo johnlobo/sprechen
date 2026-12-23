@@ -1,0 +1,117 @@
+id: b1.1-u5-l3
+titulo: "Meiner Meinung nach brauchen wir mehr Radwege."
+objetivos:
+  - Dar tu opinión en un debate
+  - Presentar los dos lados de un tema (einerseits … andererseits)
+vocabulario: [meiner-meinung-nach, einerseits, andererseits, buerger, radweg, oeffentlich, verkehrsmittel, zustimmen, stattdessen, verbieten]
+
+gramatica:
+  tema: diskutieren
+  teoria:
+    - id: t1
+      titulo: "Dar tu opinión"
+      texto: |
+        **Meiner Meinung nach** ocupa la 1.ª posición: después va el verbo. No lleva *dass*.
+      cabecera: ["inicio", "sigue con…"]
+      tabla:
+        - ["**Meiner Meinung nach**", "**brauchen** wir mehr Busse."]
+        - ["**Ich finde / Ich bin der Meinung,**", "**dass** wir mehr Busse **brauchen**."]
+        - ["**Für mich ist es wichtig,**", "weniger Auto **zu fahren**."]
+      check:
+        pregunta: "Meiner Meinung nach ___ zu teuer."
+        opciones: ["ist der Bus", "der Bus ist", "dass der Bus ist"]
+        correcta: 0
+        explicacion: "1.ª posición ocupada → verbo."
+    - id: t2
+      titulo: "Los dos lados: einerseits … andererseits"
+      texto: |
+        **Por un lado… por otro…** Las dos palabras suelen ir en 1.ª posición, seguidas del verbo.
+      ejemplos:
+        - {de: "Einerseits ist das Auto praktisch, andererseits ist es schlecht für die Umwelt.", es: "Por un lado el coche es práctico; por otro, es malo para el medio ambiente."}
+        - {de: "Einerseits möchte ich helfen, andererseits habe ich wenig Zeit.", es: "Por un lado quiero ayudar; por otro, tengo poco tiempo."}
+        - {de: "Man sollte Autos nicht verbieten. Stattdessen könnte man den Bus günstiger machen.", es: "No habría que prohibir los coches. En vez de eso, se podría abaratar el autobús."}
+      check:
+        pregunta: "Einerseits ist die Idee gut, andererseits ___ viel Geld."
+        opciones: ["kostet sie", "sie kostet", "kosten sie"]
+        correcta: 0
+        explicacion: "*andererseits* en 1.ª posición → verbo."
+    - id: t3
+      titulo: "Estar de acuerdo o no"
+      texto: |
+        *zustimmen* es separable y lleva **dativo**: *Ich stimme **dir** zu*. Para llevar la contraria, empieza por reconocer
+        algo.
+      cabecera: ["de acuerdo", "en desacuerdo"]
+      tabla:
+        - ["Da stimme ich dir zu.", "Da bin ich anderer Meinung."]
+        - ["Das stimmt, genau!", "Das sehe ich anders."]
+        - ["Da hast du recht.", "Das ist richtig, **aber** …"]
+      check:
+        pregunta: "Ich stimme ___ zu, Frau Berg."
+        opciones: ["Ihnen", "Sie", "Ihr"]
+        correcta: 0
+        explicacion: "*zustimmen* + dativo: **Ihnen**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: ordenar, teoria: t1, fichas: ["Meiner Meinung nach", "sollte", "der Bus", "kostenlos", "sein"], soluciones: ["Meiner Meinung nach sollte der Bus kostenlos sein."]}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich bin der Meinung, dass wir mehr Radwege ___.", opciones: ["brauchen", "brauchen wir", "zu brauchen"], correcta: 0, explicacion: "*dass* → verbo al final."}
+    - {id: e3, tipo: huecos, teoria: t2, texto: "[Einerseits; por un lado] ist die Stadt laut, [andererseits; por otro lado] gibt es viel Kultur."}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Da stimme ich ___ zu, Paul.", opciones: ["dir", "dich", "du"], correcta: 0, explicacion: "*zustimmen* + dativo: **dir**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich nehme nicht das Flugzeug. ___ fahre ich mit dem Zug.", opciones: ["Stattdessen", "Obwohl", "Einerseits"], correcta: 0, explicacion: "En vez de eso: **stattdessen**."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Meiner [Meinung; opinión] nach [ist; sein] das keine gute Lösung."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Das", "ist", "richtig", "aber", "es", "kostet", "zu viel"], soluciones: ["Das ist richtig, aber es kostet zu viel."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Innenstadt ohne Autos?
+      texto: |
+        Die Stadt Neuburg möchte ab nächstem Jahr Autos in der Innenstadt verbieten. Wir haben Bürger nach ihrer Meinung gefragt.
+        Petra Holm, 45, hat ein Blumengeschäft: «Einerseits verstehe ich die Idee, die Luft ist wirklich schlecht. Andererseits habe ich
+        Angst um mein Geschäft. Viele meiner Kunden kommen mit dem Auto.»
+        Deniz Aydin, 28, Student: «Endlich! Meiner Meinung nach gehört die Stadt den Menschen und nicht den Autos. Mit mehr Radwegen und
+        Bäumen wird das Zentrum viel schöner.»
+        Horst Krämer, 71: «Ich kann nicht mehr gut laufen und wohne außerhalb. Der Bus fährt nur einmal in der Stunde. Statt Autos zu verbieten,
+        sollte man zuerst die öffentlichen Verkehrsmittel verbessern.»
+      preguntas:
+        - {tipo: elegir, enunciado: "Wer ist klar für die Idee?", opciones: ["Deniz Aydin", "Petra Holm", "Horst Krämer"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wovor hat Petra Holm Angst?", opciones: ["Sie könnte Kunden verlieren.", "Die Luft wird schlechter.", "Der Bus fährt nicht mehr."], correcta: 0}
+        - {tipo: vf, enunciado: "Horst Krämer findet, dass man zuerst den Busverkehr verbessern sollte.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Sollte man Autos im Zentrum verbieten?"
+      es: "¿Habría que prohibir los coches en el centro?"
+      pide: "Opina con «Meiner Meinung nach …»."
+      modelo: "Meiner Meinung nach ist das gut, weil die Luft besser wird."
+    - id: r2
+      tipo: responder
+      pregunta: "Ich finde, dass Fliegen viel teurer werden muss."
+      es: "Creo que volar tiene que ser mucho más caro."
+      pide: "Di si estás de acuerdo y por qué."
+      modelo: "Da stimme ich dir nicht zu. Dann können nur reiche Leute reisen."
+    - id: r3
+      tipo: responder
+      pregunta: "Was ist gut und was ist schlecht am Leben in der Stadt?"
+      es: "¿Qué tiene de bueno y de malo vivir en la ciudad?"
+      pide: "Responde con «Einerseits …, andererseits …»."
+      modelo: "Einerseits gibt es viel Kultur, andererseits ist es laut und teuer."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Debate de barrio. El ayuntamiento quiere cerrar el centro a los coches y hablas con un vecino.
+      rol_tutor: >-
+        Du bist Horst Krämer, 71, und gegen das Autoverbot in der Innenstadt, weil der Bus nur einmal in der Stunde fährt. Diskutiere höflich
+        mit dem Lerner. Frag nach seiner Meinung und nach Gründen, nenne Gegenargumente (Geschäfte, alte Leute) und gib ihm auch
+        einmal recht. Sucht am Ende einen Kompromiss. Sieze den Lerner.
+      objetivos:
+        - {id: opinion, texto: "Da tu opinión (Meiner Meinung nach …)"}
+        - {id: razon, texto: "Da dos razones o ejemplos"}
+        - {id: reaccion, texto: "Responde a un argumento suyo (de acuerdo o no)"}
+        - {id: compromiso, texto: "Propón una solución intermedia"}

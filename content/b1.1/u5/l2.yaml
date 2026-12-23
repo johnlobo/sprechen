@@ -1,0 +1,122 @@
+id: b1.1-u5-l2
+titulo: "Wegen der Hitze"
+objetivos:
+  - Hablar de causas y consecuencias
+  - Usar el genitivo y wegen, während, trotz
+vocabulario: [wegen, waehrend, trotz, ursache, folge, energie, verbrauch, lebensmittel, wegwerfen, hitze]
+
+gramatica:
+  tema: genitiv
+  teoria:
+    - id: t1
+      titulo: "El genitivo: «de» sin preposición"
+      texto: |
+        Une dos nombres: *das Büro **des Chefs***, el despacho **del** jefe. Masculino y neutro añaden **-s** (o
+        **-es** en palabras cortas) al nombre.
+      cabecera: ["", "genitivo", "español"]
+      tabla:
+        - ["der", "die Farbe **des** Auto**s**", "el color del coche"]
+        - ["die", "die Folgen **der** Hitze", "las consecuencias del calor"]
+        - ["das", "die Eltern **des** Kind**es**", "los padres del niño"]
+        - ["plural", "die Meinung **der** Bürger", "la opinión de los ciudadanos"]
+        - ["ein / mein", "das Haus **meines** Vater**s** / **meiner** Mutter", "la casa de mi padre / madre"]
+      ojo: "Con nombres propios va delante y sin apóstrofo: *Ann**as** Auto*, el coche de Anna."
+      check:
+        pregunta: "Das ist das Auto ___."
+        opciones: ["meines Bruders", "meinen Bruder", "mein Bruders"]
+        correcta: 0
+        explicacion: "Masculino: mein**es** Bruder**s**."
+    - id: t2
+      titulo: "¿Genitivo o von?"
+      texto: |
+        Al hablar se oye mucho ***von*** + dativo: *das Auto **von meinem Bruder***. Es correcto en una conversación.
+        Por escrito y en noticias, mejor el genitivo.
+      cabecera: ["al hablar", "por escrito"]
+      tabla:
+        - ["die Ursache **vom** Problem", "die Ursache **des Problems**"]
+        - ["die Kollegen **von** meiner Chefin", "die Kollegen **meiner Chefin**"]
+      check:
+        pregunta: "Zeitung: «Die Ursache ___ ist noch nicht bekannt.»"
+        opciones: ["des Unfalls", "der Unfall", "dem Unfall"]
+        correcta: 0
+        explicacion: "*der Unfall* → **des** Unfall**s**."
+    - id: t3
+      titulo: "wegen, während, trotz + genitivo"
+      texto: |
+        Estas preposiciones llevan genitivo. Son el equivalente en nombre de *weil* y *obwohl*:
+      cabecera: ["preposición", "ejemplo", "español"]
+      tabla:
+        - ["**wegen**", "**wegen des** Regens", "a causa de la lluvia"]
+        - ["**während**", "**während der** Arbeit", "durante el trabajo"]
+        - ["**trotz**", "**trotz der** Hitze", "a pesar del calor"]
+      ojo: "Detrás va un **nombre**, no una frase: *wegen des Regens*, pero *weil es regnet*."
+      check:
+        pregunta: "___ des schlechten Wetters sind wir spazieren gegangen."
+        opciones: ["Trotz", "Obwohl", "Trotzdem"]
+        correcta: 0
+        explicacion: "Delante de un nombre: **trotz**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Die Meinung [der; die] Bürger ist wichtig. Das ist das Büro [des; der] Chefs."}
+    - {id: e2, tipo: elegir, teoria: t3, pregunta: "___ der Hitze trinken wir viel Wasser.", opciones: ["Wegen", "Weil", "Während dass"], correcta: 0, explicacion: "Causa + nombre: **wegen**."}
+    - {id: e3, tipo: ordenar, teoria: t3, fichas: ["Während", "des Films", "darf", "man", "nicht", "telefonieren"], soluciones: ["Während des Films darf man nicht telefonieren."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Der Verbrauch ___ ist zu hoch.", opciones: ["des Autos", "der Auto", "dem Autos"], correcta: 0, explicacion: "*das Auto* → **des** Auto**s**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Wir haben das Fenster offen, ___ es so heiß ist.", opciones: ["weil", "wegen", "während der"], correcta: 0, explicacion: "Detrás hay una frase con verbo: **weil**."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Das ist die Wohnung [meiner; mein] Mutter und das Fahrrad [meines; mein] Vaters."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Trotz", "der Kälte", "gehen", "wir", "schwimmen"], soluciones: ["Trotz der Kälte gehen wir schwimmen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Zu gut für die Tonne
+      texto: |
+        In Deutschland werden jedes Jahr rund elf Millionen Tonnen Lebensmittel weggeworfen. Mehr als die Hälfte davon kommt aus
+        privaten Haushalten. Was sind die Ursachen des Problems?
+        Viele Menschen kaufen zu viel, weil es billige Angebote gibt. Andere verstehen das Datum auf der Packung falsch: «Mindestens
+        haltbar bis» bedeutet nicht, dass man das Produkt danach nicht mehr essen kann. Ein Joghurt ist oft noch Wochen später gut.
+        Die Folgen für die Umwelt sind groß, denn für die Produktion der Lebensmittel werden viel Wasser und Energie verbraucht.
+        Seit einigen Jahren gibt es deshalb Apps, mit denen Restaurants und Bäckereien am Ende des Tages ihre Reste günstig verkaufen.
+        Trotz des Erfolgs dieser Apps ist der Müllberg aber noch immer sehr hoch.
+      preguntas:
+        - {tipo: elegir, enunciado: "Woher kommen die meisten weggeworfenen Lebensmittel?", opciones: ["aus privaten Haushalten", "aus Restaurants", "aus Bäckereien"], correcta: 0}
+        - {tipo: vf, enunciado: "Nach dem Datum auf der Packung darf man das Produkt nicht mehr essen.", correcta: false}
+        - {tipo: elegir, enunciado: "Was machen die Apps?", opciones: ["Man kann damit günstig Reste kaufen.", "Sie erklären das Datum.", "Sie messen das Wasser."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wirfst du manchmal Lebensmittel weg?"
+      es: "¿Tiras a veces comida?"
+      pide: "Responde y di por qué."
+      modelo: "Ja, manchmal, weil ich zu viel gekauft habe."
+    - id: r2
+      tipo: responder
+      pregunta: "Was machst du während der Mittagspause?"
+      es: "¿Qué haces durante la pausa de la comida?"
+      pide: "Responde con «Während der Pause …»."
+      modelo: "Während der Pause gehe ich ein bisschen spazieren."
+    - id: r3
+      tipo: responder
+      pregunta: "Was machst du, wenn es im Sommer sehr heiß ist?"
+      es: "¿Qué haces cuando hace mucho calor en verano?"
+      pide: "Responde con «Wegen der Hitze …»."
+      modelo: "Wegen der Hitze bleibe ich am Nachmittag zu Hause."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una periodista te entrevista en el supermercado sobre el desperdicio de comida.
+      rol_tutor: >-
+        Du bist Reporterin beim Radio und machst eine Umfrage im Supermarkt zum Thema Lebensmittel im Müll. Frag den Lerner: Wie oft
+        werfen Sie Lebensmittel weg? Was sind die Gründe? Was machen Sie mit Resten? Was sollte der Supermarkt ändern? Nenne einmal
+        eine überraschende Zahl: elf Millionen Tonnen im Jahr. Sieze den Lerner.
+      objetivos:
+        - {id: frecuencia, texto: "Di si tiras comida y con qué frecuencia"}
+        - {id: causa, texto: "Explica las causas (weil, wegen)"}
+        - {id: restos, texto: "Di qué haces con las sobras"}
+        - {id: propuesta, texto: "Propón algo para el supermercado"}

@@ -1,0 +1,120 @@
+id: b1.1-u2-l1
+titulo: "Ich habe einen Kollegen, der immer lacht."
+objetivos:
+  - Describir el carácter de una persona
+  - Unir frases con der, die, das (relativo, sujeto)
+vocabulario: [charakter, freundlich, zuverlaessig, geduldig, hilfsbereit, schuechtern, neugierig, humor, ehrlich, streng]
+
+gramatica:
+  tema: relativsatz-nominativ
+  teoria:
+    - id: t1
+      titulo: "der, die, das = que"
+      texto: |
+        Para describir a alguien con una frase, el español usa **que**. El alemán usa **der, die o das**, según el
+        **género de la palabra anterior**. El verbo va **al final**, y siempre hay coma.
+      cabecera: ["género", "ejemplo", "español"]
+      tabla:
+        - ["der", "der Mann, **der** hier **wohnt**", "el hombre que vive aquí"]
+        - ["die", "die Frau, **die** hier **arbeitet**", "la mujer que trabaja aquí"]
+        - ["das", "das Kind, **das** dort **spielt**", "el niño que juega allí"]
+        - ["plural", "die Leute, **die** immer **helfen**", "la gente que siempre ayuda"]
+      ojo: "Nunca *dass*: *der Mann, **der**…*. **dass** solo une frases después de verbos como *ich glaube, dass…*"
+      check:
+        pregunta: "Ich habe eine Chefin, ___ sehr geduldig ist."
+        opciones: ["die", "der", "dass"]
+        correcta: 0
+        explicacion: "*die Chefin* → **die**."
+    - id: t2
+      titulo: "En medio de la frase"
+      texto: |
+        La frase de relativo va pegada a su palabra, aunque parta en dos la principal. Entonces lleva **dos comas**.
+      ejemplos:
+        - {de: "Der Kollege, der neben mir sitzt, ist schüchtern.", es: "El compañero que se sienta a mi lado es tímido."}
+        - {de: "Die Nachbarin, die oben wohnt, ist sehr hilfsbereit.", es: "La vecina que vive arriba es muy servicial."}
+        - {de: "Ich mag Menschen, die Humor haben.", es: "Me gustan las personas que tienen sentido del humor."}
+      check:
+        pregunta: "Der Lehrer, der Mathe ___, ist streng."
+        opciones: ["unterrichtet", "er unterrichtet", "unterrichtet er"]
+        correcta: 0
+        explicacion: "El relativo ya es el sujeto: no añadas *er*."
+    - id: t3
+      titulo: "Hablar del carácter"
+      texto: |
+        Pregunta: ***Wie ist** er denn so?* (¿cómo es él?). Para suavizar un defecto: *ein bisschen*, *manchmal zu*.
+      cabecera: ["positivo", "no tan positivo"]
+      tabla:
+        - ["freundlich (amable)", "streng (estricto)"]
+        - ["zuverlässig (de fiar)", "schüchtern (tímido)"]
+        - ["ehrlich (sincero)", "manchmal zu direkt"]
+        - ["geduldig (paciente)", "**un**geduldig (impaciente)"]
+      ojo: "Con **un-** formas muchos contrarios: *unfreundlich, unzuverlässig, unehrlich*."
+      check:
+        pregunta: "Er kommt immer pünktlich und macht, was er verspricht. Er ist ___."
+        opciones: ["zuverlässig", "schüchtern", "neugierig"]
+        correcta: 0
+        explicacion: "**zuverlässig** = de fiar, cumplidor."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Das ist der Nachbar, [der; que] immer hilft. Und das ist die Frau, [die; que] nebenan wohnt."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Kennst du das Mädchen, ___ dort steht?", opciones: ["das", "die", "der"], correcta: 0, explicacion: "*das Mädchen* → **das**, aunque sea una chica."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Ich", "mag", "Leute", "die", "ehrlich", "sind"], soluciones: ["Ich mag Leute, die ehrlich sind."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Der Kollege, ___, ist neu.", opciones: ["der dort sitzt", "der sitzt dort", "dort der sitzt"], correcta: 0, explicacion: "Relativo + … + verbo al final."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Sie fragt immer alles. Sie ist sehr ___.", opciones: ["neugierig", "geduldig", "zuverlässig"], correcta: 0, explicacion: "**neugierig** = curiosa."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Wir suchen Kollegen, [die; que] geduldig [sind; sein]."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Der Mann", "der", "oben", "wohnt", "ist", "sehr freundlich"], soluciones: ["Der Mann, der oben wohnt, ist sehr freundlich."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mein neues Team
+      texto: |
+        Seit März arbeite ich in einem neuen Team. Da ist zuerst Ralf, der Chef. Er ist streng, aber ehrlich, und das finde ich
+        gut. Dann gibt es Sabine, die seit zwanzig Jahren in der Firma arbeitet. Sie ist die Person, die alles weiß und immer
+        hilfsbereit ist. Onur, der neben mir sitzt, ist sehr schüchtern. In der ersten Woche hat er nur «Hallo» gesagt! Jetzt
+        weiß ich, dass er viel Humor hat.
+        Nur Klaus ist ein bisschen schwierig. Er ist ein Mensch, der nie zuhört und immer recht haben will. Aber zum Glück
+        arbeitet er oft zu Hause.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wer ist hilfsbereit?", opciones: ["Sabine", "Klaus", "Ralf"], correcta: 0}
+        - {tipo: vf, enunciado: "Onur hat keinen Humor.", correcta: false}
+        - {tipo: elegir, enunciado: "Was ist das Problem mit Klaus?", opciones: ["Er hört nicht zu.", "Er ist zu schüchtern.", "Er kommt nie pünktlich."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie ist dein bester Freund oder deine beste Freundin?"
+      es: "¿Cómo es tu mejor amigo o amiga?"
+      pide: "Di dos rasgos de su carácter."
+      modelo: "Meine beste Freundin ist sehr ehrlich und hat viel Humor."
+    - id: r2
+      tipo: responder
+      pregunta: "Welche Menschen magst du?"
+      es: "¿Qué gente te gusta?"
+      pide: "Responde con «Ich mag Menschen, die …»."
+      modelo: "Ich mag Menschen, die ehrlich und freundlich sind."
+    - id: r3
+      tipo: responder
+      pregunta: "Und du? Wie bist du denn so?"
+      es: "¿Y tú? ¿Cómo eres?"
+      pide: "Descríbete."
+      modelo: "Ich bin geduldig, aber manchmal ein bisschen schüchtern."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una amiga va a empezar en tu empresa y quiere saber cómo son tus compañeros.
+      rol_tutor: >-
+        Du bist Hanna, eine Freundin des Lerners, und fängst nächste Woche in seiner Firma an. Frag neugierig nach den Kollegen: Wie
+        ist der Chef? Wer hilft gern? Mit wem muss man vorsichtig sein? Benutze Relativsätze, zum Beispiel: Gibt es
+        jemanden, der …? Du bist ein bisschen nervös. Duze den Lerner.
+      objetivos:
+        - {id: jefe, texto: "Describe el carácter de tu jefe o jefa"}
+        - {id: relativo, texto: "Habla de un compañero con una frase de relativo (…, der / die …)"}
+        - {id: dificil, texto: "Habla de alguien un poco difícil, con tacto"}
+        - {id: consejo, texto: "Dale un consejo para el primer día"}

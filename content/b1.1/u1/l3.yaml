@@ -1,0 +1,119 @@
+id: b1.1-u1-l3
+titulo: "Als sie zwanzig war, gründete sie eine Firma."
+objetivos:
+  - Contar la vida de una persona
+  - Elegir entre als y wenn
+vocabulario: [als-conj, heiraten, sterben, gruenden, beruehmt, erfinden, krieg, jahrhundert, auswandern, erfolg]
+
+gramatica:
+  tema: als-wenn
+  teoria:
+    - id: t1
+      titulo: "als: cuando, una sola vez en el pasado"
+      texto: |
+        Para un momento o una etapa **única del pasado**, *cuando* se dice **als**. El verbo va al final, y si la
+        frase con *als* va primero, después de la coma viene el otro verbo.
+      cabecera: ["als …", "frase principal"]
+      tabla:
+        - ["**Als** ich ein Kind **war**,", "**wohnten** wir in Köln."]
+        - ["**Als** der Krieg **begann**,", "**wanderte** sie nach Mexiko aus."]
+        - ["**Als** er 30 **war**,", "**gründete** er eine Firma."]
+      check:
+        pregunta: "___ ich zehn war, zogen wir nach Bonn."
+        opciones: ["Als", "Wenn", "Wann"]
+        correcta: 0
+        explicacion: "Una vez, en el pasado: **als**."
+    - id: t2
+      titulo: "als, wenn o wann"
+      texto: |
+        Los tres pueden traducirse por *cuando*:
+      cabecera: ["palabra", "uso", "ejemplo"]
+      tabla:
+        - ["**als**", "una vez en el pasado", "**Als** ich ankam, regnete es."]
+        - ["**wenn**", "presente, futuro o algo repetido", "**Wenn** ich ankomme, rufe ich an."]
+        - ["(immer) **wenn**", "cada vez que, también en pasado", "Immer **wenn** Oma kam, gab es Kuchen."]
+        - ["**wann**", "solo en preguntas", "**Wann** kommst du? Ich weiß nicht, **wann** er kommt."]
+      check:
+        pregunta: "Immer ___ ich krank war, kochte meine Mutter Suppe."
+        opciones: ["wenn", "als", "wann"]
+        correcta: 0
+        explicacion: "Algo repetido: **wenn**, aunque sea pasado."
+    - id: t3
+      titulo: "Contar una biografía"
+      texto: |
+        Un año va **sin preposición**: *1990* o *im Jahr 1990*, pero nunca *in 1990*.
+      ejemplos:
+        - {de: "Sie wurde 1901 in Berlin geboren.", es: "Nació en 1901 en Berlín."}
+        - {de: "Mit 25 heiratete sie einen Arzt.", es: "Con 25 años se casó con un médico."}
+        - {de: "Im 19. Jahrhundert wanderten viele Deutsche aus.", es: "En el siglo XIX emigraron muchos alemanes."}
+        - {de: "Er starb 1965 und wurde erst später berühmt.", es: "Murió en 1965 y no se hizo famoso hasta más tarde."}
+      ojo: "*heiraten* lleva acusativo, sin *mit*: *Sie heiratete **einen Arzt***."
+      check:
+        pregunta: "«Se casó con Paul en 2010» →"
+        opciones: ["Sie heiratete Paul 2010.", "Sie heiratete mit Paul in 2010.", "Sie heiratete Paul in 2010."]
+        correcta: 0
+        explicacion: "Sin *mit* y sin *in*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "___ sie jung war, lebte sie in Wien.", opciones: ["Als", "Wenn", "Ob"], correcta: 0, explicacion: "Una etapa única del pasado: **als**."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Immer ___ wir Zeit hatten, fuhren wir ans Meer.", opciones: ["wenn", "als", "wann"], correcta: 0, explicacion: "Repetido: (immer) **wenn**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Als", "ich", "nach Hause", "kam", "schliefen", "alle"], soluciones: ["Als ich nach Hause kam, schliefen alle."]}
+    - {id: e4, tipo: huecos, teoria: t3, texto: "Mit dreißig [gründete; gründen] er eine Firma und [heiratete; heiraten] eine Lehrerin."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich weiß nicht, ___ der Krieg begann.", opciones: ["wann", "als", "wenn"], correcta: 0, explicacion: "Pregunta indirecta: **wann**."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "[Als; cuando] mein Opa [starb; sterben], war ich zwölf."}
+    - {id: e7, tipo: elegir, teoria: t3, pregunta: "Er wanderte ___ nach Argentinien aus.", opciones: ["im Jahr 1950", "in 1950", "am 1950"], correcta: 0, explicacion: "*im Jahr 1950* o solo *1950*."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Die erste lange Autofahrt
+      texto: |
+        Bertha Benz wurde 1849 in Pforzheim geboren. Schon als Kind interessierte sie sich für Technik, aber damals durften
+        Frauen nicht studieren. 1872 heiratete sie den Ingenieur Carl Benz. Er erfand ein Auto mit Motor, aber niemand wollte
+        es kaufen.
+        Als Carl 1888 eines Morgens noch schlief, nahm Bertha das Auto und fuhr mit ihren zwei Söhnen über 100 Kilometer zu
+        ihrer Mutter. Es gab keine Tankstellen: Das Benzin kaufte sie in einer Apotheke! Als etwas kaputtging, reparierte sie
+        es selbst. Danach sprachen alle über das Auto und es wurde ein großer Erfolg. Bertha Benz starb 1944.
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum ist Bertha Benz bekannt?", opciones: ["Sie machte eine lange Autofahrt.", "Sie studierte Technik.", "Sie gründete eine Apotheke."], correcta: 0}
+        - {tipo: vf, enunciado: "Carl wusste vorher von der Fahrt.", correcta: false}
+        - {tipo: elegir, enunciado: "Wo kaufte sie das Benzin?", opciones: ["in einer Apotheke", "an einer Tankstelle", "bei ihrer Mutter"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machtest du, als du zwanzig warst?"
+      es: "¿Qué hacías cuando tenías veinte años?"
+      pide: "Empieza con «Als ich zwanzig war, …»."
+      modelo: "Als ich zwanzig war, studierte ich in Madrid."
+    - id: r2
+      tipo: responder
+      pregunta: "Erzähl von deinen Großeltern! Wie lebten sie?"
+      es: "¡Háblame de tus abuelos! ¿Cómo vivían?"
+      pide: "Cuenta dos cosas en pasado."
+      modelo: "Sie lebten auf dem Land und arbeiteten sehr viel."
+    - id: r3
+      tipo: responder
+      pregunta: "Welche berühmte Person findest du interessant?"
+      es: "¿Qué persona famosa te parece interesante?"
+      pide: "Di quién y qué hizo."
+      modelo: "Ich finde Picasso interessant. Er malte sehr viele Bilder."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En clase cada uno presenta a una persona importante. Habla de un familiar o de alguien famoso.
+      rol_tutor: >-
+        Du bist Herr Vogel, Lehrer in einem B1-Kurs. Der Lerner erzählt von einer Person, die für ihn wichtig ist. Frag: Wann und
+        wo wurde sie geboren? Was machte sie, als sie jung war? Was war ihr größter Erfolg? Warum ist sie wichtig? Zeig
+        Interesse und frag nach Details. Sieze den Lerner.
+      objetivos:
+        - {id: quien, texto: "Di quién es, y cuándo y dónde nació"}
+        - {id: etapa, texto: "Cuenta algo de su juventud (Als er / sie … war, …)"}
+        - {id: logro, texto: "Cuenta un hecho importante de su vida"}
+        - {id: motivo, texto: "Explica por qué es importante para ti"}

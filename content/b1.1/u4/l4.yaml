@@ -1,0 +1,109 @@
+id: b1.1-u4-l4
+titulo: "Repaso: Mein Weg zum Ziel"
+repaso: true
+objetivos:
+  - Presentar un objetivo personal y cómo lo vas a lograr
+  - Repasar zu, um … zu y damit
+vocabulario: [gelegenheit, ueben, geduld, mut, sich-trauen, versuchen, verbessern, aufgeben, fortschritt, damit, um-zu, klappen]
+
+gramatica:
+  tema: repaso-infinitiv
+  teoria:
+    - id: t1
+      titulo: "Resumen: ¿zu, um … zu o damit?"
+      texto: |
+        Repasa estos casos en orden:
+
+        1. ¿Hay un **modal**? → infinitivo **sin zu**.
+        2. ¿Significa **para** + infinitivo, con el mismo sujeto? → **um … zu**.
+        3. ¿Significa **para que**, con otro sujeto? → **damit**.
+        4. En los demás casos → solo **zu**.
+      cabecera: ["ejemplo", "por qué"]
+      tabla:
+        - ["Ich **will** mehr üben.", "modal"]
+        - ["Ich übe, **um** besser **zu** sprechen.", "para, mismo sujeto"]
+        - ["Ich übe, **damit** man mich versteht.", "para que, otro sujeto"]
+        - ["Ich versuche, mehr **zu** üben.", "*versuchen* pide *zu*"]
+      check:
+        pregunta: "Ich traue mich nicht, am Telefon Deutsch ___."
+        opciones: ["zu sprechen", "sprechen", "um zu sprechen"]
+        correcta: 0
+        explicacion: "*sich trauen* + **zu**. No es una finalidad."
+    - id: t2
+      titulo: "Animar y animarse"
+      texto: |
+        Frases que se oyen mucho cuando alguien se esfuerza:
+      ejemplos:
+        - {de: "Gib nicht auf!", es: "¡No te rindas!"}
+        - {de: "Hab ein bisschen Geduld mit dir.", es: "Ten un poco de paciencia contigo."}
+        - {de: "Man braucht Mut, um Fehler zu machen.", es: "Hace falta valor para cometer errores."}
+        - {de: "Nutz jede Gelegenheit, Deutsch zu sprechen!", es: "¡Aprovecha cualquier ocasión para hablar alemán!"}
+      check:
+        pregunta: "Das war eine gute ___, meinen Chef kennenzulernen."
+        opciones: ["Gelegenheit", "Geduld", "Mut"]
+        correcta: 0
+        explicacion: "**Gelegenheit** = ocasión."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich übe jeden Tag, [um; para] Fortschritte [zu machen; machen]."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Sprich bitte lauter, ___ ich dich höre.", opciones: ["damit", "um", "zu"], correcta: 0, explicacion: "Sujetos distintos: **damit**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Ich", "traue", "mich", "Fehler", "zu machen"], soluciones: ["Ich traue mich, Fehler zu machen."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Du solltest öfter eine Pause ___.", opciones: ["machen", "zu machen", "um zu machen"], correcta: 0, explicacion: "*sollte* es modal: sin *zu*."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Es klappt nicht sofort. Man braucht viel ___.", opciones: ["Geduld", "Gelegenheit", "Fortschritt"], correcta: 0, explicacion: "**Geduld** = paciencia."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Er hat aufgehört [zu rauchen; rauchen], [damit; para que] seine Familie gesund bleibt."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Nutz", "die Gelegenheit", "mit ihr", "zu sprechen"], soluciones: ["Nutz die Gelegenheit, mit ihr zu sprechen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mein erster Marathon
+      texto: |
+        Vor zwei Jahren konnte ich keine zehn Minuten laufen, ohne eine Pause zu machen. Dann hat mich mein Kollege gefragt, ob ich Lust habe, mit
+        ihm für einen Marathon zu trainieren. Ich habe gelacht und nein gesagt. Aber die Idee blieb in meinem Kopf.
+        Ich habe langsam angefangen: dreimal in der Woche, zuerst nur zwei Kilometer. Um nicht aufzugeben, habe ich allen Freunden von
+        meinem Ziel erzählt. Meine Frau stand sonntags mit mir auf, damit ich nicht allein laufen musste.
+        Im Oktober war es so weit. Nach 35 Kilometern taten meine Beine schrecklich weh und ich wollte stehen bleiben. Da rief ein kleines
+        Mädchen: «Weiter!» Nach fast fünf Stunden war ich im Ziel. Ich war nicht schnell, aber noch nie so stolz.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was hat der Mann gemacht, um nicht aufzugeben?", opciones: ["Er hat Freunden von seinem Ziel erzählt.", "Er hat jeden Tag trainiert.", "Er hat einen Trainer bezahlt."], correcta: 0}
+        - {tipo: vf, enunciado: "Am Anfang hat er sofort ja gesagt.", correcta: false}
+        - {tipo: elegir, enunciado: "Was passierte nach 35 Kilometern?", opciones: ["Er wollte stehen bleiben.", "Er war im Ziel.", "Er fiel hin."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Welches Ziel hast du dieses Jahr?"
+      es: "¿Qué objetivo tienes este año?"
+      pide: "Di cuál y qué haces para lograrlo."
+      modelo: "Ich möchte die B1-Prüfung bestehen. Ich lerne jeden Tag, um mich zu verbessern."
+    - id: r2
+      tipo: responder
+      pregunta: "Was traust du dich auf Deutsch noch nicht?"
+      es: "¿Qué no te atreves a hacer todavía en alemán?"
+      pide: "Responde con «Ich traue mich nicht, … zu …»."
+      modelo: "Ich traue mich nicht, am Telefon Deutsch zu sprechen."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich möchte aufgeben, Deutsch ist zu schwer!"
+      es: "¡Me rindo, el alemán es demasiado difícil!"
+      pide: "Anímale y dale un consejo."
+      modelo: "Gib nicht auf! Versuch, jeden Tag nur zehn Minuten zu üben."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo que entrena para un maratón y tú os contáis vuestros objetivos y os animáis.
+      rol_tutor: >-
+        Du bist Bernd, ein Freund des Lerners, und trainierst für deinen ersten Marathon, aber heute hast du keine Motivation und willst
+        aufgeben. Erzähl das kurz und lass dich vom Lerner motivieren. Frag dann nach seinem eigenen Ziel: Wozu? Was machst du dafür?
+        Was machst du, wenn es nicht klappt? Duze den Lerner.
+      objetivos:
+        - {id: animar, texto: "Anima a Bernd a no rendirse"}
+        - {id: meta, texto: "Cuenta un objetivo tuyo y para qué (um … zu …)"}
+        - {id: hacer, texto: "Di qué haces o intentas hacer para lograrlo"}
+        - {id: dificultad, texto: "Di qué harás si no sale bien"}

@@ -1,0 +1,123 @@
+id: b1.1-u2-l3
+titulo: "Die Frau, mit der ich arbeite"
+objetivos:
+  - Describir el aspecto de una persona
+  - Usar el relativo en dativo y con preposición
+vocabulario: [aussehen, gesicht, auge, brille, bart, schlank, blond, locken, aehnlich, sich-unterhalten, sich-verlassen]
+
+gramatica:
+  tema: relativsatz-dativ
+  teoria:
+    - id: t1
+      titulo: "Relativo en dativo: dem, der, denen"
+      texto: |
+        Con verbos de dativo (*helfen, danken, gefallen, vertrauen…*) el relativo también va en dativo. Solo es
+        nuevo el plural: **denen**.
+      cabecera: ["", "dativo", "ejemplo"]
+      tabla:
+        - ["der", "**dem**", "der Mann, **dem** ich helfe"]
+        - ["die", "**der**", "die Frau, **der** ich danke"]
+        - ["das", "**dem**", "das Kind, **dem** ich helfe"]
+        - ["plural", "**denen**", "die Freunde, **denen** ich vertraue"]
+      check:
+        pregunta: "Die Leute, ___ wir geholfen haben, waren sehr nett."
+        opciones: ["denen", "den", "die"]
+        correcta: 0
+        explicacion: "*helfen* + dativo plural: **denen**."
+    - id: t2
+      titulo: "La preposición va delante"
+      texto: |
+        Como en español (*la mujer **con la que** trabajo*), la preposición se pone **antes** del relativo y manda
+        el caso.
+      cabecera: ["frase simple", "con relativo"]
+      tabla:
+        - ["Ich arbeite **mit** ihr.", "die Frau, **mit der** ich arbeite"]
+        - ["Ich warte **auf** ihn.", "der Mann, **auf den** ich warte"]
+        - ["Ich wohne **in** dem Haus.", "das Haus, **in dem** ich wohne"]
+        - ["Ich verlasse mich **auf** sie.", "Freunde, **auf die** ich mich verlasse"]
+      ojo: "Para lugares puedes decir también **wo**: *die Stadt, **wo** ich wohne*."
+      check:
+        pregunta: "Der Kollege, ___ ich mich oft unterhalte, heißt Emre."
+        opciones: ["mit dem", "mit den", "mit der"]
+        correcta: 0
+        explicacion: "*mit* + dativo masculino: **mit dem**."
+    - id: t3
+      titulo: "Describir el aspecto"
+      texto: |
+        *Wie **sieht** sie **aus**?* pregunta por el aspecto; *Wie **ist** sie?*, por el carácter. Con *haben* los
+        adjetivos llevan terminación: *blond**e** Haare*.
+      ejemplos:
+        - {de: "Er ist groß und schlank und hat einen Bart.", es: "Es alto y delgado y tiene barba."}
+        - {de: "Sie hat braune Locken und trägt eine Brille.", es: "Tiene rizos castaños y lleva gafas."}
+        - {de: "Du siehst heute müde aus.", es: "Hoy tienes cara de cansado."}
+        - {de: "Er sieht seinem Vater sehr ähnlich.", es: "Se parece mucho a su padre."}
+      ojo: "*ähnlich* lleva **dativo**: *Ich bin **meiner Mutter** ähnlich*."
+      check:
+        pregunta: "Sie hat lange ___ Haare."
+        opciones: ["blonde", "blond", "blonden"]
+        correcta: 0
+        explicacion: "Plural sin artículo: **-e**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t2, texto: "Die Kollegin, mit [der; la que] ich arbeite, ist nett. Das Haus, in [dem; el que] sie wohnt, ist alt."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Der Mann, ___ das Auto gehört, trägt eine Brille.", opciones: ["dem", "den", "der"], correcta: 0, explicacion: "*gehören* + dativo: **dem**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Das", "sind", "Freunde", "auf die", "ich", "mich", "verlasse"], soluciones: ["Das sind Freunde, auf die ich mich verlasse."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Die Freunde, ___ ich in Urlaub fahre, sind aus Köln.", opciones: ["mit denen", "mit den", "mit die"], correcta: 0, explicacion: "Dativo plural del relativo: **denen**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Wie ___ dein Bruder aus?", opciones: ["sieht", "ist", "seht"], correcta: 0, explicacion: "**aussehen**: er sieht … aus."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Er hat [blaue; blau] Augen und einen [langen; lang] Bart."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Die Frau", "der", "ich", "geholfen", "habe", "ist", "blond"], soluciones: ["Die Frau, der ich geholfen habe, ist blond."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wer ist wer auf dem Foto?
+      texto: |
+        Hier ist das Foto von der Feier, von der ich dir erzählt habe. Der große Mann mit dem Bart ist Emre, mit dem ich in Köln
+        studiert habe. Die schlanke Frau, neben der er steht, ist seine Schwester. Sie sehen sich sehr ähnlich, oder? Beide haben
+        dunkle Locken und das gleiche Lachen.
+        Links sitzt meine Tante Gerda, bei der ich als Student gewohnt habe. Die Dame mit den kurzen blonden Haaren und der roten
+        Brille ist meine Chefin. Und der Junge, dem ich gerade ein Stück Kuchen gebe, ist mein Neffe Leo. Er sieht auf
+        dem Foto sehr brav aus, aber das ist er nicht!
+      preguntas:
+        - {tipo: elegir, enunciado: "Wer hat einen Bart?", opciones: ["Emre", "Leo", "der Mann von Gerda"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wer ist die Frau mit der roten Brille?", opciones: ["die Chefin", "die Tante", "Emres Schwester"], correcta: 0}
+        - {tipo: vf, enunciado: "Emre und seine Schwester sehen sich ähnlich.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie sieht deine Mutter oder dein Vater aus?"
+      es: "¿Qué aspecto tiene tu madre o tu padre?"
+      pide: "Di dos o tres detalles."
+      modelo: "Meine Mutter hat kurze braune Haare und trägt eine Brille."
+    - id: r2
+      tipo: responder
+      pregunta: "Wem siehst du ähnlich?"
+      es: "¿A quién te pareces?"
+      pide: "Responde con «Ich sehe … ähnlich»."
+      modelo: "Ich sehe meinem Vater sehr ähnlich."
+    - id: r3
+      tipo: responder
+      pregunta: "Mit wem unterhältst du dich in der Arbeit am liebsten?"
+      es: "¿Con quién te gusta más hablar en el trabajo?"
+      pide: "Di quién es, con una frase de relativo."
+      modelo: "Mit Laura. Sie ist die Kollegin, mit der ich jeden Tag esse."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: No puedes ir a la estación a recoger a un compañero y le explicas a un amigo cómo reconocerlo.
+      rol_tutor: >-
+        Du bist Tim, ein Freund des Lerners. Du sollst für ihn einen Kollegen vom Bahnhof abholen, den du nicht kennst. Frag, wie er
+        aussieht: Größe, Haare, Augen, Brille, Bart, Kleidung. Frag auch, wie er so ist und worüber man sich mit ihm
+        unterhalten kann. Wiederhole am Ende die Beschreibung mit einem Fehler. Duze den Lerner.
+      objetivos:
+        - {id: aspecto, texto: "Describe su aspecto (dos detalles como mínimo)"}
+        - {id: caracter, texto: "Di cómo es de carácter"}
+        - {id: relativo, texto: "Usa un relativo con preposición o en dativo (mit dem ich …)"}
+        - {id: corregir, texto: "Corrige lo que Tim haya entendido mal"}

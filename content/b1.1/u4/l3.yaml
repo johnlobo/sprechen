@@ -1,0 +1,118 @@
+id: b1.1-u4-l3
+titulo: "Ich helfe dir, damit du es schaffst."
+objetivos:
+  - Decir para qué haces algo por otra persona
+  - Elegir entre damit y um … zu
+vocabulario: [damit, unterstuetzen, abschluss, stipendium, motivation, sich-konzentrieren, klappen, kinderbetreuung, weiterbildung, chance]
+
+gramatica:
+  tema: damit
+  teoria:
+    - id: t1
+      titulo: "damit = para que"
+      texto: |
+        Si las dos partes tienen **sujetos distintos**, no puedes usar *um … zu*. Usa **damit** con el verbo
+        conjugado al final.
+      cabecera: ["mismo sujeto: um … zu", "sujetos distintos: damit"]
+      tabla:
+        - ["**Ich** lerne, **um** die Prüfung **zu bestehen**.", "**Ich** helfe dir, **damit du** die Prüfung **bestehst**."]
+        - ["**Er** arbeitet, **um** Geld **zu verdienen**.", "**Er** arbeitet, **damit seine Kinder** studieren **können**."]
+      ojo: "En español cambia el modo (*para que **apruebes***). En alemán es el presente normal: *damit du **bestehst***."
+      check:
+        pregunta: "Ich spreche langsam, ___ alle mich verstehen."
+        opciones: ["damit", "um", "dass"]
+        correcta: 0
+        explicacion: "*ich* / *alle*: sujetos distintos → **damit**."
+    - id: t2
+      titulo: "Tres cosas que se parecen"
+      texto: |
+        No confundas estos tres:
+      cabecera: ["forma", "significa", "ejemplo"]
+      tabla:
+        - ["**damit** + verbo al final", "para que", "…, **damit** es klappt."]
+        - ["**damit** + verbo en 2.ª", "con eso", "Das ist mein Handy. **Damit** arbeite ich."]
+        - ["**dass**", "que", "Ich hoffe, **dass** es klappt."]
+      check:
+        pregunta: "Ich hoffe, ___ du das Stipendium bekommst."
+        opciones: ["dass", "damit", "um"]
+        correcta: 0
+        explicacion: "*hoffen, **dass***: aquí no hay finalidad."
+    - id: t3
+      titulo: "Apoyar a alguien"
+      texto: |
+        *unterstützen* lleva **acusativo** (***dich***); *helfen*, **dativo** (***dir***).
+      ejemplos:
+        - {de: "Meine Firma unterstützt mich.", es: "Mi empresa me apoya."}
+        - {de: "Ich drücke dir die Daumen, damit alles klappt!", es: "¡Cruzo los dedos para que todo salga bien!"}
+        - {de: "Ich mache die Tür zu, damit du dich konzentrieren kannst.", es: "Cierro la puerta para que puedas concentrarte."}
+        - {de: "Ohne Abschluss ist es schwer, eine gute Stelle zu finden.", es: "Sin título es difícil encontrar un buen puesto."}
+      check:
+        pregunta: "Meine Eltern haben ___ immer unterstützt."
+        opciones: ["mich", "mir", "ich"]
+        correcta: 0
+        explicacion: "*unterstützen* + acusativo: **mich**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Ich schreibe dir die Adresse auf, ___ du den Weg findest.", opciones: ["damit", "um", "weil"], correcta: 0, explicacion: "*ich* / *du* → **damit**."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich stehe früh auf, ___ in Ruhe zu lernen.", opciones: ["um", "damit", "dass"], correcta: 0, explicacion: "Mismo sujeto y *zu* → **um**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Sie", "arbeitet", "viel", "damit", "ihr Sohn", "studieren", "kann"], soluciones: ["Sie arbeitet viel, damit ihr Sohn studieren kann."]}
+    - {id: e4, tipo: huecos, teoria: t1, texto: "Ich erkläre es noch einmal, [damit; para que] ihr es [versteht; verstehen]."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich finde, ___ die Kinderbetreuung zu teuer ist.", opciones: ["dass", "damit", "ob"], correcta: 0, explicacion: "Opinión: *ich finde, **dass***."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Meine Chefin unterstützt [mich; ich] und mein Mann hilft [mir; ich]."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Mach", "die Musik", "leiser", "damit", "ich", "mich", "konzentrieren", "kann"], soluciones: ["Mach die Musik leiser, damit ich mich konzentrieren kann."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Studieren mit Kind
+      texto: |
+        Als Jasmin 23 war, wurde ihre Tochter Mila geboren. Sie musste ihr Studium unterbrechen, wollte es aber nicht aufgeben. «Ich wollte
+        den Abschluss machen, damit wir später ein gutes Leben haben», sagt sie.
+        Ohne Hilfe klappt das nicht. Ihre Mutter kommt zweimal in der Woche, damit Jasmin in die Bibliothek gehen kann. Die Universität bietet
+        eine günstige Kinderbetreuung an, und seit einem Jahr bekommt sie ein Stipendium. «Vorher habe ich nachts in einer Bar gearbeitet, um die Miete
+        zu bezahlen. Am nächsten Tag konnte ich mich nicht konzentrieren.»
+        Im Juli schreibt Jasmin ihre letzte Prüfung. Und ihre Motivation? Sie zeigt ein Bild, das Mila gemalt hat. Darauf steht: «Mama, du
+        schaffst das!»
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum kommt Jasmins Mutter zweimal in der Woche?", opciones: ["damit Jasmin lernen kann", "um in der Bar zu arbeiten", "damit Mila malen lernt"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wie bezahlt Jasmin heute ihr Studium?", opciones: ["mit einem Stipendium", "mit der Arbeit in der Bar", "mit dem Geld der Mutter"], correcta: 0}
+        - {tipo: vf, enunciado: "Jasmin hat ihr Studium aufgegeben.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wer hat dich in deinem Leben am meisten unterstützt?"
+      es: "¿Quién te ha apoyado más en la vida?"
+      pide: "Di quién y cómo."
+      modelo: "Meine Eltern haben mich immer unterstützt. Sie haben mein Studium bezahlt."
+    - id: r2
+      tipo: responder
+      pregunta: "Was machst du, damit du dich konzentrieren kannst?"
+      es: "¿Qué haces para poder concentrarte?"
+      pide: "Di una o dos cosas."
+      modelo: "Ich schalte mein Handy aus und trinke einen Tee."
+    - id: r3
+      tipo: responder
+      pregunta: "Warum sprechen Eltern mit ihren Kindern zwei Sprachen?"
+      es: "¿Por qué hablan algunos padres dos idiomas con sus hijos?"
+      pide: "Responde con «damit»."
+      modelo: "Damit die Kinder beide Sprachen gut lernen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Pides a tu jefa que la empresa te pague un curso de formación.
+      rol_tutor: >-
+        Du bist Frau Reuter, die Chefin des Lerners. Er möchte, dass die Firma ihm eine Weiterbildung bezahlt. Sei freundlich, aber kritisch. Frag:
+        Welcher Kurs ist das? Wozu brauchen Sie ihn? Was hat die Firma davon? Wer macht Ihre Arbeit, wenn Sie im Kurs sind?
+        Biete am Ende an, die Hälfte zu bezahlen. Sieze den Lerner.
+      objetivos:
+        - {id: curso, texto: "Di qué curso quieres hacer"}
+        - {id: paraque, texto: "Explica para qué te sirve (um … zu …)"}
+        - {id: empresa, texto: "Explica qué gana la empresa (damit …)"}
+        - {id: acuerdo, texto: "Reacciona a su oferta y llegad a un acuerdo"}

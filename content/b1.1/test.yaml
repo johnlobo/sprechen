@@ -1,0 +1,302 @@
+# Test de paso de B1.1. En cada intento se eligen al azar `elegir` items de cada grupo.
+# Puntos: 1 por pregunta / hueco; redacción: 1 por punto cumplido + 1 si se entiende; conversación: 1 por objetivo.
+# Solo se pregunta lo enseñado hasta B1.1 (sin Plusquamperfekt, sin pasiva en pasado, sin Konjunktiv II irreal).
+id: b1.1-test
+titulo: "Test de B1.1"
+aprobado: {total: 60, minimo: 40}
+
+secciones:
+  horen:
+    grupos:
+      - elegir: 3
+        items:
+          - id: h1
+            tipo: escuchar
+            tema: u1
+            audio: |
+              Als Kind wohnte ich mit meinen Eltern und zwei Brüdern in einem kleinen Dorf.
+              Wir hatten keinen Fernseher, aber wir spielten den ganzen Tag draußen.
+              Als ich zwölf war, zogen wir nach Frankfurt. Am Anfang fand ich die Stadt schrecklich.
+              Erst später lernte ich dort meine besten Freunde kennen.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was passierte, als die Person zwölf war?", opciones: ["Sie bekam einen Bruder.", "Die Familie zog in die Stadt.", "Die Familie kaufte einen Fernseher."], correcta: 1}
+              - {tipo: vf, enunciado: "Die Stadt gefiel der Person sofort.", correcta: false}
+          - id: h2
+            tipo: escuchar
+            tema: u2
+            audio: |
+              Frau: Wer ist der Mann, der neben Julia steht?
+              Mann: Der mit dem Bart? Das ist Emre, mein neuer Mitbewohner.
+              Frau: Und wie ist er so?
+              Mann: Sehr hilfsbereit und lustig. Er ist nur nicht besonders ordentlich.
+              Frau: Dann passt ihr ja gut zusammen!
+            preguntas:
+              - {tipo: elegir, enunciado: "Wer ist Emre?", opciones: ["der Bruder von Julia", "ein Kollege der Frau", "der Mitbewohner des Mannes"], correcta: 2}
+              - {tipo: vf, enunciado: "Emre ist sehr ordentlich.", correcta: false}
+          - id: h3
+            tipo: escuchar
+            tema: u3
+            audio: |
+              Frau: Technischer Service, guten Tag. Was kann ich für Sie tun?
+              Mann: Meine Waschmaschine geht nicht mehr an. Den Stecker habe ich schon geprüft.
+              Frau: Dann muss das Gerät repariert werden. Wir können am Donnerstag kommen.
+              Mann: Und was kostet das?
+              Frau: Nichts. Die Maschine ist noch kein Jahr alt.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was ist das Problem?", opciones: ["Die Maschine geht nicht an.", "Der Stecker ist kaputt.", "Die Rechnung ist zu hoch."], correcta: 0}
+              - {tipo: vf, enunciado: "Der Mann muss für die Reparatur bezahlen.", correcta: false}
+          - id: h4
+            tipo: escuchar
+            tema: u4
+            audio: |
+              Mann: Du lernst jetzt Portugiesisch? Warum denn das?
+              Frau: Um mit der Familie von meinem Mann zu sprechen. Seine Eltern verstehen kein Deutsch.
+              Mann: Ist das schwierig?
+              Frau: Die Aussprache schon. Aber ich versuche, jeden Tag zwanzig Minuten zu üben.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wozu lernt die Frau Portugiesisch?", opciones: ["um in Portugal zu arbeiten", "um mit der Familie ihres Mannes zu sprechen", "um eine Prüfung zu machen"], correcta: 1}
+              - {tipo: vf, enunciado: "Sie findet die Aussprache schwierig.", correcta: true}
+          - id: h5
+            tipo: escuchar
+            tema: u5
+            audio: |
+              Frau: Die Stadt möchte die Parkplätze am Markt durch einen Radweg ersetzen. Was denken Sie darüber?
+              Mann: Einerseits finde ich das gut, denn ich fahre selbst viel Rad.
+              Andererseits haben die Geschäfte Angst um ihre Kunden.
+              Meiner Meinung nach sollte man zuerst mehr Busse anbieten.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was schlägt der Mann vor?", opciones: ["mehr Parkplätze", "weniger Geschäfte", "mehr Busse"], correcta: 2}
+              - {tipo: vf, enunciado: "Der Mann fährt nie Fahrrad.", correcta: false}
+          - id: h6
+            tipo: escuchar
+            tema: u5
+            audio: |
+              Wegen der großen Hitze bleiben morgen alle Schulen der Stadt ab zwölf Uhr geschlossen.
+              Trinken Sie viel Wasser und vermeiden Sie Sport am Nachmittag.
+              Die Schwimmbäder sind länger geöffnet, bis zweiundzwanzig Uhr.
+              Am Freitag wird es kühler und es kann regnen.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum sind die Schulen am Nachmittag geschlossen?", opciones: ["wegen der Hitze", "wegen des Regens", "wegen eines Festes"], correcta: 0}
+              - {tipo: vf, enunciado: "Die Schwimmbäder schließen früher.", correcta: false}
+          - id: h7
+            tipo: escuchar
+            tema: u6
+            audio: |
+              Frau: Warum möchten Sie Ihre Stelle wechseln, Herr Molina?
+              Mann: Ich arbeite seit sechs Jahren im Lager und suche eine neue Herausforderung.
+              Frau: Haben Sie schon einmal ein Team geleitet?
+              Mann: Ja, im letzten Jahr. Ich war für fünf Personen verantwortlich.
+              Frau: Sehr gut. Wann könnten Sie anfangen?
+              Mann: Zum ersten März.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum möchte Herr Molina wechseln?", opciones: ["Er verdient zu wenig.", "Er hat Probleme mit dem Team.", "Er sucht eine neue Herausforderung."], correcta: 2}
+              - {tipo: vf, enunciado: "Herr Molina hat Erfahrung in der Leitung eines Teams.", correcta: true}
+
+  lesen:
+    grupos:
+      - elegir: 2
+        items:
+          - id: l1
+            tipo: texto
+            tema: u1
+            titulo: Die verlorene Tasche
+            texto: |
+              Letzten Winter fuhr Frau Seitz mit dem Zug nach Hause. Weil sie müde war, schlief sie ein. Als sie aufwachte, hielt der Zug schon
+              in ihrer Stadt. Sie stieg schnell aus und vergaß ihre Tasche mit dem Geld und den Schlüsseln.
+              Zu Hause stand sie vor der Tür und konnte nicht hinein. Plötzlich klingelte ihr Handy. Ein junger Mann hatte die Tasche und
+              wartete am Bahnhof. Frau Seitz wollte ihm fünfzig Euro geben, aber er nahm nur einen Kaffee.
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum vergaß Frau Seitz ihre Tasche?", opciones: ["Sie telefonierte.", "Sie musste schnell aussteigen.", "Sie sprach mit einem Mann."], correcta: 1}
+              - {tipo: vf, enunciado: "Die Schlüssel waren in der Tasche.", correcta: true}
+              - {tipo: elegir, enunciado: "Was bekam der junge Mann?", opciones: ["fünfzig Euro", "nichts", "einen Kaffee"], correcta: 2}
+          - id: l2
+            tipo: texto
+            tema: u3
+            titulo: Wie Papier wieder Papier wird
+            texto: |
+              Altes Papier ist kein Müll. Es wird in der blauen Tonne gesammelt und in eine Fabrik gebracht. Dort wird es zuerst mit Wasser gemischt.
+              Danach müssen Farbe, Metall und Plastik entfernt werden. Am Ende wird die Masse getrocknet, und es gibt neues Papier.
+              So wird viel weniger Wasser und Energie verbraucht als bei der Herstellung aus Holz. Papier kann aber nicht unendlich
+              oft benutzt werden: Nach ungefähr sieben Mal ist Schluss.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was passiert in der Fabrik zuerst?", opciones: ["Das Papier wird mit Wasser gemischt.", "Das Papier wird getrocknet.", "Die Farbe wird entfernt."], correcta: 0}
+              - {tipo: vf, enunciado: "Für Papier aus Holz braucht man mehr Energie.", correcta: true}
+              - {tipo: vf, enunciado: "Papier kann man immer wieder benutzen, ohne Ende.", correcta: false}
+          - id: l3
+            tipo: texto
+            tema: u4
+            titulo: Lernen mit 60?
+            texto: |
+              Rosa, 61: Ich habe letztes Jahr angefangen, Klavier zu spielen. Meine Kinder haben gelacht, aber es macht mir große Freude!
+              Heinz, 64: Ich mache einen Computerkurs, damit mein Enkel mir nicht immer alles erklären muss. Es ist anstrengend, aber ich mache Fortschritte.
+              Birgit, 58: Ich wollte Italienisch lernen, um im Urlaub mit den Leuten zu sprechen. Nach drei Monaten habe ich aufgegeben, weil ich
+              keine Zeit hatte.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wer hat den Kurs nicht zu Ende gemacht?", opciones: [Rosa, Heinz, Birgit], correcta: 2}
+              - {tipo: elegir, enunciado: "Warum macht Heinz einen Computerkurs?", opciones: ["um eine Stelle zu finden", "damit er seinen Enkel nicht immer fragen muss", "weil es nicht anstrengend ist"], correcta: 1}
+              - {tipo: vf, enunciado: "Rosa spielt gern Klavier.", correcta: true}
+          - id: l4
+            tipo: texto
+            tema: u6
+            titulo: "Stellenanzeige: Buchhandlung Lindenhof"
+            texto: |
+              Wir suchen ab sofort eine Verkäuferin oder einen Verkäufer in Teilzeit (20 Stunden), unbefristet.
+              Ihre Aufgaben: Beratung der Kunden, Bestellung von Büchern, Organisation von Lesungen.
+              Ihr Profil: Sie lesen gern, sind teamfähig und können gut mit Menschen umgehen. Eine Ausbildung als Buchhändler ist gut, aber nicht nötig.
+              Samstags arbeiten wir alle, dafür ist der Montag frei.
+              Schicken Sie uns Ihren Lebenslauf und schreiben Sie uns, welches Buch Sie zuletzt begeistert hat.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie ist die Stelle?", opciones: ["Teilzeit und unbefristet", "Vollzeit und befristet", "Teilzeit und befristet"], correcta: 0}
+              - {tipo: vf, enunciado: "Man braucht eine Ausbildung als Buchhändler.", correcta: false}
+              - {tipo: elegir, enunciado: "Wann hat man frei?", opciones: [am Samstag, am Montag, am Freitag], correcta: 1}
+
+  schreiben:
+    grupos:
+      - elegir: 6
+        items:
+          - {id: s1, tipo: huecos, tema: u1, texto: "Als Kind [wohnte; wohnen] ich in Bonn und [spielte; spielen] gern Fußball."}
+          - {id: s2, tipo: huecos, tema: u1, texto: "Plötzlich [kam; kommen] ein Mann herein und [rief; rufen] laut."}
+          - {id: s3, tipo: huecos, tema: u1, texto: "[Als; cuando] ich zehn war, [ging; gehen] ich allein zur Schule."}
+          - {id: s4, tipo: huecos, tema: u2, texto: "Das ist der Freund, [der; que] in Wien wohnt und [den; al que] ich oft anrufe."}
+          - {id: s5, tipo: huecos, tema: u2, texto: "Die Kollegin, mit [der; la que] ich arbeite, ist nett. Der Mann, [dem; al que] ich helfe, auch."}
+          - {id: s6, tipo: huecos, tema: u3, texto: "Hier [wird; werden] Brot [gebacken; backen]."}
+          - {id: s7, tipo: huecos, tema: u3, texto: "Das Gerät muss [repariert; reparieren] [werden; werden]."}
+          - {id: s8, tipo: huecos, tema: u4, texto: "Ich versuche, früher [aufzustehen; aufstehen] und mehr Sport [zu machen; machen]."}
+          - {id: s9, tipo: huecos, tema: u4, texto: "Er spart Geld, [um; para] ein Auto [zu kaufen; kaufen]."}
+          - {id: s10, tipo: huecos, tema: u5, texto: "[Obwohl; aunque] es kalt [ist; sein], fahre ich mit dem Rad."}
+          - {id: s11, tipo: huecos, tema: u5, texto: "Das ist das Auto [meines; mein] Bruders und die Tasche [meiner; mein] Schwester."}
+          - id: s12
+            tipo: elegir
+            tema: u1
+            pregunta: "___ ich im Sommer in Berlin war, habe ich Tim getroffen."
+            opciones: [Wenn, Wann, Als]
+            correcta: 2
+          - id: s13
+            tipo: elegir
+            tema: u4
+            pregunta: "Ich erkläre es noch einmal, ___ du es verstehst."
+            opciones: [um, damit, ohne]
+            correcta: 1
+          - id: s14
+            tipo: elegir
+            tema: u5
+            pregunta: "___ des schlechten Wetters gehen wir spazieren."
+            opciones: [Trotz, Obwohl, Trotzdem]
+            correcta: 0
+          - id: s15
+            tipo: elegir
+            tema: u5
+            pregunta: "Meiner Meinung nach ___ zu teuer."
+            opciones: [das ist, dass das ist, ist das]
+            correcta: 2
+          - id: s16
+            tipo: elegir
+            tema: u6
+            pregunta: "Ich verfüge ___ viel Berufserfahrung."
+            opciones: [mit, über, von]
+            correcta: 1
+          - id: s17
+            tipo: elegir
+            tema: u6
+            pregunta: "Ich möchte ___ kurz vorstellen: Mein Name ist Ana Gil."
+            opciones: [mich, mir, sich]
+            correcta: 0
+      - elegir: 1
+        items:
+          - id: r1
+            tipo: redaccion
+            tema: u1
+            consigna: >-
+              Escribe para el blog de tu curso una anécdota de tu infancia o de un viaje (unas 70
+              palabras).
+            puntos:
+              - {id: marco, texto: "Dice cuándo y dónde pasó"}
+              - {id: suceso, texto: "Cuenta qué pasó, con verbos en pasado"}
+              - {id: orden, texto: "Une los hechos (als, dann, plötzlich, danach…)"}
+              - {id: final, texto: "Cuenta cómo acabó o cómo se sintió"}
+          - id: r2
+            tipo: redaccion
+            tema: u5
+            consigna: >-
+              Tu ciudad quiere prohibir los coches en el centro. Escribe tu opinión para un foro (unas
+              70 palabras).
+            puntos:
+              - {id: opinion, texto: "Dice claramente qué opina"}
+              - {id: razones, texto: "Da al menos dos razones"}
+              - {id: contra, texto: "Menciona también un argumento en contra"}
+              - {id: propuesta, texto: "Hace una propuesta o da un ejemplo"}
+          - id: r3
+            tipo: redaccion
+            tema: u6
+            consigna: >-
+              Has visto una oferta de empleo que te interesa. Escribe una carta de presentación breve
+              (unas 70 palabras) a la señora Hofer.
+            puntos:
+              - {id: saludo, texto: "Usa un saludo y una despedida formales"}
+              - {id: motivo, texto: "Dice a qué puesto se presenta y por qué le interesa"}
+              - {id: experiencia, texto: "Habla de su experiencia o formación"}
+              - {id: fuertes, texto: "Menciona al menos un punto fuerte"}
+
+  sprechen:
+    grupos:
+      - elegir: 1
+        items:
+          - id: k1
+            tipo: conversacion
+            tema: u1
+            escenario: >-
+              Parte oral: un examinador te pide que cuentes algo que te pasó. Habla con frases
+              completas.
+            rol_tutor: >-
+              Du bist Prüfer in einer Deutschprüfung B1. Der Lerner soll sagen, was er als Kind gern machte, und dann eine
+              Geschichte erzählen, die er erlebt hat. Frag nacheinander: Wann und wo war das? Wer war dabei? Was passierte dann?
+              Wie endete es? Sag nicht, ob die Antwort richtig ist, und hilf nicht zu viel. Nach sechs Fragen bedanke dich. Sieze den Lerner.
+            objetivos:
+              - {id: infancia, texto: "Cuenta algo de tu infancia"}
+              - {id: marco, texto: "Di cuándo y dónde pasó la historia"}
+              - {id: suceso, texto: "Cuenta qué pasó, paso a paso"}
+              - {id: final, texto: "Di cómo acabó y qué pensaste o sentiste"}
+          - id: k2
+            tipo: conversacion
+            tema: u3
+            escenario: >-
+              Parte oral: una compañera nueva te pregunta cómo funciona un aparato o un proceso de tu
+              trabajo. Explícaselo.
+            rol_tutor: >-
+              Du bist Dilek, eine neue Kollegin, in einer Deutschprüfung B1 (Rollenspiel). Bitte den Lerner, dir ein Gerät oder einen Ablauf
+              bei der Arbeit zu erklären. Frag: Was muss zuerst gemacht werden? Was kommt danach? Was darf man nicht machen?
+              Was mache ich, wenn es ein Problem gibt? Hilf nicht zu viel. Duze den Lerner.
+            objetivos:
+              - {id: tema, texto: "Di qué vas a explicar y para qué sirve"}
+              - {id: pasos, texto: "Explica al menos dos pasos en orden"}
+              - {id: prohibido, texto: "Di algo que no se debe hacer"}
+              - {id: problema, texto: "Explica qué hacer si hay un problema"}
+          - id: k3
+            tipo: conversacion
+            tema: u5
+            escenario: >-
+              Parte oral: debate con otra persona si habría que prohibir los vuelos cortos. Da tu
+              opinión y responde a la suya.
+            rol_tutor: >-
+              Du bist der Gesprächspartner in einer Deutschprüfung B1. Thema: Sollte man kurze Flüge verbieten? Du bist dafür, weil sie
+              schlecht für das Klima sind. Frag den Lerner nach seiner Meinung und seinen Gründen, nenne ein Gegenargument und frag nach
+              einer Lösung. Sei höflich und hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: opinion, texto: "Da tu opinión con claridad"}
+              - {id: razon, texto: "Explica al menos una razón"}
+              - {id: reaccion, texto: "Reacciona a un argumento del otro"}
+              - {id: solucion, texto: "Propón una solución"}
+          - id: k4
+            tipo: conversacion
+            tema: u6
+            escenario: >-
+              Parte oral: entrevista de trabajo. Preséntate y convence a la jefa de personal.
+            rol_tutor: >-
+              Du bist Frau Hofer, Personalchefin eines Hotels, in einer Deutschprüfung B1 (Rollenspiel). Der Lerner stellt sich für eine Stelle vor.
+              Frag nacheinander: Berufserfahrung, warum er sich für die Stelle interessiert, eine Stärke mit Beispiel, und ob er Fragen hat.
+              Die Stelle ist Vollzeit mit sechs Monaten Probezeit: Sag das nur auf Nachfrage. Hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: experiencia, texto: "Preséntate y habla de tu experiencia"}
+              - {id: motivo, texto: "Explica por qué te interesa el puesto"}
+              - {id: fuerte, texto: "Di un punto fuerte y da un ejemplo"}
+              - {id: pregunta, texto: "Haz una pregunta sobre el puesto"}

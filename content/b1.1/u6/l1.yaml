@@ -1,0 +1,124 @@
+id: b1.1-u6-l1
+titulo: "Mein Lebenslauf"
+objetivos:
+  - Presentar tu trayectoria profesional
+  - Entender y formar nombres a partir de verbos (-ung)
+vocabulario: [berufserfahrung, kenntnisse, praktikum, taetigkeit, leiten, leitung, bereich, verantwortlich, planung, entwicklung]
+
+gramatica:
+  tema: nominalisierung
+  teoria:
+    - id: t1
+      titulo: "De verbo a nombre: -ung"
+      texto: |
+        En un *Lebenslauf* se escriben nombres, no frases. Muchos se forman con la raíz del verbo + **-ung**, y son
+        **siempre femeninos**.
+      cabecera: ["verbo", "nombre", "español"]
+      tabla:
+        - ["planen", "die Plan**ung**", "la planificación"]
+        - ["leiten", "die Leit**ung**", "la dirección"]
+        - ["entwickeln", "die Entwickl**ung**", "el desarrollo"]
+        - ["beraten", "die Berat**ung**", "el asesoramiento"]
+        - ["organisieren", "die Organis**ation**", "la organización"]
+      ojo: "También en **-heit** y **-keit**, siempre *die*: *die Gesundheit, die Fähigkeit*."
+      check:
+        pregunta: "entwickeln → ___ von Software"
+        opciones: ["die Entwicklung", "der Entwicklung", "das Entwickeln der"]
+        correcta: 0
+        explicacion: "**-ung** es siempre femenino."
+    - id: t2
+      titulo: "El infinitivo como nombre"
+      texto: |
+        Cualquier infinitivo con mayúscula es un nombre **neutro**: *das Arbeiten, das Lesen*. Con **beim** significa
+        *al hacer, mientras*.
+      cabecera: ["con nombre", "con verbo"]
+      tabla:
+        - ["**Beim Arbeiten** höre ich Musik.", "Wenn ich arbeite, höre ich Musik."]
+        - ["**Das Schreiben** von Berichten ist wichtig.", "Es ist wichtig, Berichte zu schreiben."]
+      check:
+        pregunta: "Beim ___ bitte nicht telefonieren!"
+        opciones: ["Fahren", "fährt", "Fahrt"]
+        correcta: 0
+        explicacion: "*beim* + infinitivo con mayúscula."
+    - id: t3
+      titulo: "Contarlo en voz alta"
+      texto: |
+        En la entrevista vuelves a los verbos y al Perfekt. Practica el paso del papel a la voz:
+      cabecera: ["en el currículum", "al hablar"]
+      tabla:
+        - ["2019–2023: Leitung des Lagers", "Von 2019 bis 2023 **habe** ich das Lager **geleitet**."]
+        - ["seit 2023: Planung von Projekten", "Seit 2023 **plane** ich Projekte."]
+        - ["Praktikum bei Bosch", "Ich **habe** ein Praktikum bei Bosch **gemacht**."]
+        - ["Gute Kenntnisse in Excel", "Ich **kenne** mich gut mit Excel **aus**."]
+      check:
+        pregunta: "Ich bin für die Planung ___."
+        opciones: ["verantwortlich", "verantwortung", "geleitet"]
+        correcta: 0
+        explicacion: "**verantwortlich für** = responsable de."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Die [Leitung; leiten] des Teams und die [Planung; planen] der Termine sind meine Aufgaben."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich arbeite im Bereich ___.", opciones: ["Entwicklung", "Entwickeln wir", "entwickelt"], correcta: 0, explicacion: "Después de *im Bereich* va un nombre."}
+    - {id: e3, tipo: ordenar, teoria: t3, fichas: ["Drei Jahre lang", "habe", "ich", "ein Team", "geleitet"], soluciones: ["Drei Jahre lang habe ich ein Team geleitet."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "___ Lesen brauche ich eine Brille.", opciones: ["Beim", "Bei der", "Zum bei"], correcta: 0, explicacion: "Infinitivo como nombre neutro: **beim**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Seit 2022 ___ ich für die Bestellungen verantwortlich.", opciones: ["bin", "war", "bin gewesen"], correcta: 0, explicacion: "*seit* + algo que sigue: presente."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Ich habe fünf Jahre [Berufserfahrung; experiencia laboral] und gute [Kenntnisse; conocimientos] in Englisch."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Nach dem Studium", "habe", "ich", "ein Praktikum", "gemacht"], soluciones: ["Nach dem Studium habe ich ein Praktikum gemacht."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "Lebenslauf: Nuria Vidal"
+      texto: |
+        Persönliche Daten: Nuria Vidal, geboren am 3. April 1990 in Girona
+        Berufserfahrung
+        seit 2021: Projektleiterin bei Nordlicht GmbH, Hamburg. Tätigkeiten: Planung und Leitung von Projekten im Bereich Solarenergie,
+        Beratung von Kunden, Verantwortung für ein Team von sechs Personen
+        2015–2021: Ingenieurin bei Sol i Vent, Barcelona. Tätigkeiten: Entwicklung und Prüfung von Geräten
+        2014: sechs Monate Praktikum bei Siemens, München
+        Ausbildung: 2008–2014 Studium der Elektrotechnik, Universität Barcelona, Abschluss mit sehr gut
+        Sprachen: Katalanisch und Spanisch (Muttersprache), Englisch (sehr gut), Deutsch (B2)
+        Interessen: Klettern, Fotografieren, Kochen
+      preguntas:
+        - {tipo: elegir, enunciado: "Was macht Nuria seit 2021?", opciones: ["Sie leitet Projekte.", "Sie studiert.", "Sie macht ein Praktikum."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wo hat sie das Praktikum gemacht?", opciones: ["in München", "in Hamburg", "in Barcelona"], correcta: 0}
+        - {tipo: vf, enunciado: "Nuria hat Erfahrung im Leiten eines Teams.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was sind Ihre Aufgaben bei der Arbeit?"
+      es: "¿Cuáles son sus tareas en el trabajo?"
+      pide: "Di dos tareas."
+      modelo: "Ich plane Projekte und bin für ein kleines Team verantwortlich."
+    - id: r2
+      tipo: responder
+      pregunta: "Welche Berufserfahrung haben Sie?"
+      es: "¿Qué experiencia laboral tiene?"
+      pide: "Resúmela en dos frases."
+      modelo: "Ich habe sechs Jahre als Ingenieur gearbeitet. Seit 2021 leite ich Projekte."
+    - id: r3
+      tipo: responder
+      pregunta: "Haben Sie schon einmal ein Praktikum gemacht?"
+      es: "¿Ha hecho prácticas alguna vez?"
+      pide: "Responde y cuenta dónde."
+      modelo: "Ja, nach dem Studium habe ich ein Praktikum in einem Büro gemacht."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un orientador laboral te ayuda a preparar tu currículum en alemán.
+      rol_tutor: >-
+        Du bist Herr Dietz, Berater bei der Agentur für Arbeit, und schreibst mit dem Lerner seinen Lebenslauf. Frag der Reihe nach: Was
+        machen Sie jetzt? Was haben Sie vorher gemacht? Welche Ausbildung haben Sie? Welche Kenntnisse und Sprachen? Fass jede
+        Antwort in Stichwörtern mit Nomen zusammen, zum Beispiel: Gut, also «Leitung eines Teams». Sieze den Lerner.
+      objetivos:
+        - {id: ahora, texto: "Di qué haces ahora y desde cuándo"}
+        - {id: antes, texto: "Cuenta tu experiencia anterior"}
+        - {id: formacion, texto: "Di qué formación tienes"}
+        - {id: conocimientos, texto: "Di qué conocimientos e idiomas tienes"}

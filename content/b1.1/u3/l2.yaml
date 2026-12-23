@@ -1,0 +1,121 @@
+id: b1.1-u3-l2
+titulo: "Die Batterie muss geladen werden."
+objetivos:
+  - Entender y dar instrucciones de un aparato
+  - Usar la pasiva con verbos modales
+vocabulario: [geraet, taste, druecken, bedienungsanleitung, batterie, laden, vorsichtig, stecker, reinigen, wechseln]
+
+gramatica:
+  tema: passiv-modalverben
+  teoria:
+    - id: t1
+      titulo: "Hay que…, se puede…, no se debe…"
+      texto: |
+        En los manuales la pasiva se combina con un modal. El orden del final es siempre **participio + werden**.
+      cabecera: ["modal", "ejemplo", "español"]
+      tabla:
+        - ["muss", "Das Gerät **muss gereinigt werden**.", "hay que limpiarlo"]
+        - ["kann", "Die Batterie **kann gewechselt werden**.", "se puede cambiar"]
+        - ["darf nicht", "Es **darf nicht geöffnet werden**.", "no se debe abrir"]
+        - ["soll", "Es **soll** trocken **gelagert werden**.", "debe guardarse seco"]
+      ojo: "Se conjuga el **modal**; *werden* se queda en infinitivo, el último de todos."
+      check:
+        pregunta: "Das Handy muss jeden Tag ___."
+        opciones: ["geladen werden", "werden geladen", "laden werden"]
+        correcta: 0
+        explicacion: "Participio + **werden**."
+    - id: t2
+      titulo: "dürfen: poder porque está permitido"
+      texto: |
+        **dürfen** es *poder* en el sentido de *tener permiso*. **nicht dürfen** es una prohibición. No lo confundas
+        con *nicht müssen* (no hace falta).
+      cabecera: ["frase", "español"]
+      tabla:
+        - ["Hier **darf** man parken.", "Aquí se puede aparcar."]
+        - ["Man **darf** das Gerät **nicht** öffnen.", "No se puede (está prohibido) abrir."]
+        - ["Du **musst** es **nicht** reinigen.", "No hace falta que lo limpies."]
+        - ["ich darf, du darfst, er darf", "wir dürfen, ihr dürft, sie dürfen"]
+      check:
+        pregunta: "Vorsicht! Das Gerät ___ nicht ins Wasser gelegt werden."
+        opciones: ["darf", "muss", "will"]
+        correcta: 0
+        explicacion: "Prohibición: **darf nicht**."
+    - id: t3
+      titulo: "Dar instrucciones a alguien"
+      texto: |
+        Al hablar es más natural el imperativo o *man* / *du musst*. La pasiva queda para manuales y carteles.
+      ejemplos:
+        - {de: "Drück zuerst die rote Taste.", es: "Pulsa primero el botón rojo."}
+        - {de: "Du musst den Stecker in die Steckdose stecken.", es: "Tienes que meter el enchufe en la toma."}
+        - {de: "Lies vorher die Bedienungsanleitung.", es: "Lee antes el manual."}
+        - {de: "Sei vorsichtig, das wird heiß!", es: "¡Ten cuidado, se calienta!"}
+      check:
+        pregunta: "¿Qué dice un cartel en el ascensor?"
+        opciones: ["Der Aufzug darf bei Feuer nicht benutzt werden.", "Drück mal den Aufzug!", "Ich darf den Aufzug nicht."]
+        correcta: 0
+        explicacion: "Carteles y normas: pasiva con modal."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Die Batterie muss [gewechselt; wechseln] werden. Das Gerät kann leicht gereinigt [werden; werden]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Du ___ den roten Knopf nicht drücken, das ist gefährlich!", opciones: ["darfst", "musst", "willst"], correcta: 0, explicacion: "Prohibición: *nicht **dürfen***."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Die Fenster", "müssen", "geschlossen", "werden"], soluciones: ["Die Fenster müssen geschlossen werden."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Das Formular kann online ___.", opciones: ["ausgefüllt werden", "ausfüllen werden", "werden ausgefüllt"], correcta: 0, explicacion: "Participio + *werden* al final."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Morgen ist Sonntag. Du ___ nicht früh aufstehen.", opciones: ["musst", "darfst", "kannst"], correcta: 0, explicacion: "No hace falta: *nicht **müssen***."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "[Drück|Drücke; drücken, du] die Taste und [sei; sein, du] vorsichtig!"}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Das Gerät", "darf", "nicht", "geöffnet", "werden"], soluciones: ["Das Gerät darf nicht geöffnet werden."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "Bedienungsanleitung: Kaffeemaschine KM 200"
+      texto: |
+        Vielen Dank, dass Sie die KM 200 gekauft haben. Lesen Sie diese Anleitung, bevor Sie das Gerät benutzen.
+        1. Vor dem ersten Kaffee muss die Maschine mit heißem Wasser gereinigt werden.
+        2. Füllen Sie kaltes Wasser ein. Es darf keine Milch in den Wassertank gegeben werden!
+        3. Stecken Sie den Stecker ein und drücken Sie die grüne Taste. Nach zwei Minuten ist das Wasser heiß.
+        4. Drücken Sie die Taste mit der Tasse. Der Kaffee wird automatisch gemacht.
+        Der Filter muss alle zwei Monate gewechselt werden. Wenn die rote Lampe leuchtet, muss Wasser nachgefüllt werden.
+        Vorsicht: Das Gerät darf nicht von kleinen Kindern benutzt werden.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was muss man vor dem ersten Kaffee machen?", opciones: ["die Maschine reinigen", "den Filter wechseln", "Milch einfüllen"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was bedeutet die rote Lampe?", opciones: ["Es fehlt Wasser.", "Der Kaffee ist fertig.", "Die Maschine ist kaputt."], correcta: 0}
+        - {tipo: vf, enunciado: "Den Filter muss man jede Woche wechseln.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Meine neue Kaffeemaschine geht nicht an. Was muss ich machen?"
+      es: "Mi cafetera nueva no se enciende. ¿Qué tengo que hacer?"
+      pide: "Dale una instrucción."
+      modelo: "Du musst zuerst den Stecker einstecken und die grüne Taste drücken."
+    - id: r2
+      tipo: responder
+      pregunta: "Was darf man in deinem Büro nicht machen?"
+      es: "¿Qué no se puede hacer en tu oficina?"
+      pide: "Responde con «Man darf nicht …»."
+      modelo: "Man darf im Büro nicht rauchen."
+    - id: r3
+      tipo: responder
+      pregunta: "Was muss in deiner Wohnung repariert werden?"
+      es: "¿Qué hay que reparar en tu casa?"
+      pide: "Responde con «… muss repariert werden»."
+      modelo: "Das Fenster im Bad muss repariert werden."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu vecino mayor se ha comprado un móvil nuevo y te pide que le expliques cómo funciona.
+      rol_tutor: >-
+        Du bist Herr Lindner, 78 Jahre alt, der Nachbar des Lerners, und hast dein erstes Smartphone. Du verstehst wenig von Technik.
+        Frag: Wie schalte ich es ein? Wo muss ich drücken? Wie oft muss es geladen werden? Was darf ich nicht machen? Wie
+        rufe ich meine Tochter an? Frag nach, wenn es zu schnell geht. Sieze den Lerner.
+      objetivos:
+        - {id: encender, texto: "Explica cómo se enciende"}
+        - {id: cargar, texto: "Explica cuándo y cómo se carga"}
+        - {id: prohibido, texto: "Di algo que no se debe hacer (darf nicht …)"}
+        - {id: llamar, texto: "Explica paso a paso cómo se hace una llamada"}

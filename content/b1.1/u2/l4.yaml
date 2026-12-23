@@ -1,0 +1,105 @@
+id: b1.1-u2-l4
+titulo: "Repaso: Ein guter Mitbewohner"
+repaso: true
+objetivos:
+  - Describir a alguien por completo: aspecto, carácter y relación
+  - Repasar las frases de relativo
+vocabulario: [eigenschaft, staerke, schwaeche, fleissig, faul, zuverlaessig, ehrlich, mitbewohner, sich-verstehen, vertrauen, beziehung, aussehen]
+
+gramatica:
+  tema: repaso-relativsaetze
+  teoria:
+    - id: t1
+      titulo: "Resumen: el relativo en una tabla"
+      texto: |
+        Es casi igual que el artículo. Solo hay una forma nueva: **denen**.
+      cabecera: ["", "der", "die", "das", "plural"]
+      tabla:
+        - ["sujeto", "der", "die", "das", "die"]
+        - ["acusativo", "**den**", "die", "das", "die"]
+        - ["dativo", "dem", "der", "dem", "**denen**"]
+      ojo: "Dos preguntas: ¿qué **género** tiene la palabra anterior? ¿Qué **papel** hace *que* en su frase?"
+      check:
+        pregunta: "Der Mitbewohner, ___ wir suchen, muss fleißig sein."
+        opciones: ["den", "der", "dem"]
+        correcta: 0
+        explicacion: "*Wir suchen **ihn*** → **den**."
+    - id: t2
+      titulo: "Puntos fuertes y débiles"
+      texto: |
+        **Stärke** y **Schwäche** aparecen en cualquier entrevista. Suaviza lo negativo con *manchmal* o *ein bisschen*.
+      ejemplos:
+        - {de: "Ihre größte Stärke ist ihre Geduld.", es: "Su mayor virtud es la paciencia."}
+        - {de: "Eine Schwäche von mir ist, dass ich ungeduldig bin.", es: "Un defecto mío es que soy impaciente."}
+        - {de: "Ich suche jemanden, dem ich vertrauen kann.", es: "Busco a alguien en quien pueda confiar."}
+        - {de: "Wichtige Eigenschaften sind für mich Humor und Ehrlichkeit.", es: "Para mí son cualidades importantes el humor y la sinceridad."}
+      check:
+        pregunta: "Wir suchen jemanden, ___ wir uns verlassen können."
+        opciones: ["auf den", "auf dem", "auf denen"]
+        correcta: 0
+        explicacion: "*sich verlassen **auf*** + acusativo → **auf den**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich habe einen Freund, [der; que] sehr fleißig ist und [dem; al que] ich vertraue."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Das sind die Nachbarn, ___ wir uns gut verstehen.", opciones: ["mit denen", "mit den", "mit die"], correcta: 0, explicacion: "Dativo plural: **denen**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Wir", "suchen", "eine Mitbewohnerin", "die", "nicht", "raucht"], soluciones: ["Wir suchen eine Mitbewohnerin, die nicht raucht."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Er macht nie sauber. Er ist ___.", opciones: ["faul", "fleißig", "geduldig"], correcta: 0, explicacion: "**faul** = vago."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Das Zimmer, [das; que] wir anbieten, ist hell. Die Straße, in [der; la que] es liegt, ist ruhig."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Es gibt etwas, ___ ich dir sagen muss.", opciones: ["was", "das", "den"], correcta: 0, explicacion: "Después de *etwas*: **was**."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Der Freund", "den", "ich", "besuche", "wohnt", "in Graz"], soluciones: ["Der Freund, den ich besuche, wohnt in Graz."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mitbewohner gesucht!
+      texto: |
+        Wir sind Lisa (29) und Farid (31) und suchen einen Menschen, der gern kocht und mit dem man lachen kann. Das Zimmer, das
+        ab Juni frei wird, hat 16 Quadratmeter und einen kleinen Balkon.
+        Wer wir sind: Lisa ist Ärztin und sehr fleißig. Ihre größte Schwäche: Sie redet schon um sechs Uhr morgens. Farid ist
+        Musiker, ein ruhiger Typ, dem Ordnung wichtig ist. Er übt nur am Nachmittag, versprochen!
+        Wen wir suchen: jemanden, auf den wir uns verlassen können und der auch mal putzt. Faule Leute hatten wir schon zweimal, das
+        reicht! Rauchen kannst du auf dem Balkon.
+        Schreib uns, wer du bist und welche Eigenschaften du an Mitbewohnern nicht magst.
+      preguntas:
+        - {tipo: elegir, enunciado: "Welche Schwäche hat Lisa?", opciones: ["Sie redet früh am Morgen.", "Sie ist faul.", "Sie macht laute Musik."], correcta: 0}
+        - {tipo: vf, enunciado: "Rauchen ist in der ganzen Wohnung verboten, auch auf dem Balkon.", correcta: false}
+        - {tipo: elegir, enunciado: "Was ist Lisa und Farid wichtig?", opciones: ["Der Mitbewohner soll zuverlässig sein.", "Der Mitbewohner soll Musiker sein.", "Der Mitbewohner soll Arzt sein."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist deine größte Stärke?"
+      es: "¿Cuál es tu mayor virtud?"
+      pide: "Di una y pon un ejemplo."
+      modelo: "Ich bin sehr zuverlässig. Ich komme immer pünktlich."
+    - id: r2
+      tipo: responder
+      pregunta: "Und hast du auch eine Schwäche?"
+      es: "¿Y tienes también algún defecto?"
+      pide: "Di uno con tacto."
+      modelo: "Ja, ich bin manchmal ein bisschen ungeduldig."
+    - id: r3
+      tipo: responder
+      pregunta: "Was für einen Mitbewohner suchst du?"
+      es: "¿Qué tipo de compañero de piso buscas?"
+      pide: "Responde con «Ich suche jemanden, der …»."
+      modelo: "Ich suche jemanden, der ruhig ist und gern kocht."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Buscas habitación en un piso compartido y vas a conocer a los que viven allí.
+      rol_tutor: >-
+        Du bist Lisa und suchst mit Farid einen neuen Mitbewohner. Der Lerner kommt zur Besichtigung. Frag, wie er so ist, welche
+        Stärken und Schwächen er hat, mit wem er bisher gewohnt hat und was ihn an Mitbewohnern stört. Erzähl kurz von
+        Farid und den Regeln in der Küche. Sag am Ende, ob er das Zimmer bekommt. Duze den Lerner.
+      objetivos:
+        - {id: caracter, texto: "Descríbete, con un punto fuerte y uno débil"}
+        - {id: pasado, texto: "Cuenta con quién has vivido hasta ahora"}
+        - {id: molesta, texto: "Di qué te molesta (Ich mag keine Leute, die …)"}
+        - {id: pregunta, texto: "Pregunta algo sobre el piso o los compañeros"}

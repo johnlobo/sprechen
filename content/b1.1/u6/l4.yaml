@@ -1,0 +1,118 @@
+id: b1.1-u6-l4
+titulo: "Repaso: Zusage oder Absage?"
+repaso: true
+objetivos:
+  - Prepararte para una entrevista y reaccionar a la respuesta
+  - Repasar lo más importante de B1.1
+vocabulario: [zusage, absage, eindruck, arbeitsvertrag, sich-vorbereiten, vorstellungsgespraech, berufserfahrung, staerke, schwaeche, probezeit, gehaltsvorstellung, herausforderung]
+
+gramatica:
+  tema: repaso-b1-1
+  teoria:
+    - id: t1
+      titulo: "Resumen de B1.1: unir ideas"
+      texto: |
+        Con estas piezas ya puedes hablar con frases largas:
+      cabecera: ["para…", "usa", "ejemplo"]
+      tabla:
+        - ["describir", "relativo", "die Firma, **die** ich kenne"]
+        - ["finalidad", "um … zu / damit", "…, **um** mehr **zu** lernen"]
+        - ["obstáculo", "obwohl / trotz", "**obwohl** ich nervös war"]
+        - ["causa", "weil / wegen", "**wegen** des Umzugs"]
+        - ["narrar", "als + Präteritum", "**Als** ich dort **arbeitete**, …"]
+      check:
+        pregunta: "Die Firma, ___ ich mich beworben habe, hat angerufen."
+        opciones: ["bei der", "bei die", "die"]
+        correcta: 0
+        explicacion: "*sich bewerben **bei*** + dativo femenino: **bei der**."
+    - id: t2
+      titulo: "Resumen de B1.1: las formas"
+      texto: |
+        - **Präteritum**: *ich machte, er ging, wir dachten*.
+        - **Pasiva**: *Die Stelle **wird besetzt**. Der Vertrag **muss unterschrieben werden***.
+        - **zu + infinitivo**: *Ich habe vor, mich **zu bewerben***.
+        - **Genitivo**: *das Büro **des Chefs***.
+        - **Nombres en -ung**: *die Planung, die Leitung*.
+      check:
+        pregunta: "Der Arbeitsvertrag muss noch ___."
+        opciones: ["unterschrieben werden", "unterschreiben werden", "werden unterschrieben"]
+        correcta: 0
+        explicacion: "Pasiva con modal: participio + *werden*."
+    - id: t3
+      titulo: "Reaccionar a la respuesta"
+      texto: |
+        **Zusage** es el sí; **Absage**, el no. También ante un no conviene responder con educación.
+      ejemplos:
+        - {de: "Ich habe eine Zusage bekommen!", es: "¡Me han cogido!"}
+        - {de: "Leider haben wir uns für eine andere Person entschieden.", es: "Lamentablemente nos hemos decidido por otra persona."}
+        - {de: "Schade, aber vielen Dank für das Gespräch.", es: "Es una pena, pero muchas gracias por la entrevista."}
+        - {de: "Sie haben einen sehr guten Eindruck gemacht.", es: "Causó usted muy buena impresión."}
+      check:
+        pregunta: "Du bekommst die Stelle nicht. Das ist eine ___."
+        opciones: ["Absage", "Zusage", "Aussage"]
+        correcta: 0
+        explicacion: "**Absage** = respuesta negativa."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "[Als; cuando] ich das Gespräch hatte, [war; sein] ich sehr nervös."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "___ ich nervös war, habe ich einen guten Eindruck gemacht.", opciones: ["Obwohl", "Trotzdem", "Wegen"], correcta: 0, explicacion: "Obstáculo con el verbo al final: **obwohl**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Ich", "habe", "viel geübt", "um", "mich", "gut", "vorzubereiten"], soluciones: ["Ich habe viel geübt, um mich gut vorzubereiten."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Die Bewerbungen werden ___ der Personalabteilung geprüft.", opciones: ["von", "für", "damit"], correcta: 0, explicacion: "Quién lo hace en la pasiva: **von**."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Das ist die Stelle, [die; que] ich haben möchte, und der Chef, mit [dem; el que] ich gesprochen habe."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Die Leitung ___ ist eine große Verantwortung.", opciones: ["des Teams", "der Team", "dem Team"], correcta: 0, explicacion: "Genitivo neutro: **des** Team**s**."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Ich", "habe", "vor", "mich", "noch einmal", "zu bewerben"], soluciones: ["Ich habe vor, mich noch einmal zu bewerben."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Nach der zehnten Absage
+      texto: |
+        Als Samir vor zwei Jahren nach Dresden zog, dachte er, dass er schnell eine Stelle finden würde. Er war Buchhalter mit acht Jahren
+        Berufserfahrung. Aber es kam eine Absage nach der anderen. «Nach der zehnten wollte ich aufgeben», erzählt er.
+        Eine Freundin, die in einer Personalabteilung arbeitet, las seine Unterlagen. «Dein Lebenslauf ist gut, aber dein Anschreiben ist immer
+        das gleiche!», sagte sie. Samir änderte alles. Um sich auf die Gespräche vorzubereiten, übte er jeden Abend mit ihr.
+        Beim nächsten Vorstellungsgespräch machte er einen Fehler: Er nannte den Namen einer anderen Firma. Alle lachten, er auch. Trotzdem, oder vielleicht
+        gerade deshalb, bekam er zwei Tage später die Zusage. «Sie haben ruhig reagiert, das hat uns gefallen», sagte seine neue Chefin.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was war das Problem an Samirs Bewerbungen?", opciones: ["Das Anschreiben war immer gleich.", "Er hatte keine Erfahrung.", "Der Lebenslauf war schlecht."], correcta: 0}
+        - {tipo: elegir, enunciado: "Welchen Fehler machte er im Gespräch?", opciones: ["Er nannte eine falsche Firma.", "Er kam zu spät.", "Er fragte nach dem Urlaub."], correcta: 0}
+        - {tipo: vf, enunciado: "Wegen des Fehlers bekam er eine Absage.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie bereiten Sie sich auf ein Vorstellungsgespräch vor?"
+      es: "¿Cómo se prepara para una entrevista?"
+      pide: "Di dos cosas."
+      modelo: "Ich informiere mich über die Firma und übe meine Vorstellung."
+    - id: r2
+      tipo: responder
+      pregunta: "Wir möchten Ihnen die Stelle anbieten!"
+      es: "¡Queremos ofrecerle el puesto!"
+      pide: "Da las gracias y pregunta algo sobre el contrato."
+      modelo: "Vielen Dank, das freut mich sehr! Wann kann ich den Vertrag unterschreiben?"
+    - id: r3
+      tipo: responder
+      pregunta: "Leider haben wir uns für eine andere Person entschieden."
+      es: "Lamentablemente hemos elegido a otra persona."
+      pide: "Reacciona con educación."
+      modelo: "Das ist schade, aber vielen Dank für das nette Gespräch."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Entrevista final. La empresa está casi decidida y quiere aclarar los últimos detalles.
+      rol_tutor: >-
+        Du bist Herr Dr. Falk, Chef einer mittelgroßen Firma. Es ist das zweite Gespräch mit dem Lerner. Frag: Warum gerade unsere Firma? Was
+        war Ihr größter Erfolg? Wo möchten Sie in fünf Jahren sein? Sag dann, dass du ihm die Stelle anbieten möchtest, aber mit etwas
+        weniger Gehalt als gewünscht. Lass ihn reagieren und verhandeln. Sieze den Lerner.
+      objetivos:
+        - {id: motivo, texto: "Explica por qué quieres trabajar allí"}
+        - {id: exito, texto: "Cuenta un éxito de tu vida profesional"}
+        - {id: futuro, texto: "Di qué objetivos tienes"}
+        - {id: negociar, texto: "Reacciona a la oferta y negocia con educación"}

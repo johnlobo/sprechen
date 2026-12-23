@@ -1,0 +1,120 @@
+id: b1.1-u2-l2
+titulo: "Der Mann, den ich gestern kennengelernt habe"
+objetivos:
+  - Hablar de amistades y relaciones
+  - Usar el relativo en acusativo (den, die, das)
+vocabulario: [kennen, moegen, vertrauen, sich-streiten, sich-verstehen, sich-verlieben, beziehung, gemeinsam, bekannter, mitbewohner]
+
+gramatica:
+  tema: relativsatz-akkusativ
+  teoria:
+    - id: t1
+      titulo: "Solo cambia el masculino: den"
+      texto: |
+        El **género** lo da la palabra anterior; el **caso**, el papel que hace *que* dentro de su frase. Si en esa
+        frase ya hay otro sujeto (*ich, wir…*), el relativo suele ser **acusativo**.
+      cabecera: ["", "sujeto", "acusativo"]
+      tabla:
+        - ["der", "der Mann, **der** mich kennt", "der Mann, **den** ich kenne"]
+        - ["die", "die Frau, **die** mich kennt", "die Frau, **die** ich kenne"]
+        - ["das", "das Kind, **das** mich kennt", "das Kind, **das** ich kenne"]
+        - ["plural", "die Leute, **die** mich kennen", "die Leute, **die** ich kenne"]
+      ojo: "Truco: *der Mann, d**en** ich sehe* = *Ich sehe **ihn***. Si puedes decir *ihn*, es **den**."
+      check:
+        pregunta: "Das ist der Freund, ___ ich seit der Schule kenne."
+        opciones: ["den", "der", "dem"]
+        correcta: 0
+        explicacion: "*Ich kenne **ihn*** → **den**."
+    - id: t2
+      titulo: "En alemán, «que» no se puede quitar"
+      texto: |
+        En inglés dirías *the man I met*. En alemán, como en español, el relativo es obligatorio.
+      ejemplos:
+        - {de: "Der Film, den wir gesehen haben, war toll.", es: "La película que vimos fue estupenda."}
+        - {de: "Die Freunde, die ich eingeladen habe, kommen später.", es: "Los amigos que he invitado vienen más tarde."}
+        - {de: "Das ist etwas, was ich nicht verstehe.", es: "Es algo que no entiendo."}
+      ojo: "Después de *etwas, alles, nichts* se usa **was**."
+      check:
+        pregunta: "Alles, ___ er sagt, ist richtig."
+        opciones: ["was", "das", "den"]
+        correcta: 0
+        explicacion: "Después de *alles*: **was**."
+    - id: t3
+      titulo: "Verbos de relaciones"
+      texto: |
+        Fíjate en el caso y la preposición de cada uno:
+      cabecera: ["verbo", "ejemplo"]
+      tabla:
+        - ["**mögen** + acusativo", "Ich mag **ihn** sehr."]
+        - ["**vertrauen** + dativo", "Ich vertraue **ihm**."]
+        - ["sich verstehen **mit**", "Ich verstehe mich gut mit ihr."]
+        - ["sich streiten **mit** … **über**", "Wir streiten uns oft über Geld."]
+        - ["sich verlieben **in** + acusativo", "Er hat sich in **sie** verliebt."]
+      check:
+        pregunta: "Ich verstehe mich gut ___ meinen Mitbewohnern."
+        opciones: ["mit", "von", "zu"]
+        correcta: 0
+        explicacion: "*sich verstehen **mit***."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Der Kollege, [den; que] ich gestern getroffen habe, ist der Mann, [der; que] früher hier gewohnt hat."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Wo ist das Buch, ___ du mir geliehen hast?", opciones: ["das", "den", "was"], correcta: 0, explicacion: "*das Buch* → **das**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Das", "ist", "der Mann", "den", "sie", "liebt"], soluciones: ["Das ist der Mann, den sie liebt."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Paul hat sich ___ seine Nachbarin verliebt.", opciones: ["in", "an", "mit"], correcta: 0, explicacion: "*sich verlieben **in*** + acusativo."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Es gibt nichts, ___ sie nicht weiß.", opciones: ["was", "das", "dass"], correcta: 0, explicacion: "Después de *nichts*: **was**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Ich vertraue [ihm; er], weil er immer ehrlich ist. Wir verstehen [uns; nos] sehr gut."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Die Leute", "die", "wir", "eingeladen", "haben", "sind", "nett"], soluciones: ["Die Leute, die wir eingeladen haben, sind nett."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wie wir uns kennengelernt haben
+      texto: |
+        Meine Mitbewohnerin Clara ist die Person, der ich am meisten vertraue. Kennengelernt haben wir uns vor sechs Jahren in einem
+        Zug, der drei Stunden Verspätung hatte. Clara las ein Buch, das ich auch gerade las. So kamen wir ins Gespräch.
+        Heute teilen wir eine Wohnung und haben viele gemeinsame Freunde. Natürlich streiten wir uns manchmal: über die Küche, über
+        laute Musik und über den Kater, den Clara letztes Jahr mitgebracht hat. Aber wir verstehen uns trotzdem sehr gut.
+        Und der Mann, in den sich Clara gerade verliebt hat? Den hat sie auch im Zug getroffen!
+      preguntas:
+        - {tipo: elegir, enunciado: "Wo haben sich die Frauen kennengelernt?", opciones: ["in einem Zug", "in einer Wohnung", "in einem Buchladen"], correcta: 0}
+        - {tipo: vf, enunciado: "Sie streiten sich nie.", correcta: false}
+        - {tipo: elegir, enunciado: "Was hat Clara letztes Jahr mitgebracht?", opciones: ["einen Kater", "einen Freund", "ein Buch"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie hast du deinen besten Freund kennengelernt?"
+      es: "¿Cómo conociste a tu mejor amigo?"
+      pide: "Cuéntalo en dos frases."
+      modelo: "Wir haben uns in der Schule kennengelernt. Er saß neben mir."
+    - id: r2
+      tipo: responder
+      pregunta: "Worüber streitest du dich manchmal?"
+      es: "¿Por qué cosas discutes a veces?"
+      pide: "Di con quién y sobre qué."
+      modelo: "Ich streite mich manchmal mit meinem Bruder über Politik."
+    - id: r3
+      tipo: responder
+      pregunta: "Wer ist die Person, der du am meisten vertraust?"
+      es: "¿En qué persona confías más?"
+      pide: "Di quién es y por qué."
+      modelo: "Ich vertraue meiner Schwester, weil sie immer ehrlich ist."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo te cuenta que se ha enamorado y te pregunta por tus amistades y relaciones.
+      rol_tutor: >-
+        Du bist Jan, ein Freund des Lerners, und hast dich in eine Frau verliebt, die du im Zug getroffen hast. Erzähl das kurz und
+        frag um Rat. Frag den Lerner dann, wie er seine wichtigsten Freunde kennengelernt hat, worüber er sich mit ihnen
+        streitet und wem er vertraut. Benutze Relativsätze. Duze den Lerner.
+      objetivos:
+        - {id: conocer, texto: "Cuenta cómo conociste a alguien importante"}
+        - {id: relacion, texto: "Di cómo os lleváis (sich verstehen, sich streiten)"}
+        - {id: relativo, texto: "Usa una frase de relativo (…, den / die / das ich …)"}
+        - {id: consejo, texto: "Da un consejo a Jan"}

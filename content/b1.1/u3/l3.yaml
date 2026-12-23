@@ -1,0 +1,118 @@
+id: b1.1-u3-l3
+titulo: "Die Bestellung wird von uns geprüft."
+objetivos:
+  - Explicar cómo funciona un proceso en tu trabajo
+  - Decir quién hace algo en una frase pasiva (von)
+vocabulario: [ablauf, pruefen, bearbeiten, bestellung, lager, daten, speichern, loeschen, automatisch, abteilung]
+
+gramatica:
+  tema: passiv-von
+  teoria:
+    - id: t1
+      titulo: "¿Quién lo hace? von + dativo"
+      texto: |
+        Si quieres decir quién lo hace en una frase pasiva, usa **von** + dativo. Solo se pone si aporta algo.
+      cabecera: ["pasiva", "español"]
+      tabla:
+        - ["Die Bestellung wird **vom** Chef geprüft.", "El jefe revisa el pedido."]
+        - ["Die Ware wird **von der** Firma geliefert.", "La empresa entrega la mercancía."]
+        - ["Die Daten werden **von einem** Programm gespeichert.", "Un programa guarda los datos."]
+      ojo: "En español suena mejor la activa: no traduzcas literalmente *es revisado por…*"
+      check:
+        pregunta: "Die Rechnung wird ___ meiner Kollegin geschrieben."
+        opciones: ["von", "für", "bei"]
+        correcta: 0
+        explicacion: "Quien lo hace: **von** + dativo."
+    - id: t2
+      titulo: "Pasiva, futuro y cambio: tres werden"
+      texto: |
+        Para saber qué *werden* es, mira **el final** de la frase:
+      cabecera: ["al final hay…", "es…", "ejemplo"]
+      tabla:
+        - ["participio", "pasiva", "Der Fehler **wird gefunden**."]
+        - ["infinitivo", "futuro", "Sie **wird** den Fehler **finden**."]
+        - ["adjetivo o nombre", "cambio", "Der Chef **wird nervös**."]
+      check:
+        pregunta: "«Die Daten werden gelöscht» significa…"
+        opciones: ["Se borran los datos.", "Los datos borrarán.", "Los datos se vuelven borrados."]
+        correcta: 0
+        explicacion: "Participio al final → pasiva."
+    - id: t3
+      titulo: "Explicar un proceso"
+      texto: |
+        Une los pasos con lo que ya sabes: *zuerst, dann, danach, schließlich*, y *wenn* para los casos especiales.
+      ejemplos:
+        - {de: "Zuerst kommt die Bestellung im Büro an.", es: "Primero llega el pedido a la oficina."}
+        - {de: "Dann wird sie von der Abteilung bearbeitet.", es: "Luego la tramita el departamento."}
+        - {de: "Wenn etwas fehlt, wird der Kunde angerufen.", es: "Si falta algo, se llama al cliente."}
+        - {de: "Die Daten werden automatisch gespeichert.", es: "Los datos se guardan automáticamente."}
+      check:
+        pregunta: "Wenn die Ware nicht im Lager ist, ___ sie bestellt."
+        opciones: ["wird", "werden", "sie wird"]
+        correcta: 0
+        explicacion: "Después de la coma, el verbo: **wird** sie bestellt."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Der Bericht wird [von; por] der Chefin [geprüft; prüfen]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Ich werde die Daten morgen ___. (futuro)", opciones: ["speichern", "gespeichert", "speichere"], correcta: 0, explicacion: "Futuro: *werden* + **infinitivo**."}
+    - {id: e3, tipo: ordenar, teoria: t3, fichas: ["Dann", "wird", "die Bestellung", "ins Lager", "geschickt"], soluciones: ["Dann wird die Bestellung ins Lager geschickt."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Die Pakete werden ___ Kollegen im Lager verpackt.", opciones: ["von den", "von die", "bei den"], correcta: 0, explicacion: "*von* + dativo plural: **von den**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Alle E-Mails ___ nach einem Jahr gelöscht.", opciones: ["werden", "wird", "sind"], correcta: 0, explicacion: "Plural: **werden** … gelöscht."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Wenn ein Kunde anruft, [wird; werden] seine Nummer automatisch [gespeichert; speichern]."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Die Kunden", "werden", "von uns", "informiert"], soluciones: ["Die Kunden werden von uns informiert."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Was passiert nach dem Klick?
+      texto: |
+        Sie bestellen abends um zehn ein Paar Schuhe und am nächsten Tag sind sie schon da. Wie geht das?
+        Nach dem Klick wird Ihre Bestellung automatisch gespeichert und an das Lager geschickt. Dort werden die Schuhe von einem kleinen
+        Roboter gesucht und zu einem Tisch gebracht. An diesem Tisch arbeitet Dilek. Von ihr werden Größe und Farbe geprüft.
+        «Wenn etwas nicht stimmt, muss ich den Fehler sofort melden», sagt sie.
+        Danach wird der Karton von einer Maschine verpackt. Gegen Mitternacht werden alle Pakete von Lkws abgeholt. Den letzten Schritt macht
+        wieder ein Mensch: Der Paketbote bringt die Schuhe zu Ihnen. Und wenn sie nicht passen? Dann geht alles zurück, und
+        jedes Paar wird wieder von Dilek und ihren Kollegen geprüft.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wer sucht die Schuhe im Lager?", opciones: ["ein Roboter", "Dilek", "der Paketbote"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was macht Dilek?", opciones: ["Sie prüft Größe und Farbe.", "Sie bringt die Pakete zum Kunden.", "Sie verkauft Schuhe im Geschäft."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Pakete werden von einer Maschine verpackt.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was wird in deiner Abteilung gemacht?"
+      es: "¿Qué se hace en tu departamento?"
+      pide: "Responde con la pasiva o con «wir»."
+      modelo: "In meiner Abteilung werden Bestellungen bearbeitet."
+    - id: r2
+      tipo: responder
+      pregunta: "Wer prüft deine Arbeit?"
+      es: "¿Quién revisa tu trabajo?"
+      pide: "Responde, si puedes, con «wird von … geprüft»."
+      modelo: "Meine Arbeit wird von meiner Chefin geprüft."
+    - id: r3
+      tipo: responder
+      pregunta: "Was passiert, wenn ein Kunde ein Problem hat?"
+      es: "¿Qué pasa cuando un cliente tiene un problema?"
+      pide: "Explica uno o dos pasos."
+      modelo: "Zuerst ruft er uns an. Dann wird das Problem geprüft."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una nueva compañera empieza en tu empresa y le explicas cómo funciona un proceso de tu trabajo.
+      rol_tutor: >-
+        Du bist Dilek, eine neue Kollegin des Lerners. Bitte ihn, dir einen Ablauf aus seiner Arbeit zu erklären. Frag Schritt für
+        Schritt: Was passiert zuerst? Von wem wird das gemacht? Wie lange dauert das? Was macht man, wenn es ein Problem gibt?
+        Fass am Ende kurz zusammen, was du verstanden hast. Duze den Lerner.
+      objetivos:
+        - {id: proceso, texto: "Di qué proceso vas a explicar"}
+        - {id: pasos, texto: "Explica los pasos en orden, con alguna pasiva"}
+        - {id: quien, texto: "Di quién hace cada cosa"}
+        - {id: problema, texto: "Explica qué se hace si hay un problema"}

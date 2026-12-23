@@ -1,0 +1,107 @@
+id: b1.1-u1-l4
+titulo: "Repaso: Eine Geschichte aus meinem Leben"
+repaso: true
+objetivos:
+  - Contar una anécdota con principio, sorpresa y final
+  - Repasar el Präteritum, als y wenn
+vocabulario: [unfall, verletzt, krankenwagen, zum-glueck, schrecklich, ploetzlich, damals, angst, geschichte, laufen, rufen, als-conj]
+
+gramatica:
+  tema: repaso-praeteritum
+  teoria:
+    - id: t1
+      titulo: "Las partes de una buena historia"
+      texto: |
+        1. **Escena**: *Es war ein kalter Tag. Ich fuhr mit dem Rad zur Schule.*
+        2. **Sorpresa**: ***Plötzlich** kam ein Auto.*
+        3. **Reacción**: *Ich **hatte** Angst und **rief** laut.*
+        4. **Final**: ***Zum Glück** war niemand verletzt.*
+      ejemplos:
+        - {de: "Letzten Winter hatte ich einen Unfall.", es: "El invierno pasado tuve un accidente."}
+        - {de: "Der Krankenwagen kam nach zehn Minuten.", es: "La ambulancia llegó a los diez minutos."}
+        - {de: "Zum Glück ist nichts Schlimmes passiert.", es: "Por suerte no pasó nada grave."}
+      ojo: "*Plötzlich* y *zum Glück* en primera posición: después, el verbo."
+      check:
+        pregunta: "Zum Glück ___ mir jemand."
+        opciones: ["half", "helfte", "geholfen"]
+        correcta: 0
+        explicacion: "*helfen* → **half**."
+    - id: t2
+      titulo: "Resumen: tres maneras de formar el pasado"
+      texto: |
+        Mira la tercera persona: es la que más aparece al leer.
+      cabecera: ["tipo", "infinitivo", "er / sie"]
+      tabla:
+        - ["regular", "machen, warten", "mach**te**, wart**ete**"]
+        - ["irregular", "gehen, sehen, fahren", "**ging**, **sah**, **fuhr**"]
+        - ["mixto", "denken, bringen", "**dachte**, **brachte**"]
+        - ["especiales", "sein, haben, werden", "**war**, **hatte**, **wurde**"]
+      check:
+        pregunta: "Als der Krankenwagen ___, ___ alle ruhig."
+        opciones: ["kam … wurden", "kam … wurdet", "kommte … wurden"]
+        correcta: 0
+        explicacion: "*kommen* → **kam**; *werden* → sie **wurden**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t2, texto: "Ich [fuhr; fahren] nach Hause, als plötzlich ein Hund auf die Straße [lief; laufen]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Ich ___, dass er verletzt war.", opciones: ["dachte", "denkte", "dacht"], correcta: 0, explicacion: "Mixto: **dachte**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Zum Glück", "war", "niemand", "verletzt"], soluciones: ["Zum Glück war niemand verletzt."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "___ ich das Auto sah, hatte ich große Angst.", opciones: ["Als", "Wenn", "Wann"], correcta: 0, explicacion: "Un momento único: **als**."}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Eine Frau [rief; rufen] den Krankenwagen und [blieb; bleiben] bei uns."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Es ___ dunkel und wir ___ den Weg nicht mehr.", opciones: ["wurde … fanden", "wurde … findeten", "werdete … fanden"], correcta: 0, explicacion: "*werden* → **wurde**; *finden* → **fanden**."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Plötzlich", "hörte", "ich", "ein lautes", "Geräusch"], soluciones: ["Plötzlich hörte ich ein lautes Geräusch."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Nacht im Wald
+      texto: |
+        Als ich vierzehn war, machte unsere Klasse eine Reise in den Schwarzwald. Am zweiten Tag wanderten wir den ganzen
+        Nachmittag. Mein Freund Tobi und ich waren langsam und plötzlich sahen wir die anderen nicht mehr. Es wurde dunkel und
+        ein bisschen kalt. Tobi fiel über einen Baum und sein Fuß tat schrecklich weh.
+        Damals hatten wir noch keine Handys. Wir blieben ruhig, sangen Lieder und aßen unsere letzte Schokolade. Nach drei
+        Stunden hörten wir Stimmen: Unser Lehrer suchte uns mit der Polizei! Zum Glück war der Fuß nicht gebrochen. Noch heute
+        sprechen Tobi und ich über diese Nacht.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was passierte mit Tobi?", opciones: ["Er fiel und sein Fuß tat weh.", "Er verlor sein Handy.", "Er hatte einen Autounfall."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wer fand die Jungen?", opciones: ["der Lehrer und die Polizei", "ihre Eltern", "der Krankenwagen"], correcta: 0}
+        - {tipo: vf, enunciado: "Die Jungen riefen mit dem Handy an.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Erzähl mir etwas Lustiges aus deiner Kindheit!"
+      es: "¡Cuéntame algo divertido de tu infancia!"
+      pide: "Cuenta dos o tres frases en pasado."
+      modelo: "Einmal fiel ich im Park in den See. Alle lachten, nur ich nicht."
+    - id: r2
+      tipo: responder
+      pregunta: "Hattest du schon einmal einen Unfall?"
+      es: "¿Has tenido alguna vez un accidente?"
+      pide: "Responde y di qué pasó."
+      modelo: "Ja, ich fiel vom Fahrrad. Zum Glück war ich nicht verletzt."
+    - id: r3
+      tipo: responder
+      pregunta: "Wann hattest du zum letzten Mal Angst?"
+      es: "¿Cuándo fue la última vez que tuviste miedo?"
+      pide: "Responde con «Als …»."
+      modelo: "Als das Flugzeug letztes Jahr so laut war, hatte ich Angst."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Cena con amigos. Cada uno cuenta una anécdota de su vida, y ahora te toca a ti.
+      rol_tutor: >-
+        Du bist Tobi, ein alter Freund, und sitzt mit dem Lerner beim Abendessen. Bitte ihn, eine Geschichte aus seiner Kindheit
+        oder von einer Reise zu erzählen. Hör gut zu und frag immer weiter: Und dann? Was passierte plötzlich? Hattest du Angst?
+        Wie ging es aus? Reagiere überrascht. Duze den Lerner.
+      objetivos:
+        - {id: escena, texto: "Presenta la escena: cuándo, dónde y con quién"}
+        - {id: sorpresa, texto: "Cuenta qué pasó de repente (Plötzlich …)"}
+        - {id: reaccion, texto: "Di qué hiciste o qué sentiste"}
+        - {id: final, texto: "Cuenta cómo terminó"}

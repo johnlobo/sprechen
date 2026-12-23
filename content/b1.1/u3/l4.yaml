@@ -1,0 +1,107 @@
+id: b1.1-u3-l4
+titulo: "Repaso: Technik im Alltag"
+repaso: true
+objetivos:
+  - Explicar un aparato y resolver un problema técnico
+  - Repasar la pasiva con y sin modales
+vocabulario: [technik, entwickeln, fehler, loesung, loesen, geraet, taste, druecken, laden, reinigen, automatisch, pruefen]
+
+gramatica:
+  tema: repaso-passiv
+  teoria:
+    - id: t1
+      titulo: "Resumen: la pasiva"
+      texto: |
+        Con estos cuatro modelos puedes entender cualquier manual:
+      cabecera: ["modelo", "ejemplo"]
+      tabla:
+        - ["wird + participio", "Das Gerät **wird repariert**."]
+        - ["wird **von** … + participio", "Es **wird von** Tim **repariert**."]
+        - ["modal + participio + werden", "Es **muss repariert werden**."]
+        - ["subordinada: verbo al final", "…, dass es **repariert wird**."]
+      ojo: "Al hablar, *man* resuelve casi todo: *Man muss es reparieren.*"
+      check:
+        pregunta: "Ich glaube, dass die Batterie ___."
+        opciones: ["gewechselt werden muss", "muss gewechselt werden", "gewechselt muss werden"]
+        correcta: 0
+        explicacion: "En subordinada, el modal va el último: *gewechselt werden **muss***."
+    - id: t2
+      titulo: "Llamar al servicio técnico"
+      texto: |
+        1. **Problema**: *Der Drucker geht nicht an.*
+        2. **Lo que ya probaste**: *Ich habe den Stecker schon geprüft.*
+        3. **Pregunta**: *Kann das Gerät repariert werden?*
+      ejemplos:
+        - {de: "Es wird immer ein Fehler angezeigt.", es: "Siempre sale un error."}
+        - {de: "Haben Sie das Gerät schon neu gestartet?", es: "¿Ha reiniciado ya el aparato?"}
+        - {de: "Wir finden bestimmt eine Lösung.", es: "Seguro que encontramos una solución."}
+      check:
+        pregunta: "Das Problem ist ___! Alles funktioniert wieder."
+        opciones: ["gelöst", "lösen", "gelöscht"]
+        correcta: 0
+        explicacion: "**lösen** → gelöst (resuelto); *gelöscht* es «borrado»."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Der Fehler [wird; werden] geprüft und muss schnell gelöst [werden; werden]."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Neue Autos werden heute oft in China ___.", opciones: ["entwickelt", "entwickeln", "geentwickelt"], correcta: 0, explicacion: "*ent-* no lleva *ge-*: **entwickelt**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Kann", "das Gerät", "heute", "repariert", "werden"], soluciones: ["Kann das Gerät heute repariert werden?"]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Der Akku ist leer. Er muss ___.", opciones: ["geladen werden", "laden werden", "werden geladen"], correcta: 0, explicacion: "Participio + *werden*."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Die App ist nicht von mir, sie wird ___ einer Firma entwickelt.", opciones: ["von", "aus", "bei"], correcta: 0, explicacion: "Quien lo hace: **von**."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Haben Sie die Taste schon [gedrückt; drücken]? — Ja, aber das [Problem; problema] ist noch da."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Ich", "glaube", "dass", "der Drucker", "repariert", "wird"], soluciones: ["Ich glaube, dass der Drucker repariert wird."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Das Haus, das mitdenkt
+      texto: |
+        Familie Brinkmann wohnt in einem «Smart Home». Morgens um halb sieben werden die Vorhänge automatisch geöffnet und der Kaffee
+        wird gemacht. Wenn niemand zu Hause ist, wird die Heizung ausgeschaltet. «So wird viel Energie gespart», sagt Herr Brinkmann,
+        der die Technik selbst eingebaut hat.
+        Seine Frau ist nicht so begeistert. «Letzten Winter gab es einen Fehler im Programm. Plötzlich ging nachts um drei die Musik an, und wir
+        konnten sie nicht ausschalten! Am Ende habe ich einfach den Stecker gezogen. Das war die beste Lösung.»
+        Auch die Daten machen ihr Sorgen: Alles, was die Familie macht, wird gespeichert. «Ich möchte wissen, von wem diese Daten
+        gelesen werden.»
+      preguntas:
+        - {tipo: elegir, enunciado: "Was passiert, wenn niemand zu Hause ist?", opciones: ["Die Heizung wird ausgeschaltet.", "Die Musik geht an.", "Die Vorhänge werden geöffnet."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wie löste Frau Brinkmann das Problem mit der Musik?", opciones: ["Sie zog den Stecker.", "Sie rief eine Firma an.", "Sie löschte das Programm."], correcta: 0}
+        - {tipo: vf, enunciado: "Beide finden die Technik ohne Probleme gut.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, technischer Service. Was ist das Problem?"
+      es: "Buenos días, servicio técnico. ¿Cuál es el problema?"
+      pide: "Explica qué aparato falla y qué le pasa."
+      modelo: "Guten Tag, mein Drucker funktioniert nicht. Er geht nicht an."
+    - id: r2
+      tipo: responder
+      pregunta: "Haben Sie schon etwas versucht?"
+      es: "¿Ha probado ya algo?"
+      pide: "Di qué has hecho."
+      modelo: "Ja, ich habe den Stecker geprüft und die Taste gedrückt."
+    - id: r3
+      tipo: responder
+      pregunta: "Auf welches Gerät könntest du nicht verzichten?"
+      es: "¿De qué aparato no podrías prescindir?"
+      pide: "Di cuál y para qué lo usas."
+      modelo: "Auf meine Waschmaschine, weil ich zwei kleine Kinder habe."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu ordenador no funciona, mañana tienes una presentación importante y llamas al servicio técnico.
+      rol_tutor: >-
+        Du bist Herr Öztürk vom technischen Service. Der Lerner ruft an, weil sein Computer nicht funktioniert. Frag: Was genau passiert?
+        Seit wann? Was haben Sie schon versucht? Gib zwei einfache Tipps, die nicht helfen. Sag dann, dass das Gerät repariert werden
+        muss: Es dauert drei Tage. Biete auf Nachfrage ein Leihgerät an. Sieze den Lerner.
+      objetivos:
+        - {id: problema, texto: "Explica qué le pasa al ordenador y desde cuándo"}
+        - {id: probado, texto: "Di qué has probado ya"}
+        - {id: urgente, texto: "Explica por qué es urgente"}
+        - {id: solucion, texto: "Pregunta por una solución y acordad algo"}

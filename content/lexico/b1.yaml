@@ -1,0 +1,221 @@
+# Diccionario B1 (mismo formato que a1.yaml).
+
+# --- Geschichten: infancia, sucesos y biografías en Präteritum (B1.1 U1)
+- {id: kindheit, de: "Kindheit", cat: sust, art: die, es: "infancia", nivel: B1}
+- {id: erinnerung, de: "Erinnerung", cat: sust, art: die, pl: "Erinnerungen", es: "recuerdo", nivel: B1}
+- {id: sich-erinnern, de: "sich erinnern an", cat: verbo, es: "acordarse de", nivel: B1, formas: [erinnere, erinnerst, erinnert]}
+- {id: damals, de: "damals", cat: adv, es: "entonces, en aquella época", nivel: B1}
+- {id: geboren, de: "geboren", cat: adj, es: "nacido", nivel: B1}
+- {id: aufwachsen, de: "aufwachsen", cat: verbo, es: "criarse", nivel: B1, formas: [wuchs, aufgewachsen]}
+- {id: schule, de: "Schule", cat: sust, art: die, pl: "Schulen", es: "colegio, escuela", nivel: B1}
+- {id: traeumen, de: "träumen von", cat: verbo, es: "soñar con", nivel: B1, formas: [träume, träumst, träumt, träumte, geträumt]}
+- {id: eines-tages, de: "eines Tages", cat: frase, es: "un día, cierto día", nivel: B1}
+- {id: streng, de: "streng", cat: adj, es: "estricto", nivel: B1}
+- {id: geschichte, de: "Geschichte", cat: sust, art: die, pl: "Geschichten", es: "historia", nivel: B1}
+- {id: ploetzlich, de: "plötzlich", cat: adv, es: "de repente", nivel: B1}
+- {id: laufen, de: "laufen", cat: verbo, es: "correr, andar", nivel: B1, formas: [laufe, läufst, läuft, lief, gelaufen]}
+- {id: fallen, de: "fallen", cat: verbo, es: "caer", nivel: B1, formas: [falle, fällst, fällt, fiel, gefallen]}
+- {id: angst, de: "Angst", cat: sust, art: die, pl: "Ängste", es: "miedo", nivel: B1}
+- {id: dieb, de: "Dieb", cat: sust, art: der, pl: "Diebe", es: "ladrón", nivel: B1}
+- {id: stehlen, de: "stehlen", cat: verbo, es: "robar", nivel: B1, formas: [stehle, stiehlst, stiehlt, stahl, gestohlen]}
+- {id: polizei, de: "Polizei", cat: sust, art: die, es: "policía", nivel: B1}
+- {id: verschwinden, de: "verschwinden", cat: verbo, es: "desaparecer", nivel: B1, formas: [verschwindet, verschwand, verschwunden]}
+- {id: rufen, de: "rufen", cat: verbo, es: "llamar, gritar", nivel: B1, formas: [rufe, rufst, ruft, rief, gerufen]}
+- {id: als-conj, de: "als", cat: conj, es: "cuando (una vez, en el pasado)", nivel: B1}
+- {id: heiraten, de: "heiraten", cat: verbo, es: "casarse", nivel: B1, formas: [heirate, heiratest, heiratet, heiratete, geheiratet]}
+- {id: sterben, de: "sterben", cat: verbo, es: "morir", nivel: B1, formas: [stirbt, starb, gestorben]}
+- {id: gruenden, de: "gründen", cat: verbo, es: "fundar", nivel: B1, formas: [gründet, gründete, gegründet]}
+- {id: beruehmt, de: "berühmt", cat: adj, es: "famoso", nivel: B1}
+- {id: erfinden, de: "erfinden", cat: verbo, es: "inventar", nivel: B1, formas: [erfindet, erfand, erfunden]}
+- {id: krieg, de: "Krieg", cat: sust, art: der, pl: "Kriege", es: "guerra", nivel: B1}
+- {id: jahrhundert, de: "Jahrhundert", cat: sust, art: das, pl: "Jahrhunderte", es: "siglo", nivel: B1}
+- {id: auswandern, de: "auswandern", cat: verbo, es: "emigrar", nivel: B1, formas: [wanderte, ausgewandert]}
+- {id: erfolg, de: "Erfolg", cat: sust, art: der, pl: "Erfolge", es: "éxito", nivel: B1}
+- {id: unfall, de: "Unfall", cat: sust, art: der, pl: "Unfälle", es: "accidente", nivel: B1}
+- {id: verletzt, de: "verletzt", cat: adj, es: "herido", nivel: B1}
+- {id: krankenwagen, de: "Krankenwagen", cat: sust, art: der, pl: "Krankenwagen", es: "ambulancia", nivel: B1}
+- {id: zum-glueck, de: "zum Glück", cat: frase, es: "por suerte", nivel: B1}
+- {id: schrecklich, de: "schrecklich", cat: adj, es: "terrible", nivel: B1}
+
+# --- Menschen beschreiben: carácter, aspecto y relaciones (B1.1 U2)
+- {id: aussehen, de: "aussehen", cat: verbo, es: "tener aspecto", nivel: B1, formas: [siehst, sieht, sah, ausgesehen]}
+- {id: charakter, de: "Charakter", cat: sust, art: der, pl: "Charaktere", es: "carácter", nivel: B1}
+- {id: freundlich, de: "freundlich", cat: adj, es: "amable", nivel: B1}
+- {id: zuverlaessig, de: "zuverlässig", cat: adj, es: "de fiar, cumplidor", nivel: B1}
+- {id: geduldig, de: "geduldig", cat: adj, es: "paciente", nivel: B1}
+- {id: hilfsbereit, de: "hilfsbereit", cat: adj, es: "servicial", nivel: B1}
+- {id: schuechtern, de: "schüchtern", cat: adj, es: "tímido", nivel: B1}
+- {id: neugierig, de: "neugierig", cat: adj, es: "curioso", nivel: B1}
+- {id: humor, de: "Humor", cat: sust, art: der, es: "sentido del humor", nivel: B1}
+- {id: ehrlich, de: "ehrlich", cat: adj, es: "sincero, honesto", nivel: B1}
+- {id: kennen, de: "kennen", cat: verbo, es: "conocer", nivel: B1, formas: [kenne, kennst, kennt, kannte, gekannt]}
+- {id: moegen, de: "mögen", cat: verbo, es: "gustar, caer bien", nivel: B1, formas: [mag, magst, mögt, mochte, gemocht]}
+- {id: vertrauen, de: "vertrauen", cat: verbo, es: "confiar en (+ dativo)", nivel: B1, formas: [vertraue, vertraust, vertraut, vertraute]}
+- {id: sich-streiten, de: "sich streiten", cat: verbo, es: "discutir, pelearse", nivel: B1, formas: [streite, streitest, streitet, stritt, gestritten]}
+- {id: sich-verstehen, de: "sich verstehen mit", cat: verbo, es: "llevarse bien con", nivel: B1, formas: [verstehe, verstehst, versteht, verstand, verstanden]}
+- {id: sich-verlieben, de: "sich verlieben in", cat: verbo, es: "enamorarse de", nivel: B1, formas: [verliebe, verliebst, verliebt, verliebte]}
+- {id: beziehung, de: "Beziehung", cat: sust, art: die, pl: "Beziehungen", es: "relación", nivel: B1}
+- {id: gemeinsam, de: "gemeinsam", cat: adj, es: "común; juntos", nivel: B1}
+- {id: bekannter, de: "Bekannter", cat: sust, art: der, pl: "Bekannte", es: "conocido (persona)", nivel: B1}
+- {id: mitbewohner, de: "Mitbewohner", cat: sust, art: der, pl: "Mitbewohner", es: "compañero de piso", nivel: B1}
+- {id: gesicht, de: "Gesicht", cat: sust, art: das, pl: "Gesichter", es: "cara", nivel: B1}
+- {id: auge, de: "Auge", cat: sust, art: das, pl: "Augen", es: "ojo", nivel: B1}
+- {id: brille, de: "Brille", cat: sust, art: die, pl: "Brillen", es: "gafas (en singular)", nivel: B1}
+- {id: bart, de: "Bart", cat: sust, art: der, pl: "Bärte", es: "barba", nivel: B1}
+- {id: schlank, de: "schlank", cat: adj, es: "delgado", nivel: B1}
+- {id: blond, de: "blond", cat: adj, es: "rubio", nivel: B1}
+- {id: locken, de: "Locken", cat: sust, art: die, es: "rizos (en plural)", nivel: B1}
+- {id: aehnlich, de: "ähnlich", cat: adj, es: "parecido", nivel: B1}
+- {id: sich-unterhalten, de: "sich unterhalten", cat: verbo, es: "conversar", nivel: B1, formas: [unterhalte, unterhältst, unterhält, unterhielt]}
+- {id: sich-verlassen, de: "sich verlassen auf", cat: verbo, es: "fiarse de, contar con", nivel: B1, formas: [verlasse, verlässt, verließ]}
+- {id: eigenschaft, de: "Eigenschaft", cat: sust, art: die, pl: "Eigenschaften", es: "cualidad, rasgo", nivel: B1}
+- {id: staerke, de: "Stärke", cat: sust, art: die, pl: "Stärken", es: "punto fuerte", nivel: B1}
+- {id: schwaeche, de: "Schwäche", cat: sust, art: die, pl: "Schwächen", es: "punto débil", nivel: B1}
+- {id: fleissig, de: "fleißig", cat: adj, es: "trabajador, aplicado", nivel: B1}
+- {id: faul, de: "faul", cat: adj, es: "vago", nivel: B1}
+
+# --- Wie funktioniert das?: procesos y aparatos, pasiva (B1.1 U3)
+- {id: herstellen, de: "herstellen", cat: verbo, es: "fabricar, elaborar", nivel: B1, formas: [stellt, stellte, hergestellt]}
+- {id: fabrik, de: "Fabrik", cat: sust, art: die, pl: "Fabriken", es: "fábrica", nivel: B1}
+- {id: maschine, de: "Maschine", cat: sust, art: die, pl: "Maschinen", es: "máquina", nivel: B1}
+- {id: verpacken, de: "verpacken", cat: verbo, es: "envasar, embalar", nivel: B1, formas: [verpacke, verpackst, verpackt, verpackte]}
+- {id: liefern, de: "liefern", cat: verbo, es: "entregar, suministrar", nivel: B1, formas: [liefere, lieferst, liefert, lieferte, geliefert]}
+- {id: holz, de: "Holz", cat: sust, art: das, pl: "Hölzer", es: "madera", nivel: B1}
+- {id: metall, de: "Metall", cat: sust, art: das, pl: "Metalle", es: "metal", nivel: B1}
+- {id: kunststoff, de: "Kunststoff", cat: sust, art: der, pl: "Kunststoffe", es: "plástico", nivel: B1}
+- {id: mischen, de: "mischen", cat: verbo, es: "mezclar", nivel: B1, formas: [mische, mischst, mischt, mischte, gemischt]}
+- {id: ware, de: "Ware", cat: sust, art: die, pl: "Waren", es: "mercancía, producto", nivel: B1}
+- {id: geraet, de: "Gerät", cat: sust, art: das, pl: "Geräte", es: "aparato", nivel: B1}
+- {id: taste, de: "Taste", cat: sust, art: die, pl: "Tasten", es: "tecla, botón", nivel: B1}
+- {id: druecken, de: "drücken", cat: verbo, es: "pulsar, apretar", nivel: B1, formas: [drücke, drückst, drückt, drückte, gedrückt]}
+- {id: bedienungsanleitung, de: "Bedienungsanleitung", cat: sust, art: die, pl: "Bedienungsanleitungen", es: "manual de instrucciones", nivel: B1}
+- {id: batterie, de: "Batterie", cat: sust, art: die, pl: "Batterien", es: "pila, batería", nivel: B1}
+- {id: laden, de: "laden", cat: verbo, es: "cargar", nivel: B1, formas: [lade, lädst, lädt, lud, geladen]}
+- {id: vorsichtig, de: "vorsichtig", cat: adj, es: "cuidadoso, con cuidado", nivel: B1}
+- {id: stecker, de: "Stecker", cat: sust, art: der, pl: "Stecker", es: "enchufe", nivel: B1}
+- {id: reinigen, de: "reinigen", cat: verbo, es: "limpiar", nivel: B1, formas: [reinige, reinigst, reinigt, reinigte, gereinigt]}
+- {id: wechseln, de: "wechseln", cat: verbo, es: "cambiar", nivel: B1, formas: [wechsle, wechselst, wechselt, wechselte, gewechselt]}
+- {id: ablauf, de: "Ablauf", cat: sust, art: der, pl: "Abläufe", es: "proceso, desarrollo", nivel: B1}
+- {id: pruefen, de: "prüfen", cat: verbo, es: "comprobar", nivel: B1, formas: [prüfe, prüfst, prüft, prüfte, geprüft]}
+- {id: bearbeiten, de: "bearbeiten", cat: verbo, es: "tramitar, procesar", nivel: B1, formas: [bearbeite, bearbeitest, bearbeitet, bearbeitete]}
+- {id: bestellung, de: "Bestellung", cat: sust, art: die, pl: "Bestellungen", es: "pedido", nivel: B1}
+- {id: lager, de: "Lager", cat: sust, art: das, pl: "Lager", es: "almacén", nivel: B1}
+- {id: daten, de: "Daten", cat: sust, art: die, es: "datos (en plural)", nivel: B1}
+- {id: speichern, de: "speichern", cat: verbo, es: "guardar (datos)", nivel: B1, formas: [speichere, speicherst, speichert, speicherte, gespeichert]}
+- {id: loeschen, de: "löschen", cat: verbo, es: "borrar", nivel: B1, formas: [lösche, löschst, löscht, löschte, gelöscht]}
+- {id: automatisch, de: "automatisch", cat: adj, es: "automático", nivel: B1}
+- {id: abteilung, de: "Abteilung", cat: sust, art: die, pl: "Abteilungen", es: "departamento", nivel: B1}
+- {id: technik, de: "Technik", cat: sust, art: die, pl: "Techniken", es: "técnica, tecnología", nivel: B1}
+- {id: entwickeln, de: "entwickeln", cat: verbo, es: "desarrollar", nivel: B1, formas: [entwickle, entwickelst, entwickelt, entwickelte]}
+- {id: fehler, de: "Fehler", cat: sust, art: der, pl: "Fehler", es: "error, fallo", nivel: B1}
+- {id: loesung, de: "Lösung", cat: sust, art: die, pl: "Lösungen", es: "solución", nivel: B1}
+- {id: loesen, de: "lösen", cat: verbo, es: "resolver", nivel: B1, formas: [löse, löst, löste, gelöst]}
+
+# --- Ziele: zu + infinitivo, um … zu y damit (B1.1 U4)
+- {id: verstehen, de: "verstehen", cat: verbo, es: "entender", nivel: B1, formas: [verstehe, verstehst, versteht, verstand, verstanden]}
+- {id: versuchen, de: "versuchen", cat: verbo, es: "intentar", nivel: B1, formas: [versuche, versuchst, versucht, versuchte]}
+- {id: vorhaben, de: "vorhaben", cat: verbo, es: "tener previsto", nivel: B1, formas: [vorgehabt]}
+- {id: chance, de: "Chance", cat: sust, art: die, pl: "Chancen", es: "oportunidad", nivel: B1}
+- {id: weiterbildung, de: "Weiterbildung", cat: sust, art: die, pl: "Weiterbildungen", es: "formación continua", nivel: B1}
+- {id: anstrengend, de: "anstrengend", cat: adj, es: "agotador, que cansa", nivel: B1}
+- {id: sich-lohnen, de: "sich lohnen", cat: verbo, es: "valer la pena", nivel: B1, formas: [lohnt, lohnte, gelohnt]}
+- {id: wiederholen, de: "wiederholen", cat: verbo, es: "repetir, repasar", nivel: B1, formas: [wiederhole, wiederholst, wiederholt, wiederholte]}
+- {id: aussprache, de: "Aussprache", cat: sust, art: die, pl: "Aussprachen", es: "pronunciación", nivel: B1}
+- {id: fortschritt, de: "Fortschritt", cat: sust, art: der, pl: "Fortschritte", es: "progreso", nivel: B1}
+- {id: um-zu, de: "um … zu", cat: conj, es: "para (+ infinitivo)", nivel: B1}
+- {id: verbessern, de: "verbessern", cat: verbo, es: "mejorar", nivel: B1, formas: [verbessere, verbesserst, verbessert, verbesserte]}
+- {id: ausland, de: "Ausland", cat: sust, art: das, es: "extranjero (otros países)", nivel: B1}
+- {id: karriere, de: "Karriere", cat: sust, art: die, pl: "Karrieren", es: "carrera profesional", nivel: B1}
+- {id: verdienen, de: "verdienen", cat: verbo, es: "ganar (dinero)", nivel: B1, formas: [verdiene, verdienst, verdient, verdiente]}
+- {id: unabhaengig, de: "unabhängig", cat: adj, es: "independiente", nivel: B1}
+- {id: sprachkenntnisse, de: "Sprachkenntnisse", cat: sust, art: die, es: "conocimientos de idiomas (en plural)", nivel: B1}
+- {id: teilen, de: "teilen", cat: verbo, es: "compartir", nivel: B1, formas: [teile, teilst, teilt, teilte, geteilt]}
+- {id: ohne-zu, de: "ohne … zu", cat: conj, es: "sin (+ infinitivo)", nivel: B1}
+- {id: aufgeben, de: "aufgeben", cat: verbo, es: "rendirse, abandonar", nivel: B1, formas: [gibst, gibt, gab, aufgegeben]}
+- {id: damit, de: "damit", cat: conj, es: "para que", nivel: B1}
+- {id: unterstuetzen, de: "unterstützen", cat: verbo, es: "apoyar", nivel: B1, formas: [unterstütze, unterstützt, unterstützte]}
+- {id: abschluss, de: "Abschluss", cat: sust, art: der, pl: "Abschlüsse", es: "título, graduación", nivel: B1}
+- {id: stipendium, de: "Stipendium", cat: sust, art: das, pl: "Stipendien", es: "beca", nivel: B1}
+- {id: motivation, de: "Motivation", cat: sust, art: die, pl: "Motivationen", es: "motivación", nivel: B1}
+- {id: sich-konzentrieren, de: "sich konzentrieren auf", cat: verbo, es: "concentrarse en", nivel: B1, formas: [konzentriere, konzentrierst, konzentriert]}
+- {id: klappen, de: "klappen", cat: verbo, es: "salir bien", nivel: B1, formas: [klappt, klappte, geklappt]}
+- {id: kinderbetreuung, de: "Kinderbetreuung", cat: sust, art: die, es: "cuidado de los niños", nivel: B1}
+- {id: gelegenheit, de: "Gelegenheit", cat: sust, art: die, pl: "Gelegenheiten", es: "ocasión", nivel: B1}
+- {id: ueben, de: "üben", cat: verbo, es: "practicar", nivel: B1, formas: [übe, übst, übt, übte, geübt]}
+- {id: geduld, de: "Geduld", cat: sust, art: die, es: "paciencia", nivel: B1}
+- {id: mut, de: "Mut", cat: sust, art: der, es: "valor, ánimo", nivel: B1}
+- {id: sich-trauen, de: "sich trauen", cat: verbo, es: "atreverse", nivel: B1, formas: [traue, traust, traut, traute, getraut]}
+
+# --- Umwelt und Alltag: obwohl y genitivo (B1.1 U5)
+- {id: umwelt, de: "Umwelt", cat: sust, art: die, es: "medio ambiente", nivel: B1}
+- {id: umweltfreundlich, de: "umweltfreundlich", cat: adj, es: "ecológico", nivel: B1}
+- {id: muell, de: "Müll", cat: sust, art: der, es: "basura", nivel: B1}
+- {id: trennen, de: "trennen", cat: verbo, es: "separar", nivel: B1, formas: [trenne, trennst, trennt, trennte, getrennt]}
+- {id: obwohl, de: "obwohl", cat: conj, es: "aunque", nivel: B1}
+- {id: verschwenden, de: "verschwenden", cat: verbo, es: "malgastar", nivel: B1, formas: [verschwende, verschwendest, verschwendet, verschwendete]}
+- {id: schuetzen, de: "schützen", cat: verbo, es: "proteger", nivel: B1, formas: [schütze, schützt, schützte, geschützt]}
+- {id: klima, de: "Klima", cat: sust, art: das, es: "clima", nivel: B1}
+- {id: strom, de: "Strom", cat: sust, art: der, es: "electricidad", nivel: B1}
+- {id: plastiktuete, de: "Plastiktüte", cat: sust, art: die, pl: "Plastiktüten", es: "bolsa de plástico", nivel: B1}
+- {id: wegen, de: "wegen", cat: prep, es: "a causa de (+ genitivo)", nivel: B1}
+- {id: waehrend, de: "während", cat: prep, es: "durante (+ genitivo)", nivel: B1}
+- {id: trotz, de: "trotz", cat: prep, es: "a pesar de (+ genitivo)", nivel: B1}
+- {id: ursache, de: "Ursache", cat: sust, art: die, pl: "Ursachen", es: "causa", nivel: B1}
+- {id: folge, de: "Folge", cat: sust, art: die, pl: "Folgen", es: "consecuencia", nivel: B1}
+- {id: energie, de: "Energie", cat: sust, art: die, pl: "Energien", es: "energía", nivel: B1}
+- {id: verbrauch, de: "Verbrauch", cat: sust, art: der, es: "consumo", nivel: B1}
+- {id: lebensmittel, de: "Lebensmittel", cat: sust, art: die, es: "alimentos (en plural)", nivel: B1}
+- {id: wegwerfen, de: "wegwerfen", cat: verbo, es: "tirar (a la basura)", nivel: B1, formas: [wirfst, wirft, warf, weggeworfen]}
+- {id: hitze, de: "Hitze", cat: sust, art: die, es: "calor intenso", nivel: B1}
+- {id: meiner-meinung-nach, de: "meiner Meinung nach", cat: frase, es: "en mi opinión", nivel: B1}
+- {id: einerseits, de: "einerseits", cat: adv, es: "por un lado", nivel: B1}
+- {id: andererseits, de: "andererseits", cat: adv, es: "por otro lado", nivel: B1}
+- {id: buerger, de: "Bürger", cat: sust, art: der, pl: "Bürger", es: "ciudadano", nivel: B1}
+- {id: radweg, de: "Radweg", cat: sust, art: der, pl: "Radwege", es: "carril bici", nivel: B1}
+- {id: oeffentlich, de: "öffentlich", cat: adj, es: "público", nivel: B1}
+- {id: verkehrsmittel, de: "Verkehrsmittel", cat: sust, art: das, pl: "Verkehrsmittel", es: "medio de transporte", nivel: B1}
+- {id: zustimmen, de: "zustimmen", cat: verbo, es: "estar de acuerdo (+ dativo)", nivel: B1, formas: [stimme, stimmst, stimmt, stimmte, zugestimmt]}
+- {id: stattdessen, de: "stattdessen", cat: adv, es: "en vez de eso", nivel: B1}
+- {id: verbieten, de: "verbieten", cat: verbo, es: "prohibir", nivel: B1, formas: [verbiete, verbietest, verbietet, verbot]}
+- {id: nachhaltig, de: "nachhaltig", cat: adj, es: "sostenible", nivel: B1}
+- {id: vermeiden, de: "vermeiden", cat: verbo, es: "evitar", nivel: B1, formas: [vermeide, vermeidest, vermeidet, vermied, vermieden]}
+- {id: reduzieren, de: "reduzieren", cat: verbo, es: "reducir", nivel: B1, formas: [reduziere, reduzierst, reduziert, reduzierte]}
+- {id: regional, de: "regional", cat: adj, es: "de la región", nivel: B1}
+- {id: verhalten, de: "Verhalten", cat: sust, art: das, es: "comportamiento", nivel: B1}
+
+# --- Bewerbung: currículum, oferta y entrevista (B1.1 U6)
+- {id: berufserfahrung, de: "Berufserfahrung", cat: sust, art: die, es: "experiencia laboral", nivel: B1}
+- {id: kenntnisse, de: "Kenntnisse", cat: sust, art: die, es: "conocimientos (en plural)", nivel: B1}
+- {id: praktikum, de: "Praktikum", cat: sust, art: das, pl: "Praktika", es: "prácticas", nivel: B1}
+- {id: taetigkeit, de: "Tätigkeit", cat: sust, art: die, pl: "Tätigkeiten", es: "actividad, función", nivel: B1}
+- {id: leiten, de: "leiten", cat: verbo, es: "dirigir", nivel: B1, formas: [leite, leitest, leitet, leitete, geleitet]}
+- {id: leitung, de: "Leitung", cat: sust, art: die, pl: "Leitungen", es: "dirección", nivel: B1}
+- {id: bereich, de: "Bereich", cat: sust, art: der, pl: "Bereiche", es: "área, ámbito", nivel: B1}
+- {id: verantwortlich, de: "verantwortlich für", cat: adj, es: "responsable de", nivel: B1}
+- {id: planung, de: "Planung", cat: sust, art: die, pl: "Planungen", es: "planificación", nivel: B1}
+- {id: entwicklung, de: "Entwicklung", cat: sust, art: die, pl: "Entwicklungen", es: "desarrollo", nivel: B1}
+- {id: stellenanzeige, de: "Stellenanzeige", cat: sust, art: die, pl: "Stellenanzeigen", es: "oferta de empleo", nivel: B1}
+- {id: anforderung, de: "Anforderung", cat: sust, art: die, pl: "Anforderungen", es: "requisito", nivel: B1}
+- {id: anschreiben, de: "Anschreiben", cat: sust, art: das, pl: "Anschreiben", es: "carta de presentación", nivel: B1}
+- {id: teamfaehig, de: "teamfähig", cat: adj, es: "que sabe trabajar en equipo", nivel: B1}
+- {id: flexibel, de: "flexibel", cat: adj, es: "flexible", nivel: B1}
+- {id: belastbar, de: "belastbar", cat: adj, es: "resistente a la presión", nivel: B1}
+- {id: vollzeit, de: "Vollzeit", cat: sust, art: die, es: "jornada completa", nivel: B1}
+- {id: teilzeit, de: "Teilzeit", cat: sust, art: die, es: "media jornada", nivel: B1}
+- {id: befristet, de: "befristet", cat: adj, es: "temporal (contrato)", nivel: B1}
+- {id: verfuegen, de: "verfügen über", cat: verbo, es: "disponer de", nivel: B1, formas: [verfüge, verfügst, verfügt, verfügte]}
+- {id: vorstellungsgespraech, de: "Vorstellungsgespräch", cat: sust, art: das, pl: "Vorstellungsgespräche", es: "entrevista de trabajo", nivel: B1}
+- {id: sich-vorstellen, de: "sich vorstellen", cat: verbo, es: "presentarse", nivel: B1, formas: [stelle, stellst, stellt, stellte, vorgestellt]}
+- {id: gehaltsvorstellung, de: "Gehaltsvorstellung", cat: sust, art: die, pl: "Gehaltsvorstellungen", es: "pretensiones salariales", nivel: B1}
+- {id: herausforderung, de: "Herausforderung", cat: sust, art: die, pl: "Herausforderungen", es: "reto", nivel: B1}
+- {id: umgehen-mit, de: "umgehen mit", cat: verbo, es: "manejar, tratar con", nivel: B1, formas: [umgegangen]}
+- {id: faehigkeit, de: "Fähigkeit", cat: sust, art: die, pl: "Fähigkeiten", es: "capacidad", nivel: B1}
+- {id: arbeitszeit, de: "Arbeitszeit", cat: sust, art: die, pl: "Arbeitszeiten", es: "horario de trabajo", nivel: B1}
+- {id: probezeit, de: "Probezeit", cat: sust, art: die, pl: "Probezeiten", es: "periodo de prueba", nivel: B1}
+- {id: arbeitgeber, de: "Arbeitgeber", cat: sust, art: der, pl: "Arbeitgeber", es: "empleador, empresa", nivel: B1}
+- {id: verantwortung, de: "Verantwortung", cat: sust, art: die, pl: "Verantwortungen", es: "responsabilidad", nivel: B1}
+- {id: zusage, de: "Zusage", cat: sust, art: die, pl: "Zusagen", es: "respuesta afirmativa", nivel: B1}
+- {id: absage, de: "Absage", cat: sust, art: die, pl: "Absagen", es: "respuesta negativa", nivel: B1}
+- {id: eindruck, de: "Eindruck", cat: sust, art: der, pl: "Eindrücke", es: "impresión", nivel: B1}
+- {id: arbeitsvertrag, de: "Arbeitsvertrag", cat: sust, art: der, pl: "Arbeitsverträge", es: "contrato de trabajo", nivel: B1}
+- {id: sich-vorbereiten, de: "sich vorbereiten auf", cat: verbo, es: "prepararse para", nivel: B1, formas: [bereite, bereitest, bereitet]}

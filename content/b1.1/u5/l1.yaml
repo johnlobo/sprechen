@@ -1,0 +1,120 @@
+id: b1.1-u5-l1
+titulo: "Obwohl es regnet, fahre ich Rad."
+objetivos:
+  - Hablar de lo que haces por el medio ambiente
+  - Usar obwohl y distinguirlo de trotzdem
+vocabulario: [umwelt, umweltfreundlich, muell, trennen, obwohl, verschwenden, schuetzen, klima, strom, plastiktuete]
+
+gramatica:
+  tema: obwohl
+  teoria:
+    - id: t1
+      titulo: "obwohl = aunque"
+      texto: |
+        **obwohl** introduce una subordinada: el verbo va **al final**. Si va primero, después de la coma viene el
+        otro verbo.
+      cabecera: ["frase", "español"]
+      tabla:
+        - ["Ich fahre Rad, **obwohl** es **regnet**.", "Voy en bici aunque llueve."]
+        - ["**Obwohl** es **regnet**, **fahre** ich Rad.", "Aunque llueve, voy en bici."]
+        - ["**Obwohl** Bio teurer **ist**, **kaufe** ich es.", "Aunque lo ecológico es más caro, lo compro."]
+      check:
+        pregunta: "Obwohl ich müde bin, ___ den Müll runter."
+        opciones: ["bringe ich", "ich bringe", "bringen ich"]
+        correcta: 0
+        explicacion: "Después de la coma, el verbo."
+    - id: t2
+      titulo: "obwohl, trotzdem, weil, deshalb"
+      texto: |
+        Dicen la misma relación desde los dos lados. Lo que cambia es **qué frase** lleva la palabra y **dónde** va
+        el verbo.
+      cabecera: ["", "verbo al final", "verbo en 2.ª posición"]
+      tabla:
+        - ["como esperas", "…, **weil** es regnet.", "Es regnet. **Deshalb** nehme ich den Bus."]
+        - ["al revés", "…, **obwohl** es regnet.", "Es regnet. **Trotzdem** fahre ich Rad."]
+      ojo: "**obwohl** va con el obstáculo (la lluvia); **trotzdem**, con el resultado (ir en bici)."
+      check:
+        pregunta: "Der Strom ist teuer. ___ lässt er das Licht an."
+        opciones: ["Trotzdem", "Obwohl", "Deshalb"]
+        correcta: 0
+        explicacion: "Resultado inesperado y verbo detrás: **trotzdem**."
+    - id: t3
+      titulo: "Reciclar en Alemania"
+      texto: |
+        La basura se separa por colores (varían según la ciudad), y las botellas llevan **Pfand**: pagas unos céntimos y te los
+        devuelven al entregarlas.
+      ejemplos:
+        - {de: "Papier kommt in die blaue Tonne.", es: "El papel va al contenedor azul."}
+        - {de: "Wir trennen den Müll.", es: "Separamos la basura."}
+        - {de: "Ich nehme keine Plastiktüte.", es: "No cojo bolsa de plástico."}
+        - {de: "Man sollte keinen Strom verschwenden.", es: "No habría que malgastar electricidad."}
+      check:
+        pregunta: "Wir müssen das Klima ___."
+        opciones: ["schützen", "trennen", "verschwenden"]
+        correcta: 0
+        explicacion: "**schützen** = proteger."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Er fährt mit dem Auto, ___ der Bus billiger ist.", opciones: ["obwohl", "weil", "trotzdem"], correcta: 0, explicacion: "Contra lo esperado, con el verbo al final: **obwohl**."}
+    - {id: e2, tipo: huecos, teoria: t1, texto: "[Obwohl; aunque] sie wenig Zeit [hat; haben], trennt sie den Müll."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Wir", "gehen", "zu Fuß", "obwohl", "es", "kalt", "ist"], soluciones: ["Wir gehen zu Fuß, obwohl es kalt ist."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Es war spät. ___ haben wir noch aufgeräumt.", opciones: ["Trotzdem", "Obwohl", "Weil"], correcta: 0, explicacion: "Frase principal con el verbo detrás: **trotzdem**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Plastik ist schlecht für die Umwelt. ___ nehme ich eine Tasche aus Stoff mit.", opciones: ["Deshalb", "Trotzdem", "Obwohl"], correcta: 0, explicacion: "Consecuencia lógica: **deshalb**."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Obwohl das Gemüse teuer war, ___.", opciones: ["haben wir es gekauft", "wir haben es gekauft", "gekauft wir es haben"], correcta: 0, explicacion: "Tras la coma, el verbo conjugado."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Trotzdem", "wird", "viel Strom", "verschwendet"], soluciones: ["Trotzdem wird viel Strom verschwendet."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein Monat ohne Plastik
+      texto: |
+        Familie Schreiber aus Freiburg hat einen Monat lang versucht, ohne Plastik zu leben. «Obwohl wir schon vorher den Müll getrennt
+        haben, war unsere gelbe Tonne immer voll», erzählt Vater Michael.
+        Am ersten Tag standen sie im Supermarkt und konnten fast nichts kaufen: Käse, Nudeln, sogar Gurken waren in Plastik verpackt! Deshalb
+        gingen sie auf den Markt und nahmen eigene Dosen mit. Das war umweltfreundlich, aber auch teurer und sie brauchten mehr Zeit. Die
+        Kinder waren am Anfang sauer, weil es keine Chips gab.
+        Und heute? Die Familie kauft wieder manches in Plastik, zum Beispiel Joghurt. Trotzdem hat sich viel geändert: Plastiktüten nimmt
+        sie nie mehr, und die gelbe Tonne ist nur noch halb voll.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was war im Supermarkt das Problem?", opciones: ["Fast alles war in Plastik verpackt.", "Es gab keine Gurken.", "Der Supermarkt war geschlossen."], correcta: 0}
+        - {tipo: vf, enunciado: "Heute kauft die Familie gar kein Plastik mehr.", correcta: false}
+        - {tipo: elegir, enunciado: "Was war ein Nachteil?", opciones: ["Es kostete mehr Geld und Zeit.", "Die Tonne war immer voll.", "Der Markt war hässlich."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machst du für die Umwelt?"
+      es: "¿Qué haces por el medio ambiente?"
+      pide: "Cuenta dos cosas."
+      modelo: "Ich trenne den Müll und fahre oft mit dem Fahrrad."
+    - id: r2
+      tipo: responder
+      pregunta: "Was machst du, obwohl es nicht gut für die Umwelt ist?"
+      es: "¿Qué haces, aunque no sea bueno para el medio ambiente?"
+      pide: "Responde con «obwohl»."
+      modelo: "Ich fliege oft, obwohl das schlecht für das Klima ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie wird der Müll in deiner Stadt getrennt?"
+      es: "¿Cómo se separa la basura en tu ciudad?"
+      pide: "Explícalo."
+      modelo: "Papier, Glas und Plastik werden getrennt. Es gibt Tonnen auf der Straße."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu vecina alemana te riñe con simpatía porque has tirado algo en el contenedor equivocado.
+      rol_tutor: >-
+        Du bist Frau Schreiber, die Nachbarin des Lerners, und nimmst Mülltrennung sehr ernst. Du hast eine Plastikflasche in der Papiertonne
+        gefunden. Sei freundlich, aber direkt. Erkläre auf Nachfrage: Papier blau, Plastik gelb, Glas in den Container. Frag, wie
+        das in seinem Land ist und was er sonst für die Umwelt macht. Sieze den Lerner.
+      objetivos:
+        - {id: disculpa, texto: "Discúlpate o explica qué ha pasado"}
+        - {id: pregunta, texto: "Pregunta dónde va cada cosa"}
+        - {id: pais, texto: "Cuenta cómo se hace en tu país"}
+        - {id: hacer, texto: "Di qué haces por el medio ambiente (con obwohl o trotzdem)"}

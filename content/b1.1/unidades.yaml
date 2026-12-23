@@ -1,0 +1,14 @@
+# B1.1: unidades del subnivel (ver docs/niveles.md). Las lecciones de cada unidad están en uN/lM.yaml.
+nivel: B1
+subnivel: B1.1
+titulo: Contar y explicar
+puede_hacer: >-
+  Contar historias en pasado, describir personas y cosas con detalle, explicar cómo funciona un
+  aparato o un proceso, hablar de tus objetivos, opinar en un debate y defenderte en una entrevista de trabajo.
+unidades:
+  - {id: u1, titulo: Geschichten, tema: "Infancia, anécdotas y biografías: el Präteritum y als"}
+  - {id: u2, titulo: Menschen beschreiben, tema: "Carácter, aspecto y relaciones: frases de relativo"}
+  - {id: u3, titulo: "Wie funktioniert das?", tema: "Productos, aparatos y procesos: la voz pasiva"}
+  - {id: u4, titulo: Ziele, tema: "Objetivos y formación: zu + infinitivo, um … zu y damit"}
+  - {id: u5, titulo: Umwelt und Alltag, tema: "Medio ambiente y debate: obwohl, genitivo y opinar"}
+  - {id: u6, titulo: "💼 Bewerbung", tema: "Currículum, oferta y entrevista: presentarte y negociar"}

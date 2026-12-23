@@ -1,0 +1,117 @@
+id: b1.1-u6-l3
+titulo: "Erzählen Sie etwas über sich!"
+objetivos:
+  - Responder a las preguntas típicas de una entrevista
+  - Hablar de retos, conflictos y sueldo
+vocabulario: [vorstellungsgespraech, sich-vorstellen, gehaltsvorstellung, herausforderung, umgehen-mit, faehigkeit, arbeitszeit, probezeit, arbeitgeber, verantwortung]
+
+gramatica:
+  tema: vorstellungsgespraech
+  teoria:
+    - id: t1
+      titulo: "sich vorstellen: dos significados"
+      texto: |
+        Con **mich** (acusativo) es presentarse; con **mir** (dativo) es imaginarse algo.
+      cabecera: ["frase", "español"]
+      tabla:
+        - ["Ich stelle **mich** kurz vor.", "Me presento brevemente."]
+        - ["Ich kann **mir** das gut vorstellen.", "Me lo imagino perfectamente."]
+        - ["Ich kann **mir** vorstellen, im Ausland zu arbeiten.", "Me veo trabajando en el extranjero."]
+      check:
+        pregunta: "Könnten Sie ___ bitte kurz vorstellen?"
+        opciones: ["sich", "Ihnen", "mir"]
+        correcta: 0
+        explicacion: "*Sie* → **sich**."
+    - id: t2
+      titulo: "Situación, acción, resultado"
+      texto: |
+        A una pregunta difícil se responde con un ejemplo en tres pasos. Aquí te sirve todo lo que sabes del pasado.
+      cabecera: ["paso", "ejemplo"]
+      tabla:
+        - ["**Situación**", "Letztes Jahr **hatten** wir ein Problem mit einem Kunden."]
+        - ["**Acción**", "Ich **habe** ihn sofort **angerufen**, um eine Lösung zu finden."]
+        - ["**Resultado**", "Heute **ist** er einer unserer besten Kunden."]
+      check:
+        pregunta: "«Wie gehen Sie mit Stress um?» pregunta…"
+        opciones: ["cómo llevas el estrés", "si tienes estrés", "dónde hay estrés"]
+        correcta: 0
+        explicacion: "*umgehen **mit*** = manejar algo."
+    - id: t3
+      titulo: "Hablar de dinero y condiciones"
+      texto: |
+        En Alemania el sueldo se da **bruto y al año**. La **Probezeit** suele durar seis meses.
+      ejemplos:
+        - {de: "Meine Gehaltsvorstellung liegt bei 45.000 Euro im Jahr.", es: "Mis pretensiones salariales son unos 45.000 euros al año."}
+        - {de: "Wie sind die Arbeitszeiten?", es: "¿Cuál es el horario?"}
+        - {de: "Wie lange dauert die Probezeit?", es: "¿Cuánto dura el periodo de prueba?"}
+        - {de: "Ich suche eine neue Herausforderung.", es: "Busco un nuevo reto."}
+      check:
+        pregunta: "Was ___ Ihre Gehaltsvorstellung?"
+        opciones: ["ist", "sind", "hat"]
+        correcta: 0
+        explicacion: "Singular: *Was **ist** Ihre Gehaltsvorstellung?*"
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich möchte [mich; me] kurz vorstellen. Ich kann [mir; me] gut vorstellen, hier zu arbeiten."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Sie kann gut ___ schwierigen Kunden umgehen.", opciones: ["mit", "von", "über"], correcta: 0, explicacion: "*umgehen **mit*** + dativo."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Als", "es", "ein Problem", "gab", "habe", "ich", "sofort", "angerufen"], soluciones: ["Als es ein Problem gab, habe ich sofort angerufen."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Die ersten sechs Monate sind die ___.", opciones: ["Probezeit", "Arbeitszeit", "Teilzeit"], correcta: 0, explicacion: "Periodo de prueba: **Probezeit**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich habe gekündigt, ___ ich eine neue Herausforderung suche.", opciones: ["weil", "damit", "trotzdem"], correcta: 0, explicacion: "Causa: **weil**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "In meiner alten Stelle hatte ich viel [Verantwortung; responsabilidad]. Mein [Arbeitgeber; empleador] war sehr zufrieden."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Könnten", "Sie", "mir", "sagen", "wie", "die Arbeitszeiten", "sind"], soluciones: ["Könnten Sie mir sagen, wie die Arbeitszeiten sind?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Fünf Tipps für das Vorstellungsgespräch
+      texto: |
+        1. Informieren Sie sich über die Firma. Wer nicht weiß, was der Arbeitgeber macht, hat schon verloren.
+        2. Üben Sie Ihre Vorstellung laut. Zwei bis drei Minuten sind genug: Wer bin ich, was kann ich, was möchte ich?
+        3. Nennen Sie Beispiele. «Ich bin belastbar» sagt jeder. Erzählen Sie lieber von einer Situation, in der Sie trotz Stress eine
+        gute Lösung gefunden haben.
+        4. Seien Sie ehrlich. Wenn nach Schwächen gefragt wird, sagen Sie nicht: «Ich arbeite zu viel.» Nennen Sie eine echte kleine Schwäche und
+        erklären Sie, was Sie dagegen tun.
+        5. Stellen Sie selbst Fragen, zum Beispiel nach dem Team oder den Aufgaben. Nach dem Urlaub sollten Sie aber nicht als Erstes fragen!
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie lange sollte die Vorstellung dauern?", opciones: ["zwei bis drei Minuten", "fünf Minuten", "zehn Minuten"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was soll man über Schwächen sagen?", opciones: ["eine echte kleine Schwäche nennen", "«Ich habe keine Schwächen.»", "«Ich arbeite zu viel.»"], correcta: 0}
+        - {tipo: vf, enunciado: "Man soll im Gespräch auch selbst Fragen stellen.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Erzählen Sie etwas über sich!"
+      es: "¡Hábleme de usted!"
+      pide: "Preséntate en dos o tres frases."
+      modelo: "Ich bin Ingenieur und komme aus Sevilla. Seit fünf Jahren arbeite ich im Bereich Energie."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie gehen Sie mit Stress um?"
+      es: "¿Cómo lleva el estrés?"
+      pide: "Responde con un ejemplo."
+      modelo: "Ich mache eine Liste und beginne mit der wichtigsten Aufgabe."
+    - id: r3
+      tipo: responder
+      pregunta: "Was ist Ihre Gehaltsvorstellung?"
+      es: "¿Cuáles son sus pretensiones salariales?"
+      pide: "Di una cifra al año con educación."
+      modelo: "Meine Gehaltsvorstellung liegt bei vierzigtausend Euro im Jahr."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Entrevista de trabajo para un puesto parecido al tuyo. Prepárate para preguntas difíciles.
+      rol_tutor: >-
+        Du bist Frau Dr. Sander, Personalleiterin, und führst ein Vorstellungsgespräch. Sag, dass der Lerner sich zuerst kurz vorstellen soll. Frag
+        dann: Warum möchten Sie wechseln? Erzählen Sie von einer schwierigen Situation bei der Arbeit. Was ist eine Schwäche von Ihnen? Was ist Ihre
+        Gehaltsvorstellung? Frag am Ende, ob er Fragen hat. Sei höflich und professionell. Sieze den Lerner.
+      objetivos:
+        - {id: presentarse, texto: "Preséntate en pocas frases"}
+        - {id: ejemplo, texto: "Cuenta una situación difícil y cómo la resolviste"}
+        - {id: debilidad, texto: "Habla de un punto débil"}
+        - {id: pregunta, texto: "Haz una pregunta sobre el puesto (horario, equipo, prueba…)"}

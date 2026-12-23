@@ -312,6 +312,8 @@ def test_tutor_reglas_por_nivel():
     assert "wenn oder ob" in a22 and "wenn oder ob" not in a2
     assert "nur Hauptsätze" in a1 and "nur Hauptsätze" not in a2
     assert "weil oder dass" in a2
+    b1 = prompts.system_prompt("", "end", {**base, "subnivel": "B1.1"})
+    assert "Relativsätze" in b1 and "Relativsätze" not in a22
 
 
 # ---------------------------------------------------------------- respuestas orales cortas

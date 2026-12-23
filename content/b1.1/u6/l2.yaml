@@ -1,0 +1,121 @@
+id: b1.1-u6-l2
+titulo: "Wir suchen eine Person, die teamfähig ist."
+objetivos:
+  - Entender una oferta de empleo
+  - Escribir una carta de presentación sencilla
+vocabulario: [stellenanzeige, anforderung, anschreiben, teamfaehig, flexibel, belastbar, vollzeit, teilzeit, befristet, verfuegen]
+
+gramatica:
+  tema: anschreiben
+  teoria:
+    - id: t1
+      titulo: "Leer la oferta entre líneas"
+      texto: |
+        Las ofertas repiten siempre las mismas palabras. **(m/w/d)** quiere decir que pueden presentarse hombres, mujeres y
+        personas de género diverso.
+      cabecera: ["en la oferta", "significa"]
+      tabla:
+        - ["in **Vollzeit** / **Teilzeit**", "jornada completa / parcial"]
+        - ["**befristet** auf ein Jahr / **unbefristet**", "contrato de un año / indefinido"]
+        - ["Sie **verfügen über** Erfahrung", "tiene (dispone de) experiencia"]
+        - ["Sie sind **belastbar**", "aguanta bien el estrés"]
+        - ["ab sofort / zum 1. Mai", "desde ya / a partir del 1 de mayo"]
+      check:
+        pregunta: "Der Vertrag endet nach einem Jahr. Er ist ___."
+        opciones: ["befristet", "belastbar", "flexibel"]
+        correcta: 0
+        explicacion: "**befristet** = temporal."
+    - id: t2
+      titulo: "La carta en cuatro pasos"
+      texto: |
+        1. **Por qué escribes**: *Mit großem Interesse habe ich Ihre Stellenanzeige gelesen.*
+        2. **Quién eres**: *Ich verfüge über fünf Jahre Berufserfahrung.*
+        3. **Qué aportas**: *Zu meinen Stärken gehören Geduld und Organisation.*
+        4. **Cierre**: *Über eine Einladung zu einem Gespräch freue ich mich sehr.*
+      ojo: "*verfügen **über*** lleva **acusativo**: *über **einen** Führerschein*."
+      check:
+        pregunta: "Ich verfüge ___ gute Deutschkenntnisse."
+        opciones: ["über", "von", "mit"]
+        correcta: 0
+        explicacion: "*verfügen **über***."
+    - id: t3
+      titulo: "No repitas «Ich…»"
+      texto: |
+        Una carta en la que todas las frases empiezan por *Ich* suena pobre. Pon otra cosa en 1.ª posición: el verbo sigue
+        siendo el segundo.
+      cabecera: ["correcto, pero repetitivo", "mejor"]
+      tabla:
+        - ["Ich arbeite seit 2020 bei Lidl.", "**Seit 2020** arbeite ich bei Lidl."]
+        - ["Ich habe in Sevilla studiert.", "**In Sevilla** habe ich studiert."]
+        - ["Ich möchte mehr lernen, deshalb…", "**Um mehr zu lernen**, bewerbe ich mich…"]
+      check:
+        pregunta: "In meiner jetzigen Stelle ___ Kunden."
+        opciones: ["berate ich", "ich berate", "beraten ich"]
+        correcta: 0
+        explicacion: "Otra cosa en 1.ª posición → verbo → sujeto."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Ich möchte nur 20 Stunden arbeiten, also in ___.", opciones: ["Teilzeit", "Vollzeit", "Arbeitszeit"], correcta: 0, explicacion: "**Teilzeit** = jornada parcial."}
+    - {id: e2, tipo: huecos, teoria: t2, texto: "Ich [verfüge; verfügen] über viel Erfahrung und freue mich [auf; preposición] Ihre Antwort."}
+    - {id: e3, tipo: ordenar, teoria: t3, fichas: ["Seit drei Jahren", "arbeite", "ich", "in einem", "kleinen Team"], soluciones: ["Seit drei Jahren arbeite ich in einem kleinen Team."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Sie arbeitet gern mit anderen zusammen. Sie ist ___.", opciones: ["teamfähig", "befristet", "verantwortlich"], correcta: 0, explicacion: "**teamfähig**: sabe trabajar en equipo."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Wir suchen eine Person, ___ über gute Englischkenntnisse verfügt.", opciones: ["die", "der", "das"], correcta: 0, explicacion: "*die Person* → **die**."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Zu meinen [Stärken; puntos fuertes] gehört, dass ich sehr [flexibel; flexible] bin."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Um", "mich", "weiterzuentwickeln", "suche", "ich", "eine neue Stelle"], soluciones: ["Um mich weiterzuentwickeln, suche ich eine neue Stelle."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: "Stellenanzeige: Hotel Alpenblick"
+      texto: |
+        Das Hotel Alpenblick in Garmisch sucht zum 1. Mai eine Mitarbeiterin oder einen Mitarbeiter für die Rezeption (m/w/d), Vollzeit, zuerst
+        auf ein Jahr befristet.
+        Ihre Aufgaben: Begrüßung und Beratung unserer Gäste, Bearbeitung von Reservierungen, Beantwortung von E-Mails und Anrufen
+        Ihr Profil: Sie haben eine Ausbildung im Hotel gemacht oder verfügen über mindestens zwei Jahre Berufserfahrung. Sie sprechen gut Deutsch
+        und Englisch, weitere Sprachen sind ein Plus. Sie sind freundlich, teamfähig und bleiben auch bei Stress ruhig. Sie sind bereit,
+        am Wochenende zu arbeiten.
+        Wir bieten: ein nettes Team, 30 Urlaubstage, eine günstige Wohnung im Haus und Weiterbildungen
+        Schicken Sie Ihre Bewerbung mit Lebenslauf bis zum 15. März an Frau Hofer.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was ist eine Anforderung?", opciones: ["am Wochenende arbeiten können", "drei Sprachen sprechen", "in Garmisch wohnen"], correcta: 0}
+        - {tipo: vf, enunciado: "Ohne Ausbildung im Hotel kann man sich nicht bewerben.", correcta: false}
+        - {tipo: elegir, enunciado: "Was bietet das Hotel?", opciones: ["eine günstige Wohnung", "einen unbefristeten Vertrag", "ein freies Wochenende"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Warum interessieren Sie sich für unsere Stelle?"
+      es: "¿Por qué le interesa nuestro puesto?"
+      pide: "Da dos razones."
+      modelo: "Weil ich gern mit Menschen arbeite und mich weiterentwickeln möchte."
+    - id: r2
+      tipo: responder
+      pregunta: "Möchten Sie in Vollzeit oder in Teilzeit arbeiten?"
+      es: "¿Quiere trabajar a jornada completa o parcial?"
+      pide: "Responde y di por qué."
+      modelo: "In Teilzeit, weil ich kleine Kinder habe."
+    - id: r3
+      tipo: responder
+      pregunta: "Die Stelle ist auf ein Jahr befristet. Ist das ein Problem?"
+      es: "El puesto es temporal, por un año. ¿Es un problema?"
+      pide: "Responde y pregunta qué pasa después."
+      modelo: "Nein, das ist kein Problem. Kann der Vertrag danach verlängert werden?"
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llamas a un hotel por una oferta de empleo para informarte antes de enviar la candidatura.
+      rol_tutor: >-
+        Du bist Frau Hofer, Personalchefin im Hotel Alpenblick. Der Lerner ruft wegen der Stelle an der Rezeption an. Informationen, nur auf Nachfrage:
+        Vollzeit, ein Jahr befristet, danach oft unbefristet, 2700 Euro im Monat, Arbeit am Wochenende, Wohnung im Haus. Frag kurz nach
+        Erfahrung und Sprachen und sag, dass er die Bewerbung per E-Mail schicken soll. Sieze den Lerner.
+      objetivos:
+        - {id: motivo, texto: "Preséntate y di por qué puesto llamas"}
+        - {id: contrato, texto: "Pregunta por el contrato o el horario"}
+        - {id: perfil, texto: "Explica por qué encajas en el puesto"}
+        - {id: siguiente, texto: "Pregunta cómo y hasta cuándo puedes presentarte"}

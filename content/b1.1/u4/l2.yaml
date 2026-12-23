@@ -1,0 +1,119 @@
+id: b1.1-u4-l2
+titulo: "Ich lerne Deutsch, um im Ausland zu arbeiten."
+objetivos:
+  - Explicar para qué haces algo
+  - Usar um … zu y ohne … zu
+vocabulario: [um-zu, ohne-zu, verbessern, ausland, karriere, verdienen, unabhaengig, sprachkenntnisse, teilen, aufgeben]
+
+gramatica:
+  tema: um-zu
+  teoria:
+    - id: t1
+      titulo: "um … zu = para"
+      texto: |
+        **um** abre la frase, después de la coma, y **zu + infinitivo** la cierra. Lo demás va en medio.
+      cabecera: ["qué hago", "para qué"]
+      tabla:
+        - ["Ich lerne Deutsch,", "**um** in Wien **zu arbeiten**."]
+        - ["Sie spart Geld,", "**um** ein Auto **zu kaufen**."]
+        - ["Wir gehen früh los,", "**um** pünktlich an**zu**kommen."]
+      ojo: "No digas *für arbeiten*: delante de un verbo no va *für*. **für** solo va con nombres: *für die Arbeit*."
+      check:
+        pregunta: "Ich mache einen Kurs, ___ meine Aussprache zu verbessern."
+        opciones: ["um", "für", "weil"]
+        correcta: 0
+        explicacion: "Para + verbo: **um … zu**."
+    - id: t2
+      titulo: "um … zu o weil"
+      texto: |
+        *Warum?* pide una causa (**weil**); *Wozu?*, una finalidad (**um … zu**). Muchas veces valen los dos, pero
+        con *weil* suele aparecer *möchte* o *will*.
+      cabecera: ["finalidad", "causa"]
+      tabla:
+        - ["…, **um** Geld **zu verdienen**.", "…, **weil** ich Geld verdienen **will**."]
+        - ["…, **um** gesund **zu bleiben**.", "…, **weil** ich gesund bleiben **möchte**."]
+      ojo: "Con *um … zu* no se usa *möchten* ni *wollen*: la intención ya está dicha."
+      check:
+        pregunta: "Er arbeitet viel, um Karriere ___."
+        opciones: ["zu machen", "machen zu wollen", "macht"]
+        correcta: 0
+        explicacion: "Sin *wollen*: um … **zu machen**."
+    - id: t3
+      titulo: "ohne … zu = sin"
+      texto: |
+        Funciona igual que *um … zu*:
+      ejemplos:
+        - {de: "Er ging, ohne ein Wort zu sagen.", es: "Se fue sin decir una palabra."}
+        - {de: "Man kann nicht reisen, ohne Geld auszugeben.", es: "No se puede viajar sin gastar dinero."}
+        - {de: "Ich gehe ins Ausland, um meine Sprachkenntnisse zu verbessern.", es: "Me voy al extranjero para mejorar mis idiomas."}
+        - {de: "Um unabhängig zu sein, muss man Geld verdienen.", es: "Para ser independiente hay que ganar dinero."}
+      check:
+        pregunta: "Sie ist gegangen, ohne die Rechnung ___."
+        opciones: ["zu bezahlen", "bezahlen", "bezahlt"]
+        correcta: 0
+        explicacion: "**ohne … zu** + infinitivo."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich fahre nach Köln, [um; para] meine Freunde [zu treffen; treffen]."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Wir brauchen das Auto ___ die Arbeit.", opciones: ["für", "um", "zu"], correcta: 0, explicacion: "Con un nombre: **für**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Sie", "spart", "Geld", "um", "eine Reise", "zu machen"], soluciones: ["Sie spart Geld, um eine Reise zu machen."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Er hat drei Jahre gelernt, ohne ___.", opciones: ["aufzugeben", "zu aufgeben", "aufgeben"], correcta: 0, explicacion: "Separable: auf**zu**geben."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich gehe ins Ausland, weil ich mehr ___.", opciones: ["verdienen möchte", "zu verdienen", "möchte verdienen"], correcta: 0, explicacion: "*weil* → verbo conjugado al final."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Sie ging weg, [ohne; sin] Tschüss [zu sagen; sagen]."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Um", "besser", "zu sprechen", "musst", "du", "mehr üben"], soluciones: ["Um besser zu sprechen, musst du mehr üben."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Warum sind Sie ins Ausland gegangen?
+      texto: |
+        Marta, 34, Krankenpflegerin: Ich bin vor drei Jahren nach Stuttgart gekommen, um mehr zu verdienen. Am Anfang wollte ich nur ein
+        Jahr bleiben. Jetzt habe ich eine feste Stelle und teile meine Wohnung mit meinem Freund.
+        Lukas, 26, Koch: Ich arbeite in Lissabon, um eine andere Küche kennenzulernen. Karriere ist mir nicht so wichtig. Man kann
+        nicht gut kochen, ohne etwas von der Welt zu sehen!
+        Aisha, 41, Ingenieurin: Meine Firma hat mich für zwei Jahre nach Kanada geschickt. Ich habe ja gesagt, um mein Englisch zu
+        verbessern. Es war hart, ohne meine Familie zu leben, und manchmal wollte ich aufgeben. Heute bin ich froh: Ich bin
+        viel unabhängiger geworden.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wozu ist Marta nach Stuttgart gekommen?", opciones: ["um mehr Geld zu verdienen", "um zu studieren", "um bei ihrem Freund zu sein"], correcta: 0}
+        - {tipo: vf, enunciado: "Für Lukas ist Karriere sehr wichtig.", correcta: false}
+        - {tipo: elegir, enunciado: "Was war für Aisha schwierig?", opciones: ["ohne ihre Familie zu leben", "Englisch zu lernen", "eine Stelle zu finden"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wozu lernst du Deutsch?"
+      es: "¿Para qué aprendes alemán?"
+      pide: "Responde con «um … zu»."
+      modelo: "Ich lerne Deutsch, um in Deutschland zu arbeiten."
+    - id: r2
+      tipo: responder
+      pregunta: "Wozu sparst du Geld?"
+      es: "¿Para qué ahorras?"
+      pide: "Responde con «um … zu»."
+      modelo: "Ich spare Geld, um eine Wohnung zu kaufen."
+    - id: r3
+      tipo: responder
+      pregunta: "Würdest du im Ausland leben?"
+      es: "¿Vivirías en el extranjero?"
+      pide: "Responde y di para qué o por qué no."
+      modelo: "Ja, vielleicht ein Jahr, um eine andere Kultur kennenzulernen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: En un encuentro internacional, una alemana te pregunta por qué aprendes su idioma.
+      rol_tutor: >-
+        Du bist Aisha, Ingenieurin, und triffst den Lerner bei einem internationalen Abend. Frag, wozu er Deutsch lernt, ob er im Ausland
+        leben möchte, was er dafür macht und was ihm schwerfällt. Erzähl kurz von deiner Zeit in Kanada. Frag nach, wenn er
+        nur kurz antwortet: Und wozu genau? Duze den Lerner.
+      objetivos:
+        - {id: finalidad, texto: "Explica para qué aprendes alemán (um … zu …)"}
+        - {id: extranjero, texto: "Di si vivirías en el extranjero y por qué"}
+        - {id: hacer, texto: "Cuenta qué haces para mejorar"}
+        - {id: pregunta, texto: "Pregúntale por su experiencia en Canadá"}

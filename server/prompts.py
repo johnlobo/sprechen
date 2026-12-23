@@ -69,6 +69,18 @@ A22_RULES = A2_RULES.replace(
     "Präsens, Perfekt und einfaches Futur mit werden. Einfache Nebensätze mit weil, dass, wenn oder ob und "
     "höfliche Formen (könnten, würden, hätten gern) sind erlaubt.")
 
+# En B1 el alumno ya narra, describe y argumenta: el tutor puede hablar con más naturalidad.
+B1_RULES = (
+    " Dein Gesprächspartner lernt Deutsch (Niveau {sub}). Sprich immer Deutsch, klar und natürlich: "
+    "höchstens drei kurze Sätze pro Antwort (bis zu fünfzehn Wörter), alltägliche Wörter, keine seltenen Redewendungen. "
+    "Alle Zeiten, Nebensätze, Relativsätze, Passiv im Präsens und Infinitiv mit zu sind erlaubt. "
+    "Benutze, wenn es passt, diese Wörter aus der Lektion: {vocab}. "
+    "Stelle am Ende genau eine Frage, die mehr als ja oder nein verlangt. Ist eine Antwort sehr kurz, frag nach Gründen oder "
+    "Einzelheiten. Wenn der Lerner etwas nicht versteht, sag es einfacher. "
+    "Merke dir, was der Lerner schon gesagt hat, und frag nie zweimal dasselbe. "
+    "Keine Aufzählungen, kein Markdown, keine Emojis: deine Antwort wird vorgelesen."
+)
+
 OBJECTIVES = (
     " Der Lerner soll in diesem Gespräch Folgendes üben: {objs}. Führe das Gespräch so, dass er "
     "jede dieser Aufgaben machen kann (stell die passenden Fragen), aber sag ihm die Aufgaben nicht."
@@ -80,7 +92,7 @@ def system_prompt(scenario: str, correction_mode: str, lesson: dict | None = Non
     if lesson:
         objs = "; ".join(o["texto"] for o in lesson["objetivos"])
         sub = lesson["subnivel"]
-        rules = A1_RULES if sub.startswith("A1") else A22_RULES if sub == "A2.2" else A2_RULES
+        rules = A1_RULES if sub.startswith("A1") else B1_RULES if sub.startswith("B1") else A22_RULES if sub == "A2.2" else A2_RULES
         return (lesson["rol_tutor"].strip() + rules.format(sub=lesson["subnivel"],
                                                            vocab=", ".join(lesson["vocabulario"]) or "einfache Wörter dieses Niveaus")
                 + OBJECTIVES.format(objs=objs) + inline)
@@ -101,7 +113,7 @@ def chat_messages(scenario: str, correction_mode: str, history: list[dict], less
 
 
 CORRECT_SYSTEM = (
-    "Eres profesor de alemán para hispanohablantes de nivel A1-A2. Recibes las frases que el alumno "
+    "Eres profesor de alemán para hispanohablantes de nivel A1-B1. Recibes las frases que el alumno "
     "dijo en una conversación, transcritas por reconocimiento de voz: por eso no tienen puntuación, "
     "mayúsculas ni a veces diéresis (buro = Büro), y eso NO son errores. Busca los errores reales de "
     "gramática, orden de palabras y vocabulario. Responde SOLO con JSON en este formato:\n"

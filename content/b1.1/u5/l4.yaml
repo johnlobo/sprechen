@@ -1,0 +1,105 @@
+id: b1.1-u5-l4
+titulo: "Repaso: Unser Viertel wird grün"
+repaso: true
+objetivos:
+  - Presentar un problema del barrio y proponer soluciones
+  - Repasar obwohl, trotzdem y el genitivo
+vocabulario: [nachhaltig, vermeiden, reduzieren, regional, verhalten, umwelt, muell, wegen, trotz, obwohl, meiner-meinung-nach, folge]
+
+gramatica:
+  tema: repaso-konnektoren
+  teoria:
+    - id: t1
+      titulo: "Resumen: causa y obstáculo"
+      texto: |
+        Elige según lo que venga detrás:
+      cabecera: ["detrás va…", "causa", "obstáculo"]
+      tabla:
+        - ["un nombre (genitivo)", "**wegen** des Regens", "**trotz** des Regens"]
+        - ["frase, verbo al final", "**weil** es regnet", "**obwohl** es regnet"]
+        - ["frase principal", "**deshalb** bleibe ich", "**trotzdem** gehe ich"]
+      check:
+        pregunta: "___ des Lärms wohne ich gern hier."
+        opciones: ["Trotz", "Obwohl", "Trotzdem"]
+        correcta: 0
+        explicacion: "Nombre en genitivo y obstáculo: **trotz**."
+    - id: t2
+      titulo: "Presentar una propuesta"
+      texto: |
+        1. **Problema**: *In unserem Viertel gibt es zu viel Müll.*
+        2. **Causa**: *Wegen der vielen Imbisse…*
+        3. **Propuesta**: *Man könnte…, um den Müll zu reduzieren.*
+        4. **Objeción**: *Obwohl das Geld kostet, …*
+      ejemplos:
+        - {de: "Wir müssen unser Verhalten ändern.", es: "Tenemos que cambiar nuestro comportamiento."}
+        - {de: "Regionale Produkte sind nachhaltiger.", es: "Los productos de la región son más sostenibles."}
+        - {de: "So kann viel Müll vermieden werden.", es: "Así se puede evitar mucha basura."}
+      check:
+        pregunta: "Man könnte Bäume pflanzen, ___ das Viertel schöner zu machen."
+        opciones: ["um", "damit", "wegen"]
+        correcta: 0
+        explicacion: "Finalidad con *zu*: **um**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "[Obwohl; aunque] der Bus oft fährt, nehmen viele das Auto. [Deshalb; por eso] gibt es immer Stau."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "___ der hohen Preise kaufe ich regionale Produkte.", opciones: ["Trotz", "Weil", "Obwohl"], correcta: 0, explicacion: "Nombre en genitivo: **trotz**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Man", "könnte", "Plastik", "verbieten", "um", "Müll", "zu vermeiden"], soluciones: ["Man könnte Plastik verbieten, um Müll zu vermeiden."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Der Garten ___ ist sehr grün.", opciones: ["der Nachbarn", "die Nachbarn", "den Nachbarn"], correcta: 0, explicacion: "Genitivo plural: **der** Nachbarn."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Wegen [des; das] Klimas müssen wir den Verbrauch [reduzieren; reducir]."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Plastikmüll kann leicht ___.", opciones: ["vermieden werden", "vermeiden werden", "werden vermieden"], correcta: 0, explicacion: "Pasiva con modal: participio + *werden*."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Obwohl", "es", "Arbeit", "macht", "helfen", "alle", "mit"], soluciones: ["Obwohl es Arbeit macht, helfen alle mit."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Der Garten der Nachbarn
+      texto: |
+        Vor drei Jahren war der Platz hinter unserem Haus grau und leer. Wegen des vielen Mülls wollte dort niemand sitzen. Dann hatte eine
+        Nachbarin eine Idee: ein Garten für alle!
+        Obwohl wir kein Geld hatten, haben wir einfach angefangen. Ein Baumarkt hat uns Holz geschenkt, damit wir Beete bauen konnten. Jeden Samstag
+        wurde gearbeitet, trotz Regen und Kälte. Nicht alle waren begeistert. «Das macht nur Lärm», sagte Herr Pohl aus dem ersten Stock.
+        Heute wachsen dort Tomaten, Kräuter und Blumen. Die Kinder lernen, woher das Gemüse kommt, und wir vermeiden viel Müll, weil
+        wir die Reste der Küche kompostieren. Und wer gießt jeden Morgen um sechs die Tomaten? Herr Pohl!
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum wollte früher niemand auf dem Platz sitzen?", opciones: ["Dort lag viel Müll.", "Es war zu laut.", "Es war verboten."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Nachbarn hatten am Anfang viel Geld für den Garten.", correcta: false}
+        - {tipo: elegir, enunciado: "Was macht Herr Pohl heute?", opciones: ["Er gießt die Tomaten.", "Er verkauft Holz.", "Er macht Lärm."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist das größte Problem in deinem Viertel?"
+      es: "¿Cuál es el mayor problema de tu barrio?"
+      pide: "Di cuál y su causa."
+      modelo: "Es gibt zu viel Lärm wegen der vielen Autos."
+    - id: r2
+      tipo: responder
+      pregunta: "Was könnte man dagegen machen?"
+      es: "¿Qué se podría hacer para remediarlo?"
+      pide: "Propón algo con «Man könnte …, um … zu»."
+      modelo: "Man könnte einen Radweg bauen, um den Verkehr zu reduzieren."
+    - id: r3
+      tipo: responder
+      pregunta: "Das kostet doch viel zu viel Geld!"
+      es: "¡Pero eso cuesta demasiado dinero!"
+      pide: "Defiende tu idea."
+      modelo: "Das stimmt, aber trotzdem ist es wichtig für die Umwelt."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Reunión de vecinos. Propones una mejora ecológica para el edificio o el barrio.
+      rol_tutor: >-
+        Du leitest als Frau Kunze die Versammlung der Hausbewohner. Der Lerner hat einen Vorschlag für mehr Umweltschutz im Haus oder im Viertel.
+        Frag: Was ist das Problem? Was schlagen Sie genau vor? Was kostet das? Wer soll sich darum kümmern? Sag, dass Herr
+        Pohl dagegen ist, weil er Lärm fürchtet, und bitte um eine Antwort. Lass am Ende abstimmen. Sieze den Lerner.
+      objetivos:
+        - {id: problema, texto: "Explica el problema y su causa"}
+        - {id: propuesta, texto: "Haz una propuesta concreta"}
+        - {id: objecion, texto: "Responde a una objeción (trotzdem, obwohl …)"}
+        - {id: reparto, texto: "Di quién se ocupa o qué harás tú"}

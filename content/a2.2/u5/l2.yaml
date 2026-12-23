@@ -1,0 +1,120 @@
+id: a2.2-u5-l2
+titulo: "Zuerst lerne ich, danach mache ich die Prüfung."
+objetivos:
+  - Contar los pasos de un plan en orden
+  - Usar zuerst, dann, danach y schließlich
+vocabulario: [zuerst, dann, danach, schliesslich, spaeter, bald, fuehrerschein, pruefung, bestehen, schritt]
+
+gramatica:
+  tema: konnektoren-zeit
+  teoria:
+    - id: t1
+      titulo: "Ordenar los pasos"
+      texto: |
+        Estas palabras ocupan la **1.ª posición**, así que detrás va **el verbo** y luego el sujeto.
+      cabecera: ["paso", "palabra", "ejemplo"]
+      tabla:
+        - ["1", "**Zuerst**", "Zuerst **mache** ich einen Kurs."]
+        - ["2", "**Dann**", "Dann **lerne** ich viel."]
+        - ["3", "**Danach**", "Danach **mache** ich die Prüfung."]
+        - ["4", "**Schließlich**", "Schließlich **bekomme** ich den Führerschein."]
+      ojo: "Con *und* no cambia nada: *…, **und dann** mache ich die Prüfung.*"
+      check:
+        pregunta: "Zuerst ___, dann gehe ich zur Arbeit."
+        opciones: ["frühstücke ich", "ich frühstücke", "frühstücken ich"]
+        correcta: 0
+        explicacion: "*Zuerst* ocupa la 1.ª posición: después, el verbo."
+    - id: t2
+      titulo: "No confundas estas parejas"
+      texto: |
+        Se parecen mucho, pero no se usan igual:
+      cabecera: ["palabra", "uso", "ejemplo"]
+      tabla:
+        - ["**nach**", "+ nombre: después de", "**Nach** der Prüfung feiern wir."]
+        - ["**danach**", "sola: después", "**Danach** feiern wir."]
+        - ["**dann**", "luego", "Erst die Arbeit, **dann** die Pause."]
+        - ["**denn**", "porque", "Ich lerne, **denn** ich habe eine Prüfung."]
+      check:
+        pregunta: "___ dem Kurs mache ich die Prüfung."
+        opciones: ["Nach", "Danach", "Dann"]
+        correcta: 0
+        explicacion: "Con nombre detrás: **nach** + dativo."
+    - id: t3
+      titulo: "Aprobar y suspender"
+      texto: |
+        *Eine Prüfung **machen*** es presentarse; ***bestehen*** es aprobar. Ojo: el participio de *bestehen* es
+        **bestanden**, sin *ge-*.
+      ejemplos:
+        - {de: "Ich habe die Prüfung bestanden!", es: "¡He aprobado el examen!"}
+        - {de: "Bald mache ich den Führerschein.", es: "Pronto me saco el carné de conducir."}
+        - {de: "Der erste Schritt ist am schwierigsten.", es: "El primer paso es el más difícil."}
+        - {de: "Später möchte ich ein Auto kaufen.", es: "Más adelante quiero comprar un coche."}
+      check:
+        pregunta: "Super, du hast die Prüfung ___!"
+        opciones: ["bestanden", "gebestanden", "bestehen"]
+        correcta: 0
+        explicacion: "Los verbos con *be-* no llevan *ge-*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: ordenar, teoria: t1, fichas: ["Zuerst", "mache", "ich", "einen Deutschkurs"], soluciones: ["Zuerst mache ich einen Deutschkurs."]}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Wir essen zusammen. ___ gehen wir ins Kino.", opciones: ["Danach", "Nach", "Denn"], correcta: 0, explicacion: "Sola, sin nombre: **danach**."}
+    - {id: e3, tipo: elegir, teoria: t1, pregunta: "Dann ___ den Führerschein.", opciones: ["macht sie", "sie macht", "machst sie"], correcta: 0, explicacion: "Verbo justo después de *dann*."}
+    - {id: e4, tipo: huecos, teoria: t2, texto: "[Nach; después de] der Prüfung bin ich müde. Ich gehe nach Hause, [denn; porque] ich möchte schlafen."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Hast du die Prüfung ___? — Ja, mit 90 Punkten!", opciones: ["bestanden", "verstanden", "gestanden"], correcta: 0, explicacion: "*bestehen* → **bestanden**."}
+    - {id: e6, tipo: ordenar, teoria: t1, fichas: ["Danach", "werde", "ich", "eine Reise", "machen"], soluciones: ["Danach werde ich eine Reise machen."]}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "[Zuerst; primero] dusche ich mich, [dann; luego] ziehe ich mich an."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Der Weg zum Führerschein
+      texto: |
+        Karim möchte bald Auto fahren. Er hat einen Plan:
+        Zuerst macht er einen Erste-Hilfe-Kurs. Das dauert einen Tag.
+        Dann geht er zweimal in der Woche in die Fahrschule und lernt mit einer App.
+        Danach macht er die Theorieprüfung am Computer. Wenn er sie besteht, darf er die praktische Prüfung machen.
+        Schließlich bekommt er den Führerschein. Billig ist das nicht: Es kostet ungefähr 3000 Euro!
+        Später möchte er ein kleines Auto kaufen.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was macht Karim zuerst?", opciones: ["den Erste-Hilfe-Kurs", "die Theorieprüfung", "die praktische Prüfung"], correcta: 0}
+        - {tipo: vf, enunciado: "Die Theorieprüfung ist am Computer.", correcta: true}
+        - {tipo: elegir, enunciado: "Was möchte er später machen?", opciones: ["ein Auto kaufen", "in der Fahrschule arbeiten", "eine App machen"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machst du nach der Arbeit?"
+      es: "¿Qué haces después del trabajo?"
+      pide: "Cuenta dos pasos con «zuerst» y «dann»."
+      modelo: "Zuerst kaufe ich ein, dann koche ich."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie hast du Autofahren gelernt?"
+      es: "¿Cómo aprendiste a conducir?"
+      pide: "Cuéntalo por orden, o di que no tienes carné."
+      modelo: "Zuerst habe ich einen Kurs gemacht, danach die Prüfung."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie wirst du weiter Deutsch lernen?"
+      es: "¿Cómo vas a seguir aprendiendo alemán?"
+      pide: "Di dos pasos de tu plan."
+      modelo: "Zuerst mache ich die Prüfung, danach fahre ich nach Deutschland."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Le cuentas a un amigo un objetivo que tienes y los pasos para conseguirlo.
+      rol_tutor: >-
+        Du bist Karim, ein Freund des Lerners. Du machst gerade den Führerschein. Frag ihn nach seinem nächsten großen Ziel
+        und nach den Schritten: Was machst du zuerst? Und danach? Wann bist du fertig? Was ist schwierig? Erzähl kurz von
+        deiner Prüfung nächste Woche. Duze den Lerner.
+      objetivos:
+        - {id: meta, texto: "Di cuál es tu objetivo"}
+        - {id: pasos, texto: "Cuenta los pasos (zuerst, dann, danach)"}
+        - {id: cuando, texto: "Di cuándo quieres conseguirlo"}
+        - {id: animo, texto: "Dale ánimos o un consejo para su examen"}

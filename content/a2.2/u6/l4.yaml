@@ -1,0 +1,119 @@
+id: a2.2-u6-l4
+titulo: "Repaso: Ein Projekt planen"
+repaso: true
+objetivos:
+  - Organizar un pequeño proyecto con un compañero
+  - Repasar lo más importante de A2.2
+vocabulario: [aufgabe, ergebnis, vorschlagen, besprechen, stattfinden, rueckmeldung, spaetestens, bestaetigen, anhang, weiterleiten, moeglich, zuerst]
+
+gramatica:
+  tema: repaso-a2-2
+  teoria:
+    - id: t1
+      titulo: "Resumen de A2.2: las frases"
+      texto: |
+        Dónde va el verbo en cada tipo de frase:
+      cabecera: ["empieza por", "verbo", "ejemplo"]
+      tabla:
+        - ["wenn, ob, dass, weil", "al final", "…, ob Sie Zeit **haben**."]
+        - ["wo, wann, wie (indirecta)", "al final", "…, wann es **beginnt**."]
+        - ["zuerst, dann, deshalb, trotzdem", "2.ª posición", "Trotzdem **komme** ich."]
+        - ["Wenn …, ", "justo tras la coma", "Wenn es passt, **bestätige** ich."]
+      check:
+        pregunta: "Wenn Sie Fragen haben, ___ mich bitte an."
+        opciones: ["rufen Sie", "Sie rufen", "Sie anrufen"]
+        correcta: 0
+        explicacion: "Después de la coma, el verbo."
+    - id: t2
+      titulo: "Resumen de A2.2: las formas"
+      texto: |
+        - **Adjetivos**: *ein neu**er** Plan, einen neu**en** Plan, mit einem neu**en** Plan*.
+        - **Cortesía**: *könnten, würden, hätten gern, wäre, sollte*.
+        - **Reflexivos**: *ich kümmere **mich**, er freut **sich***.
+        - **Preposiciones fijas**: *warten **auf**, sprechen **über**, sich interessieren **für***.
+        - **Futuro**: *Ich **werde** das morgen **machen***.
+      check:
+        pregunta: "Ich ___ mich um den ___ Bericht kümmern."
+        opciones: ["werde … neuen", "wird … neuen", "werde … neuer"]
+        correcta: 0
+        explicacion: "*ich werde*; *um* + acusativo masculino: *den neu**en***."
+    - id: t3
+      titulo: "Repartir el trabajo"
+      texto: |
+        Con estas frases puedes llevar tú una conversación sobre un proyecto:
+      ejemplos:
+        - {de: "Zuerst sollten wir die Aufgaben besprechen.", es: "Primero deberíamos hablar de las tareas."}
+        - {de: "Könntest du dich um die Einladung kümmern?", es: "¿Podrías ocuparte de la invitación?"}
+        - {de: "Bis wann brauchst du das Ergebnis?", es: "¿Para cuándo necesitas el resultado?"}
+        - {de: "Ich leite dir die E-Mail weiter.", es: "Te reenvío el email."}
+      check:
+        pregunta: "Könntest du ___ um den Raum kümmern?"
+        opciones: ["dich", "dir", "sich"]
+        correcta: 0
+        explicacion: "*du* → **dich**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich möchte wissen, [ob; si] Sie am Meeting teilnehmen [können; poder]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Wir brauchen einen ___ Raum.", opciones: ["größeren", "größerer", "größere"], correcta: 0, explicacion: "Acusativo masculino: **-en**, también con comparativo."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Wenn", "alle", "Zeit", "haben", "findet", "das Meeting", "am Montag", "statt"], soluciones: ["Wenn alle Zeit haben, findet das Meeting am Montag statt.", "Wenn alle Zeit haben, findet am Montag das Meeting statt."]}
+    - {id: e4, tipo: huecos, teoria: t2, texto: "Ich [werde; werden] mich [um; preposición] die Einladung kümmern."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "___ Sie mir das Protokoll weiterleiten?", opciones: ["Könnten", "Hätten", "Wären"], correcta: 0, explicacion: "Pedir una acción: **könnten** + infinitivo."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Der Raum ist klein, ___ nehmen wir ihn.", opciones: ["trotzdem", "weil", "ob"], correcta: 0, explicacion: "Aun así: **trotzdem** + verbo."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Bis wann", "brauchen", "Sie", "das Ergebnis"], soluciones: ["Bis wann brauchen Sie das Ergebnis?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Tag der offenen Tür
+      texto: |
+        Liebe Frau Lind,
+        wie besprochen planen wir im Juni einen Tag der offenen Tür. Er findet am 14. Juni von 10 bis 16 Uhr statt.
+        Zuerst müssen wir die Einladung schreiben. Könnten Sie sich darum kümmern? Danach
+        brauchen wir einen Plan für das Essen. Herr Can hat vorgeschlagen, dass wir einen Food-Truck bestellen.
+        Ich weiß noch nicht, ob das möglich ist, aber ich werde ihn morgen fragen.
+        Bitte geben Sie mir spätestens am Freitag Rückmeldung. Die Liste mit allen Aufgaben finden Sie im Anhang.
+        Mit freundlichen Grüßen
+        Karin Berg
+      preguntas:
+        - {tipo: elegir, enunciado: "Was soll Frau Lind machen?", opciones: ["die Einladung schreiben", "das Essen kochen", "Herrn Can fragen"], correcta: 0}
+        - {tipo: vf, enunciado: "Es ist schon sicher, dass ein Food-Truck kommt.", correcta: false}
+        - {tipo: elegir, enunciado: "Bis wann soll sie antworten?", opciones: ["bis Freitag", "bis Juni", "bis morgen"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was müssen wir zuerst machen?"
+      es: "¿Qué tenemos que hacer primero?"
+      pide: "Propón un primer paso para el proyecto."
+      modelo: "Zuerst sollten wir die Aufgaben besprechen."
+    - id: r2
+      tipo: responder
+      pregunta: "Könnten Sie sich um den Raum kümmern?"
+      es: "¿Podría ocuparse de la sala?"
+      pide: "Acepta y pregunta para cuándo."
+      modelo: "Ja, gern. Bis wann brauchen Sie ihn?"
+    - id: r3
+      tipo: responder
+      pregunta: "Das Meeting am Montag fällt aus. Was machen wir?"
+      es: "La reunión del lunes se suspende. ¿Qué hacemos?"
+      pide: "Propón otra fecha."
+      modelo: "Ich schlage vor, dass wir uns am Mittwoch treffen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Preparas con un compañero la visita de un cliente importante la semana que viene.
+      rol_tutor: >-
+        Du bist Murat Can, ein Kollege. Nächste Woche kommt eine wichtige Kundin, Frau Seidel, und du planst mit dem Lerner den
+        Besuch: Termin, Raum, Tagesordnung, Essen. Frag ihn nach Vorschlägen und nach der Reihenfolge. Der große Raum ist am
+        Montag besetzt: Sag das, wenn er Montag vorschlägt. Bitte ihn, sich um eine Aufgabe zu kümmern. Sieze den Lerner.
+      objetivos:
+        - {id: fecha, texto: "Propón una fecha para la visita"}
+        - {id: orden, texto: "Explica qué hay que hacer primero y qué después"}
+        - {id: pedir, texto: "Pídele algo con educación (Könnten Sie …?)"}
+        - {id: tarea, texto: "Di de qué te ocupas tú (Ich werde mich um … kümmern)"}

@@ -1,0 +1,118 @@
+id: a2.2-u6-l3
+titulo: "Wäre Donnerstag möglich?"
+objetivos:
+  - Proponer, cambiar y confirmar la fecha de una reunión
+  - Reaccionar cuando una reunión se suspende
+vocabulario: [bestaetigen, stattfinden, ausfallen, raum, rueckmeldung, spaetestens, moeglich, tagesordnung, teilnehmer, teilnehmen]
+
+gramatica:
+  tema: termine-vereinbaren
+  teoria:
+    - id: t1
+      titulo: "Proponer y confirmar"
+      texto: |
+        Combina el *wäre* de cortesía con las fechas: **am** + día, **um** + hora, **von… bis…**
+      ejemplos:
+        - {de: "Wäre Donnerstag um 14 Uhr möglich?", es: "¿Sería posible el jueves a las 14 h?"}
+        - {de: "Hiermit bestätige ich den Termin am 5. Mai.", es: "Por la presente confirmo la cita del 5 de mayo."}
+        - {de: "Leider kann ich an diesem Tag nicht.", es: "Por desgracia, ese día no puedo."}
+        - {de: "Könnten wir den Termin auf Freitag verschieben?", es: "¿Podríamos aplazar la cita al viernes?"}
+      ojo: "Se aplaza *de* un día *a* otro: **von** Montag **auf** Freitag verschieben."
+      check:
+        pregunta: "Wir verschieben das Meeting ___ Mittwoch."
+        opciones: ["auf", "zu", "nach"]
+        correcta: 0
+        explicacion: "*verschieben **auf***."
+    - id: t2
+      titulo: "stattfinden y ausfallen"
+      texto: |
+        **stattfinden** = celebrarse. **ausfallen** = suspenderse. Los dos son separables y el sujeto es la reunión.
+      cabecera: ["presente", "Perfekt"]
+      tabla:
+        - ["Das Meeting **findet** im Raum 3 **statt**.", "Es **hat** gestern **stattgefunden**."]
+        - ["Das Meeting **fällt** heute **aus**.", "Es **ist** gestern **ausgefallen**."]
+      check:
+        pregunta: "Der Chef ist krank. Das Meeting ___ heute aus."
+        opciones: ["fällt", "findet", "fallt"]
+        correcta: 0
+        explicacion: "*ausfallen*: es **fällt** aus, con diéresis."
+    - id: t3
+      titulo: "Plazos: bis y spätestens"
+      texto: |
+        **bis** = hasta, antes de. **spätestens** = como muy tarde. **Rückmeldung** es la respuesta que te piden.
+      ejemplos:
+        - {de: "Bitte geben Sie mir bis Freitag Rückmeldung.", es: "Deme una respuesta antes del viernes, por favor."}
+        - {de: "Ich brauche den Bericht spätestens am Montag.", es: "Necesito el informe el lunes como muy tarde."}
+        - {de: "Können Sie mir sagen, wo die Besprechung stattfindet?", es: "¿Puede decirme dónde se celebra la reunión?"}
+      check:
+        pregunta: "Wissen Sie, wann das Meeting ___?"
+        opciones: ["stattfindet", "findet statt", "statt findet es"]
+        correcta: 0
+        explicacion: "Subordinada: el separable se junta al final."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "[Wäre; sería] Dienstag [um; a las] zehn Uhr möglich?"}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Die Besprechung ___ im großen Raum statt.", opciones: ["findet", "fällt", "macht"], correcta: 0, explicacion: "**stattfinden**: findet … statt."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Könnten", "wir", "den Termin", "auf Freitag", "verschieben"], soluciones: ["Könnten wir den Termin auf Freitag verschieben?"]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Der Kurs ___ gestern ausgefallen.", opciones: ["ist", "hat", "wird"], correcta: 0, explicacion: "*ausfallen* forma el Perfekt con **sein**."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Bitte antworten Sie ___ am Mittwoch.", opciones: ["spätestens", "später", "zu spät"], correcta: 0, explicacion: "Como muy tarde: **spätestens**."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Ich [bestätige; confirmar] den Termin [am; el (día)] Montag."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Wissen", "Sie", "ob", "das Meeting", "heute", "stattfindet"], soluciones: ["Wissen Sie, ob das Meeting heute stattfindet?", "Wissen Sie, ob heute das Meeting stattfindet?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Neuer Termin
+      texto: |
+        Betreff: Besprechung am Dienstag fällt aus
+        Liebe Kolleginnen und Kollegen,
+        leider fällt unsere Besprechung am Dienstag aus, weil Frau Berg auf Dienstreise ist.
+        Ich schlage vor, dass wir uns am Donnerstag um 14 Uhr treffen. Das Meeting findet im Raum 12 statt und
+        dauert ungefähr eine Stunde. Die Tagesordnung finden Sie im Anhang.
+        Bitte geben Sie mir spätestens morgen Rückmeldung, ob Sie teilnehmen können.
+        Viele Grüße
+        Murat Can
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum fällt die Besprechung aus?", opciones: ["Frau Berg ist auf Dienstreise.", "Es gibt keinen Raum.", "Frau Berg ist krank."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann ist der neue Termin?", opciones: ["am Donnerstag um 14 Uhr", "am Dienstag um 12 Uhr", "morgen"], correcta: 0}
+        - {tipo: vf, enunciado: "Man soll bis morgen antworten.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wann könnten wir uns treffen?"
+      es: "¿Cuándo podríamos reunirnos?"
+      pide: "Propón un día y una hora con «wäre»."
+      modelo: "Wäre Donnerstag um zehn Uhr möglich?"
+    - id: r2
+      tipo: responder
+      pregunta: "Haben Sie am Freitag um neun Uhr Zeit?"
+      es: "¿Tiene tiempo el viernes a las nueve?"
+      pide: "Di que no puedes y pide aplazarlo."
+      modelo: "Leider nicht. Könnten wir den Termin auf Montag verschieben?"
+    - id: r3
+      tipo: responder
+      pregunta: "Also, Montag um elf Uhr. Passt das?"
+      es: "Entonces, el lunes a las once. ¿Le va bien?"
+      pide: "Confirma la cita y pregunta dónde es."
+      modelo: "Ja, das passt sehr gut. Wo findet das Meeting statt?"
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llamas a un cliente para fijar la fecha de una reunión. Al principio no os coinciden los horarios.
+      rol_tutor: >-
+        Du bist Herr Seidel, ein Kunde. Der Lerner ruft dich an und möchte eine Besprechung vereinbaren. Am Montag und Dienstag
+        bist du auf Dienstreise, am Mittwoch hast du nur bis zehn Uhr Zeit, am Donnerstag ab 13 Uhr. Sag das erst, wenn er
+        einen Tag vorschlägt. Frag, wo das Meeting stattfindet, wie lange es dauert und worum es geht. Bitte am Ende um eine
+        Bestätigung per E-Mail. Sieze den Lerner.
+      objetivos:
+        - {id: motivo, texto: "Preséntate y di para qué llamas"}
+        - {id: proponer, texto: "Propón un día y una hora (Wäre … möglich?)"}
+        - {id: detalles, texto: "Di dónde es y cuánto dura"}
+        - {id: confirmar, texto: "Confirma la fecha definitiva"}

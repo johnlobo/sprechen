@@ -1,0 +1,120 @@
+id: a2.2-u5-l3
+titulo: "Ich bewerbe mich um eine Stelle."
+objetivos:
+  - Hablar de tu formación y tu experiencia
+  - Presentarte a un puesto de trabajo
+  - Combinar los tiempos pasado, presente y futuro
+vocabulario: [ausbildung, studium, studieren, bewerbung, sich-bewerben, lebenslauf, stelle, erfahrung, gehalt, kuendigen]
+
+gramatica:
+  tema: zeiten-werdegang
+  teoria:
+    - id: t1
+      titulo: "Ayer, hoy, mañana"
+      texto: |
+        Para contar tu trayectoria combinas tres tiempos que ya conoces:
+      cabecera: ["cuándo", "forma", "ejemplo"]
+      tabla:
+        - ["antes", "Perfekt / war, hatte", "Ich **habe** in Madrid **studiert**."]
+        - ["ahora, desde hace…", "presente + **seit**", "Ich **arbeite** seit drei Jahren als Koch."]
+        - ["después", "presente o **werden**", "Ich **werde** eine neue Stelle suchen."]
+      ojo: "Con *seit*, el alemán usa el **presente**: *Ich **arbeite** seit 2020 hier* (llevo trabajando aquí desde 2020)."
+      check:
+        pregunta: "Ich ___ seit fünf Jahren in dieser Firma."
+        opciones: ["arbeite", "habe gearbeitet", "werde arbeiten"]
+        correcta: 0
+        explicacion: "*seit* + algo que continúa → **presente**."
+    - id: t2
+      titulo: "Verbos en -ieren y formación"
+      texto: |
+        Los verbos en **-ieren** no llevan *ge-* en el Perfekt: *studiert, telefoniert, repariert*.
+
+        **Studium** es la universidad; **Ausbildung**, la formación profesional, muy valorada en Alemania.
+      ejemplos:
+        - {de: "Ich habe Informatik studiert.", es: "He estudiado informática."}
+        - {de: "Sie hat eine Ausbildung als Köchin gemacht.", es: "Ha hecho una formación de cocinera."}
+        - {de: "Ich habe zwei Jahre Erfahrung.", es: "Tengo dos años de experiencia."}
+      ojo: "**lernen** es aprender o estudiar para un examen; **studieren**, hacer una carrera."
+      check:
+        pregunta: "Er hat in Köln Medizin ___."
+        opciones: ["studiert", "gestudiert", "gelernt"]
+        correcta: 0
+        explicacion: "Carrera universitaria y sin *ge-*: **studiert**."
+    - id: t3
+      titulo: "sich bewerben um"
+      texto: |
+        Es reflexivo y lleva preposición: *sich bewerben **um** eine Stelle* (o *als* + profesión). Cambia la
+        vocal: *du bew**i**rbst dich, er bew**i**rbt sich*.
+      ejemplos:
+        - {de: "Ich bewerbe mich um die Stelle als Verkäufer.", es: "Me presento al puesto de vendedor."}
+        - {de: "Ich habe meinen Lebenslauf geschickt.", es: "He enviado mi currículum."}
+        - {de: "Wie hoch ist das Gehalt?", es: "¿De cuánto es el sueldo?"}
+        - {de: "Ich habe meine alte Stelle gekündigt.", es: "He dejado mi antiguo puesto."}
+      check:
+        pregunta: "Anna bewirbt ___ um eine neue Stelle."
+        opciones: ["sich", "ihr", "mich"]
+        correcta: 0
+        explicacion: "*sie* → **sich**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t3, texto: "Ich bewerbe [mich; me] [um; preposición] eine Stelle in Hamburg."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Maria ___ seit zwei Jahren Deutsch.", opciones: ["lernt", "hat gelernt", "wird lernen"], correcta: 0, explicacion: "*seit* → presente."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Ich", "habe", "drei Jahre", "in Valencia", "studiert"], soluciones: ["Ich habe drei Jahre in Valencia studiert.", "Ich habe in Valencia drei Jahre studiert."]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Er hat eine ___ als Krankenpfleger gemacht.", opciones: ["Ausbildung", "Bewerbung", "Erfahrung"], correcta: 0, explicacion: "Formación profesional: **Ausbildung**."}
+    - {id: e5, tipo: huecos, teoria: t3, texto: "Hast du deinen [Lebenslauf; currículum] schon geschickt? — Ja, mit der [Bewerbung; candidatura]."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "Paul ___ sich als Informatiker.", opciones: ["bewirbt", "bewerbt", "bewirbst"], correcta: 0, explicacion: "*er* bew**i**rbt sich."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Nächstes Jahr", "werde", "ich", "eine neue Stelle", "suchen"], soluciones: ["Nächstes Jahr werde ich eine neue Stelle suchen."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Stelle für Elif
+      texto: |
+        Elif Demir ist 28 Jahre alt. Sie hat in Izmir studiert und danach zwei Jahre in einem Hotel gearbeitet. Seit einem
+        Jahr lebt sie in Leipzig und arbeitet in einem Café. Die Arbeit macht Spaß, aber das Gehalt ist niedrig.
+        Gestern hat sie eine Anzeige gelesen: Ein großes Hotel sucht eine Mitarbeiterin für die Rezeption. Elif
+        hat Erfahrung und spricht drei Sprachen. Heute schreibt sie ihren Lebenslauf und morgen schickt
+        sie die Bewerbung. Wenn sie die Stelle bekommt, wird sie im Café kündigen.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wo arbeitet Elif jetzt?", opciones: ["in einem Café", "in einem Hotel", "an der Universität"], correcta: 0}
+        - {tipo: vf, enunciado: "Elif hat schon in einem Hotel gearbeitet.", correcta: true}
+        - {tipo: elegir, enunciado: "Wann wird sie im Café kündigen?", opciones: ["wenn sie die Stelle bekommt", "heute", "Sie hat schon gekündigt."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was haben Sie gelernt oder studiert?"
+      es: "¿Qué ha estudiado?"
+      pide: "Cuenta tu formación."
+      modelo: "Ich habe in Madrid Informatik studiert."
+    - id: r2
+      tipo: responder
+      pregunta: "Seit wann arbeiten Sie in Ihrem Beruf?"
+      es: "¿Desde cuándo trabaja en su profesión?"
+      pide: "Responde con «seit» y el presente."
+      modelo: "Ich arbeite seit zehn Jahren als Ingenieur."
+    - id: r3
+      tipo: responder
+      pregunta: "Warum bewerben Sie sich um diese Stelle?"
+      es: "¿Por qué se presenta a este puesto?"
+      pide: "Da una razón con «weil»."
+      modelo: "Weil ich Erfahrung habe und gern im Team arbeite."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tienes una entrevista de trabajo en una empresa alemana.
+      rol_tutor: >-
+        Du bist Frau Hartmann und führst ein Vorstellungsgespräch mit dem Lerner. Bitte ihn, sich vorzustellen. Frag nach
+        Ausbildung oder Studium, Erfahrung, Sprachen und warum er sich bewirbt. Frag, wann er anfangen könnte. Das Gehalt
+        nennst du nur auf Nachfrage: 3200 Euro im Monat. Benutze einfache Fragen. Sieze den Lerner.
+      objetivos:
+        - {id: formacion, texto: "Cuenta qué has estudiado"}
+        - {id: experiencia, texto: "Cuenta tu experiencia (Perfekt o seit + presente)"}
+        - {id: motivo, texto: "Explica por qué quieres el puesto"}
+        - {id: pregunta, texto: "Haz una pregunta (sueldo, horario, equipo…)"}

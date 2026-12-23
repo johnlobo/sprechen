@@ -63,6 +63,12 @@ A2_RULES = (
     "Keine Aufzählungen, kein Markdown, keine Emojis: deine Antwort wird vorgelesen."
 )
 
+# En A2.2 ya se practican wenn, ob, el futuro y las formas de cortesía.
+A22_RULES = A2_RULES.replace(
+    "Präsens und Perfekt. Einfache Nebensätze mit weil oder dass nur, wenn deine Rolle das verlangt.",
+    "Präsens, Perfekt und einfaches Futur mit werden. Einfache Nebensätze mit weil, dass, wenn oder ob und "
+    "höfliche Formen (könnten, würden, hätten gern) sind erlaubt.")
+
 OBJECTIVES = (
     " Der Lerner soll in diesem Gespräch Folgendes üben: {objs}. Führe das Gespräch so, dass er "
     "jede dieser Aufgaben machen kann (stell die passenden Fragen), aber sag ihm die Aufgaben nicht."
@@ -73,7 +79,8 @@ def system_prompt(scenario: str, correction_mode: str, lesson: dict | None = Non
     inline = INLINE if correction_mode == "inline" else ""
     if lesson:
         objs = "; ".join(o["texto"] for o in lesson["objetivos"])
-        rules = A1_RULES if lesson["subnivel"].startswith("A1") else A2_RULES
+        sub = lesson["subnivel"]
+        rules = A1_RULES if sub.startswith("A1") else A22_RULES if sub == "A2.2" else A2_RULES
         return (lesson["rol_tutor"].strip() + rules.format(sub=lesson["subnivel"],
                                                            vocab=", ".join(lesson["vocabulario"]) or "einfache Wörter dieses Niveaus")
                 + OBJECTIVES.format(objs=objs) + inline)

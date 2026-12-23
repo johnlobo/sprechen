@@ -1,0 +1,106 @@
+id: a2.2-u4-l4
+titulo: "Repaso: Eine Woche ohne Handy"
+repaso: true
+objetivos:
+  - Hablar de tus hábitos digitales y dar tu opinión
+  - Repasar los reflexivos y los verbos con preposición
+vocabulario: [einschalten, ausschalten, verzichten, suechtig, gewohnheit, taeglich, nutzen, sich-ausruhen, sich-fuehlen, sich-freuen, warten-auf, soziale-medien]
+
+gramatica:
+  tema: repaso-reflexiv-praeposition
+  teoria:
+    - id: t1
+      titulo: "Resumen: verbo, preposición y pregunta"
+      texto: |
+        Esta tabla reúne todo lo de la unidad. Léela en voz alta: las combinaciones se quedan por el oído.
+      cabecera: ["verbo", "pregunta (cosa)", "respuesta corta"]
+      tabla:
+        - ["sich interessieren **für**", "wofür?", "dafür"]
+        - ["warten **auf**", "worauf?", "darauf"]
+        - ["verzichten **auf**", "worauf?", "darauf"]
+        - ["sprechen **über**", "worüber?", "darüber"]
+        - ["denken **an**", "woran?", "daran"]
+        - ["sich kümmern **um**", "worum?", "darum"]
+      ojo: "**verzichten auf** + acusativo = renunciar a, prescindir de: *Ich verzichte auf Zucker.*"
+      check:
+        pregunta: "Ich kann nicht ___ mein Handy verzichten."
+        opciones: ["auf", "für", "ohne"]
+        correcta: 0
+        explicacion: "*verzichten **auf***."
+    - id: t2
+      titulo: "Dar tu opinión sobre un hábito"
+      texto: |
+        Une lo nuevo con lo que ya sabes: *dass, weil, wenn* y los consejos con *sollte*.
+      ejemplos:
+        - {de: "Ich glaube, dass viele Leute süchtig sind.", es: "Creo que mucha gente está enganchada."}
+        - {de: "Ohne Handy fühle ich mich besser.", es: "Sin el móvil me siento mejor."}
+        - {de: "Es ist eine schlechte Gewohnheit.", es: "Es una mala costumbre."}
+        - {de: "Man sollte öfter darauf verzichten.", es: "Habría que prescindir de él más a menudo."}
+      check:
+        pregunta: "Ich fühle ___ besser, wenn ich ___ ausruhe."
+        opciones: ["mich … mich", "mir … mich", "mich … sich"]
+        correcta: 0
+        explicacion: "*ich* → **mich** en los dos."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich warte [auf; a] eine Nachricht und denke [an; en] meinen Freund."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Eine Woche ohne Handy? ___ freue ich mich nicht!", opciones: ["Darauf", "Dafür", "Darum"], correcta: 0, explicacion: "*sich freuen **auf*** → **darauf**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Worauf", "kannst", "du", "nicht", "verzichten"], soluciones: ["Worauf kannst du nicht verzichten?"]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Die Kinder ruhen ___ nach der Schule aus.", opciones: ["sich", "ihnen", "euch"], correcta: 0, explicacion: "*sie* (plural) → **sich**."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "[Wofür; für + ¿qué?] interessiert ihr [euch; os]?"}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Ich schalte das Handy aus, wenn ich ___.", opciones: ["mich ausruhen möchte", "möchte mich ausruhen", "ausruhen mich möchte"], correcta: 0, explicacion: "*wenn* → el modal, al final."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Ich", "fühle", "mich", "ohne Handy", "besser"], soluciones: ["Ich fühle mich ohne Handy besser."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Sieben Tage offline
+      texto: |
+        Montag: Ich habe mein Handy ausgeschaltet. Ich fühle mich komisch. Bin ich süchtig?
+        Mittwoch: Im Bus warte ich nicht auf Nachrichten, ich lese ein Buch. Das gefällt mir!
+        Freitag: Meine Freunde ärgern sich, weil sie mich nicht erreichen können. Das ist ein Nachteil.
+        Sonntag: Ich habe besser geschlafen und mich viel ausgeruht. Heute schalte ich das Handy wieder ein,
+        aber ich möchte jeden Abend darauf verzichten. Das ist jetzt meine neue Gewohnheit.
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum ärgern sich die Freunde?", opciones: ["Sie können die Person nicht erreichen.", "Sie haben kein Handy.", "Sie warten auf den Bus."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Person hat besser geschlafen.", correcta: true}
+        - {tipo: elegir, enunciado: "Was ist die neue Gewohnheit?", opciones: ["abends kein Handy", "nie wieder ein Handy", "ein Buch im Bus"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Könntest du eine Woche auf dein Handy verzichten?"
+      es: "¿Podrías prescindir del móvil una semana?"
+      pide: "Responde y di por qué."
+      modelo: "Nein, weil ich es für die Arbeit brauche."
+    - id: r2
+      tipo: responder
+      pregunta: "Welche schlechte Gewohnheit hast du?"
+      es: "¿Qué mala costumbre tienes?"
+      pide: "Cuenta una."
+      modelo: "Ich sehe abends zu viel fern."
+    - id: r3
+      tipo: responder
+      pregunta: "Wie ruhst du dich am besten aus?"
+      es: "¿Cómo descansas mejor?"
+      pide: "Responde con «Ich ruhe mich … aus, wenn …»."
+      modelo: "Ich ruhe mich am besten aus, wenn ich ein Buch lese."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo quiere pasar una semana sin móvil y te anima a hacerlo con él.
+      rol_tutor: >-
+        Du bist Emil, ein Freund des Lerners. Du möchtest eine Woche auf dein Handy verzichten und fragst, ob er mitmacht.
+        Frag, wofür er das Handy braucht, wie er sich ohne Handy fühlt und worauf er nicht verzichten kann. Sag einen
+        Vorteil und bitte ihn um einen Rat. Duze den Lerner.
+      objetivos:
+        - {id: opinion, texto: "Di si lo harías y por qué"}
+        - {id: necesitar, texto: "Di para qué necesitas el móvil"}
+        - {id: sentir, texto: "Di cómo te sientes sin él (ich fühle mich …)"}
+        - {id: consejo, texto: "Dale un consejo (Du solltest …)"}

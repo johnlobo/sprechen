@@ -1,0 +1,120 @@
+id: a2.2-u2-l1
+titulo: "Wenn Sie umziehen, müssen Sie zum Amt."
+objetivos:
+  - Decir qué hay que hacer en un trámite
+  - Usar wenn (si / cuando) con el verbo al final
+vocabulario: [wenn, amt, buergeramt, anmelden, anmeldung, ausfuellen, unterschreiben, unterlagen, ausweis, mitbringen, antrag]
+
+gramatica:
+  tema: nebensatz-wenn
+  teoria:
+    - id: t1
+      titulo: "wenn = si, cuando"
+      texto: |
+        **wenn** funciona como *weil* y *dass*: el verbo va **al final**. Significa *si* (condición) y también
+        *cuando* (algo que se repite o que pasará).
+      cabecera: ["frase", "wenn + … + verbo"]
+      tabla:
+        - ["Ich helfe dir,", "wenn du Zeit **hast**."]
+        - ["Ich gehe zum Amt,", "wenn ich **umziehe**."]
+        - ["Ich fahre mit dem Bus,", "wenn ich in die Stadt fahren **muss**."]
+      ojo: "Los verbos separables se juntan al final: *wenn ich das Formular **ausfülle***."
+      check:
+        pregunta: "Ich komme mit, wenn ich Zeit ___."
+        opciones: ["habe", "haben", "hat"]
+        correcta: 0
+        explicacion: "*wenn* → verbo al final: *wenn ich Zeit **habe***."
+    - id: t2
+      titulo: "Si wenn va primero: verbo, coma, verbo"
+      texto: |
+        Si empiezas por *wenn*, la frase entera ocupa la 1.ª posición. Después de la coma viene **directamente el
+        verbo** de la frase principal.
+      cabecera: ["1.ª posición", "verbo", "resto"]
+      tabla:
+        - ["Wenn Sie umziehen,", "**müssen**", "Sie zum Bürgeramt gehen."]
+        - ["Wenn das Amt offen ist,", "**gehe**", "ich hin."]
+        - ["Wenn ich Hilfe brauche,", "**rufe**", "ich dich an."]
+      ojo: "Dos verbos juntos con una coma en medio: *…umziehen, müssen…* Es buena señal."
+      check:
+        pregunta: "Wenn du fertig bist, ___."
+        opciones: ["kannst du gehen", "du kannst gehen", "gehen du kannst"]
+        correcta: 0
+        explicacion: "Después de la coma, el verbo: **kannst** du gehen."
+    - id: t3
+      titulo: "En el Bürgeramt"
+      texto: |
+        En Alemania, si te mudas, tienes que registrar tu dirección en el **Bürgeramt**: es la **Anmeldung**.
+      ejemplos:
+        - {de: "Füllen Sie bitte dieses Formular aus.", es: "Rellene este formulario, por favor."}
+        - {de: "Bringen Sie Ihren Ausweis und den Mietvertrag mit.", es: "Traiga su documento de identidad y el contrato de alquiler."}
+        - {de: "Unterschreiben Sie hier, bitte.", es: "Firme aquí, por favor."}
+        - {de: "Ich möchte meine neue Adresse anmelden.", es: "Quiero registrar mi nueva dirección."}
+      check:
+        pregunta: "Bitte ___ Sie das Formular aus."
+        opciones: ["füllen", "bringen", "melden"]
+        correcta: 0
+        explicacion: "**ausfüllen** = rellenar."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich gehe zum Arzt, wenn ich krank [bin; sein]. Ich rufe an, wenn ich Zeit [habe; haben]."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Wenn es regnet, ___ zu Hause.", opciones: ["bleiben wir", "wir bleiben", "bleibt wir"], correcta: 0, explicacion: "Después de la coma, el verbo primero."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Ich", "helfe", "dir", "wenn", "du", "umziehst"], soluciones: ["Ich helfe dir, wenn du umziehst."]}
+    - {id: e4, tipo: huecos, teoria: t2, texto: "Wenn du einen Ausweis [brauchst; brauchen], [musst; müssen] du zum Bürgeramt gehen."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Rufen Sie mich an, wenn Sie das Formular ___.", opciones: ["ausfüllen", "füllen aus", "füllen"], correcta: 0, explicacion: "Separable al final: junto."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "Bringen Sie bitte alle ___ mit.", opciones: ["Unterlagen", "Anmeldung", "Ämter"], correcta: 0, explicacion: "**Unterlagen** = documentos."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Wenn", "ich", "Zeit", "habe", "gehe", "ich", "zum Amt"], soluciones: ["Wenn ich Zeit habe, gehe ich zum Amt."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Neu in der Stadt
+      texto: |
+        Sie sind neu in Bonn? Willkommen!
+        Wenn Sie eine Wohnung gefunden haben, müssen Sie Ihre neue Adresse anmelden. Sie haben zwei Wochen Zeit.
+        So geht es: Machen Sie einen Termin im Bürgeramt und füllen Sie das Formular aus.
+        Bringen Sie Ihren Ausweis und die Bestätigung vom Vermieter mit.
+        Wenn Sie Kinder haben, brauchen wir auch ihre Unterlagen.
+        Die Anmeldung kostet nichts.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie viel Zeit hat man für die Anmeldung?", opciones: ["zwei Wochen", "zwei Tage", "zwei Monate"], correcta: 0}
+        - {tipo: vf, enunciado: "Die Anmeldung ist teuer.", correcta: false}
+        - {tipo: elegir, enunciado: "Was muss man mitbringen?", opciones: ["den Ausweis", "ein Foto", "Geld"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machst du, wenn du krank bist?"
+      es: "¿Qué haces cuando estás enfermo?"
+      pide: "Empieza con «Wenn ich krank bin, …»."
+      modelo: "Wenn ich krank bin, bleibe ich zu Hause."
+    - id: r2
+      tipo: responder
+      pregunta: "Guten Tag, was kann ich für Sie tun?"
+      es: "Buenos días, ¿en qué puedo ayudarle?"
+      pide: "Estás en el Bürgeramt: di que quieres registrar tu dirección."
+      modelo: "Guten Tag! Ich möchte meine neue Adresse anmelden."
+    - id: r3
+      tipo: responder
+      pregunta: "Wann fährst du mit dem Taxi?"
+      es: "¿Cuándo vas en taxi?"
+      pide: "Responde con «wenn» y el verbo al final."
+      modelo: "Ich fahre mit dem Taxi, wenn ich keine Zeit habe."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Acabas de mudarte y vas al Bürgeramt a registrar tu dirección.
+      rol_tutor: >-
+        Du bist Frau Schulz und arbeitest im Bürgeramt. Der Lerner möchte seine Adresse anmelden. Frag nach Name, alter
+        und neuer Adresse, Ausweis und Formular. Benutze Sätze mit wenn, zum Beispiel: Wenn Sie Kinder haben, brauche
+        ich auch ihre Unterlagen. Sag am Ende, wo er unterschreiben muss. Sieze den Lerner.
+      objetivos:
+        - {id: motivo, texto: "Di qué trámite quieres hacer"}
+        - {id: datos, texto: "Da tu dirección nueva"}
+        - {id: papeles, texto: "Di qué documentos has traído"}
+        - {id: wenn, texto: "Usa una frase con wenn (o pregunta qué pasa si te falta algo)"}

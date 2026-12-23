@@ -1,0 +1,120 @@
+id: a2.2-u4-l3
+titulo: "Wofür nutzt du dein Handy?"
+objetivos:
+  - Hablar de cómo usas el móvil e internet
+  - Preguntar con wofür, worauf, worüber
+vocabulario: [wofuer, worauf, worueber, internet, soziale-medien, nutzen, herunterladen, app, passwort, ausschalten]
+
+gramatica:
+  tema: wo-woerter
+  teoria:
+    - id: t1
+      titulo: "wo(r) + preposición: preguntar por cosas"
+      texto: |
+        En español la preposición va delante: *¿**de** qué habláis?* En alemán se pega a **wo-**. Si la preposición
+        empieza por vocal, se añade una **r**.
+      cabecera: ["verbo", "pregunta", "español"]
+      tabla:
+        - ["sich interessieren **für**", "**Wofür** interessierst du dich?", "¿Qué te interesa?"]
+        - ["warten **auf**", "**Worauf** wartest du?", "¿A qué esperas?"]
+        - ["sprechen **über**", "**Worüber** sprecht ihr?", "¿De qué habláis?"]
+        - ["denken **an**", "**Woran** denkst du?", "¿En qué piensas?"]
+      check:
+        pregunta: "___ wartest du? — Auf den Bus."
+        opciones: ["Worauf", "Wofür", "Worüber"]
+        correcta: 0
+        explicacion: "*warten **auf*** → **worauf**."
+    - id: t2
+      titulo: "Con personas: preposición + wen / wem"
+      texto: |
+        *Wo-* solo sirve para **cosas**. Si preguntas por una **persona**, separa: preposición + **wen** (acusativo)
+        o **wem** (dativo).
+      cabecera: ["cosa", "persona"]
+      tabla:
+        - ["**Worauf** wartest du? — Auf den Zug.", "**Auf wen** wartest du? — Auf Anna."]
+        - ["**Woran** denkst du? — An den Urlaub.", "**An wen** denkst du? — An meine Mutter."]
+        - ["—", "**Mit wem** sprichst du? — Mit Paul."]
+      check:
+        pregunta: "___ wartest du? — Auf meinen Bruder."
+        opciones: ["Auf wen", "Worauf", "Wen auf"]
+        correcta: 0
+        explicacion: "Es una persona: **auf wen**."
+    - id: t3
+      titulo: "da(r) + preposición: «en eso, de eso»"
+      texto: |
+        Para no repetir la cosa, usa **da-** + preposición (con **r** ante vocal): *dafür, darauf, darüber, daran*.
+      ejemplos:
+        - {de: "Sport? Dafür interessiere ich mich nicht.", es: "¿Deporte? Eso no me interesa."}
+        - {de: "Ich habe eine neue App. — Erzähl mir davon!", es: "Tengo una aplicación nueva. — ¡Cuéntame!"}
+        - {de: "Ich nutze das Handy für die Arbeit.", es: "Uso el móvil para el trabajo."}
+        - {de: "Abends schalte ich das Handy aus.", es: "Por la noche apago el móvil."}
+      check:
+        pregunta: "Der Urlaub beginnt bald. Ich freue mich ___."
+        opciones: ["darauf", "dafür", "worauf"]
+        correcta: 0
+        explicacion: "*sich freuen **auf*** → **darauf**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "[Wofür; für + ¿qué?] interessierst du dich? [Worüber; über + ¿qué?] sprecht ihr?"}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "___ denkst du? — An meine Oma.", opciones: ["An wen", "Woran", "Wofür"], correcta: 0, explicacion: "Persona: **an wen**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Wofür", "nutzt", "du", "das Internet"], soluciones: ["Wofür nutzt du das Internet?"]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Politik? ___ spreche ich nicht gern.", opciones: ["Darüber", "Darauf", "Dafür"], correcta: 0, explicacion: "*sprechen **über*** → **darüber**."}
+    - {id: e5, tipo: huecos, teoria: t3, texto: "Ich habe eine App [heruntergeladen; herunterladen], aber ich habe mein [Passwort; contraseña] vergessen."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "___ schreibst du? — Mit einer Freundin.", opciones: ["Mit wem", "Mit wen", "Womit"], correcta: 0, explicacion: "Persona y *mit* + dativo: **mit wem**."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Könntest", "du", "bitte", "dein Handy", "ausschalten"], soluciones: ["Könntest du bitte dein Handy ausschalten?", "Könntest du dein Handy bitte ausschalten?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mein Handy und ich
+      texto: |
+        Interviewer: Wofür nutzen Sie Ihr Handy, Frau Kern?
+        Frau Kern: Für fast alles! Ich lese Nachrichten, höre Musik und schreibe mit Freunden.
+        Interviewer: Und soziale Medien?
+        Frau Kern: Dafür interessiere ich mich nicht mehr. Ich habe die Apps gelöscht.
+        Interviewer: Warum?
+        Frau Kern: Ich habe jeden Tag drei Stunden damit verloren! Jetzt schalte ich das Handy um neun Uhr aus und lese
+        ein Buch. Darauf freue ich mich den ganzen Tag.
+      preguntas:
+        - {tipo: vf, enunciado: "Frau Kern nutzt soziale Medien.", correcta: false}
+        - {tipo: elegir, enunciado: "Worauf freut sie sich?", opciones: ["auf ihr Buch am Abend", "auf eine neue App", "auf ihre Freunde"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was macht sie um neun Uhr?", opciones: ["Sie schaltet das Handy aus.", "Sie hört Musik.", "Sie liest Nachrichten."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wofür nutzt du dein Handy am meisten?"
+      es: "¿Para qué usas más el móvil?"
+      pide: "Di dos cosas."
+      modelo: "Ich nutze es für die Arbeit und ich höre damit Musik."
+    - id: r2
+      tipo: responder
+      pregunta: "Worüber sprichst du gern mit Freunden?"
+      es: "¿De qué te gusta hablar con tus amigos?"
+      pide: "Responde con «über …»."
+      modelo: "Ich spreche gern über Filme und Reisen."
+    - id: r3
+      tipo: responder
+      pregunta: "Schaltest du dein Handy nachts aus?"
+      es: "¿Apagas el móvil por la noche?"
+      pide: "Responde y di por qué."
+      modelo: "Ja, ich schalte es aus, weil ich gut schlafen möchte."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Te entrevistan en la calle para una encuesta sobre el uso del móvil.
+      rol_tutor: >-
+        Du machst ein Interview für das Radio zum Thema Handy. Frag den Lerner nacheinander: Wofür nutzen Sie Ihr Handy? Wie
+        viele Stunden am Tag? Welche App ist für Sie am wichtigsten? Nutzen Sie soziale Medien? Wann schalten Sie es aus?
+        Reagiere kurz auf jede Antwort. Sieze den Lerner.
+      objetivos:
+        - {id: uso, texto: "Di para qué usas el móvil"}
+        - {id: tiempo, texto: "Di cuánto tiempo lo usas al día"}
+        - {id: app, texto: "Habla de una aplicación importante para ti y di por qué"}
+        - {id: apagar, texto: "Di cuándo lo apagas o por qué no lo haces"}

@@ -1,0 +1,14 @@
+# A2.2: unidades del subnivel (ver docs/niveles.md). Las lecciones de cada unidad están en uN/lM.yaml.
+nivel: A2
+subnivel: A2.2
+titulo: Resolver y planear
+puede_hacer: >-
+  Buscar piso, hacer trámites en una oficina, pedir favores y servicios con educación, hablar de tus
+  hábitos y del uso del móvil, contar tus planes y organizar una reunión por teléfono o por email.
+unidades:
+  - {id: u1, titulo: Wohnungssuche, tema: "Pisos, muebles y anuncios: la terminación de los adjetivos"}
+  - {id: u2, titulo: Behörden, tema: "Trámites y documentos: wenn, ob y preguntas indirectas"}
+  - {id: u3, titulo: Höflich bitten, tema: "Favores, servicios y consejos: könnte, würde, hätte gern"}
+  - {id: u4, titulo: Medien und Gewohnheiten, tema: "Rutinas, móvil e intereses: verbos reflexivos y con preposición"}
+  - {id: u5, titulo: Pläne, tema: "Metas, formación y trabajo: werden y zuerst, dann, danach"}
+  - {id: u6, titulo: "💼 Meetings und E-Mails", tema: "Reuniones y emails formales: proponer, confirmar y escribir"}

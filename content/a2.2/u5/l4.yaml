@@ -1,0 +1,106 @@
+id: a2.2-u5-l4
+titulo: "Repaso: Mein Traum für die Zukunft"
+repaso: true
+objetivos:
+  - Contar un sueño y cómo piensas cumplirlo
+  - Repasar el futuro y los conectores de tiempo
+vocabulario: [traum, selbststaendig, zukunft, plan, ziel, schritt, werden, kuendigen, schliesslich, bald, wahrscheinlich, erfahrung]
+
+gramatica:
+  tema: repaso-futur
+  teoria:
+    - id: t1
+      titulo: "Resumen: los tres trabajos de werden"
+      texto: |
+        La misma palabra hace tres cosas. Mira qué la acompaña:
+      cabecera: ["con…", "significa", "ejemplo"]
+      tabla:
+        - ["infinitivo", "futuro", "Ich **werde** ein Café **öffnen**."]
+        - ["adjetivo o nombre", "volverse, hacerse", "Ich **werde** Koch. Es **wird** warm."]
+        - ["**würde** + infinitivo", "condicional", "Ich **würde** gern in Wien leben."]
+      check:
+        pregunta: "Ich ___ gern selbstständig arbeiten, aber ich habe kein Geld."
+        opciones: ["würde", "werde", "wurde"]
+        correcta: 0
+        explicacion: "Es un deseo (*me gustaría*): **würde** gern."
+    - id: t2
+      titulo: "Contar un plan completo"
+      texto: |
+        1. **El sueño**: *Mein Traum ist ein kleines Café.*
+        2. **Los pasos**: *Zuerst…, dann…, danach…*
+        3. **Las condiciones**: *Wenn ich genug Geld habe, …*
+        4. **El final**: *Schließlich werde ich…*
+      ejemplos:
+        - {de: "Mein Traum ist ein eigenes Restaurant.", es: "Mi sueño es un restaurante propio."}
+        - {de: "Wenn ich genug Geld habe, kündige ich.", es: "Cuando tenga dinero suficiente, dejo el trabajo."}
+        - {de: "Ich möchte mich selbstständig machen.", es: "Quiero establecerme por mi cuenta."}
+      ojo: "Después de *wenn*, presente: *Wenn ich Geld **habe***, aunque en español digas *cuando **tenga***."
+      check:
+        pregunta: "Wenn ich die Prüfung ___, feiern wir!"
+        opciones: ["bestehe", "werde bestehen", "bestanden"]
+        correcta: 0
+        explicacion: "Con *wenn*, basta el **presente**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich [werde; werden] bald kündigen. Mein Mann [wird; werden] mir helfen."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Schließlich ___ ein Café öffnen.", opciones: ["werden wir", "wir werden", "wird wir"], correcta: 0, explicacion: "*Schließlich* en 1.ª posición → verbo → sujeto."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Wenn", "ich", "genug Geld", "habe", "mache", "ich", "eine Reise"], soluciones: ["Wenn ich genug Geld habe, mache ich eine Reise."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Meine Tochter wird ___.", opciones: ["Ärztin", "Ärztin sein werden", "als Ärztin"], correcta: 0, explicacion: "*werden* + profesión, sin artículo ni *als*."}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "[Zuerst; primero] spare ich Geld. [Danach|Dann; después] suche ich einen Raum."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Es ist schon acht. Er ___ wahrscheinlich nicht mehr kommen.", opciones: ["wird", "würde", "werdet"], correcta: 0, explicacion: "Suposición: **wird** … kommen."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["In der Zukunft", "werden", "wir", "weniger", "arbeiten"], soluciones: ["In der Zukunft werden wir weniger arbeiten."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein Café am Meer
+      texto: |
+        Ich heiße Daniel und arbeite seit zwölf Jahren in einer Bank. Die Arbeit ist sicher, aber mein Traum ist ein
+        kleines Café am Meer. Ich habe einen Plan:
+        Zuerst mache ich am Wochenende einen Kurs für Kaffee und Kuchen. Dann werde ich in einem Café
+        arbeiten, weil ich noch keine Erfahrung habe. Danach suche ich einen schönen Raum in Rostock.
+        Wenn ich genug Geld habe, kündige ich in der Bank. Meine Freunde sagen, dass das zu schwierig ist. Aber ich
+        bin sicher: In drei Jahren werde ich mein eigenes Café haben!
+      preguntas:
+        - {tipo: elegir, enunciado: "Was macht Daniel zuerst?", opciones: ["einen Kurs", "Er kündigt.", "Er sucht einen Raum."], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann kündigt er in der Bank?", opciones: ["wenn er genug Geld hat", "morgen", "in zwölf Jahren"], correcta: 0}
+        - {tipo: vf, enunciado: "Seine Freunde finden den Plan einfach.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was ist dein Traum für die Zukunft?"
+      es: "¿Cuál es tu sueño para el futuro?"
+      pide: "Cuéntalo en una o dos frases."
+      modelo: "Mein Traum ist ein kleines Haus am Meer."
+    - id: r2
+      tipo: responder
+      pregunta: "Was ist der erste Schritt?"
+      es: "¿Cuál es el primer paso?"
+      pide: "Responde con «Zuerst …»."
+      modelo: "Zuerst muss ich Geld sparen."
+    - id: r3
+      tipo: responder
+      pregunta: "Wo wirst du in fünf Jahren leben?"
+      es: "¿Dónde vivirás dentro de cinco años?"
+      pide: "Responde con «Ich werde wahrscheinlich …»."
+      modelo: "Ich werde wahrscheinlich in Berlin leben."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Cuentas a un amigo un sueño que tienes y cómo quieres hacerlo realidad.
+      rol_tutor: >-
+        Du bist Daniel, ein Freund des Lerners, und planst ein eigenes Café. Frag nach seinem Traum für die Zukunft, nach den
+        Schritten (Was machst du zuerst? Und danach?), nach Problemen und wo er in fünf Jahren sein wird. Sei
+        neugierig und ein bisschen kritisch: Ist das nicht teuer? Duze den Lerner.
+      objetivos:
+        - {id: sueno, texto: "Cuenta tu sueño"}
+        - {id: pasos, texto: "Explica los pasos en orden (zuerst, dann, danach)"}
+        - {id: problema, texto: "Nombra una dificultad y cómo la resolverás (wenn …)"}
+        - {id: futuro, texto: "Di cómo será tu vida (ich werde …)"}

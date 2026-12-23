@@ -1,0 +1,106 @@
+id: a2.2-u3-l4
+titulo: "Repaso: Bei den Nachbarn"
+repaso: true
+objetivos:
+  - Pedir, ofrecer y aconsejar con buenos modales
+  - Repasar könnte, würde, hätte, wäre y sollte
+vocabulario: [werkzeug, leiter, stoeren, leihen, gefallen-favor, hilfe, koennten, wuerden, haette-gern, sollte, einladung, selbstverstaendlich]
+
+gramatica:
+  tema: repaso-konjunktiv
+  teoria:
+    - id: t1
+      titulo: "Resumen: cinco formas amables"
+      texto: |
+        Casi todas son el pasado con diéresis. Si las dominas, sonarás educado en cualquier sitio.
+      cabecera: ["pasado", "amable", "sirve para"]
+      tabla:
+        - ["konnte", "**könnte**", "pedir o proponer: *Könnten Sie…?*"]
+        - ["hatte", "**hätte** gern", "pedir una cosa: *Ich hätte gern…*"]
+        - ["war", "**wäre**", "proponer una fecha: *Wäre Montag möglich?*"]
+        - ["—", "**würde** + infinitivo", "pedir o dar tu opinión: *Ich würde…*"]
+        - ["sollte", "**sollte**", "aconsejar: *Du solltest…*"]
+      check:
+        pregunta: "___ du mir bitte die Leiter leihen? — Ja, das ___ kein Problem."
+        opciones: ["Könntest … wäre", "Hättest … würde", "Wärst … hätte"]
+        correcta: 0
+        explicacion: "Pedir una acción: **könntest** … leihen; *kein Problem sein* → **wäre**."
+    - id: t2
+      titulo: "Empezar bien: disculparse antes de pedir"
+      texto: |
+        En Alemania se suele pedir perdón por molestar antes de pedir algo, sobre todo a un vecino.
+      ejemplos:
+        - {de: "Entschuldigung, störe ich?", es: "Perdone, ¿molesto?"}
+        - {de: "Hätten Sie vielleicht eine Leiter?", es: "¿Tendría quizá una escalera?"}
+        - {de: "Ich bringe das Werkzeug morgen zurück.", es: "Devuelvo las herramientas mañana."}
+        - {de: "Vielen Dank für Ihre Hilfe!", es: "¡Muchas gracias por su ayuda!"}
+      check:
+        pregunta: "Llamas a la puerta de un vecino. ¿Cómo empiezas?"
+        opciones: ["Entschuldigung, störe ich?", "Gib mir die Leiter!", "Was hätten Sie gern?"]
+        correcta: 0
+        explicacion: "**stören** = molestar."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Entschuldigung, [könnten; podría] Sie mir helfen? Das [wäre; sería] sehr nett."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich ___ gern ein Kilo Tomaten.", opciones: ["hätte", "wäre", "könnte"], correcta: 0, explicacion: "Pedir una cosa: **hätte** gern."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Könnte", "ich", "Ihr Werkzeug", "leihen"], soluciones: ["Könnte ich Ihr Werkzeug leihen?"]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Die Musik ist zu laut. ___ ihr bitte leiser sein?", opciones: ["Könntet", "Könnten", "Könntest"], correcta: 0, explicacion: "*ihr* → **könntet**."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Du ___ mit dem Vermieter sprechen.", opciones: ["solltest", "sollte", "wärst"], correcta: 0, explicacion: "Consejo con *du*: **solltest**."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "An deiner Stelle [würde; werden] ich die Nachbarn [einladen; invitar]."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Wäre", "Samstag", "um zehn Uhr", "möglich"], soluciones: ["Wäre Samstag um zehn Uhr möglich?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Karte an der Tür
+      texto: |
+        Liebe Nachbarn,
+        am Samstag feiern wir ab 19 Uhr meinen Geburtstag. Vielleicht ist es ein bisschen laut. Wenn die Musik Sie
+        stört, rufen Sie uns bitte an!
+        Noch besser: Kommen Sie doch zu uns! Es wäre schön, wenn wir uns kennenlernen.
+        Wir hätten noch eine Bitte: Könnte uns jemand zwei Tische leihen? Wir bringen sie am Sonntag zurück.
+        Viele Grüße
+        Familie Özdemir, 3. Stock
+      preguntas:
+        - {tipo: elegir, enunciado: "Was soll man machen, wenn die Musik zu laut ist?", opciones: ["anrufen", "umziehen", "nichts sagen"], correcta: 0}
+        - {tipo: vf, enunciado: "Die Nachbarn sind eingeladen.", correcta: true}
+        - {tipo: elegir, enunciado: "Was braucht die Familie?", opciones: ["zwei Tische", "eine Leiter", "Musik"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Abend! Ja, bitte?"
+      es: "¡Buenas noches! ¿Sí, dígame?"
+      pide: "Discúlpate y pide prestada una escalera."
+      modelo: "Entschuldigung, störe ich? Könnten Sie mir Ihre Leiter leihen?"
+    - id: r2
+      tipo: responder
+      pregunta: "Wann bringen Sie mir das Werkzeug zurück?"
+      es: "¿Cuándo me devuelve las herramientas?"
+      pide: "Propón un momento con «Wäre … möglich?»."
+      modelo: "Wäre morgen Abend möglich?"
+    - id: r3
+      tipo: responder
+      pregunta: "Meine Nachbarn sind immer so laut! Was würden Sie tun?"
+      es: "¡Mis vecinos hacen siempre mucho ruido! ¿Usted qué haría?"
+      pide: "Responde con «An Ihrer Stelle würde ich …»."
+      modelo: "An Ihrer Stelle würde ich mit den Nachbarn sprechen."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Tu vecina pone música alta por la noche. Habla con ella con buenos modales y encontrad una solución.
+      rol_tutor: >-
+        Du bist Frau Özdemir, die neue Nachbarin. Du hörst abends gern laute Musik und wusstest nicht, dass das stört.
+        Sei freundlich, entschuldige dich und frag, ab wann es leise sein soll. Du suchst außerdem Werkzeug für dein Regal
+        und frag, ob er dir helfen könnte. Lade ihn am Ende zum Kaffee ein. Sieze den Lerner.
+      objetivos:
+        - {id: saludo, texto: "Preséntate y discúlpate por molestar"}
+        - {id: peticion, texto: "Pide que baje la música (Könnten Sie …?)"}
+        - {id: solucion, texto: "Propón una hora o una solución"}
+        - {id: ayuda, texto: "Responde a su petición y a la invitación"}

@@ -1,0 +1,108 @@
+id: a2.2-u2-l4
+titulo: "Repaso: Welche Unterlagen brauche ich?"
+repaso: true
+objetivos:
+  - Resolver un trámite completo en una oficina
+  - Repasar wenn, ob y las preguntas indirectas
+vocabulario: [warten, bestaetigung, wartenummer, unterlagen, antrag, ausfuellen, schalter, zustaendig, gebuehr, ob, wenn, verlaengern]
+
+gramatica:
+  tema: repaso-nebensaetze-2
+  teoria:
+    - id: t1
+      titulo: "Resumen: todo lo que manda el verbo al final"
+      texto: |
+        Ya conoces cinco maneras de abrir una subordinada. En todas, el verbo conjugado va al final.
+      cabecera: ["palabra", "significa", "ejemplo"]
+      tabla:
+        - ["weil", "porque", "…, weil ich krank **bin**."]
+        - ["dass", "que", "…, dass er heute **kommt**."]
+        - ["wenn", "si / cuando", "…, wenn ich Zeit **habe**."]
+        - ["ob", "si (o no)", "…, ob das Amt offen **ist**."]
+        - ["wo, wann, wie…", "dónde, cuándo, cómo…", "…, wo der Schalter **ist**."]
+      check:
+        pregunta: "Ich weiß nicht, ___ ich noch warten muss."
+        opciones: ["wie lange", "wenn", "dass"]
+        correcta: 0
+        explicacion: "Pregunta indirecta: **wie lange** (cuánto tiempo)."
+    - id: t2
+      titulo: "En la oficina: paso a paso"
+      texto: |
+        1. **Turno**: *Muss ich eine Wartenummer nehmen?*
+        2. **Motivo**: *Ich möchte einen Antrag abgeben.*
+        3. **Dudas**: *Können Sie mir sagen, ob …?*
+        4. **Final**: *Bekomme ich eine Bestätigung?*
+      ejemplos:
+        - {de: "Ich warte schon seit einer Stunde.", es: "Llevo esperando ya una hora."}
+        - {de: "Welche Unterlagen brauche ich?", es: "¿Qué documentos necesito?"}
+        - {de: "Bekomme ich eine Bestätigung?", es: "¿Me dan un justificante?"}
+      check:
+        pregunta: "Wenn Sie den Antrag abgeben, ___ eine Bestätigung."
+        opciones: ["bekommen Sie", "Sie bekommen", "bekommen"]
+        correcta: 0
+        explicacion: "Tras la frase con *wenn*, el verbo primero."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Ich möchte wissen, ___ die Gebühr hoch ist.", opciones: ["ob", "wenn", "weil"], correcta: 0, explicacion: "Alta… o no: **ob**."}
+    - {id: e2, tipo: huecos, teoria: t1, texto: "Ich weiß nicht, [ob; ob / wenn] ich eine Wartenummer [brauche; brauchen]."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Wenn", "Sie", "Fragen", "haben", "rufen", "Sie", "uns", "an"], soluciones: ["Wenn Sie Fragen haben, rufen Sie uns an."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Können Sie mir sagen, wer ___?", opciones: ["zuständig ist", "ist zuständig", "zuständig sind"], correcta: 0, explicacion: "Verbo al final."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Ich gehe zum Amt, [weil; porque] mein Ausweis abgelaufen [ist; sein]."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Welche Unterlagen muss ich ___?", opciones: ["mitbringen", "warten", "bedeuten"], correcta: 0, explicacion: "**mitbringen** = traer."}
+    - {id: e7, tipo: ordenar, teoria: t1, fichas: ["Wissen", "Sie", "wie lange", "ich", "warten", "muss"], soluciones: ["Wissen Sie, wie lange ich warten muss?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ein langer Vormittag
+      texto: |
+        Heute war ich im Amt, weil ich mein Visum verlängern muss. Ich habe eine Wartenummer genommen und
+        eine Stunde gewartet. Dann hat die Frau am Schalter gefragt, ob ich alle Unterlagen habe.
+        Leider hatte ich kein neues Foto! Sie war aber sehr nett und hat mir erklärt, wo ich ein Foto machen kann:
+        im Bahnhof, zehn Minuten zu Fuß.
+        Um zwölf war ich zurück und habe den Antrag abgegeben. Jetzt habe ich eine Bestätigung.
+        Wenn das Visum fertig ist, bekomme ich eine E-Mail.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was hatte die Person nicht?", opciones: ["ein neues Foto", "einen Pass", "eine Wartenummer"], correcta: 0}
+        - {tipo: vf, enunciado: "Das Visum ist schon fertig.", correcta: false}
+        - {tipo: elegir, enunciado: "Wie war die Frau am Schalter?", opciones: ["nett", "müde", "langweilig"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, haben Sie eine Wartenummer?"
+      es: "Buenos días, ¿tiene número de turno?"
+      pide: "Di que no y pregunta dónde se coge (wo ich … bekomme)."
+      modelo: "Nein. Können Sie mir sagen, wo ich eine Wartenummer bekomme?"
+    - id: r2
+      tipo: responder
+      pregunta: "Was möchten Sie heute machen?"
+      es: "¿Qué quiere hacer hoy?"
+      pide: "Di que quieres renovar algo y por qué."
+      modelo: "Ich möchte meinen Ausweis verlängern, weil er abgelaufen ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Sie haben keine Bestätigung vom Vermieter."
+      es: "No tiene el justificante del propietario."
+      pide: "Pregunta si puedes traerlo mañana."
+      modelo: "Können Sie mir sagen, ob ich sie morgen mitbringen kann?"
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Vas a renovar tu permiso, pero te falta un documento. Averigua qué tienes que hacer.
+      rol_tutor: >-
+        Du bist Herr Neumann und arbeitest in einem Amt. Der Lerner möchte einen Antrag abgeben und sein Visum verlängern.
+        Frag nach Ausweis, Foto, Mietvertrag und Formular. Ein Dokument ist nicht dabei: Sag, dass er es noch
+        mitbringen muss. Beantworte Fragen zu Gebühr (90 Euro), Dauer (sechs Wochen) und Öffnungszeiten (Montag bis
+        Donnerstag, acht bis zwölf) nur auf Nachfrage. Sieze ihn.
+      objetivos:
+        - {id: tramite, texto: "Di qué quieres hacer y por qué (weil …)"}
+        - {id: papeles, texto: "Pregunta qué documentos necesitas"}
+        - {id: indirecta, texto: "Haz una pregunta indirecta (Können Sie mir sagen, ob / wo / wie …?)"}
+        - {id: volver, texto: "Acuerda cuándo vuelves con lo que falta"}

@@ -1,0 +1,123 @@
+id: a2.2-u4-l1
+titulo: "Ich muss mich beeilen!"
+objetivos:
+  - Contar tu rutina y cómo te sientes
+  - Usar los verbos reflexivos (sich freuen, sich duschen)
+vocabulario: [sich-freuen, sich-duschen, sich-anziehen, sich-fuehlen, sich-aergern, sich-beeilen, sich-ausruhen, sich-setzen, gewohnheit, taeglich]
+
+gramatica:
+  tema: reflexive-verben
+  teoria:
+    - id: t1
+      titulo: "mich, dich, sich…"
+      texto: |
+        Igual que *me ducho, te duchas*. El pronombre va **después del verbo**, no delante.
+      cabecera: ["persona", "sich freuen", "español"]
+      tabla:
+        - ["ich", "freue **mich**", "me alegro"]
+        - ["du", "freust **dich**", "te alegras"]
+        - ["er / sie", "freut **sich**", "se alegra"]
+        - ["wir", "freuen **uns**", "nos alegramos"]
+        - ["ihr", "freut **euch**", "os alegráis"]
+        - ["sie / Sie", "freuen **sich**", "se alegran / se alegra (usted)"]
+      ojo: "Solo **sich** es nuevo; los demás son los pronombres de acusativo que ya conoces."
+      check:
+        pregunta: "Wir treffen ___ um acht und beeilen ___."
+        opciones: ["uns … uns", "sich … sich", "wir … uns"]
+        correcta: 0
+        explicacion: "*wir* → **uns**."
+    - id: t2
+      titulo: "¿Dónde se pone?"
+      texto: |
+        Justo después del verbo conjugado. En preguntas y cuando empiezas por otra cosa, va después del sujeto.
+      cabecera: ["frase", "español"]
+      tabla:
+        - ["Ich dusche **mich** jeden Morgen.", "Me ducho cada mañana."]
+        - ["Morgens dusche ich **mich**.", "Por la mañana me ducho."]
+        - ["Freust du **dich**?", "¿Te alegras?"]
+        - ["Ich muss **mich** beeilen.", "Tengo que darme prisa."]
+        - ["Ich ziehe **mich** an.", "Me visto."]
+      check:
+        pregunta: "Am Sonntag ___."
+        opciones: ["ruhe ich mich aus", "ich ruhe mich aus", "ruhe mich ich aus"]
+        correcta: 0
+        explicacion: "Verbo en 2.ª posición, sujeto y luego **mich**."
+    - id: t3
+      titulo: "No siempre coincide con el español"
+      texto: |
+        Algunos son reflexivos en español y no en alemán: *aufstehen* (levantarse), *aufwachen* (despertarse),
+        *einschlafen* (dormirse), *bleiben* (quedarse).
+      ejemplos:
+        - {de: "Ich stehe um sieben Uhr auf.", es: "Me levanto a las siete."}
+        - {de: "Ich fühle mich heute nicht gut.", es: "Hoy no me siento bien."}
+        - {de: "Setzen Sie sich, bitte!", es: "¡Siéntese, por favor!"}
+        - {de: "Er ärgert sich, weil der Bus zu spät kommt.", es: "Se enfada porque el autobús llega tarde."}
+      ojo: "El pasado va con **haben**: *Ich **habe** mich geduscht.*"
+      check:
+        pregunta: "«Me levanto temprano» →"
+        opciones: ["Ich stehe früh auf.", "Ich stehe mich früh auf.", "Ich mich stehe früh auf."]
+        correcta: 0
+        explicacion: "*aufstehen* no es reflexivo en alemán."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich freue [mich; me]! Und du, freust du [dich; te] auch?"}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Anna fühlt ___ heute nicht gut.", opciones: ["sich", "ihr", "sie"], correcta: 0, explicacion: "*er / sie / es* → **sich**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Wir", "müssen", "uns", "beeilen"], soluciones: ["Wir müssen uns beeilen."]}
+    - {id: e4, tipo: huecos, teoria: t2, texto: "Um sieben dusche ich [mich; me] und ziehe [mich; me] an."}
+    - {id: e5, tipo: elegir, teoria: t3, pregunta: "Ich ___ mich gestern sehr geärgert.", opciones: ["habe", "bin", "war"], correcta: 0, explicacion: "Los reflexivos forman el Perfekt con **haben**."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Warum ärgert ihr ___?", opciones: ["euch", "sich", "ihr"], correcta: 0, explicacion: "*ihr* → **euch**."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Am Abend", "ruhe", "ich", "mich", "aus"], soluciones: ["Am Abend ruhe ich mich aus."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Mein Morgen
+      texto: |
+        Ich stehe täglich um halb sieben auf. In der Küche trinke ich einen Kaffee, das ist meine beste Gewohnheit!
+        Dann dusche ich mich und ziehe mich an. Meistens muss ich mich beeilen, weil mein Bus um
+        Viertel nach sieben fährt. Wenn ich ihn verpasse, ärgere ich mich sehr.
+        Am Samstag ist alles anders: Ich schlafe lange und ruhe mich aus. Dann fühle ich mich
+        gut und freue mich über den freien Tag.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was ist die beste Gewohnheit?", opciones: ["ein Kaffee am Morgen", "eine lange Dusche", "der Bus um Viertel nach sieben"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wann ärgert sie sich?", opciones: ["Wenn sie den Bus verpasst.", "Wenn sie Kaffee trinkt.", "Wenn sie frei hat."], correcta: 0}
+        - {tipo: vf, enunciado: "Am Samstag steht sie früh auf.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was machst du morgens?"
+      es: "¿Qué haces por la mañana?"
+      pide: "Cuenta dos cosas, una con verbo reflexivo."
+      modelo: "Ich dusche mich und trinke einen Kaffee."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie fühlst du dich heute?"
+      es: "¿Cómo te sientes hoy?"
+      pide: "Responde con «Ich fühle mich …»."
+      modelo: "Ich fühle mich gut, aber ein bisschen müde."
+    - id: r3
+      tipo: responder
+      pregunta: "Wann ärgerst du dich?"
+      es: "¿Cuándo te enfadas?"
+      pide: "Responde con «Ich ärgere mich, wenn …»."
+      modelo: "Ich ärgere mich, wenn der Bus zu spät kommt."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un compañero de piso nuevo quiere saber cómo es tu mañana para organizaros con el baño.
+      rol_tutor: >-
+        Du bist Felix, der neue Mitbewohner des Lerners. Es gibt nur ein Bad. Frag, wann er aufsteht, wann er sich duscht,
+        ob er sich morgens beeilen muss und wie er sich abends ausruht. Erzähl kurz von dir: Du duschst dich sehr lange.
+        Findet zusammen einen Plan. Duze den Lerner.
+      objetivos:
+        - {id: rutina, texto: "Di a qué hora te levantas y qué haces (ich dusche mich …)"}
+        - {id: prisa, texto: "Di si tienes que darte prisa y por qué"}
+        - {id: descanso, texto: "Cuenta cómo descansas"}
+        - {id: plan, texto: "Propón un plan para el baño"}

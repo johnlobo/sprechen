@@ -1,0 +1,120 @@
+id: a2.2-u2-l3
+titulo: "Können Sie mir sagen, wo das ist?"
+objetivos:
+  - Hacer preguntas educadas con palabra interrogativa
+  - Preguntar cómo pagar, dónde entregar algo y quién se encarga
+vocabulario: [schalter, zustaendig, oeffnungszeiten, abgeben, abholen, bar, kreditkarte, ueberweisen, konto, erklaeren, bedeuten]
+
+gramatica:
+  tema: indirekte-frage-w
+  teoria:
+    - id: t1
+      titulo: "Preguntas indirectas con wo, wann, wie…"
+      texto: |
+        Con palabra interrogativa no hace falta *ob*: se usa la misma palabra (**wo, wann, wie, was, wer…**) y el
+        verbo se va **al final**.
+      cabecera: ["directa", "indirecta (más educada)"]
+      tabla:
+        - ["Wo **ist** der Schalter?", "Können Sie mir sagen, wo der Schalter **ist**?"]
+        - ["Wann **öffnet** das Amt?", "Wissen Sie, wann das Amt **öffnet**?"]
+        - ["Was **bedeutet** das?", "Ich verstehe nicht, was das **bedeutet**."]
+      ojo: "No digas *…wo ist der Schalter?* después de *Können Sie mir sagen*: el verbo, al final."
+      check:
+        pregunta: "Wissen Sie, wann der Zug ___?"
+        opciones: ["fährt", "fährt er", "fahren"]
+        correcta: 0
+        explicacion: "Verbo al final: *wann der Zug **fährt***."
+    - id: t2
+      titulo: "Empezar una pregunta educada"
+      texto: |
+        La pregunta directa es correcta, pero la indirecta suena mucho más amable, sobre todo con desconocidos.
+      ejemplos:
+        - {de: "Können Sie mir sagen, wer zuständig ist?", es: "¿Puede decirme quién se encarga?"}
+        - {de: "Können Sie mir erklären, wie das funktioniert?", es: "¿Puede explicarme cómo funciona?"}
+        - {de: "Wissen Sie, wo ich das Formular abgeben kann?", es: "¿Sabe dónde puedo entregar el formulario?"}
+        - {de: "Ich möchte wissen, wie viel das kostet.", es: "Quiero saber cuánto cuesta."}
+      ojo: "Con un modal, el infinitivo y luego el modal: *wo ich das **abgeben kann***."
+      check:
+        pregunta: "Können Sie mir sagen, wo ich ___?"
+        opciones: ["bezahlen kann", "kann bezahlen", "bezahle kann"]
+        correcta: 0
+        explicacion: "Infinitivo + modal al final."
+    - id: t3
+      titulo: "Pagar y recoger"
+      texto: |
+        En muchas oficinas todavía se paga **bar** (en efectivo). Si no, con tarjeta o por transferencia.
+      cabecera: ["alemán", "español"]
+      tabla:
+        - ["**bar** bezahlen", "pagar en efectivo"]
+        - ["**mit** Kreditkarte bezahlen", "pagar con tarjeta"]
+        - ["Geld auf ein Konto **überweisen**", "transferir dinero a una cuenta"]
+        - ["den Ausweis **abholen**", "recoger el documento"]
+      check:
+        pregunta: "Kann ich ___ Kreditkarte bezahlen?"
+        opciones: ["mit", "in", "bei"]
+        correcta: 0
+        explicacion: "**mit** Kreditkarte; pero *bar*, sin preposición."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: ordenar, teoria: t1, fichas: ["Wissen", "Sie", "wo", "der Schalter", "ist"], soluciones: ["Wissen Sie, wo der Schalter ist?"]}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Können Sie mir sagen, ___?", opciones: ["wie spät es ist", "wie spät ist es", "es ist wie spät"], correcta: 0, explicacion: "Verbo al final: *wie spät es **ist***."}
+    - {id: e3, tipo: huecos, teoria: t1, texto: "Ich weiß nicht, [was; ¿qué?] das Wort [bedeutet; bedeuten]."}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Wissen Sie, wann ich meinen Ausweis ___?", opciones: ["abholen kann", "kann abholen", "hole ab kann"], correcta: 0, explicacion: "Infinitivo + modal al final."}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Ich möchte wissen, ___ das Amt heute offen ist.", opciones: ["ob", "wo", "wer"], correcta: 0, explicacion: "Pregunta de sí o no: **ob**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Kann ich [bar; en efectivo] bezahlen oder muss ich das Geld [überweisen; transferir]?"}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Können", "Sie", "mir", "erklären", "wie", "das", "funktioniert"], soluciones: ["Können Sie mir erklären, wie das funktioniert?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Am Schalter 4
+      texto: |
+        Frau Rossi: Guten Tag. Können Sie mir sagen, wo ich diesen Antrag abgeben kann?
+        Beamter: Bei mir, hier am Schalter 4. Haben Sie alles ausgefüllt?
+        Frau Rossi: Fast alles. Ich verstehe nicht, was «Familienstand» bedeutet.
+        Beamter: Das bedeutet: verheiratet, ledig oder geschieden.
+        Frau Rossi: Ach so! Und wissen Sie, wie ich die Gebühr bezahlen kann?
+        Beamter: Bar oder mit Karte. Den neuen Ausweis können Sie in drei Wochen abholen.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was versteht Frau Rossi nicht?", opciones: ["ein Wort im Antrag", "die Öffnungszeiten", "den Preis"], correcta: 0}
+        - {tipo: vf, enunciado: "Man muss die Gebühr überweisen.", correcta: false}
+        - {tipo: elegir, enunciado: "Wann ist der Ausweis fertig?", opciones: ["in drei Wochen", "in vier Tagen", "sofort"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, kann ich Ihnen helfen?"
+      es: "Buenos días, ¿puedo ayudarle?"
+      pide: "Pregunta dónde está la ventanilla 5 (Können Sie mir sagen, wo …?)."
+      modelo: "Ja, können Sie mir sagen, wo der Schalter fünf ist?"
+    - id: r2
+      tipo: responder
+      pregunta: "Hier ist Ihr Formular. Haben Sie noch eine Frage?"
+      es: "Aquí tiene su formulario. ¿Tiene alguna pregunta más?"
+      pide: "Di que no entiendes qué significa una palabra."
+      modelo: "Ja, ich verstehe nicht, was dieses Wort bedeutet."
+    - id: r3
+      tipo: responder
+      pregunta: "Das macht sechzig Euro."
+      es: "Son sesenta euros."
+      pide: "Pregunta si puedes pagar con tarjeta."
+      modelo: "Kann ich mit Kreditkarte bezahlen?"
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Estás en una oficina pública y no sabes adónde ir ni qué papeles necesitas.
+      rol_tutor: >-
+        Du bist Frau Yilmaz am Informationsschalter in einem Amt. Der Lerner möchte einen neuen Ausweis. Antworte kurz auf
+        seine Fragen: Herr Vogt ist zuständig, Schalter 5, zweiter Stock; offen von acht bis zwölf Uhr; die Gebühr ist
+        37 Euro, nur bar. Nenne alles erst auf Nachfrage und frag immer, was er noch wissen möchte. Sieze ihn.
+      objetivos:
+        - {id: donde, texto: "Pregunta dónde con educación (Können Sie mir sagen, wo …?)"}
+        - {id: quien, texto: "Pregunta quién se encarga o a qué hora abre"}
+        - {id: pagar, texto: "Pregunta cómo puedes pagar"}
+        - {id: gracias, texto: "Da las gracias y despídete"}

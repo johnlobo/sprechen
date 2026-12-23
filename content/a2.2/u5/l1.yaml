@@ -1,0 +1,122 @@
+id: a2.2-u5-l1
+titulo: "Nächstes Jahr werde ich reisen."
+objetivos:
+  - Hablar de tus planes y propósitos
+  - Usar el futuro con werden
+vocabulario: [werden, zukunft, plan, ziel, naechstes-jahr, wahrscheinlich, bestimmt, aufhoeren, rauchen, versprechen]
+
+gramatica:
+  tema: futur-werden
+  teoria:
+    - id: t1
+      titulo: "werden + infinitivo"
+      texto: |
+        El futuro se forma con **werden** en 2.ª posición y el otro verbo en **infinitivo, al final**.
+      cabecera: ["persona", "werden", "ejemplo"]
+      tabla:
+        - ["ich", "werde", "Ich werde viel **reisen**."]
+        - ["du", "w**i**rst", "Du wirst viel **lernen**."]
+        - ["er / sie", "w**i**rd", "Sie wird nach Wien **ziehen**."]
+        - ["wir", "werden", "Wir werden Deutsch **lernen**."]
+        - ["ihr", "werdet", "Ihr werdet Spaß **haben**."]
+        - ["sie / Sie", "werden", "Sie werden mich **anrufen**."]
+      ojo: "*Ich **möchte** reisen* = me gustaría viajar. *Ich **werde** reisen* = viajaré."
+      check:
+        pregunta: "Nächstes Jahr ___ wir in Berlin wohnen."
+        opciones: ["werden", "wird", "würden"]
+        correcta: 0
+        explicacion: "*wir* → **werden**; *würden* sería «viviríamos»."
+    - id: t2
+      titulo: "¿Futuro o presente?"
+      texto: |
+        Si ya dices **cuándo**, el presente basta y es lo más normal: *Morgen **fahre** ich nach Köln.*
+        **werden** se usa para **propósitos, promesas y suposiciones**.
+      cabecera: ["uso", "ejemplo"]
+      tabla:
+        - ["plan con fecha", "Am Freitag **besuche** ich Oma."]
+        - ["propósito", "Ich **werde** mehr Sport machen!"]
+        - ["promesa", "Ich **werde** dir helfen, ich verspreche es."]
+        - ["suposición", "Er **wird** wahrscheinlich zu spät kommen."]
+      check:
+        pregunta: "«Mañana trabajo» (lo más normal) →"
+        opciones: ["Morgen arbeite ich.", "Morgen ich werde arbeiten.", "Morgen werde ich gearbeitet."]
+        correcta: 0
+        explicacion: "Con *morgen*, basta el presente."
+    - id: t3
+      titulo: "werden solo: hacerse, llegar a ser"
+      texto: |
+        Sin otro verbo, **werden** indica un cambio: de edad, de profesión, del tiempo.
+      ejemplos:
+        - {de: "Ich werde im Mai vierzig.", es: "En mayo cumplo cuarenta."}
+        - {de: "Meine Tochter möchte Ärztin werden.", es: "Mi hija quiere ser médica."}
+        - {de: "Es wird kalt.", es: "Empieza a hacer frío."}
+        - {de: "Ich werde bestimmt mit dem Rauchen aufhören.", es: "Seguro que dejaré de fumar."}
+      ojo: "**bekommen** no es *volverse* ni *convertirse*: es *recibir*."
+      check:
+        pregunta: "Was möchtest du ___? — Koch!"
+        opciones: ["werden", "bekommen", "wirst"]
+        correcta: 0
+        explicacion: "Llegar a ser algo: **werden**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich [werde; werden] mehr Sport machen und du [wirst; werden] weniger arbeiten."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Paul ___ nächstes Jahr in Wien arbeiten.", opciones: ["wird", "werdet", "wirst"], correcta: 0, explicacion: "*er* → **wird**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Nächstes Jahr", "werde", "ich", "nach Wien", "ziehen"], soluciones: ["Nächstes Jahr werde ich nach Wien ziehen."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Im Winter ___ es früh dunkel.", opciones: ["wird", "bekommt", "würde"], correcta: 0, explicacion: "Un cambio: **wird** dunkel."}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Sie [wird; werden] wahrscheinlich zu spät [kommen; venir]."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Ich verspreche, dass ich dich ___.", opciones: ["anrufen werde", "werde anrufen", "anrufe werden"], correcta: 0, explicacion: "En subordinada, **werde** va al final."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Meine Schwester", "möchte", "Lehrerin", "werden"], soluciones: ["Meine Schwester möchte Lehrerin werden."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Pläne für das neue Jahr
+      texto: |
+        Sofia: Nächstes Jahr wird alles anders! Ich werde jeden Tag Deutsch lernen und nicht mehr so viel arbeiten.
+        Markus: Und ich werde mit dem Rauchen aufhören. Das ist mein großes Ziel. Ich habe es meiner Frau versprochen!
+        Sofia: Super! Das schaffst du bestimmt. Hast du noch andere Pläne?
+        Markus: Ja, im März werde ich fünfzig. Wir werden wahrscheinlich eine Reise nach Island machen.
+        Sofia: Toll! Und ich werde endlich schwimmen lernen.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was ist das Ziel von Markus?", opciones: ["nicht mehr rauchen", "schwimmen lernen", "mehr arbeiten"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was passiert im März?", opciones: ["Markus hat Geburtstag.", "Sofia reist nach Island.", "Markus heiratet."], correcta: 0}
+        - {tipo: vf, enunciado: "Sofia möchte mehr Deutsch lernen.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Welche Pläne hast du für nächstes Jahr?"
+      es: "¿Qué planes tienes para el año que viene?"
+      pide: "Di un plan con «Ich werde …»."
+      modelo: "Ich werde nächstes Jahr viel reisen."
+    - id: r2
+      tipo: responder
+      pregunta: "Was wolltest du als Kind werden?"
+      es: "¿Qué querías ser de pequeño?"
+      pide: "Responde con «werden» al final."
+      modelo: "Ich wollte Arzt werden."
+    - id: r3
+      tipo: responder
+      pregunta: "Womit möchtest du aufhören?"
+      es: "¿Qué quieres dejar de hacer?"
+      pide: "Di una mala costumbre."
+      modelo: "Ich möchte mit dem Rauchen aufhören."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Es Nochevieja y una amiga te pregunta por tus propósitos para el año nuevo.
+      rol_tutor: >-
+        Du bist Sofia, eine Freundin des Lerners. Es ist der 31. Dezember. Frag ihn nach seinen Plänen und Zielen für das
+        nächste Jahr: Arbeit, Reisen, Gesundheit, Deutsch. Benutze werden + Infinitiv. Erzähl einen eigenen Plan und frag,
+        ob er etwas versprechen kann. Duze den Lerner.
+      objetivos:
+        - {id: plan, texto: "Cuenta un plan con werden (Ich werde …)"}
+        - {id: segundo, texto: "Cuenta otro propósito y di por qué"}
+        - {id: seguro, texto: "Di algo probable o seguro (wahrscheinlich, bestimmt)"}
+        - {id: pregunta, texto: "Pregúntale por sus planes"}

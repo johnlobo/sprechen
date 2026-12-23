@@ -1,0 +1,119 @@
+id: a2.2-u2-l2
+titulo: "Ich weiß nicht, ob das nötig ist."
+objetivos:
+  - Decir que no sabes algo o preguntar con educación
+  - Usar ob en preguntas indirectas de sí o no
+vocabulario: [ob, sicher, frage, fragen, verlaengern, gueltig, abgelaufen, noetig, visum, gebuehr]
+
+gramatica:
+  tema: indirekte-frage-ob
+  teoria:
+    - id: t1
+      titulo: "ob: «si» en una pregunta indirecta"
+      texto: |
+        Una pregunta de sí o no se mete dentro de otra frase con **ob**, y el verbo va **al final**.
+      cabecera: ["pregunta directa", "pregunta indirecta"]
+      tabla:
+        - ["Ist der Pass gültig?", "Ich weiß nicht, **ob** der Pass gültig **ist**."]
+        - ["Brauche ich ein Visum?", "Ich möchte wissen, **ob** ich ein Visum **brauche**."]
+        - ["Kostet das etwas?", "Können Sie mir sagen, **ob** das etwas **kostet**?"]
+      check:
+        pregunta: "Ich weiß nicht, ob Anna heute ___."
+        opciones: ["kommt", "kommen", "kommt sie"]
+        correcta: 0
+        explicacion: "*ob* + … + verbo al final."
+    - id: t2
+      titulo: "¿ob o wenn?"
+      texto: |
+        En español los dos son *si*, y ahí está la trampa:
+
+        - **ob** = si… **o no**. Hay una duda o una pregunta: *Ich weiß nicht, **ob** er kommt.*
+        - **wenn** = si se cumple eso, entonces…: *Wir kochen, **wenn** er kommt.*
+
+        Truco: si puedes añadir «o no», es **ob**.
+      ejemplos:
+        - {de: "Ich frage, ob das Amt offen ist.", es: "Pregunto si la oficina está abierta (o no)."}
+        - {de: "Ich gehe hin, wenn das Amt offen ist.", es: "Voy si la oficina está abierta."}
+      check:
+        pregunta: "Weißt du, ___ der Bus pünktlich ist?"
+        opciones: ["ob", "wenn", "dass"]
+        correcta: 0
+        explicacion: "Puntual… o no: **ob**."
+    - id: t3
+      titulo: "Expresar duda"
+      texto: |
+        Con estas frases puedes empezar cualquier pregunta indirecta:
+      ejemplos:
+        - {de: "Ich bin nicht sicher, ob mein Visum noch gültig ist.", es: "No estoy seguro de si mi visado sigue en vigor."}
+        - {de: "Mein Ausweis ist abgelaufen.", es: "Mi documento de identidad está caducado."}
+        - {de: "Ich muss meinen Pass verlängern.", es: "Tengo que renovar el pasaporte."}
+        - {de: "Ich möchte fragen, ob ein Termin nötig ist.", es: "Quiero preguntar si hace falta cita."}
+      check:
+        pregunta: "Mein Pass ist nicht mehr gültig. Er ist ___."
+        opciones: ["abgelaufen", "sicher", "nötig"]
+        correcta: 0
+        explicacion: "**abgelaufen** = caducado."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: ordenar, teoria: t1, fichas: ["Ich", "weiß", "nicht", "ob", "der Pass", "gültig", "ist"], soluciones: ["Ich weiß nicht, ob der Pass gültig ist."]}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Ich frage meinen Chef, ___ ich morgen frei habe.", opciones: ["ob", "wenn", "weil"], correcta: 0, explicacion: "Libre… o no: **ob**."}
+    - {id: e3, tipo: elegir, teoria: t2, pregunta: "___ du Fragen hast, kannst du mich anrufen.", opciones: ["Wenn", "Ob", "Dass"], correcta: 0, explicacion: "Es una condición: **wenn**."}
+    - {id: e4, tipo: huecos, teoria: t1, texto: "Können Sie mir sagen, [ob; si] das Museum heute offen [ist; sein]?"}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Ich möchte wissen, ob ich ein Visum ___.", opciones: ["brauche", "brauche ich", "brauchen"], correcta: 0, explicacion: "Verbo al final y con *ich*: **brauche**."}
+    - {id: e6, tipo: huecos, teoria: t2, texto: "Ich bin nicht sicher, [ob; ob / wenn] er kommt. [Wenn; ob / wenn] er kommt, kochen wir zusammen."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Weißt", "du", "ob", "die Gebühr", "hoch", "ist"], soluciones: ["Weißt du, ob die Gebühr hoch ist?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Ist der Pass noch gültig?
+      texto: |
+        Ana: Wir fliegen im Juli in die USA. Weißt du, ob wir ein Visum brauchen?
+        Tim: Ich bin nicht sicher. Ich kann im Internet lesen, ob das nötig ist.
+        Ana: Gut. Und ist dein Pass noch gültig?
+        Tim: Oh nein! Er ist seit März abgelaufen.
+        Ana: Dann musst du schnell zum Bürgeramt. Frag auch, ob die Gebühr hoch ist.
+        Tim: Ja, ich mache heute einen Termin. Wenn alles klappt, habe ich den neuen Pass im Juni.
+      preguntas:
+        - {tipo: vf, enunciado: "Tim weiß, dass sie ein Visum brauchen.", correcta: false}
+        - {tipo: elegir, enunciado: "Was ist mit Tims Pass?", opciones: ["Er ist abgelaufen.", "Er ist neu.", "Er ist verloren."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was macht Tim heute?", opciones: ["einen Termin", "eine Reise", "eine Prüfung"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Ist das Bürgeramt am Samstag offen?"
+      es: "¿Abre el Bürgeramt el sábado?"
+      pide: "Di que no sabes si abre (Ich weiß nicht, ob …)."
+      modelo: "Ich weiß nicht, ob das Bürgeramt am Samstag offen ist."
+    - id: r2
+      tipo: responder
+      pregunta: "Was möchten Sie wissen?"
+      es: "¿Qué quiere saber?"
+      pide: "Pregunta si necesitas un visado (Ich möchte wissen, ob …)."
+      modelo: "Ich möchte wissen, ob ich ein Visum brauche."
+    - id: r3
+      tipo: responder
+      pregunta: "Ist Ihr Pass noch gültig?"
+      es: "¿Su pasaporte sigue en vigor?"
+      pide: "Di que está caducado y qué tienes que hacer."
+      modelo: "Nein, mein Pass ist abgelaufen. Ich muss ihn verlängern."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llamas al Bürgeramt porque tu pasaporte está caducado y tienes varias dudas.
+      rol_tutor: >-
+        Du bist Herr Vogt vom Bürgeramt und telefonierst mit dem Lerner. Sein Pass ist abgelaufen. Frag, was er wissen
+        möchte. Informationen, nur auf Nachfrage: Man braucht einen Termin, ein neues Foto und den alten Pass; die Gebühr
+        ist 60 Euro; es dauert vier Wochen. Benutze einmal ob: Wissen Sie, ob Ihr altes Foto noch gut ist? Sieze ihn.
+      objetivos:
+        - {id: problema, texto: "Explica el problema (Mein Pass ist abgelaufen)"}
+        - {id: ob, texto: "Haz una pregunta con ob (Können Sie mir sagen, ob …?)"}
+        - {id: otra, texto: "Pregunta por la tasa o los documentos"}
+        - {id: cita, texto: "Pide una cita"}

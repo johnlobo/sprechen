@@ -1,0 +1,122 @@
+id: a2.2-u1-l3
+titulo: "In einer ruhigen Straße mit einem kleinen Garten"
+objetivos:
+  - Entender un anuncio de piso
+  - Usar el adjetivo en dativo (mit einem großen Balkon)
+  - Preguntar por la fianza, los gastos y las mascotas
+vocabulario: [kaution, kaltmiete, warmmiete, besichtigung, einziehen, ausziehen, haustier, erlaubt, verboten, sofort]
+
+gramatica:
+  tema: adjektiv-dativ
+  teoria:
+    - id: t1
+      titulo: "En dativo, siempre -en"
+      texto: |
+        La mejor noticia de la unidad: en dativo el adjetivo termina **siempre en -en**, con cualquier artículo y
+        cualquier género.
+      cabecera: ["", "dativo", "español"]
+      tabla:
+        - ["der", "mit ein**em** groß**en** Balkon", "con un balcón grande"]
+        - ["die", "in ein**er** ruhig**en** Straße", "en una calle tranquila"]
+        - ["das", "in d**em** neu**en** Haus", "en la casa nueva"]
+        - ["plural", "mit d**en** nett**en** Nachbarn", "con los vecinos simpáticos"]
+      check:
+        pregunta: "Die Wohnung liegt in einer ___ Gegend."
+        opciones: ["schönen", "schöne", "schöner"]
+        correcta: 0
+        explicacion: "*¿Dónde?* → dativo → **-en**."
+    - id: t2
+      titulo: "¿Cuándo hay dativo? Repaso rápido"
+      texto: |
+        - Siempre con **mit, bei, von, zu, aus, nach, seit**: *mit einem alten Freund*.
+        - Con **in, an, auf, neben…** si dices **dónde** está: *in der kleinen Küche*.
+        - Con movimiento (**adónde**) es acusativo: *Ich gehe in die kleine Küche*.
+      ejemplos:
+        - {de: "Ich wohne in einem alten Haus.", es: "Vivo en una casa vieja."}
+        - {de: "Wir suchen eine Wohnung mit einem kleinen Garten.", es: "Buscamos un piso con un jardín pequeño."}
+        - {de: "Sie wohnt bei ihrer neuen Freundin.", es: "Vive en casa de su nueva amiga."}
+      check:
+        pregunta: "Ich wohne seit einem ___ Jahr hier."
+        opciones: ["halben", "halbes", "halbe"]
+        correcta: 0
+        explicacion: "*seit* + dativo → **-en**: *seit einem halben Jahr* (desde hace medio año)."
+    - id: t3
+      titulo: "El anuncio y las preguntas"
+      texto: |
+        **Kaltmiete** es el alquiler solo; **Warmmiete**, con gastos y calefacción. La **Kaution** es la fianza,
+        normalmente hasta tres meses de *Kaltmiete*.
+      ejemplos:
+        - {de: "Wie hoch ist die Kaution?", es: "¿De cuánto es la fianza?"}
+        - {de: "Sind Haustiere erlaubt?", es: "¿Se permiten mascotas?"}
+        - {de: "Wann kann ich einziehen?", es: "¿Cuándo puedo entrar a vivir?"}
+        - {de: "Die Wohnung ist ab sofort frei.", es: "El piso está libre desde ya."}
+      check:
+        pregunta: "Quieres saber si puedes llevar a tu gato:"
+        opciones: ["Sind Haustiere erlaubt?", "Ist die Kaution erlaubt?", "Wann kann ich ausziehen?"]
+        correcta: 0
+        explicacion: "**Haustiere** = mascotas."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Wir wohnen in einem [alten; alt] Haus mit einem [großen; groß] Garten."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Ich möchte eine Wohnung mit ___ Balkon.", opciones: ["einem kleinen", "einen kleinen", "ein kleiner"], correcta: 0, explicacion: "*mit* + dativo: *einem klein**en***."}
+    - {id: e3, tipo: elegir, teoria: t2, pregunta: "Das Sofa steht in dem ___ Zimmer.", opciones: ["hellen", "helle", "helles"], correcta: 0, explicacion: "¿Dónde? Dativo: **-en**."}
+    - {id: e4, tipo: ordenar, teoria: t3, fichas: ["Wann", "können", "wir", "in die neue Wohnung", "einziehen"], soluciones: ["Wann können wir in die neue Wohnung einziehen?"]}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Die Wohnung liegt in einer [ruhigen; ruhig] Straße, neben einer [schönen; schön] Kirche."}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "700 Euro kalt, 850 Euro ___.", opciones: ["warm", "sofort", "erlaubt"], correcta: 0, explicacion: "*Warm* = con gastos y calefacción."}
+    - {id: e7, tipo: huecos, teoria: t2, texto: "Ich spreche mit dem [neuen; neu] Vermieter über die [kleine; klein] Wohnung."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wohnungsanzeige
+      texto: |
+        Schöne 3-Zimmer-Wohnung in einem renovierten Altbau, 75 Quadratmeter, 2. Stock mit Aufzug.
+        Die Wohnung liegt in einer ruhigen Straße, fünf Minuten von der U-Bahn.
+        Helles Wohnzimmer mit einem großen Balkon, moderne Küche mit Spülmaschine.
+        Kaltmiete 780 Euro, Warmmiete 950 Euro, Kaution zwei Monatsmieten.
+        Ab sofort frei. Haustiere sind leider nicht erlaubt.
+        Besichtigung am Samstag um elf Uhr.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wie viel kostet die Wohnung mit Nebenkosten?", opciones: ["950 Euro", "780 Euro", "750 Euro"], correcta: 0}
+        - {tipo: vf, enunciado: "Man darf ein Haustier haben.", correcta: false}
+        - {tipo: elegir, enunciado: "Wann kann man die Wohnung sehen?", opciones: ["am Samstag", "sofort", "in zwei Monaten"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Guten Tag, Sie rufen wegen der Wohnung an?"
+      es: "Buenos días, ¿llama por el piso?"
+      pide: "Di que sí y pregunta por la fianza."
+      modelo: "Ja, guten Tag. Wie hoch ist die Kaution?"
+    - id: r2
+      tipo: responder
+      pregunta: "Was für eine Wohnung suchen Sie?"
+      es: "¿Qué tipo de piso busca?"
+      pide: "Responde con «mit einem / einer …»."
+      modelo: "Ich suche eine Wohnung mit einem großen Balkon."
+    - id: r3
+      tipo: responder
+      pregunta: "Wo wohnen Sie jetzt?"
+      es: "¿Dónde vive ahora?"
+      pide: "Responde con «in einem / einer …» y un adjetivo."
+      modelo: "Ich wohne in einer kleinen Wohnung im Zentrum."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llamas por un anuncio de piso y quieres informarte y visitarlo.
+      rol_tutor: >-
+        Du bist Herr Krüger, Vermieter. Der Lerner ruft wegen deiner Wohnung an: drei Zimmer in einem renovierten
+        Altbau, in einer ruhigen Straße, 780 Euro kalt, 950 Euro warm, Kaution zwei Monatsmieten, frei ab sofort,
+        Haustiere nicht erlaubt. Nenne die Informationen nur auf Nachfrage. Frag, wer einziehen möchte, und
+        schlag am Ende eine Besichtigung vor. Sieze den Lerner.
+      objetivos:
+        - {id: busco, texto: "Di qué piso buscas (mit einem … / in einer …)"}
+        - {id: precio, texto: "Pregunta por el alquiler o la fianza"}
+        - {id: detalle, texto: "Pregunta algo más (mascotas, cuándo puedes entrar…)"}
+        - {id: visita, texto: "Acuerda una visita (Besichtigung)"}

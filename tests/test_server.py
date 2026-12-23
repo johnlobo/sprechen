@@ -308,6 +308,8 @@ def test_tutor_reglas_por_nivel():
     base = {"rol_tutor": "Rolle.", "objetivos": [{"texto": "x"}], "vocabulario": []}
     a1 = prompts.system_prompt("", "end", {**base, "subnivel": "A1.2"})
     a2 = prompts.system_prompt("", "end", {**base, "subnivel": "A2.1"})
+    a22 = prompts.system_prompt("", "end", {**base, "subnivel": "A2.2"})
+    assert "wenn oder ob" in a22 and "wenn oder ob" not in a2
     assert "nur Hauptsätze" in a1 and "nur Hauptsätze" not in a2
     assert "weil oder dass" in a2
 

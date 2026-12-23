@@ -1,0 +1,119 @@
+id: a2.2-u6-l1
+titulo: "Wir besprechen das im Meeting."
+objetivos:
+  - Participar en una reunión sencilla
+  - Dar tu opinión y proponer algo
+  - Usar trotzdem y deshalb
+vocabulario: [tagesordnung, teilnehmer, teilnehmen, protokoll, thema, aufgabe, ergebnis, beginnen, vorschlagen, besprechen]
+
+gramatica:
+  tema: meeting-trotzdem
+  teoria:
+    - id: t1
+      titulo: "Frases para una reunión"
+      texto: |
+        En la oficina se dice **das Meeting** o **die Besprechung**: significan lo mismo.
+      ejemplos:
+        - {de: "Wollen wir beginnen?", es: "¿Empezamos?"}
+        - {de: "Das erste Thema auf der Tagesordnung ist der Umzug.", es: "El primer tema del orden del día es la mudanza."}
+        - {de: "Wer schreibt heute das Protokoll?", es: "¿Quién redacta hoy el acta?"}
+        - {de: "Ich schlage vor, dass wir eine Pause machen.", es: "Propongo que hagamos una pausa."}
+      ojo: "Después de *Ich schlage vor, **dass**…* el verbo va al final, en presente normal: no hay subjuntivo."
+      check:
+        pregunta: "Ich schlage vor, dass wir das morgen ___."
+        opciones: ["besprechen", "besprochen", "wir besprechen"]
+        correcta: 0
+        explicacion: "*dass* → verbo al final: **besprechen**."
+    - id: t2
+      titulo: "deshalb y trotzdem"
+      texto: |
+        **deshalb** = por eso. **trotzdem** = a pesar de eso, aun así. Las dos ocupan la 1.ª posición: detrás, el
+        **verbo**.
+      cabecera: ["situación", "resultado"]
+      tabla:
+        - ["Ich bin krank.", "**Deshalb bleibe** ich zu Hause."]
+        - ["Ich bin krank.", "**Trotzdem gehe** ich ins Büro."]
+        - ["Das Projekt ist teuer.", "**Trotzdem machen** wir es."]
+      check:
+        pregunta: "Wir haben wenig Zeit. ___ besprechen wir alle Themen."
+        opciones: ["Trotzdem", "Weil", "Dass"]
+        correcta: 0
+        explicacion: "Resultado inesperado: **trotzdem**."
+    - id: t3
+      titulo: "Opinar con tacto"
+      texto: |
+        En el trabajo conviene suavizar. Lo que ya sabes sirve: *könnte, würde, sollte*.
+      ejemplos:
+        - {de: "Ich finde den Vorschlag gut.", es: "La propuesta me parece buena."}
+        - {de: "Da bin ich nicht sicher.", es: "En eso no estoy seguro."}
+        - {de: "Könnten Sie das bitte erklären?", es: "¿Podría explicarlo, por favor?"}
+        - {de: "Wer kümmert sich um diese Aufgabe?", es: "¿Quién se ocupa de esta tarea?"}
+      check:
+        pregunta: "Nehmen Sie ___ der Besprechung teil?"
+        opciones: ["an", "in", "auf"]
+        correcta: 0
+        explicacion: "*teilnehmen **an*** + dativo."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t2, pregunta: "Der Chef ist krank, ___ beginnen wir heute ohne ihn.", opciones: ["deshalb", "trotzdem", "weil"], correcta: 0, explicacion: "Consecuencia normal: **deshalb**."}
+    - {id: e2, tipo: ordenar, teoria: t2, fichas: ["Trotzdem", "nehme", "ich", "an der Besprechung", "teil"], soluciones: ["Trotzdem nehme ich an der Besprechung teil."]}
+    - {id: e3, tipo: huecos, teoria: t1, texto: "Ich [schlage; vorschlagen] vor, [dass; que] wir um zehn beginnen."}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Wer schreibt das ___?", opciones: ["Protokoll", "Thema", "Ergebnis"], correcta: 0, explicacion: "El acta: **das Protokoll**."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Es regnet. Trotzdem ___ zu Fuß.", opciones: ["gehen wir", "wir gehen", "geht wir"], correcta: 0, explicacion: "*Trotzdem* en 1.ª posición → verbo."}
+    - {id: e6, tipo: huecos, teoria: t1, texto: "Welche Themen stehen auf der [Tagesordnung; orden del día]? Alle [Teilnehmer; participantes] haben sie bekommen."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Könnten", "Sie", "das Ergebnis", "bitte", "erklären"], soluciones: ["Könnten Sie das Ergebnis bitte erklären?", "Könnten Sie bitte das Ergebnis erklären?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Das Meeting am Montag
+      texto: |
+        Frau Berg: Guten Morgen! Wollen wir beginnen? Das erste Thema ist unser neues Büro.
+        Herr Can: Der Umzug ist im April. Ich schlage vor, dass wir gebrauchte Schreibtische kaufen.
+        Frau Lind: Das ist günstig, aber ich bin nicht sicher, ob die Qualität gut ist.
+        Herr Can: Ich verstehe. Trotzdem sollten wir sie anschauen.
+        Frau Berg: Gut. Herr Can, können Sie sich um diese Aufgabe kümmern? Am Donnerstag besprechen wir das Ergebnis.
+        Frau Lind: Ich schreibe heute das Protokoll.
+      preguntas:
+        - {tipo: elegir, enunciado: "Was schlägt Herr Can vor?", opciones: ["gebrauchte Schreibtische", "ein kleineres Büro", "einen Umzug im Mai"], correcta: 0}
+        - {tipo: elegir, enunciado: "Wer schreibt das Protokoll?", opciones: ["Frau Lind", "Frau Berg", "Herr Can"], correcta: 0}
+        - {tipo: vf, enunciado: "Frau Lind ist sicher, dass die Qualität gut ist.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was sollten wir heute besprechen?"
+      es: "¿Qué deberíamos tratar hoy?"
+      pide: "Propón un tema."
+      modelo: "Ich schlage vor, dass wir über den Umzug sprechen."
+    - id: r2
+      tipo: responder
+      pregunta: "Wie finden Sie den Vorschlag?"
+      es: "¿Qué le parece la propuesta?"
+      pide: "Opina y da una razón."
+      modelo: "Ich finde ihn gut, weil er günstig ist."
+    - id: r3
+      tipo: responder
+      pregunta: "Wer kann sich um diese Aufgabe kümmern?"
+      es: "¿Quién puede ocuparse de esta tarea?"
+      pide: "Ofrécete, o di que no tienes tiempo."
+      modelo: "Ich kann mich um die Aufgabe kümmern."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Reunión de equipo. Hay que organizar la fiesta de verano de la empresa.
+      rol_tutor: >-
+        Du bist Frau Berg, Teamleiterin, und leitest ein kurzes Meeting mit dem Lerner. Thema: das Sommerfest der Firma.
+        Frag nach Vorschlägen für Ort, Datum und Essen. Sei bei einem Vorschlag nicht sicher und frag nach dem Grund. Verteile
+        am Ende eine Aufgabe und fass das Ergebnis kurz zusammen. Sieze den Lerner.
+      objetivos:
+        - {id: propuesta, texto: "Haz una propuesta (Ich schlage vor, dass …)"}
+        - {id: razon, texto: "Explica por qué es buena idea"}
+        - {id: opinion, texto: "Opina sobre una idea de ella"}
+        - {id: tarea, texto: "Acepta una tarea o propón quién la hace"}

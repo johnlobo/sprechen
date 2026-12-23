@@ -1,0 +1,305 @@
+# Test de paso de A2.2. En cada intento se eligen al azar `elegir` items de cada grupo.
+# Puntos: 1 por pregunta / hueco; redacción: 1 por punto cumplido + 1 si se entiende; conversación: 1 por objetivo.
+# Solo se pregunta lo enseñado hasta A2.2 (sin Präteritum fuera de sein/haben/modales, sin relativas, sin pasiva).
+id: a2.2-test
+titulo: "Test de A2.2"
+aprobado: {total: 60, minimo: 40}
+
+secciones:
+  horen:
+    grupos:
+      - elegir: 3
+        items:
+          - id: h1
+            tipo: escuchar
+            tema: u1
+            audio: |
+              Frau: Guten Tag, ich rufe wegen der Wohnung an. Ist sie noch frei?
+              Mann: Ja, ab Mai. Es ist eine helle Wohnung in einem renovierten Altbau.
+              Frau: Wie hoch ist die Warmmiete?
+              Mann: Achthundert Euro. Die Kaution ist tausendzweihundert Euro.
+              Frau: Und sind Haustiere erlaubt?
+              Mann: Nein, leider nicht.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie hoch ist die Warmmiete?", opciones: [800 Euro, 1200 Euro, 500 Euro], correcta: 0}
+              - {tipo: vf, enunciado: "Haustiere sind verboten.", correcta: true}
+          - id: h2
+            tipo: escuchar
+            tema: u2
+            audio: |
+              Mann: Guten Tag. Können Sie mir sagen, wo ich meine Adresse anmelden kann?
+              Frau: Am Schalter drei. Haben Sie Ihren Ausweis und das Formular?
+              Mann: Den Ausweis habe ich, aber das Formular noch nicht.
+              Frau: Kein Problem. Füllen Sie es hier aus und nehmen Sie dann eine Wartenummer.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was fehlt dem Mann?", opciones: [der Ausweis, das Formular, die Adresse], correcta: 1}
+              - {tipo: vf, enunciado: "Der Mann muss zum Schalter drei gehen.", correcta: true}
+          - id: h3
+            tipo: escuchar
+            tema: u3
+            audio: |
+              Frau: Hallo Herr Wagner, störe ich? Könnten Sie mir einen Gefallen tun?
+              Mann: Selbstverständlich. Was brauchen Sie?
+              Frau: Ich fahre am Samstag nach Köln. Würden Sie bitte meine Blumen gießen?
+              Mann: Gern. Wann kommen Sie zurück?
+              Frau: Am Mittwoch.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was soll Herr Wagner tun?", opciones: [auf den Hund aufpassen, die Blumen gießen, nach Köln fahren], correcta: 1}
+              - {tipo: vf, enunciado: "Die Frau kommt am Samstag zurück.", correcta: false}
+          - id: h4
+            tipo: escuchar
+            tema: u3
+            audio: |
+              Mann: Salon Klein, guten Tag.
+              Frau: Guten Tag, ich hätte gern einen Termin. Wäre Mittwoch möglich?
+              Mann: Am Mittwoch ist leider alles voll. Aber am Freitag um fünfzehn Uhr geht es.
+              Frau: Das passt. Wie lange dauert es?
+              Mann: Ungefähr eine Stunde.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wann ist der Termin?", opciones: [am Mittwoch, am Donnerstag, am Freitag], correcta: 2}
+              - {tipo: vf, enunciado: "Der Termin dauert ungefähr eine Stunde.", correcta: true}
+          - id: h5
+            tipo: escuchar
+            tema: u4
+            audio: |
+              Früher war ich jeden Abend drei Stunden am Handy. Ich habe schlecht geschlafen und mich oft geärgert.
+              Jetzt schalte ich das Handy um acht Uhr aus und lese ein Buch.
+              Ich fühle mich viel besser. Nur auf Musik kann ich nicht verzichten!
+            preguntas:
+              - {tipo: elegir, enunciado: "Was macht die Person jetzt am Abend?", opciones: [Sie liest ein Buch., Sie sieht fern., Sie schreibt Nachrichten.], correcta: 0}
+              - {tipo: vf, enunciado: "Die Person verzichtet auf Musik.", correcta: false}
+          - id: h6
+            tipo: escuchar
+            tema: u5
+            audio: |
+              Mann: Was sind deine Pläne für nächstes Jahr?
+              Frau: Zuerst mache ich im Januar die Deutschprüfung. Danach werde ich eine neue Stelle suchen.
+              Mann: In Berlin?
+              Frau: Nein, wahrscheinlich in Hamburg. Dort wohnt meine Schwester.
+            preguntas:
+              - {tipo: elegir, enunciado: "Was macht die Frau zuerst?", opciones: [Sie sucht eine Stelle., Sie zieht nach Hamburg., Sie macht eine Prüfung.], correcta: 2}
+              - {tipo: vf, enunciado: "Die Schwester wohnt in Berlin.", correcta: false}
+          - id: h7
+            tipo: escuchar
+            tema: u6
+            audio: |
+              Frau: Herr Can, die Besprechung am Montag fällt leider aus.
+              Mann: Oh, schade. Wann wäre ein neuer Termin möglich?
+              Frau: Ich schlage Donnerstag um neun Uhr vor, im Raum fünf.
+              Mann: Gut, das passt. Könnten Sie mir die Tagesordnung schicken?
+              Frau: Ja, spätestens morgen.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wann ist die neue Besprechung?", opciones: [am Montag um 5 Uhr, am Donnerstag um 9 Uhr, morgen um 9 Uhr], correcta: 1}
+              - {tipo: vf, enunciado: "Herr Can möchte die Tagesordnung bekommen.", correcta: true}
+
+  lesen:
+    grupos:
+      - elegir: 2
+        items:
+          - id: l1
+            tipo: texto
+            tema: u1
+            titulo: 2-Zimmer-Wohnung im Zentrum
+            texto: |
+              Möblierte 2-Zimmer-Wohnung in einem modernen Neubau, 55 Quadratmeter, 4. Stock mit Aufzug.
+              Große Küche mit Spülmaschine, kleiner Balkon, ruhige Nachbarn.
+              Kaltmiete 690 Euro, Nebenkosten 140 Euro. Kaution: zwei Kaltmieten.
+              Frei ab 1. März. Besichtigung nur am Mittwoch ab 17 Uhr.
+            preguntas:
+              - {tipo: elegir, enunciado: "Wie ist die Wohnung?", opciones: [alt und groß, möbliert und modern, dunkel und laut], correcta: 1}
+              - {tipo: vf, enunciado: "Man kann die Wohnung am Samstag besichtigen.", correcta: false}
+              - {tipo: elegir, enunciado: "Wann kann man einziehen?", opciones: [sofort, im März, im Mai], correcta: 1}
+          - id: l2
+            tipo: texto
+            tema: u2
+            titulo: "Bürgeramt: Informationen"
+            texto: |
+              Unsere Öffnungszeiten: Montag bis Donnerstag, 8 bis 12 Uhr. Am Freitag ist das Amt geschlossen.
+              Wenn Sie einen neuen Ausweis brauchen, machen Sie bitte einen Termin im Internet.
+              Bringen Sie ein Foto und den alten Ausweis mit. Die Gebühr können Sie nur mit Karte bezahlen.
+              Der neue Ausweis ist nach drei Wochen fertig. Sie bekommen dann eine E-Mail.
+            preguntas:
+              - {tipo: vf, enunciado: "Das Amt ist am Freitag offen.", correcta: false}
+              - {tipo: elegir, enunciado: "Wie bezahlt man die Gebühr?", opciones: [bar, mit Karte, Man überweist das Geld.], correcta: 1}
+              - {tipo: elegir, enunciado: "Was muss man mitbringen?", opciones: [ein Foto, eine E-Mail, den Mietvertrag], correcta: 0}
+          - id: l3
+            tipo: texto
+            tema: u4
+            titulo: Worauf könnt ihr nicht verzichten?
+            texto: |
+              Mia: Auf meine Serien! Ich freue mich jeden Abend darauf.
+              Jonas: Ich interessiere mich nicht für Serien. Aber ohne Zeitung beginnt mein Tag nicht gut.
+              Lara: Auf mein Handy. Ich weiß, dass ich ein bisschen süchtig bin, aber ich brauche es für die Arbeit.
+            preguntas:
+              - {tipo: elegir, enunciado: "Worauf kann Jonas nicht verzichten?", opciones: [auf Serien, auf das Handy, auf die Zeitung], correcta: 2}
+              - {tipo: vf, enunciado: "Lara braucht ihr Handy für die Arbeit.", correcta: true}
+              - {tipo: vf, enunciado: "Mia sieht gern Serien.", correcta: true}
+          - id: l4
+            tipo: texto
+            tema: u6
+            titulo: Ihre Bewerbung
+            texto: |
+              Sehr geehrte Frau Costa,
+              vielen Dank für Ihre Bewerbung als Köchin. Ihr Lebenslauf ist sehr interessant.
+              Wir möchten Sie gern kennenlernen. Wäre Dienstag, der 8. April, um 10 Uhr möglich?
+              Das Gespräch dauert ungefähr 45 Minuten. Bitte geben Sie uns bis Freitag Rückmeldung.
+              Mit freundlichen Grüßen
+              Peter Hahn, Hotel Seeblick
+            preguntas:
+              - {tipo: elegir, enunciado: "Warum schreibt Herr Hahn?", opciones: [Er sucht eine Wohnung., Er schlägt einen Termin vor., Er sagt einen Termin ab.], correcta: 1}
+              - {tipo: elegir, enunciado: "Was soll Frau Costa bis Freitag machen?", opciones: [antworten, ins Hotel kommen, einen Lebenslauf schicken], correcta: 0}
+              - {tipo: vf, enunciado: "Frau Costa ist Köchin.", correcta: true}
+
+  schreiben:
+    grupos:
+      - elegir: 6
+        items:
+          - {id: s1, tipo: huecos, tema: u1, texto: "Das ist ein [schöner; schön] Balkon (der) und eine [helle; hell] Küche."}
+          - {id: s2, tipo: huecos, tema: u1, texto: "Ich suche einen [großen; groß] Tisch (der) und ein [neues; neu] Bett (das)."}
+          - {id: s3, tipo: huecos, tema: u1, texto: "Wir wohnen in einem [alten; alt] Haus mit einem [kleinen; klein] Garten."}
+          - {id: s4, tipo: huecos, tema: u2, texto: "Ich weiß nicht, [ob; si] das Amt heute offen [ist; sein]."}
+          - {id: s5, tipo: huecos, tema: u2, texto: "[Wenn; si / cuando] ich Zeit habe, [helfe; helfen] ich dir."}
+          - {id: s6, tipo: huecos, tema: u3, texto: "[Könnten; podría] Sie mir helfen? Das [wäre; sería] sehr nett."}
+          - {id: s7, tipo: huecos, tema: u3, texto: "Ich [hätte; querría] gern einen Termin. Wie lange [dauert; tardar] das?"}
+          - {id: s8, tipo: huecos, tema: u4, texto: "Ich muss [mich; me] beeilen. Freust du [dich; te] auf den Film?"}
+          - {id: s9, tipo: huecos, tema: u4, texto: "Ich interessiere mich [für; por] Musik und warte [auf; a] das Konzert."}
+          - {id: s10, tipo: huecos, tema: u5, texto: "Nächstes Jahr [werde; werden] ich eine Reise machen und Paul [wird; werden] mitkommen."}
+          - {id: s11, tipo: huecos, tema: u5, texto: "[Nach; después de] der Prüfung feiern wir. Ich bewerbe [mich; me] bald um eine Stelle."}
+          - id: s12
+            tipo: elegir
+            tema: u2
+            pregunta: "Können Sie mir sagen, ___?"
+            opciones: [wo ist der Schalter, wo der Schalter ist, der Schalter wo ist]
+            correcta: 1
+          - id: s13
+            tipo: elegir
+            tema: u3
+            pregunta: "Du bist müde. Du ___ früher schlafen gehen."
+            opciones: [solltest, hättest, wärst]
+            correcta: 0
+          - id: s14
+            tipo: elegir
+            tema: u4
+            pregunta: "___ wartest du? — Auf den Bus."
+            opciones: [Wofür, Auf wen, Worauf]
+            correcta: 2
+          - id: s15
+            tipo: elegir
+            tema: u5
+            pregunta: "Zuerst ___, danach suche ich eine Wohnung."
+            opciones: [ich spare Geld, spare ich Geld, Geld ich spare]
+            correcta: 1
+          - id: s16
+            tipo: elegir
+            tema: u6
+            pregunta: "Der Raum ist klein. ___ findet das Meeting dort statt."
+            opciones: [Trotzdem, Weil, Ob]
+            correcta: 0
+          - id: s17
+            tipo: elegir
+            tema: u6
+            pregunta: "Sehr ___ Herr Braun,"
+            opciones: [geehrte, geehrten, geehrter]
+            correcta: 2
+      - elegir: 1
+        items:
+          - id: r1
+            tipo: redaccion
+            tema: u1
+            consigna: >-
+              Has visto el anuncio de un piso que te interesa. Escribe un email formal (unas 50
+              palabras) al propietario, el señor Krüger.
+            puntos:
+              - {id: saludo, texto: "Usa un saludo y una despedida formales"}
+              - {id: presentarse, texto: "Se presenta (quién es, trabajo o familia)"}
+              - {id: pregunta, texto: "Hace una pregunta sobre el piso (fianza, mascotas, fecha…)"}
+              - {id: visita, texto: "Pide o propone una visita"}
+          - id: r2
+            tipo: redaccion
+            tema: u5
+            consigna: >-
+              Una amiga alemana te pregunta por tus planes para el año que viene. Contéstale (unas
+              50 palabras).
+            puntos:
+              - {id: plan, texto: "Cuenta un plan (con werden o en presente con fecha)"}
+              - {id: pasos, texto: "Ordena al menos dos pasos (zuerst, dann, danach…)"}
+              - {id: razon, texto: "Explica por qué quiere hacerlo"}
+              - {id: pregunta, texto: "Le pregunta por sus planes"}
+          - id: r3
+            tipo: redaccion
+            tema: u6
+            consigna: >-
+              La reunión del lunes se suspende. Escribe un email formal (unas 50 palabras) a tu
+              clienta, la señora Seidel, y propón otra fecha.
+            puntos:
+              - {id: saludo, texto: "Usa un saludo y una despedida formales"}
+              - {id: motivo, texto: "Dice que la reunión se suspende y por qué"}
+              - {id: propuesta, texto: "Propone otro día y otra hora"}
+              - {id: respuesta, texto: "Pide una respuesta con educación"}
+
+  sprechen:
+    grupos:
+      - elegir: 1
+        items:
+          - id: k1
+            tipo: conversacion
+            tema: u1
+            escenario: >-
+              Parte oral: llamas por el anuncio de un piso. Infórmate y acuerda una visita.
+            rol_tutor: >-
+              Du bist Herr Krüger, Vermieter, in einer Deutschprüfung A2 (Rollenspiel am Telefon). Die
+              Wohnung: zwei Zimmer in einem Neubau, 750 Euro warm, Kaution 1300 Euro, frei ab Juni,
+              Haustiere erlaubt. Nenne das nur auf Nachfrage. Frag, wer einziehen möchte und was der
+              Lerner arbeitet. Hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: motivo, texto: "Di por qué llamas y qué piso buscas"}
+              - {id: precio, texto: "Pregunta por el alquiler o la fianza"}
+              - {id: detalle, texto: "Pregunta algo más (mascotas, fecha, zona…)"}
+              - {id: visita, texto: "Acuerda una visita"}
+          - id: k2
+            tipo: conversacion
+            tema: u2
+            escenario: >-
+              Parte oral: estás en una oficina porque tu documento de identidad está caducado.
+              Pregunta qué tienes que hacer.
+            rol_tutor: >-
+              Du arbeitest im Bürgeramt in einer Deutschprüfung A2 (Rollenspiel). Für einen neuen
+              Ausweis braucht man ein Foto, den alten Ausweis und 37 Euro, nur bar; es dauert drei
+              Wochen. Nenne jede Information nur auf Nachfrage. Frag, was du für den Lerner tun kannst
+              und ob er noch Fragen hat. Hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: problema, texto: "Explica qué te pasa y qué quieres"}
+              - {id: papeles, texto: "Pregunta qué documentos necesitas"}
+              - {id: indirecta, texto: "Haz una pregunta educada (Können Sie mir sagen, …?)"}
+              - {id: tiempo, texto: "Pregunta cuánto cuesta o cuánto tarda"}
+          - id: k3
+            tipo: conversacion
+            tema: u5
+            escenario: >-
+              Parte oral: un examinador te pregunta por tu trabajo, tus costumbres y tus planes.
+              Responde con frases completas.
+            rol_tutor: >-
+              Du bist Prüfer in einer Deutschprüfung A2. Frag den Lerner nacheinander: was er arbeitet
+              oder gelernt hat, wofür er sich interessiert, wie er sich ausruht, welche Pläne er für
+              das nächste Jahr hat und was er zuerst machen wird. Frag immer nur eine Sache und sag
+              nicht, ob die Antwort richtig ist. Nach sechs Fragen bedanke dich. Sieze den Lerner.
+            objetivos:
+              - {id: trabajo, texto: "Habla de tu trabajo o de tu formación"}
+              - {id: interes, texto: "Di qué te interesa (Ich interessiere mich für …)"}
+              - {id: plan, texto: "Cuenta un plan (Ich werde …)"}
+              - {id: pasos, texto: "Di qué harás primero y qué después"}
+          - id: k4
+            tipo: conversacion
+            tema: u6
+            escenario: >-
+              Parte oral: llamas a una clienta para fijar una reunión. Encontrad una fecha.
+            rol_tutor: >-
+              Du bist Frau Seidel, eine Kundin, in einer Deutschprüfung A2 (Rollenspiel am Telefon).
+              Der Lerner möchte eine Besprechung vereinbaren. Am Montag und Dienstag hast du keine
+              Zeit, am Mittwoch nur am Nachmittag: Sag das erst, wenn er einen Tag vorschlägt. Frag,
+              worum es geht und wo das Meeting stattfindet. Hilf nicht zu viel. Sieze den Lerner.
+            objetivos:
+              - {id: motivo, texto: "Preséntate y di para qué llamas"}
+              - {id: proponer, texto: "Propón un día con educación (Wäre … möglich?)"}
+              - {id: lugar, texto: "Di dónde se celebra y de qué se trata"}
+              - {id: confirmar, texto: "Confirma la fecha y despídete"}

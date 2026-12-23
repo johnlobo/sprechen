@@ -222,3 +222,208 @@
 - {id: worum-geht-es, de: "Worum geht es?", cat: frase, es: "¿De qué se trata?", nivel: A2}
 - {id: vertrag, de: "Vertrag", cat: sust, art: der, pl: "Verträge", es: "contrato", nivel: A2}
 - {id: nochmal, de: "nochmal", cat: adv, es: "otra vez", nivel: A2}
+
+# --- Wohnungssuche: el piso y los adjetivos declinados (A2.2 U1)
+- {id: altbau, de: "Altbau", cat: sust, art: der, pl: "Altbauten", es: "edificio antiguo", nivel: A2}
+- {id: neubau, de: "Neubau", cat: sust, art: der, pl: "Neubauten", es: "edificio nuevo", nivel: A2}
+- {id: stadtteil, de: "Stadtteil", cat: sust, art: der, pl: "Stadtteile", es: "barrio", nivel: A2}
+- {id: gegend, de: "Gegend", cat: sust, art: die, pl: "Gegenden", es: "zona", nivel: A2}
+- {id: keller, de: "Keller", cat: sust, art: der, pl: "Keller", es: "sótano, trastero", nivel: A2}
+- {id: gemuetlich, de: "gemütlich", cat: adj, es: "acogedor", nivel: A2}
+- {id: haesslich, de: "hässlich", cat: adj, es: "feo", nivel: A2}
+- {id: moebliert, de: "möbliert", cat: adj, es: "amueblado", nivel: A2}
+- {id: renoviert, de: "renoviert", cat: adj, es: "reformado", nivel: A2}
+- {id: breit, de: "breit", cat: adj, es: "ancho", nivel: A2}
+- {id: umzug, de: "Umzug", cat: sust, art: der, pl: "Umzüge", es: "mudanza", nivel: A2}
+- {id: moebel, de: "Möbel", cat: sust, art: die, es: "muebles (siempre en plural)", nivel: A2}
+- {id: teppich, de: "Teppich", cat: sust, art: der, pl: "Teppiche", es: "alfombra", nivel: A2}
+- {id: vorhang, de: "Vorhang", cat: sust, art: der, pl: "Vorhänge", es: "cortina", nivel: A2}
+- {id: sessel, de: "Sessel", cat: sust, art: der, pl: "Sessel", es: "sillón", nivel: A2}
+- {id: herd, de: "Herd", cat: sust, art: der, pl: "Herde", es: "cocina (aparato)", nivel: A2}
+- {id: waschmaschine, de: "Waschmaschine", cat: sust, art: die, pl: "Waschmaschinen", es: "lavadora", nivel: A2}
+- {id: spuelmaschine, de: "Spülmaschine", cat: sust, art: die, pl: "Spülmaschinen", es: "lavavajillas", nivel: A2}
+- {id: gebraucht, de: "gebraucht", cat: adj, es: "de segunda mano", nivel: A2}
+- {id: nachbar, de: "Nachbar", cat: sust, art: der, pl: "Nachbarn", es: "vecino", nivel: A2}
+- {id: nachbarin, de: "Nachbarin", cat: sust, art: die, pl: "Nachbarinnen", es: "vecina", nivel: A2}
+- {id: kaution, de: "Kaution", cat: sust, art: die, pl: "Kautionen", es: "fianza", nivel: A2}
+- {id: kaltmiete, de: "Kaltmiete", cat: sust, art: die, pl: "Kaltmieten", es: "alquiler sin gastos", nivel: A2}
+- {id: warmmiete, de: "Warmmiete", cat: sust, art: die, pl: "Warmmieten", es: "alquiler con gastos", nivel: A2}
+- {id: besichtigung, de: "Besichtigung", cat: sust, art: die, pl: "Besichtigungen", es: "visita (a un piso)", nivel: A2}
+- {id: einziehen, de: "einziehen", cat: verbo, es: "entrar a vivir", nivel: A2, formas: [eingezogen]}
+- {id: ausziehen, de: "ausziehen", cat: verbo, es: "dejar un piso", nivel: A2, formas: [ausgezogen]}
+- {id: haustier, de: "Haustier", cat: sust, art: das, pl: "Haustiere", es: "mascota", nivel: A2}
+- {id: erlaubt, de: "erlaubt", cat: adj, es: "permitido", nivel: A2}
+- {id: verboten, de: "verboten", cat: adj, es: "prohibido", nivel: A2}
+- {id: sofort, de: "sofort", cat: adv, es: "enseguida, inmediatamente", nivel: A2}
+- {id: mietvertrag, de: "Mietvertrag", cat: sust, art: der, pl: "Mietverträge", es: "contrato de alquiler", nivel: A2}
+
+# --- Behörden: trámites, wenn, ob y preguntas indirectas (A2.2 U2)
+- {id: wenn, de: "wenn", cat: conj, es: "si; cuando", nivel: A2}
+- {id: amt, de: "Amt", cat: sust, art: das, pl: "Ämter", es: "oficina pública", nivel: A2}
+- {id: buergeramt, de: "Bürgeramt", cat: sust, art: das, pl: "Bürgerämter", es: "oficina municipal de atención", nivel: A2}
+- {id: anmelden, de: "anmelden", cat: verbo, es: "registrar, inscribir", nivel: A2, formas: [angemeldet]}
+- {id: anmeldung, de: "Anmeldung", cat: sust, art: die, pl: "Anmeldungen", es: "registro, inscripción", nivel: A2}
+- {id: ausfuellen, de: "ausfüllen", cat: verbo, es: "rellenar", nivel: A2, formas: [ausgefüllt]}
+- {id: unterschreiben, de: "unterschreiben", cat: verbo, es: "firmar", nivel: A2, formas: [unterschreibe, unterschreibst, unterschreibt, unterschrieben]}
+- {id: unterlagen, de: "Unterlagen", cat: sust, art: die, es: "documentos (siempre en plural)", nivel: A2}
+- {id: ausweis, de: "Ausweis", cat: sust, art: der, pl: "Ausweise", es: "documento de identidad", nivel: A2}
+- {id: mitbringen, de: "mitbringen", cat: verbo, es: "traer", nivel: A2, formas: [mitgebracht]}
+- {id: antrag, de: "Antrag", cat: sust, art: der, pl: "Anträge", es: "solicitud", nivel: A2}
+- {id: ob, de: "ob", cat: conj, es: "si (pregunta indirecta)", nivel: A2}
+- {id: sicher, de: "sicher", cat: adj, es: "seguro", nivel: A2}
+- {id: frage, de: "Frage", cat: sust, art: die, pl: "Fragen", es: "pregunta", nivel: A2}
+- {id: fragen, de: "fragen", cat: verbo, es: "preguntar", nivel: A2, formas: [frage, fragst, fragt, gefragt]}
+- {id: verlaengern, de: "verlängern", cat: verbo, es: "renovar, prolongar", nivel: A2, formas: [verlängert]}
+- {id: gueltig, de: "gültig", cat: adj, es: "válido, en vigor", nivel: A2}
+- {id: abgelaufen, de: "abgelaufen", cat: adj, es: "caducado", nivel: A2}
+- {id: noetig, de: "nötig", cat: adj, es: "necesario", nivel: A2}
+- {id: visum, de: "Visum", cat: sust, art: das, pl: "Visa", es: "visado", nivel: A2}
+- {id: gebuehr, de: "Gebühr", cat: sust, art: die, pl: "Gebühren", es: "tasa", nivel: A2}
+- {id: schalter, de: "Schalter", cat: sust, art: der, pl: "Schalter", es: "ventanilla", nivel: A2}
+- {id: zustaendig, de: "zuständig", cat: adj, es: "encargado, competente", nivel: A2}
+- {id: oeffnungszeiten, de: "Öffnungszeiten", cat: sust, art: die, es: "horario de apertura (siempre en plural)", nivel: A2}
+- {id: abgeben, de: "abgeben", cat: verbo, es: "entregar", nivel: A2, formas: [abgegeben]}
+- {id: abholen, de: "abholen", cat: verbo, es: "recoger", nivel: A2, formas: [abgeholt]}
+- {id: bar, de: "bar", cat: adv, es: "en efectivo", nivel: A2}
+- {id: kreditkarte, de: "Kreditkarte", cat: sust, art: die, pl: "Kreditkarten", es: "tarjeta de crédito", nivel: A2}
+- {id: ueberweisen, de: "überweisen", cat: verbo, es: "hacer una transferencia", nivel: A2, formas: [überweise, überweist, überwiesen]}
+- {id: konto, de: "Konto", cat: sust, art: das, pl: "Konten", es: "cuenta bancaria", nivel: A2}
+- {id: erklaeren, de: "erklären", cat: verbo, es: "explicar", nivel: A2, formas: [erkläre, erklärst, erklärt]}
+- {id: bedeuten, de: "bedeuten", cat: verbo, es: "significar", nivel: A2, formas: [bedeutet]}
+- {id: warten, de: "warten", cat: verbo, es: "esperar", nivel: A2, formas: [warte, wartest, wartet, gewartet]}
+- {id: bestaetigung, de: "Bestätigung", cat: sust, art: die, pl: "Bestätigungen", es: "confirmación, justificante", nivel: A2}
+- {id: wartenummer, de: "Wartenummer", cat: sust, art: die, pl: "Wartenummern", es: "número de turno", nivel: A2}
+
+# --- Höflich bitten: Konjunktiv II de cortesía (A2.2 U3)
+- {id: koennten, de: "könnten", cat: verbo, es: "podría, podrían (cortesía)", nivel: A2, formas: [könnte, könntest, könntet]}
+- {id: wuerden, de: "würden", cat: verbo, es: "querría, haría (cortesía)", nivel: A2, formas: [würde, würdest, würdet]}
+- {id: gefallen-favor, de: "Gefallen", cat: sust, art: der, pl: "Gefallen", es: "favor", nivel: A2}
+- {id: hilfe, de: "Hilfe", cat: sust, art: die, pl: "Hilfen", es: "ayuda", nivel: A2}
+- {id: leihen, de: "leihen", cat: verbo, es: "prestar", nivel: A2, formas: [leihe, leihst, leiht, geliehen]}
+- {id: tragen, de: "tragen", cat: verbo, es: "llevar", nivel: A2, formas: [trage, trägst, trägt, getragen]}
+- {id: giessen, de: "gießen", cat: verbo, es: "regar", nivel: A2, formas: [gieße, gießt, gegossen]}
+- {id: blume, de: "Blume", cat: sust, art: die, pl: "Blumen", es: "flor", nivel: A2}
+- {id: aufpassen, de: "aufpassen", cat: verbo, es: "cuidar, vigilar", nivel: A2, formas: [aufgepasst]}
+- {id: selbstverstaendlich, de: "selbstverständlich", cat: adv, es: "por supuesto", nivel: A2}
+- {id: hoeflich, de: "höflich", cat: adj, es: "educado, cortés", nivel: A2}
+- {id: haette-gern, de: "hätte gern", cat: verbo, es: "querría (tener)", nivel: A2, formas: [hätte, hättest, hätten]}
+- {id: waere, de: "wäre", cat: verbo, es: "sería, estaría", nivel: A2, formas: [wärst, wären]}
+- {id: wunsch, de: "Wunsch", cat: sust, art: der, pl: "Wünsche", es: "deseo", nivel: A2}
+- {id: bestellen, de: "bestellen", cat: verbo, es: "pedir, encargar", nivel: A2, formas: [bestelle, bestellst, bestellt]}
+- {id: reparieren, de: "reparieren", cat: verbo, es: "reparar", nivel: A2, formas: [repariert]}
+- {id: reparatur, de: "Reparatur", cat: sust, art: die, pl: "Reparaturen", es: "reparación", nivel: A2}
+- {id: friseur, de: "Friseur", cat: sust, art: der, pl: "Friseure", es: "peluquero", nivel: A2}
+- {id: haar, de: "Haar", cat: sust, art: das, pl: "Haare", es: "pelo", nivel: A2}
+- {id: schneiden, de: "schneiden", cat: verbo, es: "cortar", nivel: A2, formas: [schneide, schneidest, schneidet, geschnitten]}
+- {id: dauern, de: "dauern", cat: verbo, es: "durar, tardar", nivel: A2, formas: [dauert, gedauert]}
+- {id: sollte, de: "sollte", cat: verbo, es: "debería", nivel: A2, formas: [solltest, sollten, solltet]}
+- {id: rat, de: "Rat", cat: sust, art: der, es: "consejo", nivel: A2}
+- {id: vorschlag, de: "Vorschlag", cat: sust, art: der, pl: "Vorschläge", es: "propuesta", nivel: A2}
+- {id: idee, de: "Idee", cat: sust, art: die, pl: "Ideen", es: "idea", nivel: A2}
+- {id: anbieten, de: "anbieten", cat: verbo, es: "ofrecer", nivel: A2, formas: [angeboten]}
+- {id: einladen, de: "einladen", cat: verbo, es: "invitar", nivel: A2, formas: [eingeladen]}
+- {id: einladung, de: "Einladung", cat: sust, art: die, pl: "Einladungen", es: "invitación", nivel: A2}
+- {id: feiern, de: "feiern", cat: verbo, es: "celebrar", nivel: A2, formas: [feiere, feierst, feiert, gefeiert]}
+- {id: party, de: "Party", cat: sust, art: die, pl: "Partys", es: "fiesta", nivel: A2}
+- {id: probieren, de: "probieren", cat: verbo, es: "probar", nivel: A2, formas: [probiere, probierst, probiert]}
+- {id: werkzeug, de: "Werkzeug", cat: sust, art: das, pl: "Werkzeuge", es: "herramienta", nivel: A2}
+- {id: leiter, de: "Leiter", cat: sust, art: die, pl: "Leitern", es: "escalera de mano", nivel: A2}
+- {id: stoeren, de: "stören", cat: verbo, es: "molestar", nivel: A2, formas: [störe, störst, stört, gestört]}
+
+# --- Medien und Gewohnheiten: verbos reflexivos y con preposición (A2.2 U4)
+- {id: sich-freuen, de: "sich freuen", cat: verbo, es: "alegrarse", nivel: A2, formas: [freue, freust, freut, gefreut]}
+- {id: sich-duschen, de: "sich duschen", cat: verbo, es: "ducharse", nivel: A2, formas: [dusche, duschst, duscht, geduscht]}
+- {id: sich-anziehen, de: "sich anziehen", cat: verbo, es: "vestirse", nivel: A2, formas: [angezogen]}
+- {id: sich-fuehlen, de: "sich fühlen", cat: verbo, es: "sentirse", nivel: A2, formas: [fühle, fühlst, fühlt, gefühlt]}
+- {id: sich-aergern, de: "sich ärgern", cat: verbo, es: "enfadarse", nivel: A2, formas: [ärgere, ärgerst, ärgert, geärgert]}
+- {id: sich-beeilen, de: "sich beeilen", cat: verbo, es: "darse prisa", nivel: A2, formas: [beeile, beeilst, beeilt]}
+- {id: sich-ausruhen, de: "sich ausruhen", cat: verbo, es: "descansar", nivel: A2, formas: [ausgeruht]}
+- {id: sich-setzen, de: "sich setzen", cat: verbo, es: "sentarse", nivel: A2, formas: [setze, setzt, gesetzt]}
+- {id: gewohnheit, de: "Gewohnheit", cat: sust, art: die, pl: "Gewohnheiten", es: "costumbre", nivel: A2}
+- {id: taeglich, de: "täglich", cat: adv, es: "a diario", nivel: A2}
+- {id: sich-interessieren, de: "sich interessieren für", cat: verbo, es: "interesarse por", nivel: A2, formas: [interessiere, interessierst, interessiert]}
+- {id: warten-auf, de: "warten auf", cat: verbo, es: "esperar a", nivel: A2}
+- {id: denken-an, de: "denken an", cat: verbo, es: "pensar en", nivel: A2}
+- {id: sprechen-ueber, de: "sprechen über", cat: verbo, es: "hablar sobre", nivel: A2}
+- {id: sich-kuemmern, de: "sich kümmern um", cat: verbo, es: "ocuparse de", nivel: A2, formas: [kümmere, kümmerst, kümmert, gekümmert]}
+- {id: nachrichten, de: "Nachrichten", cat: sust, art: die, es: "noticias (siempre en plural)", nivel: A2}
+- {id: zeitung, de: "Zeitung", cat: sust, art: die, pl: "Zeitungen", es: "periódico", nivel: A2}
+- {id: politik, de: "Politik", cat: sust, art: die, es: "política", nivel: A2}
+- {id: sendung, de: "Sendung", cat: sust, art: die, pl: "Sendungen", es: "programa (radio, tele)", nivel: A2}
+- {id: serie, de: "Serie", cat: sust, art: die, pl: "Serien", es: "serie", nivel: A2}
+- {id: wofuer, de: "wofür?", cat: adv, es: "¿para qué?, ¿por qué cosa?", nivel: A2}
+- {id: worauf, de: "worauf?", cat: adv, es: "¿a qué?, ¿en qué?", nivel: A2}
+- {id: worueber, de: "worüber?", cat: adv, es: "¿sobre qué?", nivel: A2}
+- {id: internet, de: "Internet", cat: sust, art: das, es: "internet", nivel: A2}
+- {id: soziale-medien, de: "soziale Medien", cat: sust, art: die, es: "redes sociales", nivel: A2}
+- {id: nutzen, de: "nutzen", cat: verbo, es: "usar", nivel: A2, formas: [nutze, nutzt, genutzt]}
+- {id: herunterladen, de: "herunterladen", cat: verbo, es: "descargar", nivel: A2, formas: [heruntergeladen]}
+- {id: app, de: "App", cat: sust, art: die, pl: "Apps", es: "aplicación", nivel: A2}
+- {id: passwort, de: "Passwort", cat: sust, art: das, pl: "Passwörter", es: "contraseña", nivel: A2}
+- {id: ausschalten, de: "ausschalten", cat: verbo, es: "apagar", nivel: A2, formas: [ausgeschaltet]}
+- {id: einschalten, de: "einschalten", cat: verbo, es: "encender", nivel: A2, formas: [eingeschaltet]}
+- {id: verzichten, de: "verzichten auf", cat: verbo, es: "renunciar a", nivel: A2, formas: [verzichte, verzichtest, verzichtet]}
+- {id: suechtig, de: "süchtig", cat: adj, es: "adicto", nivel: A2}
+
+# --- Pläne: futuro con werden y orden de los pasos (A2.2 U5)
+- {id: werden, de: "werden", cat: verbo, es: "llegar a ser, hacerse; auxiliar del futuro", nivel: A2, formas: [werde, wirst, wird, werdet, geworden]}
+- {id: zukunft, de: "Zukunft", cat: sust, art: die, es: "futuro", nivel: A2}
+- {id: plan, de: "Plan", cat: sust, art: der, pl: "Pläne", es: "plan", nivel: A2}
+- {id: ziel, de: "Ziel", cat: sust, art: das, pl: "Ziele", es: "meta, objetivo", nivel: A2}
+- {id: naechstes-jahr, de: "nächstes Jahr", cat: frase, es: "el año que viene", nivel: A2}
+- {id: wahrscheinlich, de: "wahrscheinlich", cat: adv, es: "probablemente", nivel: A2}
+- {id: bestimmt, de: "bestimmt", cat: adv, es: "seguro que, seguramente", nivel: A2}
+- {id: aufhoeren, de: "aufhören", cat: verbo, es: "parar, dejar de", nivel: A2, formas: [aufgehört]}
+- {id: rauchen, de: "rauchen", cat: verbo, es: "fumar", nivel: A2, formas: [rauche, rauchst, raucht, geraucht]}
+- {id: versprechen, de: "versprechen", cat: verbo, es: "prometer", nivel: A2, formas: [verspreche, versprichst, verspricht, versprochen]}
+- {id: zuerst, de: "zuerst", cat: adv, es: "primero", nivel: A2}
+- {id: dann, de: "dann", cat: adv, es: "luego, entonces", nivel: A2}
+- {id: danach, de: "danach", cat: adv, es: "después", nivel: A2}
+- {id: schliesslich, de: "schließlich", cat: adv, es: "por último", nivel: A2}
+- {id: spaeter, de: "später", cat: adv, es: "más tarde", nivel: A2}
+- {id: bald, de: "bald", cat: adv, es: "pronto", nivel: A2}
+- {id: fuehrerschein, de: "Führerschein", cat: sust, art: der, pl: "Führerscheine", es: "carné de conducir", nivel: A2}
+- {id: pruefung, de: "Prüfung", cat: sust, art: die, pl: "Prüfungen", es: "examen", nivel: A2}
+- {id: bestehen, de: "bestehen", cat: verbo, es: "aprobar", nivel: A2, formas: [bestehe, bestehst, besteht, bestanden]}
+- {id: schritt, de: "Schritt", cat: sust, art: der, pl: "Schritte", es: "paso", nivel: A2}
+- {id: ausbildung, de: "Ausbildung", cat: sust, art: die, pl: "Ausbildungen", es: "formación profesional", nivel: A2}
+- {id: studium, de: "Studium", cat: sust, art: das, pl: "Studien", es: "carrera, estudios", nivel: A2}
+- {id: studieren, de: "studieren", cat: verbo, es: "estudiar (en la universidad)", nivel: A2, formas: [studiere, studierst, studiert]}
+- {id: bewerbung, de: "Bewerbung", cat: sust, art: die, pl: "Bewerbungen", es: "candidatura, solicitud de empleo", nivel: A2}
+- {id: sich-bewerben, de: "sich bewerben", cat: verbo, es: "presentarse a un puesto", nivel: A2, formas: [bewerbe, bewirbst, bewirbt, beworben]}
+- {id: lebenslauf, de: "Lebenslauf", cat: sust, art: der, pl: "Lebensläufe", es: "currículum", nivel: A2}
+- {id: stelle, de: "Stelle", cat: sust, art: die, pl: "Stellen", es: "puesto de trabajo", nivel: A2}
+- {id: erfahrung, de: "Erfahrung", cat: sust, art: die, pl: "Erfahrungen", es: "experiencia", nivel: A2}
+- {id: gehalt, de: "Gehalt", cat: sust, art: das, pl: "Gehälter", es: "sueldo", nivel: A2}
+- {id: kuendigen, de: "kündigen", cat: verbo, es: "dejar el trabajo; rescindir", nivel: A2, formas: [kündige, kündigst, kündigt, gekündigt]}
+- {id: traum, de: "Traum", cat: sust, art: der, pl: "Träume", es: "sueño", nivel: A2}
+- {id: selbststaendig, de: "selbstständig", cat: adj, es: "autónomo, por cuenta propia", nivel: A2}
+
+# --- Meetings und E-Mails (A2.2 U6)
+- {id: tagesordnung, de: "Tagesordnung", cat: sust, art: die, pl: "Tagesordnungen", es: "orden del día", nivel: A2}
+- {id: teilnehmer, de: "Teilnehmer", cat: sust, art: der, pl: "Teilnehmer", es: "participante", nivel: A2}
+- {id: teilnehmen, de: "teilnehmen an", cat: verbo, es: "participar en", nivel: A2, formas: [teilgenommen]}
+- {id: protokoll, de: "Protokoll", cat: sust, art: das, pl: "Protokolle", es: "acta", nivel: A2}
+- {id: thema, de: "Thema", cat: sust, art: das, pl: "Themen", es: "tema", nivel: A2}
+- {id: aufgabe, de: "Aufgabe", cat: sust, art: die, pl: "Aufgaben", es: "tarea", nivel: A2}
+- {id: ergebnis, de: "Ergebnis", cat: sust, art: das, pl: "Ergebnisse", es: "resultado", nivel: A2}
+- {id: beginnen, de: "beginnen", cat: verbo, es: "empezar", nivel: A2, formas: [beginne, beginnst, beginnt, begonnen]}
+- {id: vorschlagen, de: "vorschlagen", cat: verbo, es: "proponer", nivel: A2, formas: [vorgeschlagen]}
+- {id: besprechen, de: "besprechen", cat: verbo, es: "tratar, comentar", nivel: A2, formas: [bespreche, besprichst, bespricht, besprochen]}
+- {id: sehr-geehrte, de: "Sehr geehrte Damen und Herren,", cat: frase, es: "Estimados señores y señoras:", nivel: A2}
+- {id: mit-freundlichen-gruessen, de: "Mit freundlichen Grüßen", cat: frase, es: "Atentamente", nivel: A2}
+- {id: betreff, de: "Betreff", cat: sust, art: der, pl: "Betreffe", es: "asunto (de un email)", nivel: A2}
+- {id: anhang, de: "Anhang", cat: sust, art: der, pl: "Anhänge", es: "archivo adjunto", nivel: A2}
+- {id: anbei, de: "anbei", cat: adv, es: "adjunto (va en el email)", nivel: A2}
+- {id: anfrage, de: "Anfrage", cat: sust, art: die, pl: "Anfragen", es: "consulta, petición", nivel: A2}
+- {id: antworten, de: "antworten", cat: verbo, es: "responder", nivel: A2, formas: [antworte, antwortest, antwortet, geantwortet]}
+- {id: sich-bedanken, de: "sich bedanken", cat: verbo, es: "dar las gracias", nivel: A2, formas: [bedanke, bedankst, bedankt]}
+- {id: weiterleiten, de: "weiterleiten", cat: verbo, es: "reenviar", nivel: A2, formas: [weitergeleitet]}
+- {id: information, de: "Information", cat: sust, art: die, pl: "Informationen", es: "información", nivel: A2}
+- {id: bestaetigen, de: "bestätigen", cat: verbo, es: "confirmar", nivel: A2, formas: [bestätige, bestätigst, bestätigt]}
+- {id: stattfinden, de: "stattfinden", cat: verbo, es: "tener lugar", nivel: A2, formas: [stattgefunden]}
+- {id: ausfallen, de: "ausfallen", cat: verbo, es: "suspenderse", nivel: A2, formas: [ausgefallen]}
+- {id: raum, de: "Raum", cat: sust, art: der, pl: "Räume", es: "sala", nivel: A2}
+- {id: rueckmeldung, de: "Rückmeldung", cat: sust, art: die, pl: "Rückmeldungen", es: "respuesta, confirmación", nivel: A2}
+- {id: spaetestens, de: "spätestens", cat: adv, es: "como muy tarde", nivel: A2}
+- {id: moeglich, de: "möglich", cat: adj, es: "posible", nivel: A2}

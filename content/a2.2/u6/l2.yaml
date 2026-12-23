@@ -1,0 +1,123 @@
+id: a2.2-u6-l2
+titulo: "Sehr geehrte Damen und Herren,"
+objetivos:
+  - Escribir un email formal corto
+  - Conocer las fórmulas de saludo y despedida
+vocabulario: [sehr-geehrte, mit-freundlichen-gruessen, betreff, anhang, anbei, anfrage, antworten, sich-bedanken, weiterleiten, information]
+
+gramatica:
+  tema: formelle-email
+  teoria:
+    - id: t1
+      titulo: "El saludo"
+      texto: |
+        En un email formal el saludo es fijo. Después va una **coma** y la siguiente línea empieza en **minúscula**.
+      cabecera: ["a quién", "saludo"]
+      tabla:
+        - ["no sabes el nombre", "**Sehr geehrte Damen und Herren,**"]
+        - ["a una mujer", "Sehr geehrt**e** **Frau** Müller,"]
+        - ["a un hombre", "Sehr geehrt**er** **Herr** Müller,"]
+        - ["compañeros", "**Liebe** Anna, / **Lieber** Tom, / Hallo Tom,"]
+      ojo: "Es la terminación del adjetivo que ya conoces: *Herr* → **-er**, *Frau* → **-e**."
+      check:
+        pregunta: "Escribes al señor Weber: ___ Herr Weber,"
+        opciones: ["Sehr geehrter", "Sehr geehrte", "Liebe"]
+        correcta: 0
+        explicacion: "Masculino: geehrt**er**."
+    - id: t2
+      titulo: "El cuerpo y la despedida"
+      texto: |
+        Escribe siempre **Sie, Ihnen, Ihr** con mayúscula. La despedida **Mit freundlichen Grüßen** va sin coma y
+        después va tu nombre.
+      ejemplos:
+        - {de: "Ich habe eine Frage zu Ihrem Angebot.", es: "Tengo una pregunta sobre su oferta."}
+        - {de: "Vielen Dank für Ihre Anfrage.", es: "Muchas gracias por su consulta."}
+        - {de: "Anbei finden Sie die Rechnung.", es: "Adjunta encontrará la factura."}
+        - {de: "Ich freue mich auf Ihre Antwort.", es: "Quedo a la espera de su respuesta."}
+      check:
+        pregunta: "¿Cómo terminas un email a una empresa?"
+        opciones: ["Mit freundlichen Grüßen", "Tschüss!", "Bis bald, Küsse"]
+        correcta: 0
+        explicacion: "La fórmula formal estándar."
+    - id: t3
+      titulo: "Pedir algo por escrito"
+      texto: |
+        Lo que has aprendido para hablar con educación funciona igual por escrito: *Könnten Sie…?*, *Ich möchte
+        wissen, ob…*
+      cabecera: ["demasiado directo", "mejor"]
+      tabla:
+        - ["Schicken Sie mir den Preis!", "Könnten Sie mir bitte den Preis schicken?"]
+        - ["Ist die Stelle frei?", "Ich möchte fragen, ob die Stelle noch frei ist."]
+        - ["Antworten Sie schnell!", "Könnten Sie mir bis Freitag antworten?"]
+      check:
+        pregunta: "Ich möchte fragen, ob Sie am Montag Zeit ___."
+        opciones: ["haben", "hat", "Sie haben"]
+        correcta: 0
+        explicacion: "*ob* → verbo al final; *Sie* → **haben**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: elegir, teoria: t1, pregunta: "Sehr ___ Frau Klein,", opciones: ["geehrte", "geehrter", "geehrten"], correcta: 0, explicacion: "Femenino: geehrt**e**."}
+    - {id: e2, tipo: huecos, teoria: t2, texto: "Vielen Dank [für; por] Ihre E-Mail. [Anbei; adjunto] finden Sie die Informationen."}
+    - {id: e3, tipo: ordenar, teoria: t3, fichas: ["Könnten", "Sie", "mir", "bitte", "bis Freitag", "antworten"], soluciones: ["Könnten Sie mir bitte bis Freitag antworten?", "Könnten Sie mir bis Freitag bitte antworten?"]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Ich freue mich ___ Ihre Antwort.", opciones: ["auf", "über", "an"], correcta: 0, explicacion: "Todavía no ha llegado: *sich freuen **auf***."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Die Datei finden Sie im ___.", opciones: ["Anhang", "Betreff", "Anfrage"], correcta: 0, explicacion: "El adjunto: **der Anhang**."}
+    - {id: e6, tipo: huecos, teoria: t3, texto: "Ich möchte fragen, [ob; si] die Wohnung noch frei [ist; sein]."}
+    - {id: e7, tipo: ordenar, teoria: t2, fichas: ["Ich", "bedanke", "mich", "für", "Ihre Hilfe"], soluciones: ["Ich bedanke mich für Ihre Hilfe."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Anfrage
+      texto: |
+        Betreff: Anfrage Deutschkurs B1
+        Sehr geehrte Damen und Herren,
+        ich interessiere mich für Ihren Deutschkurs am Abend. Könnten Sie mir bitte sagen, wann der nächste Kurs beginnt
+        und wie viel er kostet?
+        Außerdem möchte ich fragen, ob ich vorher einen Test machen muss. Ich habe schon einen A2-Kurs
+        besucht. Das Ergebnis finden Sie im Anhang.
+        Ich bedanke mich für Ihre Hilfe und freue mich auf Ihre Antwort.
+        Mit freundlichen Grüßen
+        Pablo Ruiz
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum schreibt Pablo?", opciones: ["Er möchte einen Kurs machen.", "Er sucht eine Stelle.", "Er möchte einen Kurs absagen."], correcta: 0}
+        - {tipo: elegir, enunciado: "Was ist im Anhang?", opciones: ["das Ergebnis vom A2-Kurs", "der Preis", "sein Lebenslauf"], correcta: 0}
+        - {tipo: vf, enunciado: "Pablo möchte am Vormittag lernen.", correcta: false}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Haben Sie meine E-Mail bekommen?"
+      es: "¿Ha recibido mi email?"
+      pide: "Di que sí y da las gracias por la información."
+      modelo: "Ja, vielen Dank für die Informationen."
+    - id: r2
+      tipo: responder
+      pregunta: "Ich kann den Anhang nicht öffnen."
+      es: "No puedo abrir el adjunto."
+      pide: "Discúlpate y ofrécete a enviarlo otra vez."
+      modelo: "Tut mir leid! Ich schicke Ihnen die E-Mail noch einmal."
+    - id: r3
+      tipo: responder
+      pregunta: "Wer kann mir diese Anfrage beantworten?"
+      es: "¿Quién puede responderme a esta consulta?"
+      pide: "Di que la reenvías a una compañera."
+      modelo: "Ich leite Ihre Anfrage an meine Kollegin weiter."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una compañera te ayuda a preparar un email formal a un cliente. Dictáselo parte por parte.
+      rol_tutor: >-
+        Du bist Jana, eine Kollegin. Der Lerner muss einer Firma eine formelle E-Mail schreiben und du schreibst mit. Frag
+        Schritt für Schritt: An wen schreiben wir? Wie beginnen wir? Was möchtest du fragen? Gibt es einen Anhang? Wie hören
+        wir auf? Wenn etwas zu direkt klingt, frag nach einer höflicheren Form. Lies am Ende die E-Mail kurz vor. Duze ihn.
+      objetivos:
+        - {id: saludo, texto: "Di el saludo correcto (Sehr geehrte …)"}
+        - {id: motivo, texto: "Di por qué escribes"}
+        - {id: peticion, texto: "Pide algo con educación (Könnten Sie …?)"}
+        - {id: despedida, texto: "Di la despedida (Mit freundlichen Grüßen)"}

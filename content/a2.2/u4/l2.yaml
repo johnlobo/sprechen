@@ -1,0 +1,123 @@
+id: a2.2-u4-l2
+titulo: "Ich interessiere mich für Musik."
+objetivos:
+  - Decir qué te interesa y de qué se habla en los medios
+  - Usar verbos con preposición fija
+vocabulario: [sich-interessieren, warten-auf, denken-an, sprechen-ueber, sich-kuemmern, nachrichten, zeitung, politik, sendung, serie]
+
+gramatica:
+  tema: verben-praeposition
+  teoria:
+    - id: t1
+      titulo: "Verbo + preposición: se aprenden juntos"
+      texto: |
+        En español dices *pensar **en***, *soñar **con***. En alemán también hay preposiciones fijas, pero casi nunca
+        son las mismas. Apréndelas como una sola palabra.
+      cabecera: ["verbo", "ejemplo", "español"]
+      tabla:
+        - ["sich interessieren **für**", "Ich interessiere mich für Politik.", "interesarse por"]
+        - ["warten **auf**", "Ich warte auf den Bus.", "esperar (a)"]
+        - ["denken **an**", "Ich denke an dich.", "pensar en"]
+        - ["sprechen **über**", "Wir sprechen über den Film.", "hablar sobre"]
+        - ["sich freuen **auf**", "Ich freue mich auf den Urlaub.", "tener ganas de"]
+        - ["sich kümmern **um**", "Er kümmert sich um die Kinder.", "ocuparse de"]
+      check:
+        pregunta: "Ich warte ___ den Zug."
+        opciones: ["auf", "für", "an"]
+        correcta: 0
+        explicacion: "*warten **auf***."
+    - id: t2
+      titulo: "¿Con qué caso?"
+      texto: |
+        En todos los de la tabla anterior, la preposición lleva **acusativo**. También con *auf, an, über*: aquí no
+        hablamos de lugares, así que no preguntes *¿dónde?*.
+
+        Dos muy usados van con **dativo**, como siempre con *mit* y *von*: *sprechen **mit** dem Chef*,
+        *erzählen **von** der Reise*.
+      ejemplos:
+        - {de: "Wir warten auf dich.", es: "Te esperamos."}
+        - {de: "Ich denke oft an meinen Bruder.", es: "Pienso a menudo en mi hermano."}
+        - {de: "Ich spreche mit meiner Chefin über das Projekt.", es: "Hablo con mi jefa sobre el proyecto."}
+      check:
+        pregunta: "Sie kümmert sich um ___ Vater."
+        opciones: ["ihren", "ihrem", "ihr"]
+        correcta: 0
+        explicacion: "*um* + acusativo: **ihren** Vater."
+    - id: t3
+      titulo: "Hablar de los medios"
+      texto: |
+        **Die Nachrichten** (las noticias) va en plural. **Eine Sendung** es un programa; **eine Serie**, una serie.
+        *Ich freue mich **über*** es alegrarse por algo que ya tienes; ***auf***, por algo que va a venir.
+      ejemplos:
+        - {de: "Ich interessiere mich nicht für Politik.", es: "No me interesa la política."}
+        - {de: "Ich freue mich auf die neue Serie.", es: "Tengo ganas de ver la nueva serie."}
+        - {de: "Ich habe mich über deine Nachricht gefreut.", es: "Me alegré de recibir tu mensaje."}
+        - {de: "Mein Vater liest jeden Tag die Zeitung.", es: "Mi padre lee el periódico todos los días."}
+      check:
+        pregunta: "Nächste Woche habe ich Urlaub. Ich freue mich ___!"
+        opciones: ["auf den Urlaub", "über den Urlaub", "für den Urlaub"]
+        correcta: 0
+        explicacion: "Todavía no ha llegado: **auf**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich interessiere mich [für; por] Musik und wir sprechen oft [über; sobre] Konzerte."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Denkst du ___ die Fahrkarten?", opciones: ["an", "auf", "um"], correcta: 0, explicacion: "*denken **an***."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Wer", "kümmert", "sich", "um", "das Essen"], soluciones: ["Wer kümmert sich um das Essen?"]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "Wir warten schon lange auf ___ Bus.", opciones: ["den", "dem", "der"], correcta: 0, explicacion: "*warten auf* + acusativo: **den** Bus."}
+    - {id: e5, tipo: huecos, teoria: t1, texto: "Interessierst du [dich; te] für Politik? — Nein, aber ich sehe gern [Nachrichten; noticias]."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Ich spreche morgen mit ___ Chef über das Problem.", opciones: ["dem", "den", "der"], correcta: 0, explicacion: "*mit* + dativo: **dem** Chef."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Wir", "freuen", "uns", "auf", "das Wochenende"], soluciones: ["Wir freuen uns auf das Wochenende."]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Wie informierst du dich?
+      texto: |
+        Nora: Ich interessiere mich sehr für Politik. Ich lese jeden Morgen die Zeitung und sehe abends die Nachrichten.
+        Ben: Ich lese keine Zeitung. Ich höre im Auto eine Sendung über Sport. Mit meinen Freunden spreche ich am
+        liebsten über Serien.
+        Ayla: Ich kümmere mich um zwei kleine Kinder und habe wenig Zeit. Aber am Sonntag warte ich auf meine
+        Lieblingssendung: Da geht es um Reisen!
+      preguntas:
+        - {tipo: elegir, enunciado: "Wofür interessiert sich Nora?", opciones: ["für Politik", "für Sport", "für Reisen"], correcta: 0}
+        - {tipo: vf, enunciado: "Ben liest im Auto die Zeitung.", correcta: false}
+        - {tipo: elegir, enunciado: "Warum hat Ayla wenig Zeit?", opciones: ["Weil sie kleine Kinder hat.", "Weil sie viel reist.", "Weil sie viel fernsieht."], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Interessierst du dich für Politik?"
+      es: "¿Te interesa la política?"
+      pide: "Responde y di qué te interesa más."
+      modelo: "Nein, ich interessiere mich mehr für Musik."
+    - id: r2
+      tipo: responder
+      pregunta: "Auf welchen Tag freust du dich?"
+      es: "¿Qué día tienes ganas de que llegue?"
+      pide: "Responde con «Ich freue mich auf …»."
+      modelo: "Ich freue mich auf das Wochenende."
+    - id: r3
+      tipo: responder
+      pregunta: "Mit wem sprichst du über deine Probleme?"
+      es: "¿Con quién hablas de tus problemas?"
+      pide: "Responde con «mit» y dativo."
+      modelo: "Ich spreche mit meiner Schwester über meine Probleme."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Charlas con una compañera del curso sobre series, noticias y lo que os interesa.
+      rol_tutor: >-
+        Du bist Nora aus dem Deutschkurs. Frag den Lerner, wofür er sich interessiert, ob er Zeitung liest oder
+        Nachrichten sieht, welche Serie er gern sieht und worüber er mit Freunden spricht. Benutze Verben mit
+        Präpositionen und erzähl, dass du dich sehr für Politik interessierst. Duze den Lerner.
+      objetivos:
+        - {id: interes, texto: "Di qué te interesa (Ich interessiere mich für …)"}
+        - {id: medios, texto: "Cuenta cómo te informas o qué ves"}
+        - {id: hablar, texto: "Di de qué hablas con tus amigos (sprechen über …)"}
+        - {id: pregunta, texto: "Pregúntale a ella por sus intereses"}

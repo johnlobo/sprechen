@@ -1,0 +1,119 @@
+id: a2.2-u3-l1
+titulo: "Könnten Sie mir bitte helfen?"
+objetivos:
+  - Pedir un favor con educación
+  - Usar könnten y würden con un infinitivo
+vocabulario: [koennten, wuerden, gefallen-favor, hilfe, leihen, tragen, giessen, blume, aufpassen, selbstverstaendlich, hoeflich]
+
+gramatica:
+  tema: konjunktiv-bitten
+  teoria:
+    - id: t1
+      titulo: "könnten: ¿podría…?"
+      texto: |
+        *Kannst du…?* es correcto, pero **Könntest du…?** es más amable. Es *können* con diéresis en el pasado:
+        *konnte* (pude) → *k**ö**nnte* (podría). El otro verbo va **al final**.
+      cabecera: ["persona", "forma", "ejemplo"]
+      tabla:
+        - ["ich", "k**ö**nnte", "Könnte ich bitte ein Glas Wasser haben?"]
+        - ["du", "k**ö**nntest", "Könntest du mir helfen?"]
+        - ["ihr", "k**ö**nntet", "Könntet ihr leise sein?"]
+        - ["Sie", "k**ö**nnten", "Könnten Sie mir bitte helfen?"]
+      ojo: "La diéresis cambia el significado: *Ich k**o**nnte nicht kommen* (no pude); *Ich k**ö**nnte kommen* (podría ir)."
+      check:
+        pregunta: "Frau Braun, ___ Sie mir bitte helfen?"
+        opciones: ["könnten", "konnten", "könntest"]
+        correcta: 0
+        explicacion: "Petición amable con *Sie*: **könnten**."
+    - id: t2
+      titulo: "würden + infinitivo"
+      texto: |
+        **Würdest du…?** significa *¿harías…?* o *¿te importaría…?* Sirve con cualquier verbo, que va en
+        infinitivo al final. Es igual de amable que *könntest du*.
+      cabecera: ["normal", "amable"]
+      tabla:
+        - ["Hilf mir!", "**Würdest** du mir bitte **helfen**?"]
+        - ["Warten Sie hier!", "**Würden** Sie bitte hier **warten**?"]
+        - ["Gießt die Blumen!", "**Würdet** ihr bitte die Blumen **gießen**?"]
+      check:
+        pregunta: "Würdest du bitte auf die Kinder ___?"
+        opciones: ["aufpassen", "passt auf", "aufgepasst"]
+        correcta: 0
+        explicacion: "*würden* + **infinitivo** al final."
+    - id: t3
+      titulo: "Pedir, aceptar y decir que no"
+      texto: |
+        **der Gefallen** es el favor. No lo confundas con el verbo *gefallen* (gustar).
+      ejemplos:
+        - {de: "Könntest du mir einen Gefallen tun?", es: "¿Podrías hacerme un favor?"}
+        - {de: "Könnten Sie mir Ihr Fahrrad leihen?", es: "¿Podría prestarme su bicicleta?"}
+        - {de: "Ja, selbstverständlich!", es: "¡Sí, por supuesto!"}
+        - {de: "Tut mir leid, das geht leider nicht.", es: "Lo siento, por desgracia no puede ser."}
+      check:
+        pregunta: "«¿Podrías hacerme un favor?» →"
+        opciones: ["Könntest du mir einen Gefallen tun?", "Konntest du mir einen Gefallen tun?", "Könntest du mir gefallen?"]
+        correcta: 0
+        explicacion: "**Könntest** con diéresis y **einen Gefallen tun**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "[Könntest; podrías] du mir helfen? Und [könnten; podrían] Sie bitte die Tasche tragen?"}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Gestern ___ ich leider nicht kommen.", opciones: ["konnte", "könnte", "könnten"], correcta: 0, explicacion: "Es pasado, no una petición: sin diéresis."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Würdest", "du", "bitte", "die Blumen", "gießen"], soluciones: ["Würdest du bitte die Blumen gießen?", "Würdest du die Blumen bitte gießen?"]}
+    - {id: e4, tipo: elegir, teoria: t2, pregunta: "___ Sie bitte einen Moment warten?", opciones: ["Würden", "Würdest", "Wurden"], correcta: 0, explicacion: "Con *Sie*: **Würden**."}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Würdet ihr bitte auf den Hund [aufpassen; cuidar]? — Ja, [selbstverständlich; por supuesto]!"}
+    - {id: e6, tipo: elegir, teoria: t3, pregunta: "Könntest du mir dein Auto ___?", opciones: ["leihen", "leihst", "geliehen"], correcta: 0, explicacion: "Infinitivo al final: **leihen** (prestar)."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Könnten", "Sie", "mir", "einen Gefallen", "tun"], soluciones: ["Könnten Sie mir einen Gefallen tun?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Nachrichten im Haus
+      texto: |
+        Hallo Mia, ich fahre am Freitag für eine Woche nach Italien. Könntest du mir einen Gefallen tun?
+        Würdest du bitte meine Blumen gießen? Zweimal in der Woche ist genug. Viele Grüße, Jonas
+        Hallo Jonas, selbstverständlich! Gib mir einfach deinen Schlüssel. Könntest du mir vorher
+        deine Leiter leihen? Ich möchte eine Lampe aufhängen.
+        Klar! Ich bringe dir heute Abend die Leiter und den Schlüssel. Danke für deine Hilfe!
+      preguntas:
+        - {tipo: elegir, enunciado: "Was soll Mia tun?", opciones: ["die Blumen gießen", "auf den Hund aufpassen", "nach Italien fahren"], correcta: 0}
+        - {tipo: vf, enunciado: "Mia hat keine Zeit für den Gefallen.", correcta: false}
+        - {tipo: elegir, enunciado: "Was braucht Mia von Jonas?", opciones: ["seine Leiter", "sein Auto", "seine Lampe"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Hallo! Du siehst müde aus. Kann ich etwas für dich tun?"
+      es: "¡Hola! Pareces cansado. ¿Puedo hacer algo por ti?"
+      pide: "Pídele un favor con «Könntest du …?»."
+      modelo: "Ja, könntest du bitte meine Tasche tragen?"
+    - id: r2
+      tipo: responder
+      pregunta: "Könntest du am Wochenende auf meinen Hund aufpassen?"
+      es: "¿Podrías cuidar de mi perro el fin de semana?"
+      pide: "Acepta, o di que no y explica por qué."
+      modelo: "Ja, selbstverständlich! Ich habe am Wochenende Zeit."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich fahre in den Urlaub. Wer gießt meine Blumen?"
+      es: "Me voy de vacaciones. ¿Quién riega mis flores?"
+      pide: "Ofrécete a hacerlo."
+      modelo: "Ich kann deine Blumen gießen. Kein Problem!"
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Te vas de viaje una semana y necesitas ayuda de tu vecino.
+      rol_tutor: >-
+        Du bist Herr Wagner, der Nachbar des Lerners, nett, aber ein bisschen neugierig. Der Lerner klingelt bei dir und
+        möchte einen Gefallen. Frag, wohin er fährt, wie lange, und was genau du tun sollst (Blumen, Post, Tier). Bitte
+        ihn am Ende auch um einen Gefallen: Könnten Sie mir Ihr Fahrrad leihen? Sieze den Lerner.
+      objetivos:
+        - {id: saludo, texto: "Saluda y di que necesitas un favor (einen Gefallen)"}
+        - {id: pedir, texto: "Pide algo con Könnten Sie …? o Würden Sie …?"}
+        - {id: detalle, texto: "Explica cuándo te vas y qué hay que hacer"}
+        - {id: responder, texto: "Responde a lo que él te pide"}

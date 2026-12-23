@@ -1,0 +1,122 @@
+id: a2.2-u1-l1
+titulo: "Das ist eine helle Wohnung."
+objetivos:
+  - Describir un piso con adjetivos delante del nombre
+  - Usar las terminaciones del adjetivo cuando es el sujeto (nominativo)
+vocabulario: [altbau, neubau, stadtteil, gegend, keller, gemuetlich, haesslich, moebliert, renoviert, breit]
+
+gramatica:
+  tema: adjektiv-nominativ
+  teoria:
+    - id: t1
+      titulo: "Delante del nombre, el adjetivo cambia"
+      texto: |
+        Después de *sein* el adjetivo no cambia: *Die Wohnung ist **hell***. Pero **delante del nombre**
+        siempre lleva terminación: *die hell**e** Wohnung*. Con **der, die, das** es fácil: siempre **-e**.
+      cabecera: ["", "con der / die / das", "español"]
+      tabla:
+        - ["der", "der groß**e** Balkon", "el balcón grande"]
+        - ["die", "die hell**e** Wohnung", "el piso luminoso"]
+        - ["das", "das ruhig**e** Zimmer", "la habitación tranquila"]
+        - ["plural", "die neu**en** Häuser", "las casas nuevas"]
+      ojo: "En plural, con *die*, la terminación es **-en**: *die neu**en** Häuser*."
+      check:
+        pregunta: "Die ___ Wohnung kostet 900 Euro."
+        opciones: ["helle", "hell", "hellen"]
+        correcta: 0
+        explicacion: "Delante del nombre, con *die* en singular: **-e**."
+    - id: t2
+      titulo: "Con ein / eine: el adjetivo muestra el género"
+      texto: |
+        *Ein* no dice si la palabra es *der* o *das*. Por eso lo dice **el adjetivo**: copia la última letra
+        de *de**r***, *di**e*** o *da**s***.
+      cabecera: ["", "con ein / eine", "español"]
+      tabla:
+        - ["de**r**", "ein groß**er** Balkon", "un balcón grande"]
+        - ["di**e**", "eine hell**e** Wohnung", "un piso luminoso"]
+        - ["da**s**", "ein ruhig**es** Zimmer", "una habitación tranquila"]
+        - ["plural", "keine neu**en** Häuser", "ninguna casa nueva"]
+      ojo: "*mein, dein, kein…* funcionan igual que *ein*: *mein neu**er** Schrank*."
+      check:
+        pregunta: "Das ist ein ___ Zimmer. (das Zimmer)"
+        opciones: ["gemütliches", "gemütlicher", "gemütliche"]
+        correcta: 0
+        explicacion: "*da**s** Zimmer* → *ein gemütlich**es** Zimmer*."
+    - id: t3
+      titulo: "Hablar de un piso"
+      texto: |
+        Con *Das ist…* la palabra va en nominativo, así que valen las dos tablas de antes. Un **Altbau** es un
+        edificio antiguo (techos altos, mucho encanto) y un **Neubau**, uno nuevo.
+      ejemplos:
+        - {de: "Das ist ein schöner Altbau.", es: "Es un edificio antiguo bonito."}
+        - {de: "Das ist eine ruhige Gegend.", es: "Es una zona tranquila."}
+        - {de: "Der alte Keller ist dunkel.", es: "El sótano viejo es oscuro."}
+        - {de: "Die renovierte Küche ist sehr schön.", es: "La cocina reformada es muy bonita."}
+      check:
+        pregunta: "Das ist ein ___ Neubau. (der Neubau)"
+        opciones: ["moderner", "modernes", "moderne"]
+        correcta: 0
+        explicacion: "*de**r** Neubau* → *ein modern**er** Neubau*."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Die [große; groß] Küche ist schön, aber das [kleine; klein] Bad ist dunkel."}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Das ist ein ___ Stadtteil. (der)", opciones: ["ruhiger", "ruhiges", "ruhige"], correcta: 0, explicacion: "*de**r** Stadtteil* → **ruhiger**."}
+    - {id: e3, tipo: huecos, teoria: t2, texto: "Das ist eine [renovierte; renoviert] Wohnung und ein [breites; breit] Bett (das)."}
+    - {id: e4, tipo: ordenar, teoria: t3, fichas: ["Das", "ist", "eine", "sehr", "ruhige", "Gegend"], soluciones: ["Das ist eine sehr ruhige Gegend."]}
+    - {id: e5, tipo: elegir, teoria: t1, pregunta: "Die Wohnung ist ___.", opciones: ["möbliert", "möblierte", "möblierten"], correcta: 0, explicacion: "Después de *sein*, sin terminación."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Die ___ Häuser sind teuer.", opciones: ["neuen", "neue", "neues"], correcta: 0, explicacion: "Plural con *die*: **-en**."}
+    - {id: e7, tipo: huecos, teoria: t2, texto: "Mein [neuer; neu] Schreibtisch (der) ist groß. Das ist ein [hässliches; hässlich] Sofa (das)!"}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Zwei Wohnungen
+      texto: |
+        Eva: Wie findest du die Wohnung in der Gartenstraße?
+        Paul: Das ist ein schöner Altbau. Die renovierte Küche ist toll!
+        Eva: Ja, aber das kleine Bad ist hässlich. Und der Neubau am Park?
+        Paul: Das ist eine moderne Wohnung, aber sie ist nicht gemütlich.
+        Eva: Die ruhige Gegend gefällt mir. Und der große Balkon auch!
+        Paul: Der Altbau ist günstiger. Hm, das ist nicht einfach!
+      preguntas:
+        - {tipo: vf, enunciado: "Der Altbau hat eine renovierte Küche.", correcta: true}
+        - {tipo: elegir, enunciado: "Wie findet Eva das Bad im Altbau?", opciones: ["hässlich", "modern", "gemütlich"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was gefällt Eva am Neubau?", opciones: ["der große Balkon", "die alte Küche", "der Preis"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was für eine Wohnung hast du?"
+      es: "¿Qué tipo de piso tienes?"
+      pide: "Descríbelo con un adjetivo delante (eine helle Wohnung)."
+      modelo: "Ich habe eine kleine, gemütliche Wohnung."
+    - id: r2
+      tipo: responder
+      pregunta: "Ist deine Gegend ruhig oder laut?"
+      es: "¿Tu zona es tranquila o ruidosa?"
+      pide: "Responde con «Das ist eine … Gegend»."
+      modelo: "Das ist eine ruhige Gegend."
+    - id: r3
+      tipo: responder
+      pregunta: "Wohnst du in einem Altbau oder in einem Neubau?"
+      es: "¿Vives en un edificio antiguo o en uno nuevo?"
+      pide: "Di cuál y cómo es."
+      modelo: "Mein Haus ist ein schöner Altbau."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Un amigo busca piso y te pregunta cómo es el tuyo y cómo es tu barrio.
+      rol_tutor: >-
+        Du bist Paul, ein Freund des Lerners, und suchst eine Wohnung. Frag, wie die Wohnung des Lerners ist, ob es ein
+        Altbau oder ein Neubau ist und wie die Gegend ist. Benutze Adjektive vor dem Nomen: ein großer Balkon, eine
+        ruhige Gegend. Erzähl auch kurz von deiner hässlichen alten Wohnung. Duze den Lerner.
+      objetivos:
+        - {id: piso, texto: "Describe tu piso con un adjetivo delante del nombre (eine helle Wohnung)"}
+        - {id: parte, texto: "Describe una parte de la casa (ein großer Balkon, ein kleines Bad…)"}
+        - {id: zona, texto: "Di cómo es tu zona (eine ruhige Gegend)"}

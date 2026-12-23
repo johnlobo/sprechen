@@ -1,0 +1,122 @@
+id: a2.2-u3-l2
+titulo: "Ich hätte gern einen Termin."
+objetivos:
+  - Pedir un servicio o una cita con educación
+  - Usar hätte gern y wäre
+  - Preguntar cuánto tarda una reparación
+vocabulario: [haette-gern, waere, wunsch, bestellen, reparieren, reparatur, friseur, haar, schneiden, dauern]
+
+gramatica:
+  tema: konjunktiv-haette-waere
+  teoria:
+    - id: t1
+      titulo: "Ich hätte gern… = querría"
+      texto: |
+        Para pedir algo en una tienda o por teléfono, **Ich hätte gern…** + acusativo es la frase más útil. Es
+        *hatte* con diéresis.
+      cabecera: ["persona", "forma", "ejemplo"]
+      tabla:
+        - ["ich", "h**ä**tte gern", "Ich hätte gern einen Termin."]
+        - ["du", "h**ä**ttest gern", "Was hättest du gern?"]
+        - ["wir", "h**ä**tten gern", "Wir hätten gern zwei Kaffee."]
+        - ["Sie", "h**ä**tten gern", "Was hätten Sie gern?"]
+      ojo: "*Ich h**a**tte einen Termin* = tenía una cita. *Ich h**ä**tte gern einen Termin* = querría una cita."
+      check:
+        pregunta: "Guten Tag, ich ___ gern einen Kaffee."
+        opciones: ["hätte", "hatte", "habe"]
+        correcta: 0
+        explicacion: "Para pedir: **hätte** gern."
+    - id: t2
+      titulo: "wäre: sería, estaría"
+      texto: |
+        **wäre** es *war* con diéresis y **-e**. Se usa para proponer o preguntar si algo va bien.
+      ejemplos:
+        - {de: "Wäre Dienstag möglich?", es: "¿Sería posible el martes?"}
+        - {de: "Das wäre sehr nett.", es: "Sería muy amable (por su parte)."}
+        - {de: "Um zehn Uhr wäre besser.", es: "A las diez sería mejor."}
+        - {de: "Wann hätten Sie Zeit?", es: "¿Cuándo tendría tiempo?"}
+      check:
+        pregunta: "___ Freitag um neun möglich?"
+        opciones: ["Wäre", "Hätte", "War"]
+        correcta: 0
+        explicacion: "*möglich **sein*** → **wäre** möglich."
+    - id: t3
+      titulo: "En la peluquería y en el taller"
+      texto: |
+        **Wie lange dauert das?** pregunta cuánto tarda. El sujeto es siempre la cosa (*das*, *die Reparatur*),
+        nunca la persona.
+      ejemplos:
+        - {de: "Mein Handy ist kaputt. Könnten Sie es reparieren?", es: "Mi móvil está roto. ¿Podría repararlo?"}
+        - {de: "Wie lange dauert die Reparatur?", es: "¿Cuánto tarda la reparación?"}
+        - {de: "Einmal Haare schneiden, bitte.", es: "Un corte de pelo, por favor."}
+        - {de: "Ich möchte ein Buch bestellen.", es: "Quiero encargar un libro."}
+      check:
+        pregunta: "Die Reparatur ___ zwei Tage."
+        opciones: ["dauert", "dauern", "macht"]
+        correcta: 0
+        explicacion: "**dauern** = tardar, durar."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich [hätte; querría] gern ein Brot. Und was [hätten; querría] Sie gern?"}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "Montag passt mir nicht. ___ Mittwoch möglich?", opciones: ["Wäre", "Wären", "Hätte"], correcta: 0, explicacion: "Un día, singular: **wäre**."}
+    - {id: e3, tipo: ordenar, teoria: t1, fichas: ["Wir", "hätten", "gern", "einen Tisch", "am Fenster"], soluciones: ["Wir hätten gern einen Tisch am Fenster."]}
+    - {id: e4, tipo: elegir, teoria: t1, pregunta: "Letzte Woche ___ ich einen Termin beim Friseur.", opciones: ["hatte", "hätte", "wäre"], correcta: 0, explicacion: "*Letzte Woche* → pasado: **hatte**."}
+    - {id: e5, tipo: huecos, teoria: t3, texto: "Könnten Sie mein Fahrrad [reparieren; reparar]? Wie lange [dauert; tardar] das?"}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "Könnten Sie mir helfen? Das ___ sehr nett.", opciones: ["wäre", "hätte", "würde"], correcta: 0, explicacion: "*nett **sein*** → **wäre**."}
+    - {id: e7, tipo: ordenar, teoria: t3, fichas: ["Wie lange", "dauert", "die Reparatur"], soluciones: ["Wie lange dauert die Reparatur?"]}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Beim Friseur anrufen
+      texto: |
+        Friseur: Salon Schön, guten Tag. Was kann ich für Sie tun?
+        Frau Lopez: Guten Tag. Ich hätte gern einen Termin, einmal Haare schneiden.
+        Friseur: Gern. Wäre Donnerstag um elf Uhr möglich?
+        Frau Lopez: Am Vormittag muss ich leider arbeiten. Hätten Sie am Nachmittag Zeit?
+        Friseur: Ja, um halb fünf.
+        Frau Lopez: Perfekt. Wie lange dauert das und was kostet es?
+        Friseur: Es dauert 45 Minuten und kostet 38 Euro.
+      preguntas:
+        - {tipo: elegir, enunciado: "Wann ist der Termin?", opciones: ["um 16:30 Uhr", "um 11 Uhr", "um 17:30 Uhr"], correcta: 0}
+        - {tipo: vf, enunciado: "Frau Lopez hat am Vormittag Zeit.", correcta: false}
+        - {tipo: elegir, enunciado: "Wie lange dauert der Termin?", opciones: ["45 Minuten", "38 Minuten", "eine Stunde"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Salon Schön, guten Tag. Was kann ich für Sie tun?"
+      es: "Salón Schön, buenos días. ¿En qué puedo ayudarle?"
+      pide: "Pide una cita con «Ich hätte gern …»."
+      modelo: "Guten Tag, ich hätte gern einen Termin am Freitag."
+    - id: r2
+      tipo: responder
+      pregunta: "Wäre Montag um neun Uhr möglich?"
+      es: "¿Sería posible el lunes a las nueve?"
+      pide: "Di que no puedes y propón otra hora con «wäre»."
+      modelo: "Leider nicht. Um zwölf Uhr wäre besser."
+    - id: r3
+      tipo: responder
+      pregunta: "Was ist denn mit Ihrem Handy?"
+      es: "¿Qué le pasa a su móvil?"
+      pide: "Di que está roto y pregunta cuánto tarda la reparación."
+      modelo: "Es ist kaputt. Wie lange dauert die Reparatur?"
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Llevas algo roto (el móvil, la bici…) a un taller y pides que te lo reparen.
+      rol_tutor: >-
+        Du arbeitest in einem kleinen Geschäft für Reparaturen. Begrüße den Kunden mit «Was kann ich für Sie tun?». Frag,
+        was kaputt ist und seit wann. Die Reparatur kostet 45 Euro und dauert drei Tage: nur auf Nachfrage. Frag, wann er
+        es abholen möchte: «Wäre Freitag möglich?» Freitag geht nur bis 13 Uhr. Sieze den Kunden.
+      objetivos:
+        - {id: problema, texto: "Explica qué está roto"}
+        - {id: pedir, texto: "Pide la reparación con educación (Könnten Sie …? / Ich hätte gern …)"}
+        - {id: tiempo, texto: "Pregunta cuánto tarda y cuánto cuesta"}
+        - {id: recoger, texto: "Acuerda cuándo lo recoges"}

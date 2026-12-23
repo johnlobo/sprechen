@@ -1,0 +1,107 @@
+id: a2.2-u1-l4
+titulo: "Repaso: Die Besichtigung"
+repaso: true
+objetivos:
+  - Visitar un piso, opinar y hacer preguntas
+  - Repasar las terminaciones del adjetivo
+vocabulario: [besichtigung, mietvertrag, vermieter, kaution, stadtteil, moebliert, gemuetlich, einziehen, sofort, nachbar, erlaubt]
+
+gramatica:
+  tema: repaso-adjektive
+  teoria:
+    - id: t1
+      titulo: "Resumen: las terminaciones con ein"
+      texto: |
+        Si solo aprendes una tabla, que sea esta. Solo hay cinco formas especiales; todo lo demás es **-en**.
+      cabecera: ["", "der", "die", "das"]
+      tabla:
+        - ["nominativo", "ein groß**er**", "eine groß**e**", "ein groß**es**"]
+        - ["acusativo", "einen groß**en**", "eine groß**e**", "ein groß**es**"]
+        - ["dativo", "einem groß**en**", "einer groß**en**", "einem groß**en**"]
+      ojo: "Con *der / die / das* solo hay **-e** o **-en**: *der große, die große, das große*; lo demás, **-en**."
+      check:
+        pregunta: "Ich wohne in einem ___ Haus mit einem ___ Garten."
+        opciones: ["alten … kleinen", "altes … kleiner", "alte … kleine"]
+        correcta: 0
+        explicacion: "Los dos en dativo: **-en**."
+    - id: t2
+      titulo: "En la visita: opinar y decidir"
+      texto: |
+        Primero di lo que te gusta, luego lo que no, y al final pregunta por el contrato.
+      ejemplos:
+        - {de: "Die helle Küche gefällt mir sehr gut.", es: "La cocina luminosa me gusta mucho."}
+        - {de: "Leider hat die Wohnung kein großes Bad.", es: "Por desgracia, el piso no tiene un baño grande."}
+        - {de: "Ich nehme die Wohnung.", es: "Me quedo con el piso."}
+        - {de: "Wann kann ich den Mietvertrag unterschreiben?", es: "¿Cuándo puedo firmar el contrato de alquiler?"}
+      check:
+        pregunta: "Der ___ Balkon gefällt mir."
+        opciones: ["große", "großer", "großen"]
+        correcta: 0
+        explicacion: "*Der Balkon* es el sujeto: *der groß**e***."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Das ist ein [schöner; schön] Balkon (der). Ich möchte einen [schönen; schön] Balkon."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Wir suchen ein ___ Haus in einem ___ Stadtteil.", opciones: ["kleines … ruhigen", "kleinen … ruhigen", "kleines … ruhiger"], correcta: 0, explicacion: "*das Haus* → **kleines**; dativo → **ruhigen**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Die", "neuen", "Nachbarn", "sind", "sehr", "nett"], soluciones: ["Die neuen Nachbarn sind sehr nett."]}
+    - {id: e4, tipo: huecos, teoria: t1, texto: "Das [alte; alt] Bad ist klein, aber wir haben eine [moderne; modern] Küche."}
+    - {id: e5, tipo: elegir, teoria: t2, pregunta: "Ich möchte ___ unterschreiben.", opciones: ["den neuen Mietvertrag", "der neue Mietvertrag", "dem neuen Mietvertrag"], correcta: 0, explicacion: "Acusativo masculino: *den neu**en***."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Hast du ___ Möbel?", opciones: ["neue", "neuen", "neues"], correcta: 0, explicacion: "Plural sin artículo: **-e**."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Meine [neue; neu] Nachbarin hat einen [großen; groß] Hund (der)."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine E-Mail an Lisa
+      texto: |
+        Liebe Lisa,
+        gestern hatte ich eine Besichtigung in einem schönen Stadtteil. Die Wohnung hat zwei helle Zimmer und
+        eine gemütliche Küche. Der kleine Balkon ist auch toll.
+        Leider ist das alte Bad ziemlich dunkel und es gibt keinen Aufzug.
+        Der Vermieter ist nett und die Miete ist nicht hoch. Ich kann sofort einziehen, deshalb
+        unterschreibe ich morgen den Mietvertrag!
+        Kannst du mir im Mai mit dem Umzug helfen?
+        Viele Grüße, Jan
+      preguntas:
+        - {tipo: elegir, enunciado: "Was gefällt Jan nicht?", opciones: ["das dunkle Bad", "der kleine Balkon", "die helle Küche"], correcta: 0}
+        - {tipo: vf, enunciado: "Jan nimmt die Wohnung.", correcta: true}
+        - {tipo: elegir, enunciado: "Was möchte Jan von Lisa?", opciones: ["Hilfe beim Umzug", "ihre alten Möbel", "Geld für die Kaution"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Wie gefällt Ihnen die Wohnung?"
+      es: "¿Qué le parece el piso?"
+      pide: "Di algo que te gusta, con un adjetivo delante."
+      modelo: "Die helle Küche gefällt mir sehr gut."
+    - id: r2
+      tipo: responder
+      pregunta: "Haben Sie noch Fragen?"
+      es: "¿Tiene más preguntas?"
+      pide: "Pregunta cuándo puedes entrar a vivir."
+      modelo: "Ja, wann kann ich einziehen?"
+    - id: r3
+      tipo: responder
+      pregunta: "Möchten Sie die Wohnung nehmen?"
+      es: "¿Quiere quedarse con el piso?"
+      pide: "Decide y di por qué."
+      modelo: "Ja, ich nehme die Wohnung, weil sie in einer ruhigen Gegend liegt."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Visitas un piso con la propietaria. Opina, pregunta y decide si te lo quedas.
+      rol_tutor: >-
+        Du bist Frau Albrecht, Vermieterin, und zeigst dem Lerner eine Wohnung: ein helles Wohnzimmer, eine moderne
+        Küche, ein kleines dunkles Bad, einen Balkon. Frag bei jedem Zimmer, wie es ihm gefällt. Frag nach Beruf und
+        Familie. Miete 820 Euro warm, Kaution 1500 Euro, frei ab Mai: nur auf Nachfrage. Frag am Ende, ob er die
+        Wohnung nimmt. Sieze den Lerner.
+      objetivos:
+        - {id: gusta, texto: "Di qué te gusta (Die helle … gefällt mir)"}
+        - {id: nogusta, texto: "Di algo que no te gusta"}
+        - {id: preguntas, texto: "Haz dos preguntas (alquiler, fianza, vecinos, mascotas…)"}
+        - {id: decidir, texto: "Di si te lo quedas y por qué"}

@@ -1,0 +1,123 @@
+id: a2.2-u3-l3
+titulo: "Du solltest das probieren!"
+objetivos:
+  - Dar un consejo con sollte
+  - Proponer y ofrecer algo
+  - Aceptar o rechazar una invitación
+vocabulario: [sollte, rat, vorschlag, idee, anbieten, einladen, einladung, feiern, party, probieren]
+
+gramatica:
+  tema: konjunktiv-sollte
+  teoria:
+    - id: t1
+      titulo: "sollte: deberías"
+      texto: |
+        **Du solltest…** da un consejo. No lleva diéresis. El otro verbo va en infinitivo, al final.
+      cabecera: ["persona", "forma", "ejemplo"]
+      tabla:
+        - ["ich", "sollte", "Ich sollte mehr schlafen."]
+        - ["du", "solltest", "Du solltest zum Arzt gehen."]
+        - ["ihr", "solltet", "Ihr solltet den Kuchen probieren."]
+        - ["Sie", "sollten", "Sie sollten früh kommen."]
+      ojo: "*Du **sollst*** = te lo manda alguien. *Du **solltest*** = es solo un consejo mío."
+      check:
+        pregunta: "Consejo a un amigo cansado: Du ___ mehr schlafen."
+        opciones: ["solltest", "sollst", "sollte"]
+        correcta: 0
+        explicacion: "Consejo con *du*: **solltest**."
+    - id: t2
+      titulo: "Hacer propuestas"
+      texto: |
+        **Wir könnten…** propone algo sin insistir. Con **An deiner Stelle würde ich…** (yo en tu lugar…) das tu
+        opinión con mucho tacto.
+      ejemplos:
+        - {de: "Wir könnten zusammen kochen.", es: "Podríamos cocinar juntos."}
+        - {de: "An deiner Stelle würde ich mit ihr sprechen.", es: "Yo en tu lugar hablaría con ella."}
+        - {de: "Ich habe eine Idee.", es: "Tengo una idea."}
+        - {de: "Das ist ein guter Vorschlag.", es: "Es una buena propuesta."}
+      check:
+        pregunta: "An deiner Stelle ___ ich den Zug nehmen."
+        opciones: ["würde", "werde", "würdest"]
+        correcta: 0
+        explicacion: "*ich **würde*** + infinitivo."
+    - id: t3
+      titulo: "Invitar y ofrecer"
+      texto: |
+        **einladen** y **anbieten** son separables. *einladen* lleva acusativo (**dich**, a ti) y *anbieten*,
+        dativo (**dir**, a ti).
+      ejemplos:
+        - {de: "Ich lade dich zu meiner Party ein.", es: "Te invito a mi fiesta."}
+        - {de: "Kann ich dir etwas anbieten?", es: "¿Te puedo ofrecer algo?"}
+        - {de: "Danke für die Einladung!", es: "¡Gracias por la invitación!"}
+        - {de: "Ich würde gern kommen, aber ich muss arbeiten.", es: "Me gustaría ir, pero tengo que trabajar."}
+      ojo: "*du **lädst** ein, er **lädt** ein*: con diéresis."
+      check:
+        pregunta: "Ich lade ___ zum Essen ein."
+        opciones: ["dich", "dir", "du"]
+        correcta: 0
+        explicacion: "*einladen* + acusativo: **dich**."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Du [solltest; deberías] weniger arbeiten. Und ihr [solltet; deberíais] mehr Sport machen!"}
+    - {id: e2, tipo: elegir, teoria: t2, pregunta: "An deiner Stelle würde ich zum Arzt ___.", opciones: ["gehen", "gehe", "gegangen"], correcta: 0, explicacion: "*würde* + **infinitivo**."}
+    - {id: e3, tipo: ordenar, teoria: t2, fichas: ["Wir", "könnten", "am Samstag", "eine Party", "feiern"], soluciones: ["Wir könnten am Samstag eine Party feiern."]}
+    - {id: e4, tipo: elegir, teoria: t3, pregunta: "Kann ich ___ einen Kaffee anbieten?", opciones: ["dir", "dich", "du"], correcta: 0, explicacion: "*anbieten* + dativo: **dir**."}
+    - {id: e5, tipo: huecos, teoria: t3, texto: "Wir [laden; einladen] euch zu unserer Party [ein; einladen]."}
+    - {id: e6, tipo: elegir, teoria: t1, pregunta: "Der Kuchen ist lecker! Sie ___ ihn probieren.", opciones: ["sollten", "solltest", "sollte"], correcta: 0, explicacion: "Con *Sie*: **sollten**."}
+    - {id: e7, tipo: huecos, teoria: t2, texto: "Ich [würde; querría / haría] gern kommen, aber ich [muss; müssen] leider arbeiten."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Eine Party im Garten
+      texto: |
+        Lea: Ich habe am Samstag Geburtstag und möchte feiern. Hast du eine Idee?
+        Max: Wir könnten im Garten feiern. Es ist so schön warm!
+        Lea: Guter Vorschlag! Ich lade zwanzig Leute ein.
+        Max: Dann solltest du auch die Nachbarn einladen. Die Musik ist vielleicht laut.
+        Lea: Stimmt. Und das Essen?
+        Max: An deiner Stelle würde ich nur Getränke kaufen. Jeder Gast bringt einen Salat oder einen Kuchen mit.
+        Lea: Super Idee, danke!
+      preguntas:
+        - {tipo: elegir, enunciado: "Warum feiert Lea?", opciones: ["Sie hat Geburtstag.", "Sie hat eine neue Wohnung.", "Sie heiratet."], correcta: 0}
+        - {tipo: elegir, enunciado: "Warum soll sie die Nachbarn einladen?", opciones: ["Weil es vielleicht laut ist.", "Weil sie kochen können.", "Weil sie keinen Garten haben."], correcta: 0}
+        - {tipo: vf, enunciado: "Die Gäste bringen Essen mit.", correcta: true}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Ich bin immer so müde. Was soll ich tun?"
+      es: "Siempre estoy cansadísimo. ¿Qué hago?"
+      pide: "Dale un consejo con «Du solltest …»."
+      modelo: "Du solltest früher schlafen gehen."
+    - id: r2
+      tipo: responder
+      pregunta: "Was machen wir am Wochenende?"
+      es: "¿Qué hacemos el fin de semana?"
+      pide: "Haz una propuesta con «Wir könnten …»."
+      modelo: "Wir könnten zusammen kochen und einen Film sehen."
+    - id: r3
+      tipo: responder
+      pregunta: "Ich lade dich zu meiner Party ein! Kommst du am Samstag?"
+      es: "¡Te invito a mi fiesta! ¿Vienes el sábado?"
+      pide: "Da las gracias y acepta, o di por qué no puedes."
+      modelo: "Danke für die Einladung! Ich komme gern."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Una amiga quiere organizar una fiesta y te pide ideas y consejos.
+      rol_tutor: >-
+        Du bist Lea, eine Freundin des Lerners, und möchtest deinen Geburtstag feiern, aber du hast keine Ideen und nicht
+        viel Geld. Frag ihn nach Vorschlägen für Ort, Essen und Musik. Reagiere: Gute Idee! oder: Hm, das ist zu teuer.
+        Lade ihn am Ende ein und frag, was er mitbringen könnte. Duze den Lerner.
+      objetivos:
+        - {id: propuesta, texto: "Haz una propuesta (Wir könnten … / Du könntest …)"}
+        - {id: consejo, texto: "Da un consejo (Du solltest … / An deiner Stelle würde ich …)"}
+        - {id: invitacion, texto: "Responde a la invitación"}
+        - {id: ofrecer, texto: "Ofrécete a llevar o a hacer algo"}

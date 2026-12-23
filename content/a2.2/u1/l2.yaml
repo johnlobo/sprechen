@@ -1,0 +1,123 @@
+id: a2.2-u1-l2
+titulo: "Wir brauchen einen neuen Herd."
+objetivos:
+  - Decir qué muebles buscas o necesitas y cómo son
+  - Usar el adjetivo en acusativo (einen neuen Herd)
+vocabulario: [umzug, moebel, teppich, vorhang, sessel, herd, waschmaschine, spuelmaschine, gebraucht, nachbar, nachbarin]
+
+gramatica:
+  tema: adjektiv-akkusativ
+  teoria:
+    - id: t1
+      titulo: "En acusativo solo cambia el masculino"
+      texto: |
+        Con *suchen, brauchen, kaufen, haben…* la cosa va en acusativo. Solo cambia el masculino: el artículo
+        termina en **-en** y el adjetivo también.
+      cabecera: ["", "ein / eine", "der / die / das"]
+      tabla:
+        - ["masculino", "ein**en** neu**en** Herd", "d**en** neu**en** Herd"]
+        - ["femenino", "eine neu**e** Lampe", "die neu**e** Lampe"]
+        - ["neutro", "ein neu**es** Sofa", "das neu**e** Sofa"]
+        - ["plural", "keine neu**en** Stühle", "die neu**en** Stühle"]
+      ojo: "Truco: *ein**en*** + adjetivo en **-en**. Suenan igual al final: *ein**en** groß**en** Tisch*."
+      check:
+        pregunta: "Wir brauchen einen ___ Teppich."
+        opciones: ["neuen", "neuer", "neue"]
+        correcta: 0
+        explicacion: "Masculino en acusativo: *einen neu**en***."
+    - id: t2
+      titulo: "Plural sin artículo: -e"
+      texto: |
+        Cuando no hay artículo en plural, el adjetivo termina en **-e**, como *di**e***. También después de un
+        número.
+      cabecera: ["con artículo", "sin artículo"]
+      tabla:
+        - ["die neu**en** Möbel", "neu**e** Möbel"]
+        - ["meine alt**en** Stühle", "zwei alt**e** Stühle"]
+        - ["keine teur**en** Vorhänge", "teur**e** Vorhänge"]
+      ojo: "*teuer* pierde una *e*: *teu**r**e Möbel*. Y *hoch* cambia: *ein ho**h**er Preis*."
+      check:
+        pregunta: "Ich suche ___ Möbel."
+        opciones: ["gebrauchte", "gebrauchten", "gebraucht"]
+        correcta: 0
+        explicacion: "Plural sin artículo: **-e**."
+    - id: t3
+      titulo: "¿Qué tipo de…? Was für ein…?"
+      texto: |
+        **Was für ein(e/en)…?** pregunta por el tipo de cosa. Se responde con *ein* + adjetivo.
+        **Welch-…?** pregunta por una concreta, y se responde con *der / die / das*.
+      ejemplos:
+        - {de: "Was für einen Sessel suchst du?", es: "¿Qué tipo de sillón buscas?"}
+        - {de: "Ich suche einen bequemen Sessel.", es: "Busco un sillón cómodo."}
+        - {de: "Welche Lampe nimmst du?", es: "¿Qué lámpara te llevas?"}
+        - {de: "Ich nehme die weiße Lampe.", es: "Me llevo la lámpara blanca."}
+      check:
+        pregunta: "Was für ___ Waschmaschine sucht ihr? — Eine kleine."
+        opciones: ["eine", "einen", "ein"]
+        correcta: 0
+        explicacion: "*die Waschmaschine* → *was für **eine***."
+
+pasos:
+  vocabulario:
+    - {tipo: tarjeta, modo: de-es}
+    - {tipo: tarjeta, modo: es-de}
+
+  gramatica:
+    - {id: e1, tipo: huecos, teoria: t1, texto: "Ich kaufe einen [neuen; neu] Herd (der) und eine [gebrauchte; gebraucht] Waschmaschine (die)."}
+    - {id: e2, tipo: elegir, teoria: t1, pregunta: "Hast du ein ___ Bett? (das)", opciones: ["großes", "großen", "großer"], correcta: 0, explicacion: "Neutro con *ein*: **-es**."}
+    - {id: e3, tipo: elegir, teoria: t1, pregunta: "Wir nehmen den ___ Teppich.", opciones: ["roten", "rote", "roter"], correcta: 0, explicacion: "*den* + **-en**."}
+    - {id: e4, tipo: ordenar, teoria: t3, fichas: ["Was", "für", "einen", "Sessel", "suchst", "du"], soluciones: ["Was für einen Sessel suchst du?"]}
+    - {id: e5, tipo: huecos, teoria: t2, texto: "Unser Nachbar verkauft zwei [alte; alt] Stühle. Wir kaufen keine [teuren; teuer] Möbel."}
+    - {id: e6, tipo: elegir, teoria: t2, pregunta: "In der Küche hängen ___ Vorhänge.", opciones: ["rote", "roten", "roter"], correcta: 0, explicacion: "Plural sin artículo: **-e**."}
+    - {id: e7, tipo: huecos, teoria: t1, texto: "Meine Nachbarin hat eine [neue; neu] Spülmaschine und ein [modernes; modern] Bad (das)."}
+
+  lectura:
+    - id: e8
+      tipo: texto
+      titulo: Der Umzug
+      texto: |
+        Liebe Nachbarn,
+        am Samstag ist unser Umzug und wir verkaufen ein paar Möbel:
+        einen großen Schrank (weiß, 80 Euro), zwei bequeme Sessel (zusammen 60 Euro) und eine gebrauchte
+        Waschmaschine (100 Euro, funktioniert sehr gut).
+        Den alten Teppich im Wohnzimmer bekommen Sie kostenlos!
+        Wir suchen auch etwas: Wer hat einen kleinen Herd für unsere neue Küche?
+        Familie Sommer, 2. Stock
+      preguntas:
+        - {tipo: vf, enunciado: "Die Waschmaschine ist kaputt.", correcta: false}
+        - {tipo: elegir, enunciado: "Was kostet nichts?", opciones: ["der alte Teppich", "der große Schrank", "die Sessel"], correcta: 0}
+        - {tipo: elegir, enunciado: "Was sucht Familie Sommer?", opciones: ["einen kleinen Herd", "eine neue Wohnung", "einen Kühlschrank"], correcta: 0}
+
+  hablar:
+    - id: r1
+      tipo: responder
+      pregunta: "Was für ein Sofa möchtest du?"
+      es: "¿Qué tipo de sofá quieres?"
+      pide: "Responde con ein + adjetivo."
+      modelo: "Ich möchte ein großes, bequemes Sofa."
+    - id: r2
+      tipo: responder
+      pregunta: "Was brauchst du für deine Wohnung?"
+      es: "¿Qué necesitas para tu casa?"
+      pide: "Di un mueble con un adjetivo (einen neuen …)."
+      modelo: "Ich brauche einen neuen Tisch."
+    - id: r3
+      tipo: responder
+      pregunta: "Kaufst du lieber neue oder gebrauchte Möbel?"
+      es: "¿Prefieres comprar muebles nuevos o de segunda mano?"
+      pide: "Responde y di por qué."
+      modelo: "Ich kaufe gebrauchte Möbel, weil sie günstiger sind."
+
+  conversacion:
+    - id: e9
+      tipo: conversacion
+      escenario: Te acabas de mudar y vas a una tienda de muebles de segunda mano.
+      rol_tutor: >-
+        Du bist Frau Lang und arbeitest in einem Geschäft für gebrauchte Möbel. Frag den Kunden, was er sucht, und mit
+        «Was für einen / eine / ein …?» nach Farbe und Größe. Biete zwei Möbel mit Preis an (zum Beispiel einen alten
+        Schrank für 70 Euro und einen modernen Schrank für 120 Euro) und frag, welchen er nimmt. Sieze den Kunden.
+      objetivos:
+        - {id: buscar, texto: "Di qué buscas con un adjetivo (Ich suche einen großen …)"}
+        - {id: detalle, texto: "Di de qué color o cómo lo quieres"}
+        - {id: precio, texto: "Pregunta el precio"}
+        - {id: elegir, texto: "Elige uno (Ich nehme den … / die … / das …)"}

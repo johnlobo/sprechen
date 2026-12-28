@@ -7,13 +7,14 @@ services:
     restart: unless-stopped
     # Con el usuario del servidor (ubuntu): el volumen de modelos le pertenece.
     user: "1000:1000"
-    # .env (chmod 600, no versionado): OPENROUTER_API_KEY
+    # .env (chmod 600, no versionado): OPENROUTER_API_KEY y GEMINI_API_KEY (2ª opción)
     env_file: .env
     environment:
       PB_URL: https://sprechen.apps.vps1.digitalpartners.es
       OLLAMA_URL: http://sprechen-ollama:11434
       OLLAMA_MODEL: qwen2.5:3b
       OPENROUTER_MODEL: anthropic/claude-haiku-5.5
+      GEMINI_MODEL: gemini-3.5-flash-lite   # si OpenRouter falla; después, Ollama
       TINYASR_URL: http://tinyasr:8080   # respuestas orales cortas; sin él, Vosk
     volumes:
       - models:/models          # Vosk y Piper (se descargan solos la primera vez)

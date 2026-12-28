@@ -12,7 +12,9 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 # Siempre el mismo contexto: si una petición pide otro, Ollama recarga el modelo (~6 s).
 OLLAMA_CTX = 4096
 OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "anthropic/claude-haiku-5.5")
-# Si OpenRouter no da el primer token en este tiempo, se usa Ollama.
+# Segunda opción si OpenRouter falla (sin GEMINI_API_KEY se salta)
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+# Si un motor de la nube no da el primer token en este tiempo, se pasa al siguiente.
 FIRST_TOKEN_TIMEOUT = float(os.getenv("FIRST_TOKEN_TIMEOUT", "6"))
 
 PIPER_VOICE = os.getenv("PIPER_VOICE", "de_DE-thorsten-medium")
@@ -32,3 +34,7 @@ MAX_TTS_CHARS = 600
 
 def openrouter_key() -> str | None:
     return os.getenv("OPENROUTER_API_KEY", "").strip() or None
+
+
+def gemini_key() -> str | None:
+    return os.getenv("GEMINI_API_KEY", "").strip() or None

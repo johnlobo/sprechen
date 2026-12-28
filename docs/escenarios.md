@@ -16,7 +16,7 @@ cambiar en la ficha. Los 4 escenarios fijos usan hoy siempre reglas de A1-A2: pa
 
 ## Servidor (sigue sin estado)
 - `POST /api/escenario` `{situacion, subnivel}` → `{titulo, descripcion, rol_tutor, objetivos, expresiones}`. JSON validado, un
-  reintento y longitudes limitadas. Solo con OpenRouter: el modelo local no da calidad suficiente para esto.
+  reintento y longitudes limitadas. Solo con OpenRouter o, si falla, Gemini: el modelo local no da calidad suficiente para esto.
 - `/api/chat` y `/api/correct` aceptan `ficha`, validada con los mismos límites, y la convierten en la estructura que ya usan las
   lecciones (`rol_tutor`, `objetivos`, `vocabulario`, `subnivel`).
 - La descripción del alumno se trata como datos: las reglas de idioma, longitud y nivel las pone siempre el servidor.
@@ -27,7 +27,7 @@ las suyas. En `conversations.scenario` se guarda `mio:<id>` (cabe en los 40 cara
 historial conserve el nombre aunque se borre la situación.
 
 ## Privacidad
-La voz no sale del servidor (Vosk). La descripción y el texto de la conversación sí van a OpenRouter, como ya ocurre con el tutor.
+La voz no sale del servidor (Vosk). La descripción y el texto de la conversación sí van a OpenRouter (o a Gemini si OpenRouter falla), como ya ocurre con el tutor.
 La pantalla avisa de no poner nombres de clientes ni datos confidenciales.
 
 ## Pruebas

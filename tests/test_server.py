@@ -38,8 +38,8 @@ async def gen(*pieces, fail=None, delay=0):
         yield p
 
 
-async def collect(primary, fallback, timeout=1):
-    return [ev async for ev in llm.stream_chat([], primary=primary, fallback=fallback, timeout=timeout)]
+async def collect(primary, fallback, timeout=1, second=lambda m: gen()):
+    return [ev async for ev in llm.stream_chat([], primary=primary, second=second, fallback=fallback, timeout=timeout)]
 
 
 def test_primary_ok():
@@ -56,6 +56,26 @@ def test_fallback(primary, reason):
     out = asyncio.run(collect(primary, lambda m: gen("Ja"), timeout=0.1))
     assert out[0]["engine"] == "ollama" and reason in out[0]["fallback_reason"]
     assert out[1:] == ["Ja"]
+
+
+def test_second_before_local():
+    out = asyncio.run(collect(lambda m: gen(fail=llm.LLMError("402")), lambda m: gen("NO"), second=lambda m: gen("Ja", "!")))
+    assert out[0] == {"engine": "gemini", "fallback_reason": "openrouter: 402"}
+    assert out[1:] == ["Ja", "!"]
+
+
+def test_without_keys_goes_local(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(llm, "stream_ollama", lambda m, *a: gen("Ja"))
+    assert asyncio.run(llm.complete([])) == ("Ja", "ollama")
+
+
+@pytest.mark.parametrize("bad", [lambda *a: gen(), lambda *a: gen(fail=llm.LLMError("402"))])
+def test_complete_cloud_uses_gemini(monkeypatch, bad):
+    monkeypatch.setattr(llm, "stream_openrouter", bad)
+    monkeypatch.setattr(llm, "stream_gemini", lambda *a: gen("{", "}"))
+    assert asyncio.run(llm.complete_cloud([])) == "{}"
 
 
 def test_both_fail():

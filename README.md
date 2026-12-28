@@ -6,7 +6,7 @@ Tutor de conversación por voz para practicar alemán de trabajo (nivel A1–A2)
 - **Login y datos:** app `sprechen` de LoboBase (PocketBase + Rauthy, grupo `sprechen-users`).
 - **Servicio de voz/IA** (`server/`, FastAPI, sin estado): transcripción con Vosk en streaming
   (y TinyASR en las respuestas orales cortas, si hay `TINYASR_URL`),
-  voz con Piper y tutor con OpenRouter (Claude Haiku 5.5) y Ollama local de respaldo. Sirve también la web.
+  voz con Piper y tutor con OpenRouter (Claude Haiku 5.5), Gemini si falla y Ollama local como último recurso. Sirve también la web.
 - **Web** (`web/`, Svelte + Vite): PWA con escenarios, conversación por voz, correcciones e historial.
 
 Diseño y mediciones de latencia: `doc/sprechen-diseno.md` y `doc/sprechen.md` en la carpeta de
@@ -18,7 +18,7 @@ infraestructura del servidor.
 |---|---|
 | `server/main.py` | Rutas: `/config.json`, `/ws/stt`, `/api/tts`, `/api/chat`, `/api/correct`, web |
 | `server/auth.py` | Valida el token de PocketBase (`auth-refresh`) con caché corta |
-| `server/llm.py` | OpenRouter → Ollama si falla o tarda en dar el primer token |
+| `server/llm.py` | OpenRouter → Gemini → Ollama: pasa al siguiente si falla o tarda en dar el primer token |
 | `server/prompts.py` | Escenarios, reglas del tutor y prompt de correcciones |
 | `server/voice.py` | Vosk (streaming), TinyASR (al terminar) y Piper |
 | `web/src/lib/` | Login por redirección, micrófono → WebSocket, reproducción en orden |
@@ -29,7 +29,7 @@ infraestructura del servidor.
 ## Desarrollo
 
 ```sh
-# Servicio (necesita PB_URL y, para el tutor, OPENROUTER_API_KEY)
+# Servicio (necesita PB_URL y, para el tutor, OPENROUTER_API_KEY y, opcional, GEMINI_API_KEY)
 MODELS_DIR=./models OLLAMA_URL=http://localhost:11434 \
   uvicorn server.main:app --port 8080
 # Web con recarga en caliente (redirige /api y /ws a :8080)

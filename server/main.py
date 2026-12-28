@@ -4,12 +4,13 @@ Rutas:
   GET  /config.json      URL de PocketBase para el navegador (no es secreto)
   GET  /healthz
   GET  /api/scenarios
-  WS   /ws/stt           Vosk en streaming. 1er mensaje: {"token": ..., "frases"?: [las esperadas]}; luego PCM 16 kHz; "end" al parar
+  WS   /ws/stt           Vosk en streaming. 1er mensaje: {"token": ..., "frases"?: [las esperadas], "preciso"?: true}; luego PCM 16 kHz;
+                         "end" al parar. Con preciso, el texto final es de TinyASR (Vosk de reserva)
   POST /api/tts          {text, speed} -> audio/wav (Piper)
   POST /api/escenario    {situacion, subnivel} -> ficha de una situación a medida (docs/escenarios.md)
   POST /api/chat         {scenario, correction_mode, messages, subnivel?, leccion+ejercicio? | ficha?} -> NDJSON en streaming
   POST /api/correct      {messages, leccion+ejercicio? | ficha?} -> {items, summary, engine, objetivos?}
-  POST /api/responder    {leccion, ejercicio, texto} -> {responde, corregida, explicacion}
+  POST /api/responder    {leccion, ejercicio, texto} -> {responde, leida, corregida, explicacion}
   GET  /api/curso        subniveles, unidades y lecciones (sin el contenido de cada lección)
   GET  /api/lexico       diccionario completo
   GET  /api/gramatica    ?ids=a,b -> temas de gramática para el repaso, con su teoría y sus ejercicios
@@ -21,6 +22,7 @@ import json
 import re
 import time
 from contextlib import asynccontextmanager
+from difflib import SequenceMatcher
 
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse, Response, StreamingResponse
@@ -214,6 +216,7 @@ async def ws_stt(ws: WebSocket):
         await ws.close(code=4401)
         return
     rec = await asyncio.to_thread(voice.StreamingRecognizer, hello.get("frases"))
+    pcm = bytearray() if hello.get("preciso") is True else None
     last = ""
     try:
         while True:
@@ -221,6 +224,8 @@ async def ws_stt(ws: WebSocket):
             if msg["type"] == "websocket.disconnect":
                 return
             if msg.get("bytes"):
+                if pcm is not None and len(pcm) <= config.MAX_PRECISE_SECONDS * 32000:
+                    pcm += msg["bytes"]
                 shown = await asyncio.to_thread(rec.feed, msg["bytes"])
                 if shown != last:
                     last = shown
@@ -228,7 +233,10 @@ async def ws_stt(ws: WebSocket):
             elif msg.get("text") == "end":
                 t0 = time.perf_counter()
                 text = await asyncio.to_thread(rec.finish)
-                await ws.send_json({"type": "final", "text": text, "ms": ms_since(t0)})
+                engine = "vosk"
+                if pcm is not None and (better := await voice.precise(bytes(pcm))):
+                    text, engine = better, "tinyasr"
+                await ws.send_json({"type": "final", "text": text, "engine": engine, "ms": ms_since(t0)})
                 await ws.close()
                 return
     except WebSocketDisconnect:
@@ -302,9 +310,69 @@ async def correct(request: Request, _uid: str = Depends(current_user)):
     return out
 
 
+UMLAUTS = str.maketrans("äöü", "aou")
+NUMBERS = """null . zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn
+achtzehn neunzehn zwanzig""".split()
+
+
 def same_words(a: str, b: str) -> bool:
-    """Iguales sin mirar mayúsculas ni puntuación (lo que el reconocimiento de voz no da)."""
-    return re.findall(r"\w+", a.lower()) == re.findall(r"\w+", b.lower())
+    """Iguales sin mirar mayúsculas, puntuación ni diéresis (lo que el reconocimiento de voz no da bien)."""
+    return re.findall(r"\w+", a.lower().translate(UMLAUTS)) == re.findall(r"\w+", b.lower().translate(UMLAUTS))
+
+
+def only_longer(said: str, fixed: str) -> bool:
+    """La corrección solo alarga una respuesta corta que ya estaba bien («In Madrid.» -> «Ich wohne in Madrid.») o añade
+    «Uhr» a la hora. No si falta algo en medio («Ich müde» -> «Ich bin müde»)."""
+    a, b = (re.findall(r"\w+", t.lower().translate(UMLAUTS)) for t in (said, fixed))
+    if a == [w for w in b if w != "uhr"]:
+        return True
+    return 0 < len(a) <= 3 and any(b[i:i + len(a)] == a for i in range(len(b)))
+
+
+def spell_numbers(text: str) -> str:
+    """«Um 8.» -> «Um acht.»: las cifras las escribe el reconocimiento, no el alumno. El 1 no (ein, eine, eins…)."""
+    return re.sub(r"(?<![\w.,:])([1-9]?\d)(?![\w%€]|[.,:]\d)",
+                  lambda m: NUMBERS[int(m[1])] if int(m[1]) <= 20 and m[1] != "1" else m[1], text)
+
+
+# Aquí un cambio nunca es «lo oyó mal»: es gramática (salvo que solo falte la diéresis)
+GRAMMAR_WORDS = set("""ich du er sie es wir ihr der die das den dem des ein eine einen einem einer eines mein dein sein
+kein keine keinen keinem keiner bin bist ist sind seid war waren habe hast hat haben habt hatte hatten""".split())
+# Lo que un hispanohablante pronuncia igual (o casi) y el reconocimiento confunde
+SOUNDS = [("sch", "s"), ("ch", "k"), ("ck", "k"), ("tz", "s"), ("ie", "i"), ("w", "b"), ("z", "s"), ("ß", "s"), ("c", "k"),
+          ("g", "k"), ("d", "t"), ("v", "f"), ("h", "")]
+
+
+def sounds_like(x: str, y: str) -> bool:
+    """¿Es y lo que el alumno dijo, y x lo que oyó el micrófono? No, si el cambio parece gramatical."""
+    x, y = (re.sub(r"\W", "", w.lower()).translate(UMLAUTS) for w in (x, y))
+    if x == y:
+        return True
+    if not x or not y or x in GRAMMAR_WORDS or y in GRAMMAR_WORDS or (x[:2] == y[:2] == "ge"):
+        return False
+    same = next((i for i, (p, q) in enumerate(zip(x, y)) if p != q), min(len(x), len(y)))
+    if same >= max(1, min(len(x), len(y)) - 2):     # solo cambia el final: es una terminación
+        return False
+    for a, b in SOUNDS:
+        x, y = x.replace(a, b), y.replace(a, b)
+    x, y = (re.sub(r"(.)\1", r"\1", w) for w in (x, y))
+    if x != y and x.replace("e", "i") == y.replace("e", "i"):      # nehmt / nimmt: cambio de vocal del verbo
+        return False
+    return abs(len(x) - len(y)) <= 1 and SequenceMatcher(None, x, y).ratio() >= 0.75
+
+
+def heard_as(text: str, fixed: str) -> str:
+    """La respuesta con las palabras mal oídas («bone») cambiadas por las de la corrección («wohne»).
+    Los errores de verdad se quedan: si el resultado es igual que la corrección, no había ninguno."""
+    a, b = text.split(), fixed.split()
+    key = [[re.sub(r"\W", "", w.lower()) for w in ws] for ws in (a, b)]
+    out = []
+    for op, i1, i2, j1, j2 in SequenceMatcher(None, *key, autojunk=False).get_opcodes():
+        if op == "replace" and i2 - i1 == j2 - j1:
+            out += [y if sounds_like(x, y) else x for x, y in zip(a[i1:i2], b[j1:j2])]
+        else:
+            out += a[i1:i2]
+    return " ".join(out)
 
 
 @app.post("/api/responder")
@@ -314,7 +382,7 @@ async def responder(request: Request, _uid: str = Depends(current_user)):
     ex = content.oral_question(CURSO, str(body.get("leccion", "")), str(body.get("ejercicio", "")))
     if not ex:
         raise HTTPException(404, "Ejercicio no encontrado")
-    text = str(body.get("texto", "")).strip()[:500]
+    text = spell_numbers(str(body.get("texto", "")).strip()[:500])
     if not text:
         raise HTTPException(400, "Respuesta vacía")
     data = None
@@ -331,12 +399,13 @@ async def responder(request: Request, _uid: str = Depends(current_user)):
     if data is None:
         raise HTTPException(502, "No se pudo corregir tu respuesta")
     fixed = str(data.get("corregida") or "").strip()[:500]
-    if not data["responde"] or same_words(fixed, text):
+    said = heard_as(text, fixed) if fixed else text
+    if not data["responde"] or same_words(fixed, said) or only_longer(said, fixed):
         fixed = ""
     note = str(data.get("explicacion") or "").strip()[:500]
     # Al modelo se le escapan mayúsculas y comas, que en una respuesta hablada no vienen a cuento: fuera esa frase
     note = " ".join(p for p in re.split(r"(?<=[.;])\s+", note) if not re.search(r"mayúscula|\bcomas?\b", p, re.I))
-    return {"responde": data["responde"], "corregida": fixed, "explicacion": note if fixed or not data["responde"] else ""}
+    return {"responde": data["responde"], "leida": said, "corregida": fixed, "explicacion": note if fixed or not data["responde"] else ""}
 
 
 # La web compilada (SPA con rutas en el #, así que no hace falta reescribir rutas)

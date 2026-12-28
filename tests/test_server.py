@@ -352,11 +352,15 @@ def test_responder(client, monkeypatch):
     body = {"leccion": "a1.1-u1-l1", "ejercicio": "r1", "texto": "ich heißen ana"}
     answers.append('{"responde": true, "corregida": "Ich heiße Ana.", "explicacion": "Con «ich», «heiße»."}')
     assert client.post("/api/responder", json=body).json() == {
-        "responde": True, "corregida": "Ich heiße Ana.", "explicacion": "Con «ich», «heiße»."}
+        "responde": True, "leida": "ich heißen ana", "corregida": "Ich heiße Ana.", "explicacion": "Con «ich», «heiße»."}
     # si solo cambian mayúsculas y puntuación, no hay nada que corregir
     answers.append('{"responde": true, "corregida": "Ich heiße Ana.", "explicacion": "Mayúscula."}')
     r = client.post("/api/responder", json={**body, "texto": "ich heiße ana"}).json()
-    assert r == {"responde": True, "corregida": "", "explicacion": ""}
+    assert r == {"responde": True, "leida": "ich heiße ana", "corregida": "", "explicacion": ""}
+    # lo mal oído no es un error del alumno
+    answers.append('{"responde": true, "corregida": "Ich möchte Kaffee.", "explicacion": "Con diéresis."}')
+    r = client.post("/api/responder", json={**body, "texto": "Ich mochte Cafe."}).json()
+    assert r == {"responde": True, "leida": "Ich möchte Kaffee.", "corregida": "", "explicacion": ""}
     answers.append('{"responde": true, "corregida": "Ich wohne in Köln.", "explicacion": "Köln va con mayúscula."}')
     assert client.post("/api/responder", json=body).json()["explicacion"] == ""
     # de una explicación útil solo se quita la frase sobre mayúsculas
@@ -368,6 +372,40 @@ def test_responder(client, monkeypatch):
     assert client.post("/api/responder", json={**body, "texto": " "}).status_code == 400
     assert client.post("/api/responder", json={**body, "ejercicio": "e9"}).status_code == 404
     assert client.post("/api/responder", json={**body, "leccion": "nada"}).status_code == 404
+
+
+def test_spell_numbers():
+    from server.main import spell_numbers
+    assert spell_numbers("Um 8. Ich habe 2 Kinder und 15 Euro") == "Um acht. Ich habe zwei Kinder und fünfzehn Euro"
+    for t in ("1 Kaffee", "Um 8:30 Uhr", "3,50 Euro", "Am 3.12.", "45 Jahre", "01"):
+        assert spell_numbers(t) == t
+
+
+def test_only_longer():
+    from server.main import only_longer
+    assert only_longer("In Madrid.", "Ich wohne in Madrid.") and only_longer("Mein Zug fährt um acht.", "Mein Zug fährt um acht Uhr.")
+    for said, fixed in (("Ich müde.", "Ich bin müde."), ("In das Büro.", "Ich arbeite im Büro."), ("Ich gestern gearbeitet habe.", "Ich habe gestern gearbeitet.")):
+        assert not only_longer(said, fixed)
+
+
+def test_heard_as():
+    from server.main import heard_as
+    for text, read, out in [
+        ("Ich kame aus Spanien und bone in Madrid.", "Ich komme aus Spanien und wohne in Madrid.", None),
+        ("Mein Such fährt um 8.", "Mein Zug fährt um 8.", None),
+        ("Ich hatte gern einen Termin.", "Ich hätte gern einen Termin.", None),
+        ("Meine Sweste trinkt Cafe.", "Meine Schwester trinkt Kaffee.", None),
+        ("Meine Sweste arbeite in ein Büro.", "Meine Schwester arbeitet in einem Büro.", "Meine Schwester arbeite in ein Büro."),
+        ("Ich habe Wasser getrinkt.", "Ich habe Wasser getrunken.", "Ich habe Wasser getrinkt."),
+        ("Er nehmt den Bus.", "Er nimmt den Bus.", "Er nehmt den Bus."),
+        ("Ich mag mein Auto.", "Ich mag mein Haus.", "Ich mag mein Auto."),
+        # terminaciones, artículos, auxiliar o palabras de más: se queda lo que dijo
+        ("Ich wohnen in Madrid.", "Ich wohne in Madrid.", "Ich wohnen in Madrid."),
+        ("Ich mochte ein Kaffee.", "Ich möchte einen Kaffee.", "Ich möchte ein Kaffee."),
+        ("Ich habe gefahren.", "Ich bin gefahren.", "Ich habe gefahren."),
+        ("In Madrid.", "Ich wohne in Madrid.", "In Madrid."),
+        ("Ja.", "", "Ja.")]:
+        assert heard_as(text, read) == (out or read), text
 
 
 def test_content_responder_incompleto(tmp_path):

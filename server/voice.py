@@ -1,10 +1,13 @@
 """Voz local: Vosk (STT en streaming) y Piper (TTS). Los modelos se descargan al volumen la primera vez."""
+import asyncio
 import io
 import json
 import re
 import urllib.request
 import wave
 import zipfile
+
+import httpx
 
 from . import config
 
@@ -74,6 +77,32 @@ class StreamingRecognizer:
     def _clean(parts) -> str:
         """Une los tramos; lo que no encaja con las frases esperadas ([unk]) se ve como «…»."""
         return re.sub(r"(…)( …)+", r"\1", " ".join(parts).replace("[unk]", "…")).strip()
+
+
+def pcm_wav(pcm: bytes) -> bytes:
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes(pcm)
+    return buf.getvalue()
+
+
+async def precise(pcm: bytes) -> str:
+    """Transcribe con TinyASR la grabación completa (PCM 16 kHz mono int16). "" si no se puede: entonces vale Vosk."""
+    if not config.TINYASR_URL or not pcm or len(pcm) > config.MAX_PRECISE_SECONDS * 32000:
+        return ""
+    try:
+        async with asyncio.timeout(config.TINYASR_TIMEOUT):
+            async with httpx.AsyncClient(timeout=None) as http:
+                r = await http.post(f"{config.TINYASR_URL}/v1/audio/transcriptions", data={"language": "de"},
+                                    files={"file": ("voz.wav", pcm_wav(pcm), "audio/wav")})
+        r.raise_for_status()
+        return str(r.json().get("text") or "").strip()
+    except Exception as e:
+        print(f"tinyasr: {type(e).__name__}: {e}; se usa Vosk", flush=True)
+        return ""
 
 
 def _piper_files():

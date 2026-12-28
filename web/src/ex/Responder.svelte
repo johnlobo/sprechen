@@ -1,5 +1,5 @@
 <script>
-  // Responder: se oye una pregunta y se contesta de viva voz; Vosk transcribe y la IA dice si contesta y
+  // Responder: se oye una pregunta y se contesta de viva voz; TinyASR transcribe (Vosk mientras se habla) y la IA dice si contesta y
   // cómo se diría bien. Se puede intentar varias veces; cuenta como acierto si algún intento vale.
   import { onMount, onDestroy } from 'svelte';
   import * as api from '../lib/api.js';
@@ -34,7 +34,7 @@
     error = ''; partial = ''; heard = ''; res = null; kept = null; starting = true;
     player.stop();
     try {
-      const m = await startMic({ onPartial: (t) => (partial = t) });
+      const m = await startMic({ onPartial: (t) => (partial = t), precise: true });
       if (gone) m.cancel(); else mic = m;
     } catch (e) {
       error = 'No se pudo usar el micrófono: ' + e.message;
@@ -65,12 +65,14 @@
   }
 
   // La corrección va al banco de errores (repaso diario). Si no se puede guardar, la lección sigue igual.
+  // «leida» es lo oído sin los fallos de pronunciación o del micrófono: así solo se practica el error de verdad.
   async function keep(r) {
-    const e = { lesson: leccion, question: ex.pregunta, original: heard, corrected: r.corregida, explanation: r.explicacion };
+    const mine = res;
+    const e = { lesson: leccion, question: ex.pregunta, original: r.leida || heard, corrected: r.corregida, explanation: r.explicacion };
     if (!r.responde || !r.corregida || !errorExercise(e)) return;
     try {
       const row = await saveOralError(user, e);
-      if (heard === e.original && res) kept = { id: row.id };
+      if (res === mine) kept = { id: row.id };
     } catch (x) { console.warn('No se pudo guardar el error', x); }
   }
 
@@ -98,7 +100,7 @@
     <button class="primary next rec" onclick={stop}>⏹ He terminado</button>
   {:else if checking}
     <div class="live">{heard || partial || 'Un momento…'}</div>
-    <p class="mut small">Corrigiendo…</p>
+    <p class="mut small">{heard ? 'Corrigiendo…' : 'Escuchando tu respuesta con calma…'}</p>
   {:else}
     {#if res}
       <div class="fb pop-in" class:ok={res.responde} class:ko={!res.responde}>

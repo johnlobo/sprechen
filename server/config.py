@@ -18,6 +18,12 @@ FIRST_TOKEN_TIMEOUT = float(os.getenv("FIRST_TOKEN_TIMEOUT", "6"))
 PIPER_VOICE = os.getenv("PIPER_VOICE", "de_DE-thorsten-medium")
 VOSK_MODEL = os.getenv("VOSK_MODEL", "vosk-model-small-de-0.15")
 
+# TinyASR (servicio local, API como la de OpenAI): entiende mejor el acento que Vosk, pero solo al terminar de hablar.
+# Vacío = no se usa. Si falla o tarda más de TINYASR_TIMEOUT segundos, vale lo que oyó Vosk.
+TINYASR_URL = os.getenv("TINYASR_URL", "").rstrip("/")
+TINYASR_TIMEOUT = float(os.getenv("TINYASR_TIMEOUT", "10"))
+MAX_PRECISE_SECONDS = 60
+
 # Límites de entrada (protegen el servicio y el coste de la IA)
 MAX_MESSAGES = 60
 MAX_CHARS = 2000

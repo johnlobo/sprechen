@@ -4,7 +4,8 @@ Tutor de conversación por voz para practicar alemán de trabajo (nivel A1–A2)
 [LoboBase](https://github.com/johnlobo/LoboBase).
 
 - **Login y datos:** app `sprechen` de LoboBase (PocketBase + Rauthy, grupo `sprechen-users`).
-- **Servicio de voz/IA** (`server/`, FastAPI, sin estado): transcripción con Vosk en streaming,
+- **Servicio de voz/IA** (`server/`, FastAPI, sin estado): transcripción con Vosk en streaming
+  (y TinyASR en las respuestas orales cortas, si hay `TINYASR_URL`),
   voz con Piper y tutor con OpenRouter (Claude Haiku 5.5) y Ollama local de respaldo. Sirve también la web.
 - **Web** (`web/`, Svelte + Vite): PWA con escenarios, conversación por voz, correcciones e historial.
 
@@ -19,7 +20,7 @@ infraestructura del servidor.
 | `server/auth.py` | Valida el token de PocketBase (`auth-refresh`) con caché corta |
 | `server/llm.py` | OpenRouter → Ollama si falla o tarda en dar el primer token |
 | `server/prompts.py` | Escenarios, reglas del tutor y prompt de correcciones |
-| `server/voice.py` | Vosk (streaming) y Piper |
+| `server/voice.py` | Vosk (streaming), TinyASR (al terminar) y Piper |
 | `web/src/lib/` | Login por redirección, micrófono → WebSocket, reproducción en orden |
 | `web/src/views/` | Inicio, conversación, historial, ajustes |
 | `pb/colecciones.json` | Esquema de la app (`conversations`, `messages`, `settings`, `lesson_progress`, `test_results`, `reviews`, `review_days`, `oral_errors`); se aplica con `lobo.py` |

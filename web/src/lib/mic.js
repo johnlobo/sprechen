@@ -10,7 +10,8 @@ const TAIL_MS = 350;    // lo que se sigue grabando tras pulsar «He terminado»
 
 // Se resuelve cuando el micrófono ya está oyendo: solo entonces hay que decir «habla».
 // phrases: frases que se espera oír (ejercicios de repetir): Vosk entiende mucho mejor el acento con esa pista.
-export async function startMic({ onPartial, phrases }) {
+// precise: el texto final lo da TinyASR (unos segundos más, pero entiende mejor); lo que se ve al hablar es de Vosk.
+export async function startMic({ onPartial, phrases, precise }) {
   const mic = await navigator.mediaDevices.getUserMedia({
     audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
   });
@@ -38,7 +39,7 @@ export async function startMic({ onPartial, phrases }) {
   const final = new Promise((res, rej) => { resolve = res; reject = rej; });
   final.catch(() => {});
   ws.onopen = () => {
-    ws.send(JSON.stringify({ token: pb.authStore.token, frases: phrases }));
+    ws.send(JSON.stringify({ token: pb.authStore.token, frases: phrases, preciso: precise }));
     queue.forEach((b) => ws.send(b));
     queue = null;
   };

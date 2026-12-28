@@ -79,14 +79,24 @@ escritas a mano, que se contestan de viva voz (`web/src/ex/Responder.svelte`).
       modelo: "Ich wohne in Madrid."          # tras «Ver un ejemplo»; también orienta a la IA
 ```
 
-- **Corrección:** Vosk transcribe sin pista (la respuesta es libre) y `POST /api/responder` pregunta a la IA si la
+- **Transcripción:** mientras se habla se ve lo que va oyendo Vosk; al terminar, TinyASR transcribe la grabación entera
+  (`preciso` en `/ws/stt`, 1-4 s) y ese es el texto que cuenta. Con la voz real de un alumno español (21 frases) falló el
+  17 % de las palabras, y Vosk sin pista el 46 %. Si TinyASR falla, tarda más de 10 s o no oye nada (le pasa con un «Ja»
+  suelto), vale lo de Vosk. Escribe lo que suena («mochte» por «möchte»).
+- **Lo mal oído no es un error:** la IA «corrige» «mochte» aunque se le pida que no. Por eso el servidor compara palabra a
+  palabra (`heard_as`): si la corrección solo cambia palabras por otras que suenan casi igual para un hispanohablante, no hay
+  error; si hay además uno de verdad, al banco va la frase ya sin lo mal oído (`leida`). Los cambios de terminación,
+  artículo, auxiliar o participio nunca se dan por mal oídos. Las cifras se pasan a palabras antes de corregir y
+  no se alarga una respuesta corta correcta («In Madrid.»). El prompt no se tocó a propósito: cada frase añadida sobre la
+  pronunciación hacía que la IA dejara pasar errores de verdad («ich habe gefahren»).
+- **Corrección:** `POST /api/responder` pregunta a la IA si la
   respuesta contesta (`responde`) y cómo se diría bien (`corregida`, `explicacion`). A la IA solo le llega el texto.
 - **Nota:** acierto si algún intento contesta a la pregunta, aunque tenga errores. Si la IA falla, se puede repetir la
   corrección o seguir sin que cuente. «Ahora no puedo hablar» salta también los ejercicios de repetir que queden.
 - Las diferencias de mayúsculas o puntuación no se corrigen: la respuesta es hablada.
 - Las frases corregidas van al banco de errores (`oral_errors`). «No dije eso» las quita al momento, para cuando el
   micrófono entendió mal. No entran en el repaso de fallos antes de la conversación.
-- **Al escribirlas:** solo con lo enseñado hasta esa lección, y que se puedan contestar sin deletrear (Vosk no lo entiende).
+- **Al escribirlas:** solo con lo enseñado hasta esa lección, y que se puedan contestar sin deletrear (el micrófono no lo entiende).
 
 ## 2c. Repaso espaciado
 
